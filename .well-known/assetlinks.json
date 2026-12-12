@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "il.co.rabanut.kfir",
+      "sha256_cert_fingerprints": [
+        "A5:4E:11:CD:2B:DA:45:3C:CB:45:65:5B:C2:F0:E5:D8:59:69:A5:AF:2E:63:2F:6A:85:BB:C3:85:F4:7A:73:9B"
+      ]
+    }
+  }
+]
