@@ -1,8 +1,9 @@
-var CACHE_NAME = 'rabanut-kfir-v5-cache-3';
+var CACHE_NAME = 'rabanut-kfir-v5-cache-38';
 var ASSETS_TO_CACHE = [
   './',
   './index.html',
-  './manifest.json'
+  './manifest.json',
+  './badge-96.png'
 ];
 
 self.addEventListener('install', function(event) {
