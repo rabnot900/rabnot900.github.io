@@ -9159,15 +9159,73 @@
             sendAiUserMessage();
         }
 
+        function buildLiveAiContextSummary() {
+            try {
+                var faultsOpen = (buildingFaultsList || []).filter(function(f) { return f && f.status !== 'טופלה'; });
+                var faultsSample = faultsOpen.slice(0, 8).map(function(f) {
+                    return (f.camp || '') + ' - ' + (f.category || '') + ': ' + (f.location || f.desc || '');
+                }).join(' | ');
+                var tasksOpen = (commanderTasks || []).filter(function(t) { return t && !t.done; });
+                var tasksSample = tasksOpen.slice(0, 8).map(function(t) { return t.title || t.text || ''; }).join(' | ');
+                var torahAssigned = (torahBooksList || []).filter(function(b) {
+                    return b && b.location && String(b.location).indexOf('במחסן') === -1;
+                }).length;
+                var kbText = (aiKnowledgeBase || []).slice(0, 12).map(function(k) {
+                    return k.topic + ': ' + k.content;
+                }).join(' ; ');
+                var menusCount = kitchenMenusByCampDay ? Object.keys(kitchenMenusByCampDay).length : 0;
+                return [
+                    'משתמש נוכחי: ' + (currentUser ? (currentUser.name + ' (' + (currentUser.role || '') + ')') : 'אורח'),
+                    'משמרת פעילה: ' + (typeof getActiveShiftLabel === 'function' ? getActiveShiftLabel() : ''),
+                    'ציוני מחנות: פלס ' + ((campScores && campScores.peles) || 0) + '%, בקעות ' + ((campScores && campScores.bekaot) || 0) + '%, סערה ' + ((campScores && campScores.saara) || 0) + '%',
+                    'ספרי תורה: ' + (torahBooksList ? torahBooksList.length : 0) + ' (משובצים: ' + torahAssigned + ')',
+                    'תקלות בינוי פתוחות (' + faultsOpen.length + '): ' + (faultsSample || 'אין'),
+                    'משימות מפקדים פתוחות (' + tasksOpen.length + '): ' + (tasksSample || 'אין'),
+                    'בקשות ממתינות - מזוזות: ' + (mezuzahRequests ? mezuzahRequests.length : 0) + ', טפ״ש: ' + (tapashRequests ? tapashRequests.length : 0) + ', תדר״ץ: ' + (tadratzRequests ? tadratzRequests.length : 0),
+                    'תפריטי מטבח שמורים: ' + menusCount,
+                    'מאגר ידע מפקדים: ' + (kbText || 'אין')
+                ].join('\n');
+            } catch (e) {
+                return '';
+            }
+        }
+
         function sendAiUserMessage() {
             var inp = document.getElementById('ai-user-input');
             var q = inp ? inp.value.trim() : '';
             if (!q) return;
             inp.value = '';
             aiChatHistory.push({ sender: 'user', text: q });
-            var reply = generateAiResponse(q);
-            aiChatHistory.push({ sender: 'ai', text: reply });
+            var endpoint = (typeof sharedSyncUrl === 'string' && sharedSyncUrl.trim()) ? sharedSyncUrl.trim() : DEFAULT_SHARED_SYNC_URL;
+            if (!endpoint || typeof fetch !== 'function') {
+                aiChatHistory.push({ sender: 'ai', text: generateAiResponse(q) });
+                renderAiChatMessages();
+                return;
+            }
+            var pendingMsg = { sender: 'ai', text: '🤖 חושב...' };
+            aiChatHistory.push(pendingMsg);
             renderAiChatMessages();
+            var idx = aiChatHistory.indexOf(pendingMsg);
+            fetch(endpoint, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({
+                    type: 'ask_ai_chat',
+                    query: q,
+                    contextSummary: buildLiveAiContextSummary(),
+                    history: aiChatHistory.slice(-7, -1)
+                })
+            }).then(function(r) { return r.json(); }).then(function(res) {
+                if (res && res.ok && res.answer) {
+                    aiChatHistory[idx] = { sender: 'ai', text: res.answer };
+                } else {
+                    aiChatHistory[idx] = { sender: 'ai', text: generateAiResponse(q) };
+                }
+                renderAiChatMessages();
+            }).catch(function() {
+                aiChatHistory[idx] = { sender: 'ai', text: generateAiResponse(q) };
+                renderAiChatMessages();
+            });
         }
 
         function generateAiResponse(query) {
