@@ -2935,6 +2935,7 @@
                 tapashWeeklyRemovedLegumes: tapashWeeklyRemovedLegumes,
                 tapashScheduleConfig: tapashScheduleConfig,
                 buildingFaultsLog: buildingFaultsLog,
+                cooksList: cooksList,
                 torahBooksData: torahBooksData,
                 aiKnowledgeBase: aiKnowledgeBase,
                 combinedCalendarEvents: combinedCalendarEvents,
@@ -3063,11 +3064,35 @@
             } catch (e) {}
         }
 
+        var lastLocalMutationAt = 0;
+        var autoPromptedTadratzIds = {};
+
         function scheduleRemoteSync(jsonStr) {
+            lastLocalMutationAt = Date.now();
             if (syncPushTimer) clearTimeout(syncPushTimer);
             syncPushTimer = setTimeout(function() {
                 pushStateToServer(jsonStr);
-            }, 350);
+            }, 80);
+        }
+
+        function mergeRecentUniqueByKey(remoteArr, localArr, getKeyFn) {
+            var res = Array.isArray(remoteArr) ? remoteArr.slice() : [];
+            if (!Array.isArray(localArr) || localArr.length === 0) return res;
+            var seen = {};
+            res.forEach(function(item) {
+                var k = getKeyFn(item);
+                if (k) seen[k] = true;
+            });
+            var nowMs = Date.now();
+            localArr.forEach(function(item) {
+                var k = getKeyFn(item);
+                var ts = item && (item.createdAt || item.ts) ? Number(item.createdAt || item.ts) : 0;
+                if (k && !seen[k] && ts && (nowMs - ts) < 180000) {
+                    res.unshift(item);
+                    seen[k] = true;
+                }
+            });
+            return res;
         }
 
         function setCloudSyncBadge(text) {
@@ -3193,13 +3218,22 @@
                     }
                 });
             }
-            if (Array.isArray(parsed.mezuzahInstallRequests)) mezuzahInstallRequests = parsed.mezuzahInstallRequests;
+            if (Array.isArray(parsed.mezuzahInstallRequests)) {
+                mezuzahInstallRequests = mergeRecentUniqueByKey(parsed.mezuzahInstallRequests, mezuzahInstallRequests, function(r) {
+                    return r ? (r.id || ((r.camp || '') + '|' + (r.company || '') + '|' + (r.date || ''))) : '';
+                });
+            }
             if (parsed.preInspectionPrepByCamp && typeof parsed.preInspectionPrepByCamp === 'object') {
                 ['peles', 'bekaot'].forEach(function(c) {
                     if (Array.isArray(parsed.preInspectionPrepByCamp[c])) preInspectionPrepByCamp[c] = parsed.preInspectionPrepByCamp[c];
                 });
             }
-            if (Array.isArray(parsed.buildingFaultsLog)) buildingFaultsLog = parsed.buildingFaultsLog;
+            if (Array.isArray(parsed.cooksList)) cooksList = parsed.cooksList;
+            if (Array.isArray(parsed.buildingFaultsLog)) {
+                buildingFaultsLog = mergeRecentUniqueByKey(parsed.buildingFaultsLog, buildingFaultsLog, function(f) {
+                    return f ? (f.id || ((f.camp || '') + '|' + (f.location || '') + '|' + (f.description || '') + '|' + (f.date || ''))) : '';
+                });
+            }
             if (parsed.warehouseInventoryByCamp && typeof parsed.warehouseInventoryByCamp === 'object') {
                 ['peles', 'bekaot'].forEach(function(c) {
                     if (parsed.warehouseInventoryByCamp[c] && typeof parsed.warehouseInventoryByCamp[c] === 'object') {
@@ -3224,7 +3258,11 @@
             if (parsed.tapashScheduleConfig && typeof parsed.tapashScheduleConfig === 'object') tapashScheduleConfig = parsed.tapashScheduleConfig;
             if (Array.isArray(parsed.torahBooksData) && parsed.torahBooksData.length > 0) torahBooksData = parsed.torahBooksData;
             if (Array.isArray(parsed.combinedCalendarEvents)) combinedCalendarEvents = parsed.combinedCalendarEvents;
-            if (Array.isArray(parsed.pendingTadratzRequests)) pendingTadratzRequests = parsed.pendingTadratzRequests;
+            if (Array.isArray(parsed.pendingTadratzRequests)) {
+                pendingTadratzRequests = mergeRecentUniqueByKey(parsed.pendingTadratzRequests, pendingTadratzRequests, function(r) {
+                    return r ? (r.id || ((r.soldierId || r.targetShift || '') + '|' + (r.soldierName || ''))) : '';
+                });
+            }
             if (parsed.commanderCustomLabels && typeof parsed.commanderCustomLabels === 'object') {
                 if (typeof parsed.commanderCustomLabels.recruitment === 'string') commanderCustomLabels.recruitment = parsed.commanderCustomLabels.recruitment;
                 if (typeof parsed.commanderCustomLabels.machines === 'string') commanderCustomLabels.machines = parsed.commanderCustomLabels.machines;
@@ -3233,8 +3271,12 @@
             return true;
         }
 
+        var isSyncFetchInFlight = false;
+        var lastSyncFetchStartAt = 0;
+
         function syncStateFromServer(manualTrigger) {
             try {
+                if (!manualTrigger && isSyncFetchInFlight && (Date.now() - lastSyncFetchStartAt) < 10000) return;
                 var onRemoteData = function(rawText) {
                     if (!rawText) return;
                     var parsed = typeof rawText === 'string' ? JSON.parse(rawText) : rawText;
@@ -3244,12 +3286,35 @@
                     var prevAlertsLen = Array.isArray(pushAlertsLog) ? pushAlertsLog.length : 0;
                     applyParsedStateObject(parsed);
                     var nextAlertsLen = Array.isArray(pushAlertsLog) ? pushAlertsLog.length : 0;
-                    if (nextAlertsLen > prevAlertsLen && typeof hasCommanderAccess === 'function' && hasCommanderAccess() && typeof triggerSystemNotification === 'function') {
-                        triggerSystemNotification('עדכון חדש במערכת - רבנות בא"ח כפיר', String(pushAlertsLog[0] || 'הוזן עדכון חדש'), 'kfir_remote_alert_' + Date.now());
+                    if (nextAlertsLen > prevAlertsLen && typeof hasCommanderAccess === 'function' && hasCommanderAccess()) {
+                        var latestAlertMsg = String(pushAlertsLog[0] || 'הוזן עדכון חדש');
+                        if (typeof triggerSystemNotification === 'function') {
+                            triggerSystemNotification('עדכון חדש במערכת - רבנות בא"ח כפיר', latestAlertMsg, 'kfir_remote_alert_' + Date.now());
+                        }
+                        if (typeof showToast === 'function') showToast('🔔 ' + latestAlertMsg);
                     }
                     if (typeof checkIncomingCommanderMessagesForUser === 'function') {
                         checkIncomingCommanderMessagesForUser();
                     }
+                    if (typeof updatePendingBannersForUser === 'function') {
+                        updatePendingBannersForUser(true);
+                    }
+                    try {
+                        if (typeof activeCommanderSubKey !== 'undefined' && activeCommanderSubKey) {
+                            var cmdScreen = document.getElementById('screen-commanders');
+                            if (cmdScreen && cmdScreen.classList.contains('active') && typeof openCommanderSub === 'function') {
+                                openCommanderSub(activeCommanderSubKey, true);
+                            }
+                        }
+                        var bfScreen = document.getElementById('screen-building-faults');
+                        if (bfScreen && bfScreen.classList.contains('active') && typeof renderBuildingFaultsList === 'function') {
+                            renderBuildingFaultsList();
+                        }
+                        var mzScreen = document.getElementById('screen-mezuzah-request');
+                        if (mzScreen && mzScreen.classList.contains('active') && typeof renderMezuzahRequestsList === 'function') {
+                            renderMezuzahRequestsList();
+                        }
+                    } catch (e) {}
                     try { localStorage.setItem(APP_STORAGE_KEY, JSON.stringify(buildSharedStatePayload())); } catch (e) {}
                     if (typeof updateHomeScores === 'function') updateHomeScores();
                     if (typeof updateRoleBasedVisibility === 'function') updateRoleBasedVisibility();
@@ -3267,12 +3332,20 @@
                     return;
                 }
                 if (sharedSyncUrl && typeof fetch === 'function') {
+                    isSyncFetchInFlight = true;
+                    lastSyncFetchStartAt = Date.now();
                     setCloudSyncBadge('טוען...');
                     var sep = sharedSyncUrl.indexOf('?') !== -1 ? '&' : '?';
                     fetch(sharedSyncUrl + sep + 'action=load&_t=' + Date.now())
                         .then(function(r) { return r.text(); })
-                        .then(onRemoteData)
-                        .catch(function() { setCloudSyncBadge('שגיאת רשת'); });
+                        .then(function(txt) {
+                            isSyncFetchInFlight = false;
+                            onRemoteData(txt);
+                        })
+                        .catch(function() {
+                            isSyncFetchInFlight = false;
+                            setCloudSyncBadge('שגיאת רשת');
+                        });
                 }
             } catch (e) {}
         }
@@ -4040,8 +4113,21 @@
                     if (!oneSignalInitialized) {
                         oneSignalInitialized = true;
                         window.plugins.OneSignal.initialize(ONESIGNAL_APP_ID);
-                        if (window.plugins.OneSignal.Notifications && typeof window.plugins.OneSignal.Notifications.requestPermission === 'function') {
-                            window.plugins.OneSignal.Notifications.requestPermission(true);
+                        if (window.plugins.OneSignal.Notifications) {
+                            if (typeof window.plugins.OneSignal.Notifications.requestPermission === 'function') {
+                                window.plugins.OneSignal.Notifications.requestPermission(true);
+                            }
+                            if (typeof window.plugins.OneSignal.Notifications.addEventListener === 'function') {
+                                window.plugins.OneSignal.Notifications.addEventListener('foregroundWillDisplay', function(event) {
+                                    try {
+                                        if (event && typeof event.getNotification === 'function') {
+                                            var n = event.getNotification();
+                                            if (n && typeof n.display === 'function') n.display();
+                                        }
+                                    } catch (e) {}
+                                    if (typeof syncStateFromServer === 'function') syncStateFromServer(true);
+                                });
+                            }
                         }
                     }
                     syncOneSignalUserTags();
@@ -4057,6 +4143,17 @@
                                     appId: ONESIGNAL_APP_ID,
                                     allowLocalhostAsSecureOrigin: true
                                 });
+                                if (OneSignal.Notifications && typeof OneSignal.Notifications.addEventListener === 'function') {
+                                    OneSignal.Notifications.addEventListener('foregroundWillDisplay', function(event) {
+                                        try {
+                                            if (event && typeof event.getNotification === 'function') {
+                                                var n = event.getNotification();
+                                                if (n && typeof n.display === 'function') n.display();
+                                            }
+                                        } catch (e) {}
+                                        if (typeof syncStateFromServer === 'function') syncStateFromServer(true);
+                                    });
+                                }
                                 syncOneSignalUserTags();
                             } catch (e) {}
                         });
@@ -4096,6 +4193,25 @@
                     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                     body: JSON.stringify(payload)
                 }).catch(function() {});
+            } catch (e) {}
+        }
+
+        function notifyCommandersPush(title, body, skipAlertLog) {
+            try {
+                var rep = (typeof currentUser !== 'undefined' && currentUser && currentUser.name) ? String(currentUser.name) : '';
+                var bodyStr = String(body || '');
+                var fullBody = (rep && bodyStr.indexOf(rep) === -1) ? (rep + ': ' + bodyStr) : bodyStr;
+                if (!skipAlertLog && Array.isArray(pushAlertsLog)) {
+                    pushAlertsLog.unshift(String(title || 'עדכון') + ' — ' + fullBody);
+                    if (typeof updateHomeAlertsBadge === 'function') updateHomeAlertsBadge();
+                }
+                if (typeof sendCloudPushNotification === 'function') {
+                    sendCloudPushNotification({
+                        targetRole: 'commanders',
+                        title: String(title || 'עדכון חדש במערכת'),
+                        body: fullBody
+                    });
+                }
             } catch (e) {}
         }
 
@@ -4612,10 +4728,38 @@
             }
         }
 
-        function updatePendingBannersForUser() {
-            var hasTadratzPending = currentUser && pendingTadratzRequests.some(function(r) {
-                return (r.soldierId === currentUser.id || r.soldierName === currentUser.name) && !r.signed;
-            });
+        function getUserShiftValue(userObj) {
+            if (!userObj) return '';
+            if (typeof currentUser !== 'undefined' && currentUser && String(userObj.id) === String(currentUser.id) && typeof getCurrentUserShift === 'function') {
+                return getCurrentUserShift();
+            }
+            if (Array.isArray(authorizedUsers)) {
+                var found = authorizedUsers.find(function(u) { return String(u.id) === String(userObj.id); });
+                if (found && found.shift) return String(found.shift);
+            }
+            return userObj.shift ? String(userObj.shift) : '';
+        }
+
+        function isTadratzRequestForUser(r, userObj) {
+            if (!r || !userObj) return false;
+            if (r.targetShift) {
+                var alreadySigned = Array.isArray(r.signedUsers) && r.signedUsers.some(function(su) {
+                    return String(su.id) === String(userObj.id);
+                });
+                if (alreadySigned) return false;
+                if (r.targetShift === 'all') {
+                    return userObj.role !== 'commanders';
+                }
+                return getUserShiftValue(userObj) === r.targetShift;
+            }
+            return (String(r.soldierId) === String(userObj.id) || r.soldierName === userObj.name) && !r.signed;
+        }
+
+        function updatePendingBannersForUser(allowAutoPopup) {
+            var matchingReqs = (typeof currentUser !== 'undefined' && currentUser && Array.isArray(pendingTadratzRequests))
+                ? pendingTadratzRequests.filter(function(r) { return isTadratzRequestForUser(r, currentUser); })
+                : [];
+            var hasTadratzPending = matchingReqs.length > 0;
             var homeBanner = document.getElementById('home-pending-tadratz-banner');
             if (homeBanner) {
                 if (hasTadratzPending) homeBanner.classList.remove('hidden');
@@ -4625,6 +4769,23 @@
             if (dashBanner) {
                 if (hasTadratzPending) dashBanner.classList.remove('hidden');
                 else dashBanner.classList.add('hidden');
+            }
+            if (allowAutoPopup && hasTadratzPending && typeof isUserAuthenticated !== 'undefined' && isUserAuthenticated) {
+                var unprompted = matchingReqs.find(function(r) {
+                    var key = String(r.id || (r.targetShift || r.soldierId || r.soldierName || 'tad'));
+                    return !autoPromptedTadratzIds[key];
+                });
+                if (unprompted) {
+                    var uKey = String(unprompted.id || (unprompted.targetShift || unprompted.soldierId || unprompted.soldierName || 'tad'));
+                    autoPromptedTadratzIds[uKey] = true;
+                    var tadModal = document.getElementById('tadratz-sign-modal');
+                    if (tadModal && tadModal.classList.contains('hidden') && typeof openSoldierTadratzSignModal === 'function') {
+                        openSoldierTadratzSignModal();
+                        if (typeof playNotificationAlertSound === 'function') playNotificationAlertSound();
+                        if (typeof vibrateDeviceAlert === 'function') vibrateDeviceAlert();
+                        if (typeof showToast === 'function') showToast('✍️ נפתח עבורך תדר"ץ לחתימה מיידית!');
+                    }
+                }
             }
         }
 
@@ -5475,6 +5636,7 @@
                 updateKashrutJournalWindowUI();
             syncKashrutJournalDoneUI();
             checkKashrutJournalPushReminders();
+            if (typeof checkQuarterlyAndMonthlyBriefingReminders === 'function') checkQuarterlyAndMonthlyBriefingReminders();
             setInterval(function() { updateKashrutJournalWindowUI(); syncKashrutJournalDoneUI(); checkKashrutJournalPushReminders(); }, 30000);
 
                 var tapBtn = document.getElementById('mashgiach-tapash-btn');
@@ -6230,12 +6392,25 @@
             var name = document.getElementById('modal-tad-name').value.trim();
             var id = document.getElementById('modal-tad-id').value.trim();
             if (!name || !id) return showToast('יש להזין שם מלא ומ.א.');
-            tadratzLogs.unshift({ name: name, id: id, date: 'היום (חתום מבקשה)' });
+            var userShift = (typeof currentUser !== 'undefined' && currentUser) ? getUserShiftValue(currentUser) : '';
+            tadratzLogs.unshift({ name: name, id: id, shift: userShift, date: 'היום (חתום מבקשה)' });
             pendingTadratzRequests.forEach(function(r) {
-                if (r.soldierId === id || r.soldierName === name) r.signed = true;
+                if (r.targetShift) {
+                    var matchesShift = (r.targetShift === 'all') || (userShift && r.targetShift === userShift);
+                    if (matchesShift) {
+                        if (!Array.isArray(r.signedUsers)) r.signedUsers = [];
+                        var exists = r.signedUsers.some(function(su) { return String(su.id) === String(id); });
+                        if (!exists) {
+                            r.signedUsers.push({ id: id, name: name, shift: userShift, signedAt: new Date().toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' }) });
+                        }
+                    }
+                } else if (String(r.soldierId) === String(id) || r.soldierName === name) {
+                    r.signed = true;
+                }
             });
+            notifyCommandersPush('✍️ חתימה על תדר"ץ', name + ' (' + id + ') חתם על התדר"ץ');
             saveStateSafely();
-            updatePendingBannersForUser();
+            updatePendingBannersForUser(false);
             closeModal('tadratz-sign-modal');
             triggerCelebration();
             showToast('חתימת תדר"ץ נשמרה בהצלחה!');
@@ -6492,6 +6667,7 @@
                     date: new Date().toLocaleDateString('he-IL')
                 };
             }
+            notifyCommandersPush('❓ הושלם מבחן כשרות', 'ציון: ' + score + '% (' + correctCount + '/' + list.length + ')');
             saveStateSafely();
             if (typeof saveSharedStateToCloud === 'function') saveSharedStateToCloud();
 
@@ -6789,6 +6965,7 @@
                 });
                 var alertMsg = '⚠️ הסרת קטנית בטפ"ש (שבוע זה בלבד): ' + requester + ' הסיר "' + targetLeg.name + '" — אושר אוטומטית לשבוע זה';
                 if (Array.isArray(pushAlertsLog)) pushAlertsLog.unshift(alertMsg);
+                notifyCommandersPush('🫘 הסרת קטניה בטפ"ש', targetLeg.name + ' (לשבוע זה בלבד)', true);
                 if (typeof addArchiveEntry === 'function') {
                     addArchiveEntry('טפ"ש', (typeof activeCamp !== 'undefined' && activeCamp) ? activeCamp : 'all', 'הסרת קטנית נקודתית (' + targetLeg.name + ')', requester + ' הסיר "' + targetLeg.name + '" לשבוע זה בלבד (אושר אוטומטית)');
                 }
@@ -7243,6 +7420,7 @@
         }
 
         var torahDraftSelections = {};
+        var torahDraftNusach = {};
         var torahDraftReasons = {};
         var torahDraftMedia = {};
 
@@ -7286,11 +7464,18 @@
         function toggleTorahBookDraft(bookId, checked) {
             if (checked) {
                 if (!torahDraftSelections[bookId]) torahDraftSelections[bookId] = 'תקין';
+                if (!torahDraftNusach[bookId]) torahDraftNusach[bookId] = '';
             } else {
                 delete torahDraftSelections[bookId];
+                delete torahDraftNusach[bookId];
                 delete torahDraftReasons[bookId];
                 delete torahDraftMedia[bookId];
             }
+            renderTorahSelectedSynagogueForm();
+        }
+
+        function setTorahDraftNusach(bookId, nusach) {
+            torahDraftNusach[bookId] = nusach;
             renderTorahSelectedSynagogueForm();
         }
 
@@ -7328,19 +7513,13 @@
                             '<div class="font-black text-xs text-blue-950">🕍 שיבוץ מרובה של ספרי תורה עבור: ' + synName + '</div>' +
                             '<span id="torah-multi-count" class="text-[10px] font-black bg-blue-100 text-blue-900 px-2 py-0.5 rounded-full">' + selectedCount + ' נבחרו</span>' +
                         '</div>' +
-                        '<div>' +
-                            '<label class="block text-[10px] font-bold text-slate-600 mb-0.5">סוג הספר (אשכנזי / ספרדי)</label>' +
-                            '<select id="torah-nusach-0" class="w-full rounded-xl border border-slate-300 bg-white p-2 text-xs font-bold">' +
-                                '<option value="ספרדי">סוג הספר: ספרדי</option>' +
-                                '<option value="אשכנזי">סוג הספר: אשכנזי</option>' +
-                            '</select>' +
-                        '</div>' +
-                        '<div class="space-y-1.5 max-h-52 overflow-y-auto custom-scroll pr-0.5">' +
+                        '<div class="space-y-1.5 max-h-60 overflow-y-auto custom-scroll pr-0.5">' +
                             (unassignedBooks.length === 0
                                 ? '<div class="text-xs text-slate-400 font-bold text-center py-2">כל ספרי התורה משובצים</div>'
                                 : unassignedBooks.map(function(b) {
                                     var isSel = Boolean(torahDraftSelections[b.id]);
                                     var stVal = torahDraftSelections[b.id] || '';
+                                    var nusVal = torahDraftNusach[b.id] || '';
                                     return '<div class="p-2 rounded-xl ' + (isSel ? 'bg-blue-50/70 border border-blue-300' : 'bg-white border border-slate-200') + ' space-y-1.5 text-xs">' +
                                         '<label class="flex items-center justify-between gap-2 font-bold cursor-pointer">' +
                                             '<span class="text-slate-800">' + b.name + '</span>' +
@@ -7348,6 +7527,13 @@
                                         '</label>' +
                                         (isSel ?
                                         '<div class="space-y-1.5 pt-1 border-t border-blue-200/80">' +
+                                            '<div>' +
+                                                '<div class="text-[10px] font-bold text-slate-600 mb-1">סוג הספר (חובה לבחור):</div>' +
+                                                '<div class="grid grid-cols-2 gap-1.5 font-black text-[11px]">' +
+                                                    '<button type="button" onclick="setTorahDraftNusach(\'' + b.id + '\', \'ספרדי\')" class="py-1.5 rounded-lg transition ' + (nusVal === 'ספרדי' ? 'bg-indigo-700 text-white shadow-sm' : 'bg-white border border-slate-300 text-slate-700') + '">📖 ספרדי</button>' +
+                                                    '<button type="button" onclick="setTorahDraftNusach(\'' + b.id + '\', \'אשכנזי\')" class="py-1.5 rounded-lg transition ' + (nusVal === 'אשכנזי' ? 'bg-indigo-700 text-white shadow-sm' : 'bg-white border border-slate-300 text-slate-700') + '">📖 אשכנזי</button>' +
+                                                '</div>' +
+                                            '</div>' +
                                             '<div class="grid grid-cols-2 gap-1.5 font-black text-[11px]">' +
                                                 '<button type="button" onclick="setTorahDraftStatus(\'' + b.id + '\', \'תקין\')" class="py-1.5 rounded-lg transition ' + (stVal === 'תקין' ? 'bg-emerald-600 text-white shadow-sm' : 'bg-white border border-slate-300 text-slate-600') + '">✅ תקין</button>' +
                                                 '<button type="button" onclick="setTorahDraftStatus(\'' + b.id + '\', \'לא תקין\')" class="py-1.5 rounded-lg transition ' + (stVal === 'לא תקין' ? 'bg-red-600 text-white shadow-sm' : 'bg-white border border-slate-300 text-slate-600') + '">❌ לא תקין</button>' +
@@ -8055,16 +8241,18 @@
                 var campNames = { peles: 'פלס', bekaot: 'בקעות', saara: 'סערה' };
                 var synSel = document.getElementById('torah-selected-synagogue');
                 var syn = synSel ? synSel.value : ((campSynagoguesList[currentCamp] || [])[0] || 'בית הכנסת המרכזי');
-                var nus = document.getElementById('torah-nusach-0');
                 var selectedIds = Object.keys(torahDraftSelections);
                 if (selectedIds.length === 0) {
                     return showToast('יש לסמן לפחות ספר תורה אחד לשיבוץ');
                 }
                 for (var ti = 0; ti < selectedIds.length; ti++) {
                     var tid = selectedIds[ti];
+                    var tBook = torahBooksData.find(function(b) { return b.id === tid; });
+                    var tName = tBook ? tBook.name : tid;
+                    if (!torahDraftNusach[tid]) {
+                        return showToast('יש לבחור סוג ספר (אשכנזי / ספרדי) עבור ' + tName);
+                    }
                     if (torahDraftSelections[tid] === 'לא תקין') {
-                        var tBook = torahBooksData.find(function(b) { return b.id === tid; });
-                        var tName = tBook ? tBook.name : tid;
                         if (!String(torahDraftReasons[tid] || '').trim()) {
                             return showToast('חובה לציין סיבה עבור ' + tName + ' (לא תקין)');
                         }
@@ -8077,13 +8265,14 @@
                     var book = torahBooksData.find(function(b) { return b.id === bookId; });
                     if (book) {
                         book.location = campNames[currentCamp] + ' (' + syn + ')';
-                        book.nusach = nus ? nus.value : 'ספרדי';
+                        book.nusach = torahDraftNusach[bookId] || 'ספרדי';
                         book.status = torahDraftSelections[bookId] || 'תקין';
                         book.reason = book.status === 'לא תקין' ? String(torahDraftReasons[bookId] || '').trim() : '';
                         book.mediaName = book.status === 'לא תקין' ? (torahDraftMedia[bookId] || '') : '';
                     }
                 });
                 torahDraftSelections = {};
+                torahDraftNusach = {};
                 torahDraftReasons = {};
                 torahDraftMedia = {};
                 torahLastUpdatedText = 'היום (' + syn + ' • ' + selectedIds.length + ' ספרים)';
@@ -8462,7 +8651,13 @@
                         '<div class="text-[10px] font-bold text-amber-900">ℹ️ הרשימה ושיבוצי ספרי התורה מתאפסים אוטומטית כל יום ראשון.</div>' +
                     '</div>';
             } else if (subKey === 'cmd-cooks') {
+                var qMetaNow = getQuarterEndReminderMeta(new Date());
                 panel.innerHTML =
+                    (qMetaNow.isWithinMonth ?
+                    '<div class="p-2.5 rounded-xl bg-amber-50 border border-amber-300 text-xs font-black text-amber-950 flex items-center justify-between gap-2">' +
+                        '<span>⚠️ נותרו ' + qMetaNow.daysLeft + ' ימים לסוף ' + qMetaNow.qLabel + '</span>' +
+                        '<span class="text-[10px] bg-amber-200 px-2 py-0.5 rounded-full">חובה לתדרך טבחים</span>' +
+                    '</div>' : '') +
                     (allowEdit ?
                     '<h4 class="font-black text-xs text-blue-950">הוספת תדרוך טבח</h4>' +
                     '<div class="grid grid-cols-2 gap-2">' +
@@ -8497,8 +8692,9 @@
                             return '<div class="p-2.5 rounded-xl bg-slate-50 border text-xs flex items-center justify-between gap-2">' +
                                 '<div>' +
                                     '<div class="font-black">' + c.name + ' (' + c.role + ')</div>' +
-                                    '<div class="text-[11px] font-bold text-blue-700">סוג תדרוך: ' + (c.stage || 'רבעון א\'') + '</div>' +
+                                    '<div class="text-[11px] font-bold text-blue-700">סוג תדרוך: ' + (c.stage || 'רבעון א\'') + (c.briefedLabel ? (' • ' + c.briefedLabel) : '') + '</div>' +
                                     '<div class="text-[11px] text-slate-500">תוכן: ' + c.trainedContent + '</div>' +
+                                    (c.nextBriefingDate ? '<div class="text-[10px] font-black text-amber-800 mt-0.5">⏰ תזכורת תדרוך חוזר (3 חודשים): ' + (c.nextBriefingLabel || c.nextBriefingDate) + '</div>' : '') +
                                 '</div>' +
                                 (allowEdit ?
                                 '<button type="button" onclick="toggleCookQuarter(' + i + ')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-black shrink-0 ' + (c.quarterDone ? 'bg-emerald-600 text-white' : 'bg-amber-100 text-amber-900') + '">' +
@@ -8988,19 +9184,60 @@
             } else if (subKey === 'cmd-tadratz') {
                 panel.innerHTML =
                     (allowEdit ?
-                    '<div class="p-3 rounded-2xl bg-indigo-50/80 border border-indigo-200 space-y-2">' +
-                        '<h4 class="font-black text-xs text-indigo-950">📨 פתיחת בקשת חתימה על תדר"ץ לחייל מסוים</h4>' +
-                        '<div class="grid grid-cols-2 gap-2">' +
-                            '<input id="req-tad-name" type="text" placeholder="שם מלא של החייל" class="rounded-xl border border-indigo-200 bg-white p-2 text-xs font-bold">' +
-                            '<input id="req-tad-id" type="text" placeholder="מ.א. של החייל" class="rounded-xl border border-indigo-200 bg-white p-2 text-xs font-bold">' +
+                    '<div class="p-3 rounded-2xl bg-indigo-50/80 border border-indigo-200 space-y-2.5">' +
+                        '<div>' +
+                            '<h4 class="font-black text-xs text-indigo-950">📨 פתיחת תדר"ץ מידי לפי משמרת (קופץ לכולם מיד)</h4>' +
+                            '<p class="text-[10px] text-indigo-700 font-bold">לחיצה אחת פותחת חתימה לכל המשמרת ושולחת התראת Push מיידית</p>' +
                         '</div>' +
-                        '<button type="button" onclick="createTadratzSignatureRequest()" class="w-full py-2 rounded-xl bg-indigo-800 text-white font-black text-xs shadow">שלח בקשת חתימת תדר"ץ לחייל</button>' +
+                        '<div class="grid grid-cols-3 gap-1.5">' +
+                            '<button type="button" onclick="createTadratzShiftRequest(\'משמרת א\\\'\')" class="py-2 px-1.5 rounded-xl bg-indigo-800 hover:bg-indigo-900 text-white font-black text-[11px] shadow">🚀 משמרת א\'</button>' +
+                            '<button type="button" onclick="createTadratzShiftRequest(\'משמרת ב\\\'\')" class="py-2 px-1.5 rounded-xl bg-blue-800 hover:bg-blue-900 text-white font-black text-[11px] shadow">🚀 משמרת ב\'</button>' +
+                            '<button type="button" onclick="createTadratzShiftRequest(\'all\')" class="py-2 px-1.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-black text-[11px] shadow">📢 כלל המשגיחים</button>' +
+                        '</div>' +
+                        '<div class="pt-1.5 border-t border-indigo-200/70 space-y-1.5">' +
+                            '<div class="text-[10px] font-bold text-indigo-950">פתיחת תדר"ץ לרכז מו"ר (לפי שם משתמש):</div>' +
+                            (function() {
+                                var rakazim = (Array.isArray(authorizedUsers) ? authorizedUsers : []).filter(function(u) { return u.role === 'rakaz'; });
+                                if (rakazim.length === 0) {
+                                    return '<div class="text-[11px] text-slate-500 font-bold bg-white p-2 rounded-xl border border-indigo-100">לא מוגדרים רכזי מו"ר במערכת (ניתן להוסיף בניהול משתמשים)</div>';
+                                }
+                                return '<div class="flex gap-2">' +
+                                    '<select id="req-tad-rakaz-select" class="flex-1 rounded-xl border border-indigo-200 bg-white p-2 text-xs font-bold">' +
+                                        rakazim.map(function(u) {
+                                            return '<option value="' + u.id + '">' + u.name + '</option>';
+                                        }).join('') +
+                                    '</select>' +
+                                    '<button type="button" onclick="createTadratzRakazRequest()" class="px-3 py-2 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white font-black text-[11px] shrink-0 shadow">שלח לרכז</button>' +
+                                '</div>';
+                            })() +
+                        '</div>' +
                         (pendingTadratzRequests.length > 0 ?
-                        '<div class="space-y-1 pt-1">' +
-                            pendingTadratzRequests.map(function(r) {
-                                return '<div class="text-[11px] font-bold flex justify-between bg-white px-2.5 py-1.5 rounded-xl border border-indigo-100">' +
+                        '<div class="space-y-1.5 pt-1">' +
+                            pendingTadratzRequests.map(function(r, rIdx) {
+                                if (r.targetShift) {
+                                    var signedArr = Array.isArray(r.signedUsers) ? r.signedUsers : [];
+                                    var shiftUsers = (Array.isArray(authorizedUsers) ? authorizedUsers : []).filter(function(u) {
+                                        if (u.role === 'commanders') return false;
+                                        return r.targetShift === 'all' ? true : (getUserShiftValue(u) === r.targetShift);
+                                    });
+                                    var signedNames = signedArr.map(function(su) { return su.name; }).join(', ');
+                                    return '<div class="text-[11px] font-bold bg-white px-2.5 py-2 rounded-xl border border-indigo-200 space-y-1">' +
+                                        '<div class="flex items-center justify-between gap-2">' +
+                                            '<span class="text-indigo-950 font-black">👥 ' + (r.targetLabel || r.targetShift) + '</span>' +
+                                            '<div class="flex items-center gap-2">' +
+                                                '<span class="text-emerald-700">✔️ חתמו: ' + signedArr.length + (shiftUsers.length > 0 ? ('/' + shiftUsers.length) : '') + '</span>' +
+                                                '<button type="button" onclick="closeTadratzRequest(' + rIdx + ')" class="text-[10px] px-2 py-0.5 rounded-lg bg-slate-100 text-slate-600 hover:bg-rose-100 hover:text-rose-700">סגור</button>' +
+                                            '</div>' +
+                                        '</div>' +
+                                        (signedNames ? '<div class="text-[10px] text-emerald-700 font-medium">חתמו: ' + signedNames + '</div>' : '<div class="text-[10px] text-amber-700 font-medium">⏳ ממתין לחתימות מהמשמרת...</div>') +
+                                    '</div>';
+                                }
+                                return '<div class="text-[11px] font-bold flex items-center justify-between bg-white px-2.5 py-1.5 rounded-xl border border-indigo-100">' +
                                     '<span>' + r.soldierName + ' (' + r.soldierId + ')</span>' +
-                                    '<span class="' + (r.signed ? 'text-emerald-700' : 'text-amber-700') + '">' + (r.signed ? '✔️ חתום' : '⏳ ממתין לחתימה') + '</span>' +
+                                    '<div class="flex items-center gap-2">' +
+                                        '<span class="' + (r.signed ? 'text-emerald-700' : 'text-amber-700') + '">' + (r.signed ? '✔️ חתום' : '⏳ ממתין לחתימה') + '</span>' +
+                                        '<button type="button" onclick="closeTadratzRequest(' + rIdx + ')" class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-500">✕</button>' +
+                                    '</div>' +
                                 '</div>';
                             }).join('') +
                         '</div>' : '') +
@@ -9844,6 +10081,7 @@
             });
 
             pushAlertsLog.unshift('🚪 דרישה להתקנת מזוזה (' + (campNames[campVal] || campVal) + ' • ' + compVal + '): ' + qtyVal + ' מזוזות' + (bNum ? (' • מבנה ' + bNum) : ''));
+            notifyCommandersPush('🚪 דרישה להתקנת מזוזה', (campNames[campVal] || campVal) + ' • ' + compVal + ' (' + qtyVal + ' מזוזות)', true);
             var ab = document.getElementById('home-alerts-badge');
             updateHomeAlertsBadge();
 
@@ -9943,6 +10181,8 @@
             var rep = currentUser ? currentUser.name : 'רכז מו"ר';
 
             buildingFaultsLog.unshift({
+                id: 'bf_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+                createdAt: Date.now(),
                 camp: campVal,
                 category: catVal,
                 buildingNum: bNum,
@@ -9956,7 +10196,8 @@
             pendingBuildingFaultMediaName = '';
             var bfSt = document.getElementById('bf-photo-status');
             if (bfSt) { bfSt.textContent = ''; bfSt.classList.add('hidden'); }
-            pushAlertsLog.unshift('🛠️ תקלת בינוי (' + (campNames[campVal] || campVal) + ' • ' + catVal + '): ' + locVal);
+            pushAlertsLog.unshift('🛠️ תקלת בינוי (' + (campNames[campVal] || campVal) + ' • ' + catVal + '): ' + locVal + ' (' + rep + ')');
+            notifyCommandersPush('🛠️ תקלת בינוי חדשה', (campNames[campVal] || campVal) + ' • ' + catVal + ' • ' + locVal, true);
             var ab = document.getElementById('home-alerts-badge');
             updateHomeAlertsBadge();
 
@@ -10294,13 +10535,91 @@
             openCommanderSub('cmd-shabbat-quiz', true);
         }
 
+        function createTadratzShiftRequest(targetShift) {
+            var shiftVal = targetShift || 'all';
+            var label = shiftVal === 'all' ? 'כלל המשגיחים' : shiftVal;
+            var reqObj = {
+                id: 'tad_shift_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+                targetShift: shiftVal,
+                targetLabel: label,
+                createdAt: Date.now(),
+                createdBy: (typeof currentUser !== 'undefined' && currentUser && currentUser.name) ? currentUser.name : 'מפקדים',
+                signedUsers: []
+            };
+            pendingTadratzRequests.unshift(reqObj);
+            if (Array.isArray(pushAlertsLog)) {
+                pushAlertsLog.unshift('✍️ נפתח תדר"ץ מידי לחתימה עבור ' + label);
+                if (typeof updateHomeAlertsBadge === 'function') updateHomeAlertsBadge();
+            }
+            saveStateSafely();
+            updatePendingBannersForUser(true);
+            if (typeof sendCloudPushNotification === 'function') {
+                sendCloudPushNotification({
+                    targetShift: shiftVal === 'all' ? '' : shiftVal,
+                    title: '✍️ תדר"ץ לחתימה מיידית',
+                    body: 'נפתח תדר"ץ לחתימה עבור ' + label + ' — יש להיכנס ולחתום כעת'
+                });
+            }
+            showToast('נפתח תדר"ץ מידי עבור ' + label + ' ונשלחה התראת Push!');
+            openCommanderSub('cmd-tadratz', true);
+        }
+
+        function closeTadratzRequest(idx) {
+            if (!Array.isArray(pendingTadratzRequests) || idx < 0 || idx >= pendingTadratzRequests.length) return;
+            pendingTadratzRequests.splice(idx, 1);
+            saveStateSafely();
+            updatePendingBannersForUser(false);
+            openCommanderSub('cmd-tadratz', true);
+            showToast('בקשת התדר"ץ נסגרה');
+        }
+
+        function createTadratzRakazRequest() {
+            var sel = document.getElementById('req-tad-rakaz-select');
+            var uid = sel ? String(sel.value || '').trim() : '';
+            if (!uid) return showToast('יש לבחור רכז מו"ר מהרשימה');
+            var uObj = (Array.isArray(authorizedUsers) ? authorizedUsers : []).find(function(u) { return String(u.id) === uid; });
+            var name = uObj ? uObj.name : uid;
+            pendingTadratzRequests.unshift({
+                id: 'tad_rakaz_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+                soldierName: name,
+                soldierId: uid,
+                role: 'rakaz',
+                signed: false,
+                createdAt: Date.now()
+            });
+            saveStateSafely();
+            updatePendingBannersForUser(true);
+            if (typeof sendCloudPushNotification === 'function') {
+                sendCloudPushNotification({
+                    targetUserId: uid,
+                    title: '✍️ תדר"ץ לחתימה מיידית',
+                    body: name + ', נפתחה עבורך בקשה לחתימה על תדר"ץ'
+                });
+            }
+            showToast('נפתח תדר"ץ מידי עבור ' + name + ' ונשלחה התראת Push!');
+            openCommanderSub('cmd-tadratz', true);
+        }
+
         function createTadratzSignatureRequest() {
             var name = document.getElementById('req-tad-name').value.trim();
             var id = document.getElementById('req-tad-id').value.trim();
             if (!name || !id) return showToast('יש להזין שם מלא ומ.א. של החייל');
-            pendingTadratzRequests.unshift({ soldierName: name, soldierId: id, signed: false });
+            pendingTadratzRequests.unshift({
+                id: 'tad_ind_' + Date.now(),
+                soldierName: name,
+                soldierId: id,
+                signed: false,
+                createdAt: Date.now()
+            });
             saveStateSafely();
-            updatePendingBannersForUser();
+            updatePendingBannersForUser(true);
+            if (typeof sendCloudPushNotification === 'function') {
+                sendCloudPushNotification({
+                    targetUserId: id,
+                    title: '✍️ תדר"ץ לחתימה מיידית',
+                    body: name + ', נפתחה עבורך בקשה לחתימה על תדר"ץ'
+                });
+            }
             showToast('נפתחה בקשת חתימה על תדר"ץ עבור ' + name);
             openCommanderSub('cmd-tadratz', true);
         }
@@ -10524,6 +10843,115 @@
             }
         }
 
+        function getQuarterEndReminderMeta(nowOverride) {
+            var now = nowOverride instanceof Date ? nowOverride : new Date();
+            var y = now.getFullYear();
+            var m = now.getMonth();
+            var qIdx = Math.floor(m / 3); // 0..3
+            var qLabels = ['רבעון א\'', 'רבעון ב\'', 'רבעון ג\'', 'רבעון ד\''];
+            var qEndMonths = [2, 5, 8, 11];
+            var qEnd = new Date(y, qEndMonths[qIdx] + 1, 0);
+            var today = new Date(y, m, now.getDate());
+            var daysLeft = Math.ceil((qEnd.getTime() - today.getTime()) / 86400000);
+            return {
+                quarterKey: y + '-Q' + (qIdx + 1),
+                qLabel: qLabels[qIdx],
+                daysLeft: daysLeft,
+                isWithinMonth: daysLeft >= 0 && daysLeft <= 31
+            };
+        }
+
+        function checkQuarterlyAndMonthlyBriefingReminders(nowOverride) {
+            try {
+                if (typeof isShabbatOrHolidayNow === 'function' && isShabbatOrHolidayNow(nowOverride)) return null;
+                var now = nowOverride instanceof Date ? nowOverride : new Date();
+                var y = now.getFullYear();
+                var m = now.getMonth();
+                var d = now.getDate();
+                var today = new Date(y, m, d);
+                var todayIso = y + '-' + String(m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+                var results = { quarterFired: false, newCooksFired: [], mashgiachEomFired: false };
+
+                // 1) חודש לפני סוף רבעון — תזכורת תדרוך טבחים
+                var qMeta = getQuarterEndReminderMeta(now);
+                if (qMeta.isWithinMonth) {
+                    var qSent = {};
+                    try { qSent = JSON.parse(localStorage.getItem('kfir_q_cook_rem_sent_v1') || '{}'); } catch (e) {}
+                    if (!qSent[qMeta.quarterKey]) {
+                        qSent[qMeta.quarterKey] = true;
+                        try { localStorage.setItem('kfir_q_cook_rem_sent_v1', JSON.stringify(qSent)); } catch (e) {}
+                        var qTitle = '👨‍🍳 תזכורת תדרוך טבחים רבעוני';
+                        var qBody = 'נותרו ' + qMeta.daysLeft + ' ימים לסוף ' + qMeta.qLabel + ' — יש להשלים תדרוכי טבחים';
+                        if (Array.isArray(pushAlertsLog)) pushAlertsLog.unshift(qTitle + ': ' + qBody);
+                        if (typeof sendCloudPushNotification === 'function') {
+                            sendCloudPushNotification({ targetRole: 'commanders', title: qTitle, body: qBody });
+                        }
+                        if (typeof hasCommanderAccess === 'function' && hasCommanderAccess() && typeof triggerSystemNotification === 'function') {
+                            triggerSystemNotification(qTitle, qBody, 'kfir_q_cook_' + qMeta.quarterKey);
+                        }
+                        results.quarterFired = true;
+                    }
+                }
+
+                // 2) תזכורת אחרי 3 חודשים לטבח חדש
+                var cSent = {};
+                try { cSent = JSON.parse(localStorage.getItem('kfir_cook_3m_rem_sent_v1') || '{}'); } catch (e) {}
+                var cChanged = false;
+                (Array.isArray(cooksList) ? cooksList : []).forEach(function(c) {
+                    if (c && c.isNewCook && c.nextBriefingDate && todayIso >= c.nextBriefingDate) {
+                        var cKey = String(c.name || '') + '|' + String(c.nextBriefingDate);
+                        if (!cSent[cKey]) {
+                            cSent[cKey] = true;
+                            cChanged = true;
+                            var cTitle = '👨‍🍳 תזכורת תדרוך חוזר לטבח (3 חודשים)';
+                            var cBody = 'עברו 3 חודשים מתדרוך טבח חדש: ' + c.name + ' — יש לתדרך שוב';
+                            if (Array.isArray(pushAlertsLog)) pushAlertsLog.unshift(cTitle + ': ' + cBody);
+                            if (typeof sendCloudPushNotification === 'function') {
+                                sendCloudPushNotification({ targetRole: 'commanders', title: cTitle, body: cBody });
+                            }
+                            if (typeof hasCommanderAccess === 'function' && hasCommanderAccess() && typeof triggerSystemNotification === 'function') {
+                                triggerSystemNotification(cTitle, cBody, 'kfir_cook_3m_' + cKey);
+                            }
+                            results.newCooksFired.push(c.name);
+                        }
+                    }
+                });
+                if (cChanged) {
+                    try { localStorage.setItem('kfir_cook_3m_rem_sent_v1', JSON.stringify(cSent)); } catch (e) {}
+                }
+
+                // 3) התראת פוש למשגיחים לפני סוף חודש (5 ימים אחרונים בחודש)
+                var monthEnd = new Date(y, m + 1, 0);
+                var daysToMonthEnd = Math.ceil((monthEnd.getTime() - today.getTime()) / 86400000);
+                var monthKey = y + '-' + String(m + 1).padStart(2, '0');
+                if (daysToMonthEnd >= 0 && daysToMonthEnd <= 5) {
+                    var mSent = {};
+                    try { mSent = JSON.parse(localStorage.getItem('kfir_mashgiach_eom_rem_sent_v1') || '{}'); } catch (e) {}
+                    if (!mSent[monthKey]) {
+                        mSent[monthKey] = true;
+                        try { localStorage.setItem('kfir_mashgiach_eom_rem_sent_v1', JSON.stringify(mSent)); } catch (e) {}
+                        var mTitle = '📅 תזכורת סוף חודש למשגיחים';
+                        var mBody = 'נותרו ' + daysToMonthEnd + ' ימים לסוף החודש — יש לוודא השלמת ביקורות, הדרכה חודשית ותוקף כשרות';
+                        if (Array.isArray(pushAlertsLog)) pushAlertsLog.unshift(mTitle + ': ' + mBody);
+                        if (typeof sendCloudPushNotification === 'function') {
+                            sendCloudPushNotification({ targetRole: 'mashgiach', title: mTitle, body: mBody });
+                            sendCloudPushNotification({ targetRole: 'commanders', title: mTitle, body: mBody });
+                        }
+                        if (typeof triggerSystemNotification === 'function') {
+                            triggerSystemNotification(mTitle, mBody, 'kfir_eom_mashgiach_' + monthKey);
+                        }
+                        results.mashgiachEomFired = true;
+                    }
+                }
+
+                if (results.quarterFired || results.newCooksFired.length > 0 || results.mashgiachEomFired) {
+                    if (typeof updateHomeAlertsBadge === 'function') updateHomeAlertsBadge();
+                    if (typeof saveStateSafely === 'function') saveStateSafely();
+                }
+                return results;
+            } catch (e) { return null; }
+        }
+
         function addCookRecord() {
             var name = document.getElementById('cook-name').value.trim();
             var role = document.getElementById('cook-role').value;
@@ -10531,14 +10959,40 @@
             var stage = isNew ? 'תודרך כטבח חדש' : document.getElementById('cook-stage').value;
             var topic = document.getElementById('cook-topic').value.trim();
             if (!name || !topic) return showToast('מלא שם טבח ותוכן תדרוך');
-            cooksList.unshift({ name: name, role: role, stage: stage, trainedContent: topic, quarterDone: true });
+            var nowD = new Date();
+            var briefedIso = nowD.getFullYear() + '-' + String(nowD.getMonth() + 1).padStart(2, '0') + '-' + String(nowD.getDate()).padStart(2, '0');
+            var briefedLabel = nowD.toLocaleDateString('he-IL');
+            var nextBriefingDate = '';
+            var nextBriefingLabel = '';
+            if (isNew) {
+                var d3 = new Date(nowD.getFullYear(), nowD.getMonth() + 3, nowD.getDate());
+                nextBriefingDate = d3.getFullYear() + '-' + String(d3.getMonth() + 1).padStart(2, '0') + '-' + String(d3.getDate()).padStart(2, '0');
+                nextBriefingLabel = d3.toLocaleDateString('he-IL');
+            }
+            cooksList.unshift({
+                name: name,
+                role: role,
+                stage: stage,
+                trainedContent: topic,
+                quarterDone: true,
+                isNewCook: isNew,
+                briefedAt: briefedIso,
+                briefedLabel: briefedLabel,
+                nextBriefingDate: nextBriefingDate,
+                nextBriefingLabel: nextBriefingLabel
+            });
+            if (typeof notifyCommandersPush === 'function') {
+                notifyCommandersPush('👨‍🍳 תדרוך טבח נשמר', name + ' (' + stage + ')' + (nextBriefingLabel ? (' • תדרוך חוזר: ' + nextBriefingLabel) : ''));
+            }
+            if (typeof saveStateSafely === 'function') saveStateSafely();
             triggerCelebration();
-            showToast('תדרוך טבח (' + stage + ') נשמר!');
+            showToast(isNew ? ('תדרוך טבח חדש נשמר! תזכורת בעוד 3 חודשים (' + nextBriefingLabel + ')') : ('תדרוך טבח (' + stage + ') נשמר!'));
             openCommanderSub('cmd-cooks', true);
         }
 
         function toggleCookQuarter(i) {
             cooksList[i].quarterDone = !cooksList[i].quarterDone;
+            if (typeof saveStateSafely === 'function') saveStateSafely();
             if (cooksList[i].quarterDone) triggerCelebration();
             openCommanderSub('cmd-cooks', true);
         }
@@ -11539,6 +11993,7 @@
             }
             updateDailyChecklistDashboardCard();
             renderDailyChecklistScreen();
+            notifyCommandersPush('📋 הוגש צ\'ק ליסט סוף יום', (c === 'bekaot' ? 'מחנה בקעות' : (c === 'saara' ? 'מחנה סערה' : 'מחנה פלס')) + ' (' + score + '%)');
             if (typeof saveStateSafely === 'function') saveStateSafely();
             if (typeof saveSharedStateToCloud === 'function') saveSharedStateToCloud();
             showToast('צ\'ק ליסט יומי נשמר! ציון: ' + score + '% ✓');
@@ -11832,6 +12287,13 @@
                 triggerSystemNotification('📩 הודעה חדשה מהמפקדים', title, msgId);
             } else {
                 markCmdMsgSeen(msgId);
+            }
+            if (recurrence !== 'weekly' && typeof sendCloudPushNotification === 'function') {
+                var immPush = { title: '📩 הודעה חדשה מהמפקדים', body: title };
+                if (targetType === 'user' && targetId) immPush.targetUserId = String(targetId);
+                else if (targetType === 'shiftA') immPush.targetShift = "משמרת א'";
+                else if (targetType === 'shiftB') immPush.targetShift = "משמרת ב'";
+                sendCloudPushNotification(immPush);
             }
             showToast(recurrence === 'weekly'
                 ? ('נשמרה תזכורת שבועית (' + ['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'][weeklyWeekday] + ' ' + weeklyTime + ') ✓')
@@ -12449,7 +12911,19 @@
             var urlInp = document.getElementById('cloud-sync-url-input');
             if (urlInp && sharedSyncUrl) urlInp.value = sharedSyncUrl;
             syncStateFromServer(false);
-            setInterval(function() { syncStateFromServer(false); }, 25000);
+            setInterval(function() {
+                if (typeof document === 'undefined' || document.visibilityState !== 'hidden') {
+                    syncStateFromServer(false);
+                }
+            }, 2500);
+            if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+                window.addEventListener('focus', function() { syncStateFromServer(false); });
+            }
+            if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
+                document.addEventListener('visibilitychange', function() {
+                    if (document.visibilityState === 'visible') syncStateFromServer(false);
+                });
+            }
             applySavedLoginCredentials();
             rotateHomeStatusEffect();
             renderHomeCalendarDrawer();
@@ -13513,6 +13987,13 @@
                     lastArchivedAlertCount = pushAlertsLog.length;
                 }
                 if (typeof saveStateSafely === 'function') saveStateSafely();
+                if (typeof sendCloudPushNotification === 'function') {
+                    sendCloudPushNotification({
+                        targetRole: 'commanders',
+                        title: notifTitle,
+                        body: notifBody
+                    });
+                }
                 if (typeof hasCommanderAccess === 'function' && hasCommanderAccess() && typeof triggerSystemNotification === 'function') {
                     triggerSystemNotification(notifTitle, notifBody, 'kfir_cmd_' + Date.now());
                 }
