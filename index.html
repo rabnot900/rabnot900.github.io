@@ -3063,9 +3063,17 @@
         }
 
         var SHARED_SYNC_URL_KEY = 'rabanut_kfir_sync_url_v1';
-        var DEFAULT_SHARED_SYNC_URL = 'https://script.google.com/macros/s/AKfycbyw4bcRs07hBMfz9U2FGbRSlOPuk5i0s-B5PtpEdWysQp1ScLvby_QXH3fJRGiq_R2m/exec';
+        var LEGACY_SHARED_SYNC_URL_1 = 'https://script.google.com/macros/s/AKfycbyw4bcRs07hBMfz9U2FGbRSlOPuk5i0s-B5PtpEdWysQp1ScLvby_QXH3fJRGiq_R2m/exec';
+        var DEFAULT_SHARED_SYNC_URL = 'https://script.google.com/macros/s/AKfycbyR0KElXskgab3mIBd23oTep44YfnaeMVOOGFI2sfiQFHrHfXKGi09QdwZuQCe3Wh8i/exec';
         var sharedSyncUrl = DEFAULT_SHARED_SYNC_URL;
-        try { sharedSyncUrl = localStorage.getItem(SHARED_SYNC_URL_KEY) || DEFAULT_SHARED_SYNC_URL; } catch (e) {}
+        try {
+            var storedSyncUrl = localStorage.getItem(SHARED_SYNC_URL_KEY);
+            if (storedSyncUrl && storedSyncUrl === LEGACY_SHARED_SYNC_URL_1) {
+                storedSyncUrl = DEFAULT_SHARED_SYNC_URL;
+                localStorage.setItem(SHARED_SYNC_URL_KEY, storedSyncUrl);
+            }
+            sharedSyncUrl = storedSyncUrl || DEFAULT_SHARED_SYNC_URL;
+        } catch (e) {}
         var lastSyncedTimestamp = 0;
         var syncPushTimer = null;
 
