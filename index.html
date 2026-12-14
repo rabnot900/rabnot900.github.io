@@ -765,6 +765,16 @@
                     </div>
                     <span class="text-slate-400 font-black">❮</span>
                 </button>
+                <button type="button" id="mashgiach-kitchen-menus-btn" onclick="openKitchenMenusScreen()" class="w-full bg-white p-4 rounded-2xl card-shadow border border-sky-200 flex items-center justify-between active:scale-[0.98] transition text-right">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-800 flex items-center justify-center text-lg">🍽️</div>
+                        <div>
+                            <h4 class="font-extrabold text-sm text-slate-800">תפריט מטבח לפי ימים + בדיקת כשרות AI</h4>
+                            <p class="text-[11px] text-sky-700 font-bold">בוקר, צהריים, ערב • סריקת דגשי השגחה אוטומטית</p>
+                        </div>
+                    </div>
+                    <span class="text-sky-600 font-black">❮</span>
+                </button>
                 <button type="button" onclick="openWeeklyQuizScreen()" class="w-full bg-white p-4 rounded-2xl card-shadow border border-blue-100 flex items-center justify-between active:scale-[0.98] transition text-right">
                     <div class="flex items-center gap-3">
                         <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-lg">❓</div>
@@ -1286,6 +1296,71 @@
         </section>
 
         <!-- 9. מסך מבחן כשרות שבועי -->
+        <section id="screen-kitchen-menus" class="screen space-y-3">
+            <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="navigateBack()" class="w-9 h-9 rounded-xl bg-white border border-slate-200 flex items-center justify-center font-black text-slate-700">➜</button>
+                    <div>
+                        <h2 class="text-base font-black text-slate-900">🍽️ תפריט מטבח לפי ימים</h2>
+                        <p id="kitchen-menu-subtitle" class="text-[11px] font-bold text-slate-500">מחנה בקעות • בדיקת כשרות חכמה</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <label class="px-2 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-black cursor-pointer active:scale-95 transition">
+                        📷 מצלמה
+                        <input type="file" accept="image/*" capture="environment" onclick="this.value=null" onchange="handleKitchenMenuCameraPhoto(this)" class="sr-only">
+                    </label>
+                    <label class="px-2 py-1.5 rounded-xl bg-sky-600 text-white text-xs font-black cursor-pointer active:scale-95 transition">
+                        🖼️ גלריה
+                        <input type="file" accept="image/*" onclick="this.value=null" onchange="handleKitchenMenuCameraPhoto(this)" class="sr-only">
+                    </label>
+                    <button type="button" onclick="toggleKitchenMenuEditMode()" id="kitchen-menu-edit-toggle-btn" class="px-2.5 py-1.5 rounded-xl bg-blue-900 text-white text-xs font-black">✏️ ערוך / החלף</button>
+                    <button type="button" onclick="deleteKitchenMenuForDay()" id="kitchen-menu-delete-btn" class="hidden px-2.5 py-1.5 rounded-xl bg-rose-600 text-white text-xs font-black">🗑️ מחק</button>
+                </div>
+            </div>
+
+            <div id="kmenu-days-bar" class="grid grid-cols-7 gap-1 bg-white p-1.5 rounded-2xl border border-slate-200 text-center"></div>
+
+            <div id="kmenu-ai-highlights-card" class="bg-gradient-to-l from-indigo-950 to-blue-900 text-white p-4 rounded-2xl card-shadow space-y-2.5"></div>
+
+            <div id="kmenu-edit-box" class="hidden bg-amber-50 p-3.5 rounded-2xl border border-amber-300 space-y-2.5">
+                <div class="flex items-center justify-between">
+                    <h4 class="font-black text-xs text-amber-950">✏️ עדכון תפריט ליום הנבחר</h4>
+                    <input id="kmenu-edit-date" type="text" placeholder="תאריך (למשל 14.12.2026)" class="w-36 rounded-lg border border-amber-300 bg-white px-2 py-1 text-[11px] font-bold">
+                </div>
+                <div>
+                    <label class="block text-[11px] font-black text-amber-950 mb-0.5">🌅 ארוחת בוקר (פריט בכל שורה או מופרד בפסיק)</label>
+                    <textarea id="kmenu-edit-breakfast" rows="3" class="w-full rounded-xl border border-amber-300 bg-white p-2 text-xs font-bold"></textarea>
+                </div>
+                <div>
+                    <label class="block text-[11px] font-black text-amber-950 mb-0.5">☀️ ארוחת צהריים</label>
+                    <textarea id="kmenu-edit-lunch" rows="4" class="w-full rounded-xl border border-amber-300 bg-white p-2 text-xs font-bold"></textarea>
+                </div>
+                <div>
+                    <label class="block text-[11px] font-black text-amber-950 mb-0.5">🌙 ארוחת ערב</label>
+                    <textarea id="kmenu-edit-dinner" rows="4" class="w-full rounded-xl border border-amber-300 bg-white p-2 text-xs font-bold"></textarea>
+                </div>
+                <div class="flex gap-2">
+                    <button type="button" onclick="saveKitchenMenuForDay()" class="flex-1 py-2.5 rounded-xl bg-emerald-600 text-white font-black text-xs">💾 שמור תפריט וסרוק כשרות</button>
+                    <button type="button" onclick="clearKitchenMenuEditFields()" class="px-3 py-2.5 rounded-xl bg-amber-200 text-amber-950 font-black text-xs">🔄 נקה והחלף</button>
+                    <button type="button" onclick="toggleKitchenMenuEditMode(false)" class="px-3 py-2.5 rounded-xl bg-slate-200 text-slate-700 font-black text-xs">ביטול</button>
+                </div>
+            </div>
+
+            <div id="kmenu-photo-preview-card" class="hidden bg-white p-3 rounded-2xl card-shadow border border-emerald-200 space-y-2"></div>
+
+            <div id="kmenu-meals-container" class="space-y-2.5"></div>
+
+            <div id="kmenu-mashgiach-notes-card" class="bg-white p-3.5 rounded-2xl card-shadow border border-amber-200 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                    <h4 class="font-black text-xs text-slate-900">📝 רישום והערות משגיח לתפריט זה (בנוסף ל-AI)</h4>
+                    <span id="kmenu-notes-saved-badge" class="hidden text-[10px] font-black text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">נשמר ✓</span>
+                </div>
+                <textarea id="kmenu-mashgiach-notes-input" rows="3" placeholder="רשום לעצמך מה צריך לבדוק או להכין במיוחד בתפריט של היום..." class="w-full rounded-xl border border-slate-200 bg-slate-50 p-2.5 text-xs font-bold"></textarea>
+                <button type="button" onclick="saveKitchenMenuMashgiachNotes()" class="w-full py-2 rounded-xl bg-amber-500 text-slate-950 font-black text-xs">💾 שמור הערות משגיח</button>
+            </div>
+        </section>
+
         <section id="screen-weekly-quiz" class="screen space-y-4">
             <button type="button" onclick="showScreen('screen-camp-dashboard')" class="text-xs font-bold text-blue-700 flex items-center gap-1 bg-white px-3 py-1.5 rounded-xl shadow-sm">
                 <span>❯</span> חזרה למחנה
@@ -2690,11 +2765,9 @@
         var PRIMARY_ADMIN_ID = '8010415';
         var APP_STORAGE_KEY = 'kfir_rabbinate_v5_1_state';
 
+        var BUILTIN_DEMO_USER_IDS = { '8123456': true, '8234567': true, '9627241': true };
         var authorizedUsers = [
-            { name: 'אליהו אלקסלסי', id: '8010415', role: 'commanders' },
-            { name: 'דוד כהן', id: '8123456', role: 'mashgiach' },
-            { name: 'יוסף לוי', id: '8234567', role: 'rakaz' },
-            { name: 'יהונתן בזאז', id: '9627241', role: 'mashgiach' }
+            { name: 'אליהו אלקסלסי', id: '8010415', role: 'commanders' }
         ];
         var currentUser = authorizedUsers[0];
         var isUserAuthenticated = false;
@@ -2720,11 +2793,29 @@
 
         // רשימת קטניות הניתנת לעריכה + תמונה חיה לכל קטניה בטפ"ש סעיף 1
         var tapashLegumesList = [
-            { name: 'אורז', mediaName: '' },
-            { name: 'קוסקוס', mediaName: '' },
-            { name: 'שעועית', mediaName: '' },
-            { name: 'עדשים', mediaName: '' }
+            { name: 'אורז — חלבי', mediaName: '', twoBagsChecked: false },
+            { name: 'אורז — בשרי', mediaName: '', twoBagsChecked: false },
+            { name: 'קוסקוס', mediaName: '', twoBagsChecked: false },
+            { name: 'שעועית', mediaName: '', twoBagsChecked: false },
+            { name: 'עדשים', mediaName: '', twoBagsChecked: false }
         ];
+
+        function normalizeTapashLegumesList(list) {
+            if (!Array.isArray(list) || !list.length) return tapashLegumesList.slice();
+            var out = [];
+            var hasDairyRice = list.some(function(l) { return l && l.name === 'אורז — חלבי'; });
+            var hasMeatRice = list.some(function(l) { return l && l.name === 'אורז — בשרי'; });
+            list.forEach(function(l) {
+                if (!l || !l.name) return;
+                if (l.name === 'אורז' && (!hasDairyRice || !hasMeatRice)) {
+                    if (!hasDairyRice) out.push({ name: 'אורז — חלבי', mediaName: String(l.mediaName || ''), twoBagsChecked: Boolean(l.twoBagsChecked) });
+                    if (!hasMeatRice) out.push({ name: 'אורז — בשרי', mediaName: '', twoBagsChecked: Boolean(l.twoBagsChecked) });
+                } else {
+                    out.push({ name: String(l.name), mediaName: String(l.mediaName || ''), twoBagsChecked: Boolean(l.twoBagsChecked) });
+                }
+            });
+            return out;
+        }
 
         // מאגר ידע של סוכן ה-AI (ניתן להוספה ועריכה במנהלים)
         var aiKnowledgeBase = [
@@ -2788,6 +2879,7 @@
                                 shift: u.shift ? String(u.shift) : ''
                             };
                         });
+                    valid = valid.filter(function(u) { return !BUILTIN_DEMO_USER_IDS[String(u.id)]; });
                     if (valid.length > 0) {
                         var defaultBuiltIns = authorizedUsers.slice();
                         authorizedUsers = valid;
@@ -2873,6 +2965,11 @@
                     if (Array.isArray(parsed.commanderTasks)) commanderTasks = parsed.commanderTasks;
                     ensureDefaultCommanderTasks();
                     if (Array.isArray(parsed.personalReminders)) personalReminders = parsed.personalReminders;
+                    if (parsed.kitchenMenusByCampDay && typeof parsed.kitchenMenusByCampDay === 'object') {
+                        Object.keys(parsed.kitchenMenusByCampDay).forEach(function(k) {
+                            kitchenMenusByCampDay[k] = parsed.kitchenMenusByCampDay[k];
+                        });
+                    }
             if (typeof parsed.weeklyQuizVersion === 'number' && parsed.weeklyQuizVersion >= 1) weeklyQuizVersion = parsed.weeklyQuizVersion;
             if (parsed.weeklyQuizCompletionByUser && typeof parsed.weeklyQuizCompletionByUser === 'object') weeklyQuizCompletionByUser = parsed.weeklyQuizCompletionByUser;
             if (Array.isArray(parsed.weeklyQuizHistory)) weeklyQuizHistory = parsed.weeklyQuizHistory;
@@ -2893,12 +2990,10 @@
                     });
                 }
                 if (parsed && Array.isArray(parsed.tapashLegumesList) && parsed.tapashLegumesList.length > 0) {
-                    tapashLegumesList = parsed.tapashLegumesList.map(function(l) {
-                        return { name: String(l.name || ''), mediaName: String(l.mediaName || '') };
-                    });
+                    tapashLegumesList = normalizeTapashLegumesList(parsed.tapashLegumesList);
                 }
                 if (parsed && Array.isArray(parsed.tapashCheckItems) && parsed.tapashCheckItems.length > 0) {
-                    tapashCheckItems = parsed.tapashCheckItems.map(function(it) { return String(it); });
+                    tapashCheckItems = parsed.tapashCheckItems.map(function(it) { return String(it); }).filter(function(it) { return it !== 'ווידוא בכל פח קטנית 2 שקיות'; });
                     tapashItemsState = tapashCheckItems.map(function(_, i) {
                         return { status: '', mediaName: '', reason: '', departments: i === 1 ? [] : null, deptMedia: i === 1 ? {} : null };
                     });
@@ -3024,6 +3119,7 @@
                 commanderTasks: commanderTasks,
                 dismissedDefaultTaskIds: dismissedDefaultTaskIds,
                 personalReminders: personalReminders,
+                kitchenMenusByCampDay: kitchenMenusByCampDay,
                 weeklyQuizVersion: weeklyQuizVersion,
                 weeklyQuizCompletionByUser: weeklyQuizCompletionByUser,
                 weeklyQuizHistory: weeklyQuizHistory,
@@ -3245,6 +3341,17 @@
                     if (Array.isArray(parsed.commanderTasks)) commanderTasks = parsed.commanderTasks;
                     ensureDefaultCommanderTasks();
             if (Array.isArray(parsed.personalReminders)) personalReminders = parsed.personalReminders;
+            if (parsed.kitchenMenusByCampDay && typeof parsed.kitchenMenusByCampDay === 'object') {
+                if (!kitchenMenusByCampDay || typeof kitchenMenusByCampDay !== 'object') kitchenMenusByCampDay = {};
+                Object.keys(parsed.kitchenMenusByCampDay).forEach(function(k) {
+                    var inc = parsed.kitchenMenusByCampDay[k];
+                    if (!inc || typeof inc !== 'object') return;
+                    var cur = kitchenMenusByCampDay[k];
+                    if (!cur || Number(inc.updatedAt || 0) >= Number(cur.updatedAt || 0)) {
+                        kitchenMenusByCampDay[k] = inc;
+                    }
+                });
+            }
             if (Array.isArray(parsed.users) && parsed.users.length > 0) {
                 var nowDelMs = Date.now();
                 var delMap = (typeof recentlyDeletedUserIds === 'object' && recentlyDeletedUserIds) ? recentlyDeletedUserIds : {};
@@ -3252,6 +3359,7 @@
                     .filter(function(u) {
                         if (!u || typeof u.name !== 'string' || typeof u.id !== 'string') return false;
                         var uid = normalizeAuthId(u.id);
+                        if (BUILTIN_DEMO_USER_IDS[uid]) return false;
                         if (delMap[uid] && (nowDelMs - delMap[uid]) < 180000) return false;
                         return true;
                     })
@@ -3304,11 +3412,9 @@
                 });
             }
             if (Array.isArray(parsed.tapashLegumesList) && parsed.tapashLegumesList.length > 0) {
-                tapashLegumesList = parsed.tapashLegumesList.map(function(l) {
-                    return { name: String(l.name || ''), mediaName: String(l.mediaName || '') };
-                });
+                tapashLegumesList = normalizeTapashLegumesList(parsed.tapashLegumesList);
             }
-            if (Array.isArray(parsed.tapashCheckItems) && parsed.tapashCheckItems.length > 0) tapashCheckItems = parsed.tapashCheckItems;
+            if (Array.isArray(parsed.tapashCheckItems) && parsed.tapashCheckItems.length > 0) tapashCheckItems = parsed.tapashCheckItems.map(function(it) { return String(it); }).filter(function(it) { return it !== 'ווידוא בכל פח קטנית 2 שקיות'; });
             if (Array.isArray(parsed.tapashDepartmentsList) && parsed.tapashDepartmentsList.length > 0) tapashDepartmentsList = parsed.tapashDepartmentsList;
             if (Array.isArray(parsed.pendingTapashRemovalRequests)) pendingTapashRemovalRequests = parsed.pendingTapashRemovalRequests;
             if (parsed.tapashWeeklyRemovedLegumes && typeof parsed.tapashWeeklyRemovedLegumes === 'object') tapashWeeklyRemovedLegumes = parsed.tapashWeeklyRemovedLegumes;
@@ -3644,14 +3750,13 @@
         var tapashDepartmentsList = ['בשרי', 'חלבי', 'פרווה', 'קונדיטוריה'];
         var editingTapashLegumeIdx = null;
         var tapashCheckItems = [
-            'מדבקות בכל מיכל קטניות',
+            'מדבקות בכל מיכל קטניות + בדיקת 2 שקיות בכל פח',
             'דף תלוי ומעודכן בכל מחלקה של התבלינים',
             'ניקיון חדר מכ"ש',
             'שולחן אור נקי',
             'מכונת אורז נקיה',
             'פחי קטניות נקיים',
-            'מילוי קטניות של יום ראשון',
-            'ווידוא בכל פח קטנית 2 שקיות'
+            'מילוי קטניות של יום ראשון'
         ];
         var tapashItemsState = tapashCheckItems.map(function(_, i) {
             return { status: '', mediaName: '', reason: '', departments: i === 1 ? [] : null, deptMedia: i === 1 ? {} : null };
@@ -3702,6 +3807,7 @@
         var SEEN_CMD_MSGS_KEY = 'rabanut_seen_cmd_msgs_v1';
 
         var personalReminders = [];
+        var kitchenMenusByCampDay = {};
         var hopalContact = { name: 'שמחה', phone: '050-8540442' };
         var holidayHalachaConfig = { autoDetect: true, customActive: false, customTitle: '', customNotes: '' };
         var cacheResetAllowedUserIds = [];
@@ -5391,6 +5497,7 @@
             'screen-tapash': 'screen-camp-dashboard',
             'screen-friday-checklist': 'screen-camp-dashboard',
             'screen-daily-checklist': 'screen-camp-dashboard',
+            'screen-kitchen-menus': 'screen-camp-dashboard',
             'screen-weekly-quiz': 'screen-camp-dashboard',
             'screen-building-faults': 'screen-camp-dashboard',
             'screen-mezuzah-request': 'screen-camp-dashboard',
@@ -6673,6 +6780,522 @@
             }
         }
 
+        var KITCHEN_MENU_DAYS = [
+            { key: 'sun', shortLabel: "א'", fullLabel: 'יום ראשון', jsDay: 0 },
+            { key: 'mon', shortLabel: "ב'", fullLabel: 'יום שני', jsDay: 1 },
+            { key: 'tue', shortLabel: "ג'", fullLabel: 'יום שלישי', jsDay: 2 },
+            { key: 'wed', shortLabel: "ד'", fullLabel: 'יום רביעי', jsDay: 3 },
+            { key: 'thu', shortLabel: "ה'", fullLabel: 'יום חמישי', jsDay: 4 },
+            { key: 'fri', shortLabel: "ו'", fullLabel: 'יום שישי', jsDay: 5 },
+            { key: 'sat', shortLabel: "ש'", fullLabel: 'שבת', jsDay: 6 }
+        ];
+        var selectedKitchenMenuCamp = 'bekaot';
+        var selectedKitchenMenuDay = 'sun';
+        var isKitchenMenuEditOpen = false;
+
+        function getTodayKitchenDayKey() {
+            var d = new Date().getDay();
+            var match = KITCHEN_MENU_DAYS.find(function(x) { return x.jsDay === d; });
+            return match ? match.key : 'sun';
+        }
+
+        function openKitchenMenusScreen() {
+            selectedKitchenMenuCamp = (currentCamp === 'peles' || currentCamp === 'bekaot') ? currentCamp : 'bekaot';
+            selectedKitchenMenuDay = getTodayKitchenDayKey();
+            isKitchenMenuEditOpen = false;
+            showScreen('screen-kitchen-menus');
+            renderKitchenMenuScreen();
+        }
+
+        function setKitchenMenuCamp(camp) {
+            selectedKitchenMenuCamp = (camp === 'peles') ? 'peles' : 'bekaot';
+            isKitchenMenuEditOpen = false;
+            renderKitchenMenuScreen();
+        }
+
+        function setKitchenMenuDay(dayKey) {
+            selectedKitchenMenuDay = dayKey || 'sun';
+            isKitchenMenuEditOpen = false;
+            renderKitchenMenuScreen();
+        }
+
+        function toggleKitchenMenuEditMode(forceState) {
+            isKitchenMenuEditOpen = (typeof forceState === 'boolean') ? forceState : !isKitchenMenuEditOpen;
+            var box = document.getElementById('kmenu-edit-box');
+            if (box) {
+                if (isKitchenMenuEditOpen) box.classList.remove('hidden');
+                else box.classList.add('hidden');
+            }
+            if (isKitchenMenuEditOpen) {
+                var key = selectedKitchenMenuCamp + '|' + selectedKitchenMenuDay;
+                var m = (kitchenMenusByCampDay && kitchenMenusByCampDay[key]) ? kitchenMenusByCampDay[key] : {};
+                if (document.getElementById('kmenu-edit-date')) document.getElementById('kmenu-edit-date').value = m.dateLabel || '';
+                if (document.getElementById('kmenu-edit-breakfast')) document.getElementById('kmenu-edit-breakfast').value = m.breakfast || '';
+                if (document.getElementById('kmenu-edit-lunch')) document.getElementById('kmenu-edit-lunch').value = m.lunch || '';
+                if (document.getElementById('kmenu-edit-dinner')) document.getElementById('kmenu-edit-dinner').value = m.dinner || '';
+            }
+        }
+
+        function isMashgiachRelevantMenuItem(text) {
+            var s = String(text || '');
+            var mashgiachKeywords = [
+                'אורז', 'סולת', 'חיטה', 'קינואה',
+                'קטניות', 'עדשים', 'שעועית', 'חומוס', 'אפונה',
+                'חביתות', 'חביתה', 'מקושקשת', 'שקשוקה', 'פלנצ\'ה',
+                'בר בריאות', 'עשבי תיבול', 'טאבולה', 'כרוב', 'חסה', 'כרובים'
+            ];
+            return mashgiachKeywords.some(function(kw) { return s.indexOf(kw) !== -1; });
+        }
+
+        function analyzeMenuKashrutHighlights(menuObj) {
+            if (!menuObj) return [];
+            var rules = [
+                {
+                    id: 'leafy',
+                    icon: '🥬',
+                    title: 'ירק עלים, כרובים ותולעים',
+                    badgeCls: 'bg-emerald-500/20 text-emerald-100 border-emerald-400/40',
+                    note: 'לוודא גוש קטיף / שטיפה יסודית ובדיקת תולעים לפי נוהל',
+                    keywords: ['כרוב', 'חסה', 'טאבולה', 'פטרוזיליה', 'כוסברה', 'עשבי תיבול', 'ברוקולי', 'כרובים', 'כרובית', 'חציל', 'תות', 'בצל']
+                },
+                {
+                    id: 'eggs',
+                    icon: '🥚',
+                    title: 'ביצים ועמדת חביתות / פלנצ\'ה',
+                    badgeCls: 'bg-amber-500/20 text-amber-100 border-amber-400/40',
+                    note: 'בדיקת דם בביצים + הפרדת פלנצ\'ה (חלבי/בשרי/פרווה)',
+                    keywords: ['ביצה', 'חביתה', 'חביתות', 'פלנצ\'ה', 'שקשוקה']
+                },
+                {
+                    id: 'meat',
+                    icon: '🍗',
+                    title: 'בשר, הודו ועוף',
+                    badgeCls: 'bg-rose-500/20 text-rose-100 border-rose-400/40',
+                    note: 'בדיקת כשרות/חלק, איסור בישול עכו\"ם (הדלקת אש ע\"י משגיח) והפרדת כלים',
+                    keywords: ['הודו', 'סלופי', 'בשר', 'עוף', 'חזה', 'שווארמה', 'שניצל', 'קציצות', 'סטייק', 'כבש', 'נקניק']
+                },
+                {
+                    id: 'dairy',
+                    icon: '🧀',
+                    title: 'מוצרי חלב והפרדה',
+                    badgeCls: 'bg-sky-500/20 text-sky-100 border-sky-400/40',
+                    note: 'לוודא כלי חלבי נפרדים, שילוט ברור ושמירת הפרדת זמנים',
+                    keywords: ['קוטג\'', 'לאבנה', 'יוגורט', 'גבינה', 'מעדנים', 'חלב', 'חמאה', 'שמנת', 'פיצה', 'טוסט']
+                },
+                {
+                    id: 'flour',
+                    icon: '🥖',
+                    title: 'קמח, מאפים, טיגון והפרשת חלה',
+                    badgeCls: 'bg-orange-500/20 text-orange-100 border-orange-400/40',
+                    note: 'ניפוי קמח, הפרשת חלה בטיגון/אפייה מקומית, הפרדת שמן וכשרות מילוי',
+                    keywords: ['ספינג\'', 'סופגניות', 'וופל', 'בורקס', 'טורטיות', 'לחם', 'פסטה', 'פתיתים', 'אטריות', 'קרוטונים', 'פשטידת']
+                },
+                {
+                    id: 'legumes',
+                    icon: '🍚',
+                    title: 'אורז וקטניות',
+                    badgeCls: 'bg-yellow-500/20 text-yellow-100 border-yellow-400/40',
+                    note: 'בדיקה וברירת אורז וקטניות (חומוס, אפונה, עדשים) לפני בישול',
+                    keywords: ['אורז', 'מג\'דרה', 'חומוס', 'אפונה', 'עדשים', 'שעועית']
+                },
+                {
+                    id: 'fruits',
+                    icon: '🍎',
+                    title: 'פירות וירקות (תרומות, מעשרות וערלה)',
+                    badgeCls: 'bg-lime-500/20 text-lime-100 border-lime-400/40',
+                    note: 'לוודא תעודת כשרות/תרו\"מ בתוקף ובדיקת ערלה בפירות',
+                    keywords: ['פירות', 'תפוחי עץ', 'תפוח', 'תפוז', 'קלמנטינה', 'בננה', 'אבוקדו', 'ענבים', 'אגס']
+                },
+                {
+                    id: 'celiac',
+                    icon: '🌾',
+                    title: 'מנות צליאק וללא גלוטן',
+                    badgeCls: 'bg-purple-500/20 text-purple-100 border-purple-400/40',
+                    note: 'שמירה על אריזה סגורה והפרדה מוחלטת למניעת זיהום משני',
+                    keywords: ['צליאק', 'ללא גלוטן']
+                }
+            ];
+            var meals = [
+                { key: 'breakfast', label: 'בוקר', text: String(menuObj.breakfast || '') },
+                { key: 'lunch', label: 'צהריים', text: String(menuObj.lunch || '') },
+                { key: 'dinner', label: 'ערב', text: String(menuObj.dinner || '') }
+            ];
+            var findings = [];
+            rules.forEach(function(rule) {
+                var matchedMeals = [];
+                var matchedTerms = [];
+                meals.forEach(function(m) {
+                    var foundInMeal = rule.keywords.filter(function(kw) { return m.text.indexOf(kw) !== -1; });
+                    if (foundInMeal.length > 0) {
+                        matchedMeals.push(m.label);
+                        foundInMeal.forEach(function(t) { if (matchedTerms.indexOf(t) === -1) matchedTerms.push(t); });
+                    }
+                });
+                if (matchedMeals.length > 0) {
+                    findings.push({
+                        id: rule.id,
+                        icon: rule.icon,
+                        title: rule.title,
+                        badgeCls: rule.badgeCls,
+                        note: rule.note,
+                        meals: matchedMeals,
+                        terms: matchedTerms.slice(0, 6)
+                    });
+                }
+            });
+            return findings;
+        }
+
+        function handleKitchenMenuCameraPhoto(input) {
+            if (!input || !input.files || !input.files[0]) return;
+            var file = input.files[0];
+            var key = selectedKitchenMenuCamp + '|' + selectedKitchenMenuDay;
+            var commitPhoto = function(dataUrl) {
+                var cur = (kitchenMenusByCampDay && kitchenMenusByCampDay[key]) ? kitchenMenusByCampDay[key] : {
+                    camp: selectedKitchenMenuCamp,
+                    dayKey: selectedKitchenMenuDay,
+                    dateLabel: '',
+                    breakfast: '',
+                    lunch: '',
+                    dinner: '',
+                    mashgiachNotes: ''
+                };
+                cur.deleted = false;
+                cur.photoName = file.name || ('menu_' + Date.now() + '.jpg');
+                if (dataUrl) cur.photoDataUrl = dataUrl;
+                cur.updatedBy = (currentUser && currentUser.name) ? currentUser.name : '';
+                cur.updatedAt = Date.now();
+                kitchenMenusByCampDay[key] = cur;
+                saveStateSafely();
+                renderKitchenMenuScreen();
+                showToast('צילום התפריט נשמר! סורק מנות עם AI...');
+                if (dataUrl && typeof analyzeKitchenMenuImageWithAI === 'function') {
+                    analyzeKitchenMenuImageWithAI(dataUrl, key);
+                }
+            };
+            if (typeof FileReader === 'undefined') {
+                commitPhoto('');
+                return;
+            }
+            var reader = new FileReader();
+            reader.onload = function(ev) {
+                var rawUrl = ev && ev.target ? ev.target.result : '';
+                if (!rawUrl || typeof Image === 'undefined') {
+                    commitPhoto(rawUrl || '');
+                    return;
+                }
+                var img = new Image();
+                img.onload = function() {
+                    try {
+                        var maxW = 900;
+                        var scale = img.width > maxW ? (maxW / img.width) : 1;
+                        var canvas = document.createElement('canvas');
+                        canvas.width = Math.round(img.width * scale);
+                        canvas.height = Math.round(img.height * scale);
+                        var ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                        commitPhoto(canvas.toDataURL('image/jpeg', 0.68));
+                    } catch (e) {
+                        commitPhoto(rawUrl);
+                    }
+                };
+                img.onerror = function() { commitPhoto(rawUrl); };
+                img.src = rawUrl;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        var isMenuAiOcrRunning = false;
+
+        function analyzeKitchenMenuImageWithAI(dataUrl, targetKey) {
+            var key = targetKey || (selectedKitchenMenuCamp + '|' + selectedKitchenMenuDay);
+            var cur = kitchenMenusByCampDay && kitchenMenusByCampDay[key];
+            var imgData = dataUrl || (cur && cur.photoDataUrl) || '';
+            if (!imgData || imgData.indexOf('data:image') !== 0) return;
+            var endpoint = (typeof sharedSyncUrl === 'string' && sharedSyncUrl.trim()) ? sharedSyncUrl.trim() : DEFAULT_SHARED_SYNC_URL;
+            if (!endpoint || typeof fetch !== 'function') return;
+            isMenuAiOcrRunning = true;
+            renderKitchenMenuScreen();
+            fetch(endpoint, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({ type: 'parse_menu_image', imageBase64: imgData })
+            }).then(function(r) { return r.json(); }).then(function(res) {
+                isMenuAiOcrRunning = false;
+                if (res && res.ok && res.parsedMenu) {
+                    var target = kitchenMenusByCampDay[key] || { camp: selectedKitchenMenuCamp, dayKey: selectedKitchenMenuDay, deleted: false };
+                    if (res.parsedMenu.dateLabel) target.dateLabel = res.parsedMenu.dateLabel;
+                    if (res.parsedMenu.breakfast) target.breakfast = res.parsedMenu.breakfast;
+                    if (res.parsedMenu.lunch) target.lunch = res.parsedMenu.lunch;
+                    if (res.parsedMenu.dinner) target.dinner = res.parsedMenu.dinner;
+                    target.deleted = false;
+                    target.updatedAt = Date.now();
+                    kitchenMenusByCampDay[key] = target;
+                    saveStateSafely();
+                    renderKitchenMenuScreen();
+                    showToast('🤖 התפריט פוענח מהתמונה וסומן בצהוב אוטומטית!');
+                } else if (res && res.missingApiKey) {
+                    renderKitchenMenuScreen();
+                    showToast('התמונה נשמרה! כדי לפענח טקסט מהתמונה יש להגדיר GEMINI_API_KEY ב-Apps Script');
+                } else {
+                    renderKitchenMenuScreen();
+                    showToast('התמונה נשמרה (לא הצלחתי לפענח אוטומטית — אפשר גם לערוך ידנית)');
+                }
+            }).catch(function() {
+                isMenuAiOcrRunning = false;
+                renderKitchenMenuScreen();
+            });
+        }
+
+        function removeKitchenMenuPhoto() {
+            var key = selectedKitchenMenuCamp + '|' + selectedKitchenMenuDay;
+            var cur = kitchenMenusByCampDay && kitchenMenusByCampDay[key];
+            if (!cur) return;
+            cur.photoName = '';
+            cur.photoDataUrl = '';
+            cur.updatedAt = Date.now();
+            saveStateSafely();
+            renderKitchenMenuScreen();
+            showToast('תמונת התפריט הוסרה');
+        }
+
+        function clearKitchenMenuEditFields() {
+            if (document.getElementById('kmenu-edit-date')) document.getElementById('kmenu-edit-date').value = '';
+            if (document.getElementById('kmenu-edit-breakfast')) document.getElementById('kmenu-edit-breakfast').value = '';
+            if (document.getElementById('kmenu-edit-lunch')) document.getElementById('kmenu-edit-lunch').value = '';
+            if (document.getElementById('kmenu-edit-dinner')) document.getElementById('kmenu-edit-dinner').value = '';
+            showToast('השדות נוקו — הזן תפריט חדש ושמור');
+        }
+
+        function saveKitchenMenuForDay() {
+            var key = selectedKitchenMenuCamp + '|' + selectedKitchenMenuDay;
+            var existing = (kitchenMenusByCampDay && kitchenMenusByCampDay[key]) ? kitchenMenusByCampDay[key] : {};
+            var dateVal = (document.getElementById('kmenu-edit-date') || {}).value || '';
+            var bVal = (document.getElementById('kmenu-edit-breakfast') || {}).value || '';
+            var lVal = (document.getElementById('kmenu-edit-lunch') || {}).value || '';
+            var dVal = (document.getElementById('kmenu-edit-dinner') || {}).value || '';
+            if (!bVal.trim() && !lVal.trim() && !dVal.trim()) return showToast('יש להזין לפחות ארוחה אחת');
+            kitchenMenusByCampDay[key] = {
+                camp: selectedKitchenMenuCamp,
+                dayKey: selectedKitchenMenuDay,
+                dateLabel: dateVal.trim(),
+                breakfast: bVal.trim(),
+                lunch: lVal.trim(),
+                dinner: dVal.trim(),
+                mashgiachNotes: existing.mashgiachNotes || '',
+                photoName: existing.photoName || '',
+                photoDataUrl: existing.photoDataUrl || '',
+                deleted: false,
+                updatedBy: (currentUser && currentUser.name) ? currentUser.name : '',
+                updatedAt: Date.now()
+            };
+            isKitchenMenuEditOpen = false;
+            saveStateSafely();
+            renderKitchenMenuScreen();
+            showToast('התפריט נשמר ונסרק לדגשי כשרות!');
+        }
+
+        function deleteKitchenMenuForDay() {
+            var key = selectedKitchenMenuCamp + '|' + selectedKitchenMenuDay;
+            var cur = kitchenMenusByCampDay && kitchenMenusByCampDay[key];
+            if (!cur || cur.deleted) return showToast('אין תפריט למחיקה ביום זה');
+            kitchenMenusByCampDay[key] = {
+                camp: selectedKitchenMenuCamp,
+                dayKey: selectedKitchenMenuDay,
+                dateLabel: '',
+                breakfast: '',
+                lunch: '',
+                dinner: '',
+                mashgiachNotes: cur.mashgiachNotes || '',
+                photoName: '',
+                photoDataUrl: '',
+                deleted: true,
+                updatedBy: (currentUser && currentUser.name) ? currentUser.name : '',
+                updatedAt: Date.now()
+            };
+            isKitchenMenuEditOpen = false;
+            saveStateSafely();
+            renderKitchenMenuScreen();
+            showToast('התפריט נמחק! ניתן להזין תפריט חדש');
+        }
+
+        function saveKitchenMenuMashgiachNotes() {
+            var key = selectedKitchenMenuCamp + '|' + selectedKitchenMenuDay;
+            var notesEl = document.getElementById('kmenu-mashgiach-notes-input');
+            var notesVal = notesEl ? notesEl.value.trim() : '';
+            var cur = (kitchenMenusByCampDay && kitchenMenusByCampDay[key]) ? kitchenMenusByCampDay[key] : {
+                camp: selectedKitchenMenuCamp,
+                dayKey: selectedKitchenMenuDay,
+                dateLabel: '',
+                breakfast: '',
+                lunch: '',
+                dinner: '',
+                deleted: true
+            };
+            cur.mashgiachNotes = notesVal;
+            cur.updatedBy = (currentUser && currentUser.name) ? currentUser.name : '';
+            cur.updatedAt = Date.now();
+            kitchenMenusByCampDay[key] = cur;
+            saveStateSafely();
+            renderKitchenMenuScreen();
+            showToast('הערות המשגיח נשמרו לתפריט!');
+        }
+
+        function pushKitchenMenuKashrutAlerts() {
+            var key = selectedKitchenMenuCamp + '|' + selectedKitchenMenuDay;
+            var menuObj = kitchenMenusByCampDay && kitchenMenusByCampDay[key];
+            var findings = analyzeMenuKashrutHighlights(menuObj);
+            if (!findings.length) return showToast('אין דגשי כשרות מיוחדים לשליחה בתפריט זה');
+            var campLabel = selectedKitchenMenuCamp === 'peles' ? 'מחנה פלס' : 'מחנה בקעות';
+            var dayObj = KITCHEN_MENU_DAYS.find(function(x) { return x.key === selectedKitchenMenuDay; }) || KITCHEN_MENU_DAYS[0];
+            var targetShift = (currentUser && currentUser.shift) ? currentUser.shift : (typeof getActiveShiftForNow === 'function' ? getActiveShiftForNow() : "משמרת א'");
+            var summary = findings.slice(0, 4).map(function(f) { return f.icon + ' ' + f.title + ' (' + f.meals.join('/') + ')'; }).join(' | ');
+            if (typeof sendCloudPushNotification === 'function') {
+                sendCloudPushNotification({
+                    title: '🤖 דגשי כשרות מהתפריט • ' + campLabel + ' (' + dayObj.fullLabel + ')',
+                    message: summary,
+                    targetShift: targetShift,
+                    type: 'menu_kashrut_ai'
+                });
+            }
+            if (typeof addArchiveEntry === 'function') {
+                addArchiveEntry('תפריטי מטבח וכשרות', campLabel, 'סריקת דגשי כשרות • ' + dayObj.fullLabel, summary, { targetShift: targetShift, findingsCount: findings.length });
+            }
+            showToast('דגשי הכשרות נשלחו למשמרת (' + targetShift + ')!');
+        }
+
+        function renderKitchenMenuScreen() {
+            var campLabel = selectedKitchenMenuCamp === 'peles' ? 'מחנה פלס' : 'מחנה בקעות';
+            var dayObj = KITCHEN_MENU_DAYS.find(function(x) { return x.key === selectedKitchenMenuDay; }) || KITCHEN_MENU_DAYS[0];
+            var sub = document.getElementById('kitchen-menu-subtitle');
+            if (sub) sub.textContent = campLabel + ' • ' + dayObj.fullLabel;
+
+            var pBtn = document.getElementById('kmenu-camp-peles');
+            var bBtn = document.getElementById('kmenu-camp-bekaot');
+            if (pBtn) pBtn.className = 'py-2 rounded-xl text-xs font-black ' + (selectedKitchenMenuCamp === 'peles' ? 'bg-blue-900 text-white' : 'bg-slate-100 text-slate-700');
+            if (bBtn) bBtn.className = 'py-2 rounded-xl text-xs font-black ' + (selectedKitchenMenuCamp === 'bekaot' ? 'bg-blue-900 text-white' : 'bg-slate-100 text-slate-700');
+
+            var daysBar = document.getElementById('kmenu-days-bar');
+            if (daysBar) {
+                daysBar.innerHTML = KITCHEN_MENU_DAYS.map(function(d) {
+                    var mEntry = kitchenMenusByCampDay && kitchenMenusByCampDay[selectedKitchenMenuCamp + '|' + d.key]; var hasData = Boolean(mEntry && !mEntry.deleted && (mEntry.breakfast || mEntry.lunch || mEntry.dinner || mEntry.photoDataUrl || mEntry.photoName));
+                    var isAct = d.key === selectedKitchenMenuDay;
+                    return '<button type="button" onclick="setKitchenMenuDay(\'' + d.key + '\')" class="py-1.5 rounded-xl text-xs font-black relative ' + (isAct ? 'bg-blue-900 text-white shadow-sm' : 'bg-slate-50 text-slate-700') + '">' +
+                        d.shortLabel +
+                        (hasData ? '<span class="block w-1.5 h-1.5 rounded-full mx-auto mt-0.5 ' + (isAct ? 'bg-amber-300' : 'bg-emerald-500') + '"></span>' : '') +
+                    '</button>';
+                }).join('');
+            }
+
+            var editBox = document.getElementById('kmenu-edit-box');
+            if (editBox) {
+                if (isKitchenMenuEditOpen) editBox.classList.remove('hidden');
+                else editBox.classList.add('hidden');
+            }
+
+            var key = selectedKitchenMenuCamp + '|' + selectedKitchenMenuDay;
+            var rawMenuObj = kitchenMenusByCampDay ? kitchenMenusByCampDay[key] : null;
+            var menuObj = (rawMenuObj && !rawMenuObj.deleted && (rawMenuObj.breakfast || rawMenuObj.lunch || rawMenuObj.dinner || rawMenuObj.photoDataUrl || rawMenuObj.photoName)) ? rawMenuObj : null;
+            var photoCard = document.getElementById('kmenu-photo-preview-card');
+            if (photoCard) {
+                if (menuObj && (menuObj.photoDataUrl || menuObj.photoName)) {
+                    photoCard.classList.remove('hidden');
+                    photoCard.innerHTML =
+                        '<div class="flex items-center justify-between gap-2 flex-wrap">' +
+                            '<span class="font-black text-xs text-emerald-950">📸 צילום תפריט' + (menuObj.photoName ? ' (' + menuObj.photoName + ')' : '') + '</span>' +
+                            '<div class="flex items-center gap-1.5">' +
+                                (menuObj.photoDataUrl ? '<button type="button" onclick="analyzeKitchenMenuImageWithAI()" class="px-2 py-0.5 rounded-lg bg-indigo-900 text-white text-[10px] font-black">' + (isMenuAiOcrRunning ? '⏳ סורק תמונה...' : '🤖 פענח תמונה ל-AI') + '</button>' : '') +
+                                '<button type="button" onclick="removeKitchenMenuPhoto()" class="px-2 py-0.5 rounded-lg bg-rose-50 text-rose-700 text-[10px] font-black border border-rose-200">🗑️ הסר תמונה</button>' +
+                            '</div>' +
+                        '</div>' +
+                        (menuObj.photoDataUrl ? '<img src="' + menuObj.photoDataUrl + '" alt="צילום תפריט" class="w-full rounded-xl border border-slate-200 max-h-96 object-contain bg-slate-50">' : '');
+                } else {
+                    photoCard.classList.add('hidden');
+                    photoCard.innerHTML = '';
+                }
+            }
+            var delBtn = document.getElementById('kitchen-menu-delete-btn');
+            if (delBtn) {
+                if (menuObj) delBtn.classList.remove('hidden');
+                else delBtn.classList.add('hidden');
+            }
+            var notesInput = document.getElementById('kmenu-mashgiach-notes-input');
+            var notesBadge = document.getElementById('kmenu-notes-saved-badge');
+            var savedNotes = (rawMenuObj && rawMenuObj.mashgiachNotes) ? String(rawMenuObj.mashgiachNotes) : '';
+            if (notesInput) notesInput.value = savedNotes;
+            if (notesBadge) {
+                if (savedNotes.trim()) notesBadge.classList.remove('hidden');
+                else notesBadge.classList.add('hidden');
+            }
+            var aiCard = document.getElementById('kmenu-ai-highlights-card');
+            var mealsCont = document.getElementById('kmenu-meals-container');
+
+            if (!menuObj) {
+                if (aiCard) {
+                    aiCard.innerHTML =
+                        '<div class="flex items-center justify-between gap-2">' +
+                            '<span class="font-black text-sm">🤖 סריקת כשרות AI לתפריט</span>' +
+                            '<span class="px-2 py-0.5 rounded-full bg-white/15 text-[10px] font-black">ממתין לתפריט</span>' +
+                        '</div>' +
+                        '<p class="text-xs text-blue-100">עדיין לא הוזן תפריט ל' + dayObj.fullLabel + ' ב' + campLabel + '. לחץ על "✏️ ערוך / עדכן" למעלה כדי להזין או להדביק תפריט ולקבל דגשי כשרות אוטומטיים.</p>';
+                }
+                if (mealsCont) {
+                    mealsCont.innerHTML = '<div class="p-5 rounded-2xl bg-white border border-slate-200 text-center space-y-2">' +
+                        '<div class="text-2xl">🍽️</div>' +
+                        '<div class="text-xs font-black text-slate-700">אין עדיין תפריט שמור ל' + dayObj.fullLabel + ' (' + campLabel + ')</div>' +
+                        '<div class="flex justify-center gap-2 flex-wrap">' +
+                            '<label class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-black cursor-pointer active:scale-95 transition">📷 מצלמה<input type="file" accept="image/*" capture="environment" onclick="this.value=null" onchange="handleKitchenMenuCameraPhoto(this)" class="sr-only"></label>' +
+                            '<label class="px-3.5 py-2 rounded-xl bg-sky-600 text-white text-xs font-black cursor-pointer active:scale-95 transition">🖼️ העלה מגלריה<input type="file" accept="image/*" onclick="this.value=null" onchange="handleKitchenMenuCameraPhoto(this)" class="sr-only"></label>' +
+                            '<button type="button" onclick="toggleKitchenMenuEditMode(true)" class="px-4 py-2 rounded-xl bg-blue-900 text-white text-xs font-black">➕ הזן טקסט ידנית</button>' +
+                        '</div>' +
+                    '</div>';
+                }
+                return;
+            }
+
+            var findings = analyzeMenuKashrutHighlights(menuObj);
+            if (aiCard) {
+                aiCard.innerHTML =
+                    '<div class="flex items-center justify-between gap-2 flex-wrap">' +
+                        '<span class="font-black text-sm">🤖 דגשי כשרות AI מהתפריט (' + findings.length + ')</span>' +
+                        '<button type="button" onclick="pushKitchenMenuKashrutAlerts()" class="px-2.5 py-1 rounded-xl bg-amber-400 text-slate-950 text-[11px] font-black">📢 שלח למשמרת בפוש</button>' +
+                    '</div>' +
+                    (menuObj.dateLabel ? '<div class="text-[11px] text-blue-200 font-bold">📅 ' + menuObj.dateLabel + '</div>' : '') +
+                    (findings.length
+                        ? '<div class="space-y-1.5">' + findings.map(function(f) {
+                            return '<div class="p-2 rounded-xl border ' + f.badgeCls + ' text-xs space-y-0.5">' +
+                                '<div class="flex items-center justify-between gap-1 font-black">' +
+                                    '<span>' + f.icon + ' ' + f.title + '</span>' +
+                                    '<span class="text-[10px] bg-black/25 px-1.5 py-0.5 rounded-full">' + f.meals.join(' • ') + '</span>' +
+                                '</div>' +
+                                '<div class="text-[11px] opacity-95">' + f.note + '</div>' +
+                                '<div class="text-[10px] opacity-80">זוהה בתפריט: ' + f.terms.join(', ') + '</div>' +
+                            '</div>';
+                          }).join('') + '</div>'
+                        : '<div class="text-xs text-blue-100">לא זוהו חריגים מיוחדים בתפריט זה.</div>');
+            }
+
+            if (mealsCont) {
+                var mealDefs = [
+                    { title: '🌅 ארוחת בוקר', text: menuObj.breakfast || '', border: 'border-amber-200' },
+                    { title: '☀️ ארוחת צהריים', text: menuObj.lunch || '', border: 'border-rose-200' },
+                    { title: '🌙 ארוחת ערב', text: menuObj.dinner || '', border: 'border-indigo-200' }
+                ];
+                mealsCont.innerHTML = mealDefs.map(function(m) {
+                    var items = String(m.text).split(/\r?\n/).map(function(s) { return s.trim(); }).filter(Boolean);
+                    return '<div class="bg-white p-3.5 rounded-2xl card-shadow border ' + m.border + ' space-y-2">' +
+                        '<h4 class="font-black text-sm text-slate-900">' + m.title + '</h4>' +
+                        (items.length
+                            ? '<ul class="space-y-1 text-xs font-bold text-slate-700">' + items.map(function(it) {
+                                var isYellowMatch = isMashgiachRelevantMenuItem(it);
+                                return '<li class="flex items-start gap-1.5 ' + (isYellowMatch ? 'bg-amber-200/85 border border-amber-400 text-amber-950 px-2 py-1 rounded-xl font-black' : '') + '"><span class="' + (isYellowMatch ? 'text-amber-800' : 'text-emerald-600') + ' font-black">' + (isYellowMatch ? '🟡' : '✓') + '</span><span>' + it + '</span></li>';
+                              }).join('') + '</ul>'
+                            : '<div class="text-xs text-slate-400 font-bold">לא הוזנו מנות לארוחה זו</div>') +
+                    '</div>';
+                }).join('');
+            }
+        }
+
         function openWeeklyQuizScreen() {
             var cont = document.getElementById('quiz-questions-container');
             var resBox = document.getElementById('quiz-result-box');
@@ -7148,6 +7771,13 @@
             }
         }
 
+        function toggleLegumeTwoBags(lIdx) {
+            if (!tapashLegumesList[lIdx]) return;
+            tapashLegumesList[lIdx].twoBagsChecked = !tapashLegumesList[lIdx].twoBagsChecked;
+            renderTapashScreenItems();
+            saveTapashDraft(false);
+        }
+
         function handleTapashTwoBagsLiveMedia(input, idx, legName) {
             if (input.files && input.files[0] && tapashItemsState[idx]) {
                 if (!tapashItemsState[idx].twoBagsMedia || typeof tapashItemsState[idx].twoBagsMedia !== 'object') {
@@ -7188,6 +7818,10 @@
                                                 '<input type="text" value="' + leg.name.replace(/"/g, '&quot;') + '" onchange="updateLegumeNameInTapash(' + li + ', this.value)" class="flex-1 rounded-lg border border-slate-300 bg-white px-2 py-1 text-[11px] font-black text-blue-950">' +
                                                 '<button type="button" onclick="removeLegumeFromTapash(' + li + ')" title="הסר לשבוע זה" class="px-2 py-1 rounded-lg bg-red-50 text-red-600 font-black text-[10px]">🗑️ הסר</button>' +
                                             '</div>' +
+                                            '<button type="button" onclick="toggleLegumeTwoBags(' + li + ')" class="w-full py-1.5 px-2 rounded-lg border text-[10px] font-black flex items-center justify-between transition ' + (leg.twoBagsChecked ? 'bg-emerald-100 border-emerald-400 text-emerald-950' : 'bg-white border-amber-300 text-amber-950') + '">' +
+                                                '<span>🛍️ האם קיים בכל פח 2 שקיות? (' + leg.name + ')</span>' +
+                                                '<span>' + (leg.twoBagsChecked ? '✅ קיימות 2 שקיות' : '⬜ סמן') + '</span>' +
+                                            '</button>' +
                                             '<label class="block w-full py-1.5 px-2 rounded-lg bg-white border border-dashed border-emerald-400 text-emerald-900 font-black text-[10px] text-center cursor-pointer active:scale-95 transition">' +
                                                 (leg.mediaName ? '✔️ צולם (' + leg.name + '): ' + leg.mediaName : '📷 צלם תמונה מהמצלמה עבור ' + leg.name + ' (ללא גלריה)') +
                                                 '<input type="file" accept="image/*" capture="environment" onclick="this.value=null" onchange="handleLegumeLiveMedia(this, ' + li + ')" class="sr-only">' +
@@ -7236,28 +7870,9 @@
                     }
 
                     var twoBagsBlock = '';
-                    if (idx === 7) {
-                        var tbMap = (st.twoBagsMedia && typeof st.twoBagsMedia === 'object') ? st.twoBagsMedia : {};
-                        twoBagsBlock =
-                            '<div class="p-2.5 rounded-xl bg-white border border-blue-200 space-y-2">' +
-                                '<div class="text-[11px] font-black text-blue-950">🛍️ חלונות 2 שקיות (מקביל אוטומטית לסעיף 1):</div>' +
-                                '<div class="space-y-1.5">' +
-                                    activeLegumes.map(function(leg) {
-                                        var tbMedia = tbMap[leg.name] || '';
-                                        return '<div class="p-2 rounded-xl bg-slate-50 border border-slate-200 space-y-1">' +
-                                            '<div class="text-[11px] font-black text-blue-950">📦 ' + leg.name + ' (2 שקיות בפח)</div>' +
-                                            '<label class="block w-full py-1.5 px-2 rounded-lg bg-white border border-dashed ' + (tbMedia ? 'border-emerald-500 text-emerald-900' : 'border-amber-400 text-amber-900') + ' font-black text-[10px] text-center cursor-pointer active:scale-95 transition">' +
-                                                (tbMedia ? '✔️ צולם (' + leg.name + '): ' + tbMedia : '📷 צלם תמונה מהמצלמה עבור 2 שקיות - ' + leg.name) +
-                                                '<input type="file" accept="image/*" capture="environment" onclick="this.value=null" onchange="handleTapashTwoBagsLiveMedia(this, ' + idx + ', \'' + leg.name.replace(/'/g, "\\'") + '\')" class="sr-only">' +
-                                            '</label>' +
-                                        '</div>';
-                                    }).join('') +
-                                '</div>' +
-                            '</div>';
-                    }
 
                     var defaultMediaBlock = '';
-                    if (isDone && idx !== 0 && idx !== 1 && idx !== 7) {
+                    if (isDone && idx !== 0 && idx !== 1) {
                         defaultMediaBlock =
                             '<div class="pt-1 space-y-1">' +
                                 '<label class="block w-full py-2.5 px-3 rounded-xl bg-white border-2 border-dashed border-emerald-400 text-emerald-900 font-black text-[11px] text-center cursor-pointer active:scale-95 transition">' +
@@ -7302,6 +7917,10 @@
             }
             var activeLegumes = getActiveTapashLegumesForCurrentWeek();
             if (tapashItemsState[0].status === 'בוצע') {
+                var missingTwoBagsChk = activeLegumes.find(function(l) { return !l.twoBagsChecked; });
+                if (missingTwoBagsChk) {
+                    return showToast('בסעיף 1 חובה לסמן "2 שקיות בכל פח" עבור "' + missingTwoBagsChk.name + '"');
+                }
                 var missingLegumePhoto = activeLegumes.find(function(l) { return !l.mediaName; });
                 if (missingLegumePhoto) {
                     return showToast('בסעיף 1 חובה לצלם תמונה מהמצלמה עבור "' + missingLegumePhoto.name + '"');
@@ -7318,14 +7937,7 @@
                     return showToast('בסעיף 2 חובה לצלם תמונה מהמצלמה למחלקת ' + missingDept);
                 }
             }
-            if (tapashItemsState[7] && tapashItemsState[7].status === 'בוצע') {
-                var tbMap = tapashItemsState[7].twoBagsMedia || {};
-                var missingTwoBags = activeLegumes.find(function(l) { return !tbMap[l.name]; });
-                if (missingTwoBags) {
-                    return showToast('בסעיף 8 (2 שקיות) חובה לצלם תמונה מהמצלמה עבור "' + missingTwoBags.name + '"');
-                }
-            }
-            var missingPhotoIdx = tapashItemsState.findIndex(function(s, i) { return i !== 0 && i !== 1 && i !== 7 && s.status === 'בוצע' && !s.mediaName; });
+            var missingPhotoIdx = tapashItemsState.findIndex(function(s, i) { return i !== 0 && i !== 1 && s.status === 'בוצע' && !s.mediaName; });
             if (missingPhotoIdx !== -1) {
                 return showToast('בסעיף ' + (missingPhotoIdx + 1) + ' (בוצע) חובה לצלם תמונה מהמצלמה');
             }
