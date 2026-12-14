@@ -2142,8 +2142,28 @@
 
             <div id="panel-personal-rem" class="space-y-3">
                 <div class="bg-white p-4 rounded-2xl card-shadow border border-blue-100 space-y-2.5">
-                    <h3 class="font-extrabold text-sm text-slate-800">הוספת תזכורת אישית</h3>
+                    <h3 class="font-extrabold text-sm text-slate-800">הוספת משימה / תזכורת</h3>
                     <input id="rem-title-input" type="text" placeholder="מה צריך לבצע?" class="w-full rounded-xl border border-slate-200 p-2.5 text-xs font-bold">
+                    <div class="grid grid-cols-2 gap-1.5">
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-500 mb-0.5 pr-1">ייעוד המשימה</label>
+                            <select id="rem-scope-input" class="w-full rounded-xl border border-slate-200 px-2 py-1.5 text-[11px] font-bold bg-white">
+                                <option value="personal" selected>אישי (רק לי)</option>
+                                <option value="my_shift">לכל המשמרת שלי</option>
+                                <option value="משמרת א'">לכל משמרת א'</option>
+                                <option value="משמרת ב'">לכל משמרת ב'</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-500 mb-0.5 pr-1">מחנה / גזרה</label>
+                            <select id="rem-camp-input" class="w-full rounded-xl border border-slate-200 px-2 py-1.5 text-[11px] font-bold bg-white">
+                                <option value="מחנה פלס" selected>מחנה פלס</option>
+                                <option value="מחנה בקעות">מחנה בקעות</option>
+                                <option value="מחנה סערה">מחנה סערה</option>
+                                <option value="כל המחנות">כל המחנות</option>
+                            </select>
+                        </div>
+                    </div>
                     <div class="grid grid-cols-12 gap-1.5 items-end">
                         <div class="col-span-4 min-w-0">
                             <label class="block text-[10px] font-bold text-slate-500 mb-0.5 pr-1">עדיפות</label>
@@ -2178,9 +2198,16 @@
                             </div>
                         </div>
                     </div>
-                    <button type="button" onclick="addPersonalReminder()" class="w-full py-2.5 rounded-xl kfir-gradient text-white font-extrabold text-xs">הוסף תזכורת אישית</button>
+                    <button type="button" onclick="addPersonalReminder()" class="w-full py-2.5 rounded-xl kfir-gradient text-white font-extrabold text-xs">הוסף משימה / תזכורת</button>
                 </div>
                 <div id="hebrew-today-alerts-box" class="hidden space-y-2"></div>
+                <div id="rem-filter-bar" class="flex flex-wrap gap-1.5">
+                    <button type="button" data-rem-filter="all" onclick="setPersonalReminderFilter('all')" class="px-2.5 py-1 rounded-full text-[11px] font-black bg-blue-600 text-white">הכל</button>
+                    <button type="button" data-rem-filter="מחנה פלס" onclick="setPersonalReminderFilter('מחנה פלס')" class="px-2.5 py-1 rounded-full text-[11px] font-black bg-slate-100 text-slate-700">מחנה פלס</button>
+                    <button type="button" data-rem-filter="מחנה בקעות" onclick="setPersonalReminderFilter('מחנה בקעות')" class="px-2.5 py-1 rounded-full text-[11px] font-black bg-slate-100 text-slate-700">מחנה בקעות</button>
+                    <button type="button" data-rem-filter="shift" onclick="setPersonalReminderFilter('shift')" class="px-2.5 py-1 rounded-full text-[11px] font-black bg-slate-100 text-slate-700">למשמרת</button>
+                    <button type="button" data-rem-filter="personal" onclick="setPersonalReminderFilter('personal')" class="px-2.5 py-1 rounded-full text-[11px] font-black bg-slate-100 text-slate-700">אישי</button>
+                </div>
                 <div id="personal-reminders-list" class="space-y-2"></div>
             </div>
 
@@ -3219,19 +3246,23 @@
                     ensureDefaultCommanderTasks();
             if (Array.isArray(parsed.personalReminders)) personalReminders = parsed.personalReminders;
             if (Array.isArray(parsed.users) && parsed.users.length > 0) {
+                var nowDelMs = Date.now();
+                var delMap = (typeof recentlyDeletedUserIds === 'object' && recentlyDeletedUserIds) ? recentlyDeletedUserIds : {};
                 var valid = parsed.users
-                    .filter(function(u) { return u && typeof u.name === 'string' && typeof u.id === 'string'; })
+                    .filter(function(u) {
+                        if (!u || typeof u.name !== 'string' || typeof u.id !== 'string') return false;
+                        var uid = normalizeAuthId(u.id);
+                        if (delMap[uid] && (nowDelMs - delMap[uid]) < 180000) return false;
+                        return true;
+                    })
                     .map(function(u) {
                         return { name: normalizeAuthName(u.name), id: normalizeAuthId(u.id), role: u.role || 'mashgiach', shift: u.shift ? String(u.shift) : '' };
                     });
                 if (valid.length > 0) {
-                    var defaultBuiltIns = authorizedUsers.slice();
                     authorizedUsers = valid;
-                    defaultBuiltIns.forEach(function(defU) {
-                        if (!authorizedUsers.some(function(u) { return u.id === defU.id; })) {
-                            authorizedUsers.push(defU);
-                        }
-                    });
+                    if (!authorizedUsers.some(function(u) { return u.id === PRIMARY_ADMIN_ID; })) {
+                        authorizedUsers.unshift({ name: 'אליהו אלקסלסי', id: PRIMARY_ADMIN_ID, role: 'commanders' });
+                    }
                 }
             }
             if (Array.isArray(parsed.tickerAnnouncements) && parsed.tickerAnnouncements.length > 0) {
@@ -3287,6 +3318,19 @@
             if (Array.isArray(parsed.pendingTadratzRequests)) {
                 pendingTadratzRequests = mergeRecentUniqueByKey(parsed.pendingTadratzRequests, pendingTadratzRequests, function(r) {
                     return r ? (r.id || ((r.soldierId || r.targetShift || '') + '|' + (r.soldierName || ''))) : '';
+                });
+            }
+            if (parsed.userDeviceHealthByUserId && typeof parsed.userDeviceHealthByUserId === 'object') {
+                if (!userDeviceHealthByUserId || typeof userDeviceHealthByUserId !== 'object') userDeviceHealthByUserId = {};
+                Object.keys(parsed.userDeviceHealthByUserId).forEach(function(uid) {
+                    var inc = parsed.userDeviceHealthByUserId[uid];
+                    if (!inc || typeof inc !== 'object') return;
+                    var cur = userDeviceHealthByUserId[uid];
+                    var incTs = Number(inc.lastSeenTs || 0);
+                    var curTs = cur ? Number(cur.lastSeenTs || 0) : -1;
+                    if (!cur || incTs >= curTs) {
+                        userDeviceHealthByUserId[uid] = inc;
+                    }
                 });
             }
             if (parsed.commanderCustomLabels && typeof parsed.commanderCustomLabels === 'object') {
@@ -5655,6 +5699,17 @@
                 }
             });
 
+            if (screenId === 'screen-commanders') {
+                if (typeof openCommanderSub === 'function') openCommanderSub('cmd-tadratz', true);
+                try {
+                    window.scrollTo(0, 0);
+                    document.documentElement.scrollTop = 0;
+                    document.body.scrollTop = 0;
+                    setTimeout(function() {
+                        try { window.scrollTo(0, 0); document.documentElement.scrollTop = 0; document.body.scrollTop = 0; } catch (e2) {}
+                    }, 30);
+                } catch (e) {}
+            }
             if (screenId === 'screen-reminders') { renderRemindersAndTasks(); checkRecurringHebrewRemindersForToday(); }
             if (screenId === 'screen-settings') { refreshNotificationSettingsUI(); refreshExitModeSettingsUI(); }
             if (screenId === 'screen-soldier-info') { renderHopalContactCard(); renderSoldierZmanimCard(); }
@@ -9407,12 +9462,47 @@
                 if (allowEdit) setTimeout(function() { initSignatureCanvas('tad-sig-canvas'); }, 50);
             } else if (subKey === 'cmd-users') {
                 var shiftFilter = window._cmdUsersShiftFilter || 'all';
+                var usersSortMode = window._cmdUsersSortMode || 'recent';
+                var getHealthForUser = function(u) {
+                    return (userDeviceHealthByUserId && u && u.id) ? userDeviceHealthByUserId[String(u.id)] : null;
+                };
                 var visibleUsers = authorizedUsers
-                    .map(function(u, idx) { return { u: u, idx: idx }; })
+                    .map(function(u, idx) {
+                        var h = getHealthForUser(u);
+                        return { u: u, idx: idx, health: h, lastSeenTs: h ? Number(h.lastSeenTs || 0) : 0 };
+                    })
                     .filter(function(item) {
                         if (shiftFilter === 'all') return true;
                         return (item.u.shift || '') === shiftFilter;
                     });
+                if (usersSortMode === 'recent') {
+                    visibleUsers.sort(function(a, b) {
+                        if (b.lastSeenTs !== a.lastSeenTs) return b.lastSeenTs - a.lastSeenTs;
+                        var aHas = a.health && a.health.lastSeen ? 1 : 0;
+                        var bHas = b.health && b.health.lastSeen ? 1 : 0;
+                        return bHas - aHas;
+                    });
+                }
+                var recentLoginsList = authorizedUsers
+                    .map(function(u) {
+                        var h = getHealthForUser(u);
+                        return { u: u, lastSeen: h && h.lastSeen ? String(h.lastSeen) : '', ts: h ? Number(h.lastSeenTs || 0) : 0 };
+                    })
+                    .filter(function(x) { return Boolean(x.lastSeen); })
+                    .sort(function(a, b) { return b.ts - a.ts; })
+                    .slice(0, 5);
+                var recentLoginsCard =
+                    '<div class="p-2.5 rounded-2xl bg-emerald-50/90 border border-emerald-200 space-y-1.5 mb-2">' +
+                        '<div class="flex items-center justify-between gap-2">' +
+                            '<span class="font-black text-xs text-emerald-950">🕒 נכנסו לאחרונה לאפליקציה</span>' +
+                            '<button type="button" onclick="toggleCmdUsersSortMode()" class="px-2 py-0.5 rounded-lg text-[10px] font-black ' + (usersSortMode === 'recent' ? 'bg-emerald-700 text-white' : 'bg-white text-emerald-900 border border-emerald-300') + '">' + (usersSortMode === 'recent' ? 'מיון: כניסה אחרונה ✓' : 'מיון לפי כניסה אחרונה') + '</button>' +
+                        '</div>' +
+                        (recentLoginsList.length
+                            ? '<div class="flex flex-wrap gap-1.5">' + recentLoginsList.map(function(x) {
+                                return '<span class="px-2 py-0.5 rounded-lg bg-white border border-emerald-200 text-[10px] font-bold text-slate-800">' + x.u.name + ' <span class="text-emerald-700 font-black">(' + x.lastSeen + ')</span></span>';
+                              }).join('') + '</div>'
+                            : '<div class="text-[11px] font-bold text-slate-500">טרם נרשמו כניסות משתמשים במכשיר זה/בענן</div>') +
+                    '</div>';
                 var activeShiftNow = getActiveShiftForNow();
                 var offDutyShiftNow = activeShiftNow === "משמרת א'" ? "משמרת ב'" : "משמרת א'";
                 var inHandover = isShiftHandoverWindow();
@@ -9438,6 +9528,7 @@
                     '</div>';
 
                 panel.innerHTML =
+                    recentLoginsCard +
                     shiftControlCard +
                     (allowEdit ?
                     '<h4 class="font-black text-xs text-blue-950">הוספת / שיבוץ שם משתמש ומשמרת</h4>' +
@@ -9469,9 +9560,11 @@
                             var shiftBadge = u.shift
                                 ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-black ' + (u.shift === "משמרת א'" ? 'bg-blue-100 text-blue-900' : 'bg-amber-100 text-amber-950') + '">' + u.shift + '</span>'
                                 : '';
+                            var lastLoginTxt = (entry.health && entry.health.lastSeen) ? ('🕒 התחברות אחרונה: ' + entry.health.lastSeen) : '🕒 טרם התחבר';
+                            var lastLoginCls = (entry.health && entry.health.lastSeen) ? 'text-emerald-700' : 'text-slate-400';
                             return '<div class="p-2.5 rounded-xl bg-slate-50 border text-xs space-y-1.5">' +
                                 '<div class="flex items-center justify-between gap-2">' +
-                                    '<div><div class="font-black text-slate-800 flex items-center gap-1.5">' + u.name + ' ' + shiftBadge + '</div><div class="text-[11px] text-slate-500 font-bold">מ.א. ' + u.id + ' • ' + roleLabel + '</div></div>' +
+                                    '<div><div class="font-black text-slate-800 flex items-center gap-1.5">' + u.name + ' ' + shiftBadge + '</div><div class="text-[11px] text-slate-500 font-bold">מ.א. ' + u.id + ' • ' + roleLabel + '</div><div class="text-[10px] font-black ' + lastLoginCls + ' mt-0.5">' + lastLoginTxt + '</div></div>' +
                                     (allowEdit && u.id !== PRIMARY_ADMIN_ID ? '<button type="button" onclick="removeAuthorizedUser(' + idx + ')" class="text-red-600 font-black px-2 py-0.5 rounded bg-red-50">הסר</button>' : '') +
                                 '</div>' +
                                 (allowEdit ?
@@ -11378,6 +11471,11 @@
             });
         }
 
+        function toggleCmdUsersSortMode() {
+            window._cmdUsersSortMode = (window._cmdUsersSortMode === 'default' ? 'recent' : 'default');
+            refreshUsersViewsAfterChange();
+        }
+
         function refreshUsersViewsAfterChange() {
             var modal = document.getElementById('users-manager-modal');
             if (modal && !modal.classList.contains('hidden')) {
@@ -11397,6 +11495,7 @@
             var role = roleEl ? (roleEl.value || 'mashgiach') : 'mashgiach';
             var shift = shiftEl ? (shiftEl.value || '') : '';
             if (!name || !id) return showToast('הזן שם מלא ומ.א.');
+            if (typeof recentlyDeletedUserIds === 'object' && recentlyDeletedUserIds) delete recentlyDeletedUserIds[id];
             var existingIdx = authorizedUsers.findIndex(function(u) { return normalizeAuthId(u.id) === id; });
             if (existingIdx !== -1) {
                 authorizedUsers[existingIdx] = { name: name, id: id, role: role, shift: shift };
@@ -11417,13 +11516,17 @@
             refreshUsersViewsAfterChange();
         }
 
+        var recentlyDeletedUserIds = {};
+
         function removeAuthorizedUser(idx) {
             var target = authorizedUsers[idx];
             if (!target || target.id === PRIMARY_ADMIN_ID) return;
+            recentlyDeletedUserIds[normalizeAuthId(target.id)] = Date.now();
             authorizedUsers.splice(idx, 1);
             saveStateSafely();
-            showToast('המשתמש הוסר');
-            openCommanderSub('cmd-users', true);
+            showToast('המשתמש ' + target.name + ' הוסר');
+            if (typeof refreshUsersViewsAfterChange === 'function') refreshUsersViewsAfterChange();
+            else openCommanderSub('cmd-users', true);
         }
 
         function switchReminderTab(tab) {
@@ -12522,14 +12625,47 @@
             showToast('התזכורת הוסרה');
         }
 
+        function setPersonalReminderFilter(filterVal) {
+            window._personalRemFilter = filterVal || 'all';
+            renderRemindersAndTasks();
+        }
+
         function addPersonalReminder() {
             var title = document.getElementById('rem-title-input').value.trim();
             var priority = document.getElementById('rem-priority-input').value;
+            var scopeInput = document.getElementById('rem-scope-input') ? document.getElementById('rem-scope-input').value : 'personal';
+            var campInput = document.getElementById('rem-camp-input') ? document.getElementById('rem-camp-input').value : 'מחנה פלס';
             var isHebRec = Boolean(document.getElementById('rem-hebrew-recurring-chk') && document.getElementById('rem-hebrew-recurring-chk').checked);
             var date = document.getElementById('rem-date-input').value || 'היום';
             var time = document.getElementById('rem-time-input').value || '12:00';
-            if (!title) return showToast('כתוב תוכן לתזכורת');
-            var remObj = { id: 'rem_' + Date.now(), title: title, priority: priority, date: date, time: time, done: false };
+            if (!title) return showToast('כתוב תוכן למשימה או לתזכורת');
+
+            var userShift = (currentUser && currentUser.shift) ? String(currentUser.shift).trim() : '';
+            var resolvedScope = 'personal';
+            var targetShift = '';
+            if (scopeInput === 'my_shift') {
+                if (!userShift) return showToast('לא משובצת לך משמרת — בחר משמרת א׳ או ב׳');
+                resolvedScope = 'shift';
+                targetShift = userShift;
+            } else if (scopeInput === "משמרת א'" || scopeInput === "משמרת ב'") {
+                resolvedScope = 'shift';
+                targetShift = scopeInput;
+            }
+
+            var remObj = {
+                id: 'rem_' + Date.now(),
+                title: title,
+                priority: priority,
+                date: date,
+                time: time,
+                done: false,
+                scope: resolvedScope,
+                targetShift: targetShift,
+                camp: campInput,
+                authorName: (currentUser && currentUser.name) ? currentUser.name : '',
+                authorId: (currentUser && currentUser.id) ? currentUser.id : '',
+                createdAt: new Date().toISOString()
+            };
             if (isHebRec) {
                 var hDay = parseInt((document.getElementById('rem-heb-day-input') || {}).value || '1', 10);
                 var hMonth = (document.getElementById('rem-heb-month-input') || {}).value || 'כסלו';
@@ -12550,7 +12686,22 @@
             renderRemindersAndTasks();
             renderCommandersBottomCalendarAndReminders();
             checkRecurringHebrewRemindersForToday();
-            showToast(isHebRec ? 'נשמרה תזכורת שנתית לפי לוח עברי!' : 'תזכורת אישית נוספה!');
+            if (resolvedScope === 'shift' && targetShift) {
+                if (typeof sendCloudPushNotification === 'function') {
+                    sendCloudPushNotification({
+                        title: '📋 משימה חדשה ל' + targetShift + ' (' + campInput + ')',
+                        message: title + (remObj.authorName ? ' • מאת ' + remObj.authorName : ''),
+                        targetShift: targetShift,
+                        type: 'shift_task'
+                    });
+                }
+                if (typeof addArchiveEntry === 'function') {
+                    addArchiveEntry('משימות משמרת', campInput, 'משימה ל' + targetShift + ': ' + title, 'מאת: ' + (remObj.authorName || 'משגיח') + ' • ' + remObj.date + ' ' + remObj.time, { targetShift: targetShift, camp: campInput });
+                }
+                showToast('משימה נשלחה לכל ' + targetShift + ' (' + campInput + ')!');
+            } else {
+                showToast(isHebRec ? 'נשמרה תזכורת שנתית לפי לוח עברי!' : 'תזכורת אישית נוספה!');
+            }
         }
 
         function startEditPersonalReminder(idx) {
@@ -12599,9 +12750,37 @@
             var cList = document.getElementById('commander-tasks-list');
             var prioColors = { 'גבוה': 'bg-red-100 text-red-700', 'בינוני': 'bg-amber-100 text-amber-800', 'נמוך': 'bg-blue-100 text-blue-700' };
             if (pList) {
-                pList.innerHTML = personalReminders.length === 0
-                    ? '<div class="p-4 rounded-2xl bg-white border border-slate-200 text-center text-xs text-slate-400 font-bold">אין תזכורות אישיות כרגע</div>'
-                    : personalReminders.map(function(r, i) {
+                var activeRemFilter = window._personalRemFilter || 'all';
+                var filterBar = document.getElementById('rem-filter-bar');
+                if (filterBar) {
+                    Array.prototype.forEach.call(filterBar.querySelectorAll('button[data-rem-filter]'), function(btn) {
+                        var isAct = btn.getAttribute('data-rem-filter') === activeRemFilter;
+                        btn.className = 'px-2.5 py-1 rounded-full text-[11px] font-black ' + (isAct ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-700');
+                    });
+                }
+                var isCmdForRem = hasCommanderAccess();
+                var curShift = (currentUser && currentUser.shift) ? String(currentUser.shift).trim() : '';
+                var curUid = (currentUser && currentUser.id) ? String(currentUser.id) : '';
+                var visibleReminders = personalReminders.map(function(r, idx) { return { item: r, idx: idx }; }).filter(function(entry) {
+                    var r = entry.item;
+                    var isShiftItem = (r.scope === 'shift' || Boolean(r.targetShift));
+                    if (isShiftItem) {
+                        var matchShift = Boolean(curShift && r.targetShift && curShift === r.targetShift);
+                        var isAuthor = Boolean(curUid && r.authorId && String(r.authorId) === curUid);
+                        if (!isCmdForRem && !matchShift && !isAuthor) return false;
+                    } else {
+                        if (r.authorId && curUid && String(r.authorId) !== curUid && !isCmdForRem) return false;
+                    }
+                    if (activeRemFilter === 'מחנה פלס' || activeRemFilter === 'מחנה בקעות') return r.camp === activeRemFilter;
+                    if (activeRemFilter === 'shift') return isShiftItem;
+                    if (activeRemFilter === 'personal') return !isShiftItem;
+                    return true;
+                });
+                pList.innerHTML = visibleReminders.length === 0
+                    ? '<div class="p-4 rounded-2xl bg-white border border-slate-200 text-center text-xs text-slate-400 font-bold">אין משימות או תזכורות בסינון זה</div>'
+                    : visibleReminders.map(function(entry) {
+                        var r = entry.item;
+                        var i = entry.idx;
                         if (editingPersonalReminderIdx === i) {
                             return '<div class="bg-amber-50 p-3.5 rounded-2xl card-shadow border border-amber-300 space-y-2">' +
                                 '<input id="rem-edit-title-' + i + '" type="text" value="' + (r.title || '').replace(/"/g, '&quot;') + '" class="w-full rounded-xl border p-2 text-xs font-bold bg-white">' +
@@ -12620,14 +12799,17 @@
                                 '</div>' +
                             '</div>';
                         }
-                        return '<div class="' + (r.isRecurringHebrew ? 'bg-amber-50/70 border-amber-300' : 'bg-white border-blue-100') + ' p-3.5 rounded-2xl card-shadow border flex items-center justify-between gap-2">' +
+                        var isShiftCard = (r.scope === 'shift' || Boolean(r.targetShift));
+                        return '<div class="' + (r.isRecurringHebrew ? 'bg-amber-50/70 border-amber-300' : (isShiftCard ? 'bg-indigo-50/60 border-indigo-200' : 'bg-white border-blue-100')) + ' p-3.5 rounded-2xl card-shadow border flex items-center justify-between gap-2">' +
                             '<div class="min-w-0 flex-1">' +
                                 '<div class="flex flex-wrap items-center gap-1">' +
                                     '<span class="text-[10px] font-black px-2 py-0.5 rounded-full ' + (prioColors[r.priority] || 'bg-blue-100 text-blue-700') + '">' + r.priority + '</span>' +
-                                    (r.isRecurringHebrew ? '<span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-amber-200 text-amber-950">🔁 🔁 שנתית עברית</span>' : '') +
+                                    (isShiftCard ? '<span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800">👥 לכל ' + r.targetShift + '</span>' : '') +
+                                    (r.camp ? '<span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">📍 ' + r.camp + '</span>' : '') +
+                                    (r.isRecurringHebrew ? '<span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-amber-200 text-amber-950">🔁 שנתית עברית</span>' : '') +
                                 '</div>' +
                                 '<h4 class="font-extrabold text-xs text-slate-800 mt-1 ' + (r.done ? 'line-through opacity-50' : '') + '">' + r.title + '</h4>' +
-                                '<p class="text-[10px] text-slate-500 font-bold">📅 ' + (r.isRecurringHebrew ? ('כל שנה ב-' + (r.hebrewLabel || r.date)) : r.date) + ' • ⏰ ' + r.time + '</p>' +
+                                '<p class="text-[10px] text-slate-500 font-bold">📅 ' + (r.isRecurringHebrew ? ('כל שנה ב-' + (r.hebrewLabel || r.date)) : r.date) + ' • ⏰ ' + r.time + (isShiftCard && r.authorName ? ' • ✍️ ' + r.authorName : '') + '</p>' +
                             '</div>' +
                             '<div class="flex items-center gap-1 shrink-0">' +
                                 '<button type="button" onclick="startEditPersonalReminder(' + i + ')" title="ערוך" class="w-7 h-7 rounded-lg bg-amber-50 text-amber-800 font-black text-xs flex items-center justify-center">✏️</button>' +
@@ -13799,7 +13981,8 @@
                     notifPermission: notifPerm,
                     cameraPermission: resolvedCam,
                     biometricEnabled: bioEnabled,
-                    lastSeen: new Date().toLocaleString('he-IL', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })
+                    lastSeen: new Date().toLocaleString('he-IL', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }),
+                    lastSeenTs: Date.now()
                 };
                 if (saveToCloud && typeof saveStateSafely === 'function') {
                     saveStateSafely();
