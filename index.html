@@ -2389,6 +2389,11 @@
                         <button type="button" onclick="syncStateFromServer(true)" class="py-1.5 rounded-xl bg-white border border-emerald-300 text-emerald-900 font-black text-[11px]">🔄 רענן נתונים</button>
                         <a href="https://docs.google.com/spreadsheets/d/1AtMuYDaegsMpqNHR32WT2jTLNee_LLVYD6h5fOqUd5Y/edit" target="_blank" rel="noopener noreferrer" class="py-1.5 rounded-xl bg-emerald-100 border border-emerald-300 text-emerald-950 font-black text-[11px] text-center">📊 פתח גיליון נתונים</a>
                     </div>
+                    <div class="grid grid-cols-2 gap-1.5 pt-1 border-t border-emerald-200/70">
+                        <button type="button" onclick="downloadAppBackupJson()" class="py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-black text-[11px] shadow-sm active:scale-95 transition">💾 הורד גיבוי (JSON)</button>
+                        <button type="button" onclick="triggerRestoreBackupPicker()" class="py-1.5 rounded-xl bg-white hover:bg-emerald-100 border border-emerald-400 text-emerald-950 font-black text-[11px] shadow-sm active:scale-95 transition">♻️ שחזר מגיבוי</button>
+                        <input id="backup-restore-file-input" type="file" accept=".json,application/json" class="hidden" onchange="handleRestoreBackupFile(this)">
+                    </div>
                 </div>
 
                 <!-- אבחון מכשיר והרשאות (למנהלים בלבד) -->
@@ -3531,6 +3536,67 @@
                             setCloudSyncBadge('שגיאת רשת');
                         });
                 }
+            } catch (e) {}
+        }
+
+        function downloadAppBackupJson() {
+            try {
+                var payload = buildSharedStatePayload();
+                payload.backupExportedAt = new Date().toISOString();
+                var jsonStr = JSON.stringify(payload, null, 2);
+                var d = new Date();
+                var pad = function(n) { return n < 10 ? '0' + n : '' + n; };
+                var fileName = 'rabanut_kfir_backup_' + d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + '_' + pad(d.getHours()) + '-' + pad(d.getMinutes()) + '.json';
+                var blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8' });
+                var url = URL.createObjectURL(blob);
+                var a = document.createElement('a');
+                a.href = url;
+                a.download = fileName;
+                document.body.appendChild(a);
+                a.click();
+                setTimeout(function() {
+                    try { document.body.removeChild(a); URL.revokeObjectURL(url); } catch (e) {}
+                }, 500);
+                if (typeof showToast === 'function') showToast('קובץ הגיבוי הורד בהצלחה!');
+            } catch (e) {
+                if (typeof showToast === 'function') showToast('שגיאה ביצירת קובץ הגיבוי');
+            }
+        }
+
+        function triggerRestoreBackupPicker() {
+            var inp = document.getElementById('backup-restore-file-input');
+            if (!inp) return;
+            inp.value = '';
+            inp.click();
+        }
+
+        function handleRestoreBackupFile(inputEl) {
+            try {
+                var file = inputEl && inputEl.files && inputEl.files[0];
+                if (!file) return;
+                var reader = new FileReader();
+                reader.onload = function() {
+                    try {
+                        var parsed = JSON.parse(String(reader.result || '{}'));
+                        if (!parsed || typeof parsed !== 'object' || (!parsed.campScores && !parsed.authorizedUsers && !parsed.torahBooksList)) {
+                            if (typeof showToast === 'function') showToast('קובץ גיבוי לא תקין');
+                            return;
+                        }
+                        if (!confirm('לשחזר את כל הנתונים מקובץ הגיבוי ולסנכרן אותם לגיליון הענן?')) return;
+                        parsed.updatedAt = Date.now();
+                        applyParsedStateObject(parsed);
+                        var serialized = JSON.stringify(buildSharedStatePayload());
+                        try { localStorage.setItem(APP_STORAGE_KEY, serialized); } catch (e) {}
+                        pushStateToServer(serialized);
+                        if (typeof updateHomeScores === 'function') updateHomeScores();
+                        if (typeof updateRoleBasedVisibility === 'function') updateRoleBasedVisibility();
+                        if (typeof updateHomeAlertsBadge === 'function') updateHomeAlertsBadge();
+                        if (typeof showToast === 'function') showToast('הנתונים שוחזרו וסונכרנו לענן בהצלחה!');
+                    } catch (err) {
+                        if (typeof showToast === 'function') showToast('לא ניתן לקרוא את קובץ הגיבוי');
+                    }
+                };
+                reader.readAsText(file, 'utf-8');
             } catch (e) {}
         }
 
