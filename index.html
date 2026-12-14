@@ -1406,6 +1406,17 @@
                 <p class="text-xs text-blue-200">תדר"ץ, יומן משולב, סוכן AI, בתי כנסת, טפ"ש, כוורת והרשאות</p>
             </div>
 
+            <button type="button" onclick="openUsersManagerModal()" class="w-full p-3.5 rounded-2xl bg-gradient-to-l from-indigo-900 to-blue-800 text-white card-shadow border border-indigo-400/40 flex items-center justify-between text-right active:scale-[0.99] transition">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center text-xl">👥</div>
+                    <div>
+                        <h4 class="font-black text-sm">חלון ניהול משתמשים ומשמרות</h4>
+                        <p class="text-[11px] text-blue-100">פתיחה מהירה • הוספת משתמש, חיפוש ושיבוץ משמרת א'/ב'</p>
+                    </div>
+                </div>
+                <span class="text-xs font-black bg-amber-400 text-slate-950 px-2.5 py-1 rounded-xl shrink-0">פתח חלון</span>
+            </button>
+
             <!-- 1. תדר"ץ (הנוהל המלא + בקשת חתימה לחייל) -->
             <div class="space-y-1.5">
                 <button type="button" onclick="openCommanderSub('cmd-tadratz')" class="w-full bg-white p-3.5 rounded-2xl card-shadow border border-blue-100 flex items-center justify-between text-right">
@@ -1588,7 +1599,7 @@
 
             <!-- 13. הוספת שם משתמש והרשאות כניסה -->
             <div class="space-y-1.5">
-                <button type="button" onclick="openCommanderSub('cmd-users')" class="w-full bg-white p-3.5 rounded-2xl card-shadow border border-blue-100 flex items-center justify-between text-right">
+                <button type="button" onclick="openUsersManagerModal()" class="w-full bg-white p-3.5 rounded-2xl card-shadow border border-blue-100 flex items-center justify-between text-right">
                     <div class="flex items-center gap-3">
                         <div class="w-9 h-9 rounded-xl bg-slate-100 text-slate-800 flex items-center justify-center text-lg">➕</div>
                         <div>
@@ -2529,6 +2540,20 @@
         </div>
     </div>
 
+    <!-- חלון נפרד לניהול משתמשים ומשמרות -->
+    <div id="users-manager-modal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-3">
+        <div class="bg-white rounded-3xl w-full max-w-md max-h-[90vh] flex flex-col overflow-hidden shadow-2xl border border-indigo-200">
+            <div class="kfir-gradient text-white p-4 flex items-center justify-between shrink-0">
+                <div>
+                    <h3 class="font-black text-sm">👥 ניהול משתמשים ומשמרות</h3>
+                    <p class="text-[11px] text-blue-200">הוספה, חיפוש, שיבוץ משמרת א'/ב' ומחיקה</p>
+                </div>
+                <button type="button" onclick="closeModal('users-manager-modal')" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center font-black">✕</button>
+            </div>
+            <div id="users-manager-modal-body" class="p-4 space-y-3 overflow-y-auto custom-scroll flex-1"></div>
+        </div>
+    </div>
+
     <!-- מודאל חתימת חייל על תדר"ץ (נפתח מהבאנר כאשר המפקד פתח בקשת חתימה) -->
     <div id="tadratz-sign-modal" class="hidden fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl space-y-3 max-h-[88vh] flex flex-col">
@@ -2732,7 +2757,8 @@
                             return {
                                 name: normalizeAuthName(u.name),
                                 id: normalizeAuthId(u.id),
-                                role: u.role || 'mashgiach'
+                                role: u.role || 'mashgiach',
+                                shift: u.shift ? String(u.shift) : ''
                             };
                         });
                     if (valid.length > 0) {
@@ -3196,7 +3222,7 @@
                 var valid = parsed.users
                     .filter(function(u) { return u && typeof u.name === 'string' && typeof u.id === 'string'; })
                     .map(function(u) {
-                        return { name: normalizeAuthName(u.name), id: normalizeAuthId(u.id), role: u.role || 'mashgiach' };
+                        return { name: normalizeAuthName(u.name), id: normalizeAuthId(u.id), role: u.role || 'mashgiach', shift: u.shift ? String(u.shift) : '' };
                     });
                 if (valid.length > 0) {
                     var defaultBuiltIns = authorizedUsers.slice();
@@ -4664,19 +4690,77 @@
                     return;
                 }
 
-                var found = authorizedUsers.find(function(u) {
-                    return normalizeAuthId(u.id) === idVal && normalizeAuthName(u.name) === nameVal;
-                });
+                var findMatchingUser = function(list) {
+                    return (Array.isArray(list) ? list : []).find(function(u) {
+                        if (normalizeAuthId(u.id) !== idVal) return false;
+                        var uName = normalizeAuthName(u.name);
+                        if (!uName || !nameVal) return false;
+                        if (uName === nameVal) return true;
+                        if (nameVal.length >= 2 && (uName.indexOf(nameVal) !== -1 || nameVal.indexOf(uName) !== -1)) return true;
+                        return false;
+                    });
+                };
+
+                var found = findMatchingUser(authorizedUsers);
+
+                if (!found && typeof sharedSyncUrl !== 'undefined' && sharedSyncUrl && typeof fetch === 'function') {
+                    if (errEl) {
+                        errEl.textContent = 'בודק הרשאות עדכניות מול הענן...';
+                        errEl.classList.remove('hidden');
+                    }
+                    var sep = sharedSyncUrl.indexOf('?') !== -1 ? '&' : '?';
+                    fetch(sharedSyncUrl + sep + 'action=load&_t=' + Date.now())
+                        .then(function(r) { return r.text(); })
+                        .then(function(rawText) {
+                            try {
+                                var parsed = rawText ? JSON.parse(rawText) : null;
+                                if (parsed && typeof applyParsedStateObject === 'function') {
+                                    applyParsedStateObject(parsed);
+                                }
+                            } catch (e) {}
+                            var retryFound = findMatchingUser(authorizedUsers);
+                            if (retryFound) {
+                                completeLoginForUser(retryFound, rememberEl, retryFound.name, retryFound.id);
+                            } else {
+                                try { localStorage.removeItem(LOGIN_REMEMBER_KEY); } catch (e) {}
+                                if (errEl) {
+                                    errEl.textContent = 'אין הרשאת כניסה! המשתמש אינו מופיע ברשימת המשתמשים המאושרים (יש לוודא שם ומ.א. תקינים).';
+                                    errEl.classList.remove('hidden');
+                                }
+                            }
+                        })
+                        .catch(function() {
+                            if (errEl) {
+                                errEl.textContent = 'שגיאת רשת בבדיקת המשתמש מול הענן. נסה שוב.';
+                                errEl.classList.remove('hidden');
+                            }
+                        });
+                    return;
+                }
 
                 if (!found) {
                     try { localStorage.removeItem(LOGIN_REMEMBER_KEY); } catch (e) {}
                     if (errEl) {
-                        errEl.textContent = 'אין הרשאת כניסה! המשתמש אינו מופיע ברשימת המשתמשים המאושרים (יש לוודא שם מלא ומ.א. מדויקים).';
+                        errEl.textContent = 'אין הרשאת כניסה! המשתמש אינו מופיע ברשימת המשתמשים המאושרים (יש לוודא שם ומ.א. תקינים).';
                         errEl.classList.remove('hidden');
                     }
                     return;
                 }
 
+                completeLoginForUser(found, rememberEl, found.name, found.id);
+            } catch (err) {
+                var errBox = document.getElementById('login-error-msg');
+                if (errBox) {
+                    errBox.textContent = 'שגיאה באימות המשתמש, נסה שנית.';
+                    errBox.classList.remove('hidden');
+                }
+            }
+        }
+
+        function completeLoginForUser(found, rememberEl, nameVal, idVal) {
+            try {
+                var gate = document.getElementById('login-gate-overlay');
+                var errEl = document.getElementById('login-error-msg');
                 if (errEl) errEl.classList.add('hidden');
                 try {
                     if (rememberEl && rememberEl.checked) {
@@ -4919,6 +5003,10 @@
 
         function canPrimaryEdit() {
             return Boolean(currentUser && currentUser.id === PRIMARY_ADMIN_ID);
+        }
+
+        function canCommanderEdit() {
+            return Boolean(currentUser && currentUser.role === 'commanders');
         }
 
         function updateRoleBasedVisibility() {
@@ -6408,6 +6496,9 @@
                     r.signed = true;
                 }
             });
+            if (typeof addArchiveEntry === 'function') {
+                addArchiveEntry('תדר"ץ', 'all', 'חתימה על תדר"ץ — ' + name, 'מ.א. ' + id + (userShift ? (' • ' + userShift) : ''));
+            }
             notifyCommandersPush('✍️ חתימה על תדר"ץ', name + ' (' + id + ') חתם על התדר"ץ');
             saveStateSafely();
             updatePendingBannersForUser(false);
@@ -6666,6 +6757,9 @@
                     total: list.length,
                     date: new Date().toLocaleDateString('he-IL')
                 };
+            }
+            if (typeof addArchiveEntry === 'function') {
+                addArchiveEntry('מבחן כשרות', 'all', 'השלמת מבחן כשרות שבועי (' + score + '%)', correctCount + ' מתוך ' + list.length + ' תשובות נכונות');
             }
             notifyCommandersPush('❓ הושלם מבחן כשרות', 'ציון: ' + score + '% (' + correctCount + '/' + list.length + ')');
             saveStateSafely();
@@ -8271,6 +8365,14 @@
                         book.mediaName = book.status === 'לא תקין' ? (torahDraftMedia[bookId] || '') : '';
                     }
                 });
+                var arcBookDetails = selectedIds.map(function(bookId) {
+                    var b = torahBooksData.find(function(x) { return x.id === bookId; });
+                    if (!b) return bookId;
+                    return b.name + ' (' + (b.nusach || '-') + ', ' + (b.status || 'תקין') + (b.reason ? (': ' + b.reason) : '') + ')';
+                }).join(' • ');
+                if (typeof addArchiveEntry === 'function') {
+                    addArchiveEntry('ספרי תורה', currentCamp, 'שיבוץ ובדיקת ספרי תורה — ' + syn, arcBookDetails);
+                }
                 torahDraftSelections = {};
                 torahDraftNusach = {};
                 torahDraftReasons = {};
@@ -9182,8 +9284,9 @@
                         }).join('') +
                     '</div>';
             } else if (subKey === 'cmd-tadratz') {
+                var allowTadratzEdit = canCommanderEdit();
                 panel.innerHTML =
-                    (allowEdit ?
+                    (allowTadratzEdit ?
                     '<div class="p-3 rounded-2xl bg-indigo-50/80 border border-indigo-200 space-y-2.5">' +
                         '<div>' +
                             '<h4 class="font-black text-xs text-indigo-950">📨 פתיחת תדר"ץ מידי לפי משמרת (קופץ לכולם מיד)</h4>' +
@@ -10081,6 +10184,9 @@
             });
 
             pushAlertsLog.unshift('🚪 דרישה להתקנת מזוזה (' + (campNames[campVal] || campVal) + ' • ' + compVal + '): ' + qtyVal + ' מזוזות' + (bNum ? (' • מבנה ' + bNum) : ''));
+            if (typeof addArchiveEntry === 'function') {
+                addArchiveEntry('מזוזות', campVal, 'דרישה להתקנת ' + qtyVal + ' מזוזות (' + compVal + ')', (bNum ? ('מבנה ' + bNum + (noteVal ? ' • ' : '')) : '') + (noteVal || ''));
+            }
             notifyCommandersPush('🚪 דרישה להתקנת מזוזה', (campNames[campVal] || campVal) + ' • ' + compVal + ' (' + qtyVal + ' מזוזות)', true);
             var ab = document.getElementById('home-alerts-badge');
             updateHomeAlertsBadge();
@@ -10197,6 +10303,9 @@
             var bfSt = document.getElementById('bf-photo-status');
             if (bfSt) { bfSt.textContent = ''; bfSt.classList.add('hidden'); }
             pushAlertsLog.unshift('🛠️ תקלת בינוי (' + (campNames[campVal] || campVal) + ' • ' + catVal + '): ' + locVal + ' (' + rep + ')');
+            if (typeof addArchiveEntry === 'function') {
+                addArchiveEntry('תקלות בינוי', campVal, 'תקלת בינוי: ' + catVal + ' (' + locVal + ')', (bNum ? ('מבנה ' + bNum + ' • ') : '') + descVal);
+            }
             notifyCommandersPush('🛠️ תקלת בינוי חדשה', (campNames[campVal] || campVal) + ' • ' + catVal + ' • ' + locVal, true);
             var ab = document.getElementById('home-alerts-badge');
             updateHomeAlertsBadge();
@@ -10981,6 +11090,9 @@
                 nextBriefingDate: nextBriefingDate,
                 nextBriefingLabel: nextBriefingLabel
             });
+            if (typeof addArchiveEntry === 'function') {
+                addArchiveEntry('תדרוך טבחים', 'all', 'תדרוך טבח: ' + name + ' (' + role + ')', stage + ' • ' + topic + (nextBriefingLabel ? (' • תדרוך חוזר: ' + nextBriefingLabel) : ''));
+            }
             if (typeof notifyCommandersPush === 'function') {
                 notifyCommandersPush('👨‍🍳 תדרוך טבח נשמר', name + ' (' + stage + ')' + (nextBriefingLabel ? (' • תדרוך חוזר: ' + nextBriefingLabel) : ''));
             }
@@ -11004,6 +11116,9 @@
             var topic = document.getElementById('kav-topic').value.trim();
             if (!fn || !ln || !tz || !topic) return showToast('מלא את כל פרטי עובד הכוורת');
             kaveretTrainedWorkers.unshift({ type: selectedKaveretBranch, firstName: fn, lastName: ln, tz: tz, topic: topic });
+            if (typeof addArchiveEntry === 'function') {
+                addArchiveEntry('כוורת', selectedKaveretBranch, 'תדרוך עובד כוורת: ' + fn + ' ' + ln, 'ת.ז. ' + tz + ' • נושא: ' + topic);
+            }
             triggerCelebration();
             showToast('תדרוך עובד כוורת נשמר!');
             openCommanderSub('cmd-kaveret', true);
@@ -11018,6 +11133,9 @@
             next.setMonth(next.getMonth() + 1);
             var nextStr = next.toISOString().slice(0, 10);
             monthlyMashgichimList.unshift({ name: name, id: id, lastDate: 'היום', nextDueDate: nextStr, topic: topic, overdue: false });
+            if (typeof addArchiveEntry === 'function') {
+                addArchiveEntry('משגיחים', 'all', 'הדרכה חודשית למשגיח: ' + name, 'מ.א. ' + id + ' • נושא: ' + topic);
+            }
             triggerCelebration();
             showToast('הדרכה חודשית נרשמה!');
             openCommanderSub('cmd-mashgichim-monthly', true);
@@ -11227,11 +11345,56 @@
             openCommanderSub('cmd-tadratz', true);
         }
 
+        function openUsersManagerModal() {
+            var modal = document.getElementById('users-manager-modal');
+            if (!modal) return openCommanderSub('cmd-users');
+            renderUsersManagerModalBody();
+            modal.classList.remove('hidden');
+        }
+
+        function renderUsersManagerModalBody() {
+            var body = document.getElementById('users-manager-modal-body');
+            if (!body) return;
+            var searchVal = (window._cmdUsersSearch || '').trim();
+            openCommanderSub('cmd-users', true);
+            var srcPanel = document.getElementById('cmd-panel-cmd-users');
+            if (srcPanel) {
+                body.innerHTML =
+                    '<input id="users-modal-search" type="text" value="' + searchVal.replace(/"/g, '&quot;') + '" oninput="window._cmdUsersSearch=this.value; filterUsersModalRows()" placeholder="🔍 חיפוש מהיר לפי שם או מ.א...." class="w-full rounded-xl border border-indigo-200 bg-indigo-50/40 p-2.5 text-xs font-bold">' +
+                    '<div id="users-modal-inner-content">' + srcPanel.innerHTML + '</div>';
+                srcPanel.classList.add('hidden');
+                filterUsersModalRows();
+            }
+        }
+
+        function filterUsersModalRows() {
+            var q = String(window._cmdUsersSearch || '').trim();
+            var cont = document.getElementById('users-modal-inner-content');
+            if (!cont) return;
+            var rows = cont.querySelectorAll('.p-2\\.5.rounded-xl.bg-white.border');
+            rows.forEach(function(row) {
+                if (!q || row.textContent.indexOf(q) !== -1) row.classList.remove('hidden');
+                else row.classList.add('hidden');
+            });
+        }
+
+        function refreshUsersViewsAfterChange() {
+            var modal = document.getElementById('users-manager-modal');
+            if (modal && !modal.classList.contains('hidden')) {
+                renderUsersManagerModalBody();
+            } else {
+                openCommanderSub('cmd-users', true);
+            }
+        }
+
         function addAuthorizedUser() {
-            var name = normalizeAuthName(document.getElementById('usr-name').value);
-            var id = normalizeAuthId(document.getElementById('usr-id').value);
-            var role = document.getElementById('usr-role').value || 'mashgiach';
-            var shiftEl = document.getElementById('usr-shift');
+            var nameEl = document.querySelector('#users-manager-modal #usr-name') || document.getElementById('usr-name');
+            var idEl = document.querySelector('#users-manager-modal #usr-id') || document.getElementById('usr-id');
+            var roleEl = document.querySelector('#users-manager-modal #usr-role') || document.getElementById('usr-role');
+            var shiftEl = document.querySelector('#users-manager-modal #usr-shift') || document.getElementById('usr-shift');
+            var name = normalizeAuthName(nameEl ? nameEl.value : '');
+            var id = normalizeAuthId(idEl ? idEl.value : '');
+            var role = roleEl ? (roleEl.value || 'mashgiach') : 'mashgiach';
             var shift = shiftEl ? (shiftEl.value || '') : '';
             if (!name || !id) return showToast('הזן שם מלא ומ.א.');
             var existingIdx = authorizedUsers.findIndex(function(u) { return normalizeAuthId(u.id) === id; });
@@ -11243,7 +11406,7 @@
                 showToast('המשתמש ' + name + ' נוסף למערכת!');
             }
             saveStateSafely();
-            openCommanderSub('cmd-users', true);
+            refreshUsersViewsAfterChange();
         }
 
         function updateUserShift(idx, shiftVal) {
@@ -11251,7 +11414,7 @@
             authorizedUsers[idx].shift = shiftVal || '';
             saveStateSafely();
             showToast(authorizedUsers[idx].name + ': שובץ ל' + (shiftVal || 'ללא משמרת'));
-            openCommanderSub('cmd-users', true);
+            refreshUsersViewsAfterChange();
         }
 
         function removeAuthorizedUser(idx) {
@@ -13809,7 +13972,7 @@
                     previousActor: meta.previousActor ? String(meta.previousActor) : ''
                 };
                 systemArchiveLog.unshift(entry);
-                if (systemArchiveLog.length > 600) systemArchiveLog.length = 600;
+                if (systemArchiveLog.length > 5000) systemArchiveLog.length = 5000;
             } catch (e) {}
         }
 
