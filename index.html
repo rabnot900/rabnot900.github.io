@@ -394,6 +394,10 @@
         body {
             padding-bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px));
         }
+            .kfir-dt-wrap { position: relative; }
+        .kfir-dt-hint { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); font-size: 11px; font-weight: 800; color: rgba(30, 58, 138, 0.45); pointer-events: none; transition: opacity 0.15s; }
+        .kfir-dt-wrap.has-val .kfir-dt-hint { opacity: 0; }
+        .kfir-dt-wrap input:not(.has-val) { color: rgba(15, 23, 42, 0.48); }
     </style>
 </head>
 <body class="min-h-screen flex flex-col max-w-md mx-auto bg-slate-50 shadow-2xl relative overflow-x-hidden">
@@ -402,7 +406,7 @@
     <div id="login-gate-overlay" class="fixed inset-0 z-[9999] kfir-gradient flex flex-col items-center justify-center p-5 text-white">
         <div class="w-full max-w-sm bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-6 shadow-2xl">
             <div class="flex flex-col items-center text-center mb-6">
-                <span class="text-[11px] font-black bg-amber-400 text-slate-950 px-3 py-0.5 rounded-full mb-2">בא"ח 900 • v5.4.42</span>
+                <span class="text-[11px] font-black bg-amber-400 text-slate-950 px-3 py-0.5 rounded-full mb-2">בא"ח 900 • v5.4.49</span>
                 <h1 class="text-2xl font-black tracking-tight">רבנות בא"ח כפיר</h1>
                 <p class="text-xs text-blue-200 mt-1">כניסה מאובטחת • מערכת ניהול, בקרה וכשרות</p>
             </div>
@@ -621,6 +625,28 @@
                         </div>
                     </div>
                     <span class="text-blue-400 font-black">❮</span>
+                </button>
+
+                <button type="button" id="home-daily-activity-btn" onclick="openDailyActivityModal()" class="hidden w-full bg-white hover:bg-blue-50/50 p-4 rounded-2xl card-shadow border border-blue-200 flex items-center justify-between role-card-fx text-right">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-12 h-12 rounded-2xl bg-blue-100 text-blue-800 flex items-center justify-center shrink-0 text-xl">📝</div>
+                        <div>
+                            <h3 class="font-extrabold text-base text-slate-800">תיעוד עשייה יום יומי</h3>
+                            <p class="text-xs text-slate-500">תמונות מהמצלמה/גלריה, מלל, תאריך ושעה</p>
+                        </div>
+                    </div>
+                    <span class="text-blue-500 font-black">❮</span>
+                </button>
+
+                <button type="button" id="home-yeshiva-days-btn" onclick="openYeshivaDaysModal()" class="hidden w-full bg-white hover:bg-indigo-50/50 p-4 rounded-2xl card-shadow border border-indigo-200 flex items-center justify-between role-card-fx text-right">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-800 flex items-center justify-center shrink-0 text-xl">📖</div>
+                        <div>
+                            <h3 class="font-extrabold text-base text-slate-800">תיעוד ימי ישיבה</h3>
+                            <p class="text-xs text-slate-500">לפי פלוגה (פלס / בקעות), כמות משתתפים ותאריך</p>
+                        </div>
+                    </div>
+                    <span class="text-indigo-500 font-black">❮</span>
                 </button>
 
                 <button type="button" id="home-dairy-meat-btn" onclick="openCommanderDairyMeatModal()" class="hidden w-full bg-white hover:bg-amber-50/50 p-4 rounded-2xl card-shadow border border-amber-200 flex items-center justify-between role-card-fx text-right">
@@ -843,6 +869,19 @@
 
             <!-- תפריט פעולות של רכז מו"ר -->
             <div id="rakaz-actions" class="hidden space-y-2.5">
+                <button type="button" id="rakaz-daily-activity-btn" onclick="openDailyActivityModal()" class="w-full bg-white p-4 rounded-2xl card-shadow border border-blue-200 flex items-center justify-between active:scale-[0.98] transition text-right">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center text-lg">📝</div>
+                        <div>
+                            <h4 class="font-extrabold text-sm text-slate-800">תיעוד עשייה יום יומי</h4>
+                            <p class="text-[11px] text-slate-500">מצלמה / גלריה, מלל, תאריך ושעה — נשמר בענן</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <span id="dash-prog-daily-activity" class="px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200 text-[10px] font-black">תיעוד</span>
+                        <span class="text-slate-400 font-black">❮</span>
+                    </div>
+                </button>
                 <button type="button" id="rakaz-torah-btn" onclick="openTorahScreen()" class="w-full bg-white p-4 rounded-2xl card-shadow border border-blue-100 flex items-center justify-between active:scale-[0.98] transition text-right">
                     <div class="flex items-center gap-3">
                         <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-lg">📜</div>
@@ -1613,13 +1652,55 @@
                 <div id="cmd-panel-cmd-synagogues-edit" class="commander-inline-panel hidden bg-white p-4 rounded-2xl card-shadow border border-blue-200 space-y-3"></div>
             </div>
 
+            <!-- תיעוד עשייה יום יומי (רכזים ורב הבא"ח) -->
+            <div data-cmd-group="inspections" class="space-y-1.5">
+                <button type="button" onclick="openDailyActivityModal()" class="w-full bg-white p-3.5 rounded-2xl card-shadow border border-blue-200 flex items-center justify-between text-right">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center text-lg">📝</div>
+                        <div>
+                            <h4 class="font-extrabold text-sm text-slate-800">תיעוד עשייה יום יומי (רכזים ורב הבא"ח)</h4>
+                            <p class="text-[11px] text-slate-500">צפייה בכל הדיווחים, התמונות, התאריכים והשעות מהשטח</p>
+                        </div>
+                    </div>
+                    <span class="text-blue-500 font-black">❮</span>
+                </button>
+            </div>
+
+            <!-- תיעוד ימי ישיבה לפי פלוגה -->
+            <div data-cmd-group="briefings" class="space-y-1.5">
+                <button type="button" onclick="openYeshivaDaysModal()" class="w-full bg-white p-3.5 rounded-2xl card-shadow border border-indigo-200 flex items-center justify-between text-right">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-lg">📖</div>
+                        <div>
+                            <h4 class="font-extrabold text-sm text-slate-800">תיעוד ימי ישיבה לפי פלוגה</h4>
+                            <p class="text-[11px] text-slate-500">פלוגות פלס ובקעות, כמות משתתפים ותאריך</p>
+                        </div>
+                    </div>
+                    <span class="text-indigo-500 font-black">❮</span>
+                </button>
+            </div>
+
+            <!-- תדרוך לעליית הגנ"ם בימי חמישי -->
+            <div data-cmd-group="briefings" class="space-y-1.5">
+                <button type="button" onclick="openHaganamBriefingModal()" class="w-full bg-white p-3.5 rounded-2xl card-shadow border border-amber-200 flex items-center justify-between text-right">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center text-lg">🛡️</div>
+                        <div>
+                            <h4 class="font-extrabold text-sm text-slate-800">תדרוך לעליית הגנ"ם (ימי חמישי)</h4>
+                            <p class="text-[11px] text-slate-500">עריכה ומחיקת סעיפים + תיעוד ביצוע שמור בענן</p>
+                        </div>
+                    </div>
+                    <span class="text-amber-600 font-black">❮</span>
+                </button>
+            </div>
+
             <!-- 6. תדרוכי טבחים -->
             <div data-cmd-group="briefings" class="space-y-1.5">
                 <button type="button" onclick="openCommanderSub('cmd-cooks')" class="w-full bg-white p-3.5 rounded-2xl card-shadow border border-blue-100 flex items-center justify-between text-right">
                     <div class="flex items-center gap-3">
                         <div class="w-9 h-9 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center text-lg">👨‍🍳</div>
                         <div>
-                            <h4 class="font-extrabold text-sm text-slate-800">6. תדרוכים והדרכות טבחים</h4>
+                            <h4 class="font-extrabold text-sm text-slate-800">6. תדרוכים והדרכות טבחים (מטבח)</h4>
                             <p class="text-[11px] text-slate-500">טבח חדש ורבעונים א', ב', ג', ד'</p>
                         </div>
                     </div>
@@ -2346,7 +2427,7 @@
                     <div class="w-12 h-12 rounded-2xl kfir-gradient text-amber-300 flex items-center justify-center text-xl">⚙️</div>
                     <div>
                         <h2 class="text-base font-black text-slate-800">הגדרות ופרטי מערכת</h2>
-                        <p class="text-xs text-blue-600 font-bold">גרסת אפליקציה: v5.4.42 • בא"ח כפיר 900</p>
+                        <p class="text-xs text-blue-600 font-bold">גרסת אפליקציה: v5.4.49 • בא"ח כפיר 900</p>
                     </div>
                 </div>
                 <div class="bg-slate-50 rounded-2xl p-3 text-xs space-y-1.5 border border-slate-200">
@@ -2471,8 +2552,9 @@
                         <span id="settings-role-preview-status" class="px-2 py-0.5 rounded-full bg-amber-200 text-amber-950 font-black text-[10px]">רגיל • מפקדים</span>
                     </div>
                     <p class="text-[11px] text-amber-900 font-bold">בדוק איך המסכים, הכפתורים והמשימות נראים אצל רכז מו"ר או משגיח כשרות מבלי לשנות הרשאות בענן.</p>
-                    <div class="grid grid-cols-3 gap-1.5">
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
                         <button type="button" id="preview-btn-normal" onclick="setAdminRolePreview('')" class="py-2 rounded-xl bg-blue-900 text-white font-black text-[11px] shadow-sm active:scale-95 transition">👑 מפקדים</button>
+                        <button type="button" id="preview-btn-rav_bach" onclick="setAdminRolePreview('rav_bach')" class="py-2 rounded-xl bg-white border border-amber-300 text-amber-950 font-black text-[11px] shadow-sm active:scale-95 transition">✡️ רב הבא"ח</button>
                         <button type="button" id="preview-btn-rakaz" onclick="setAdminRolePreview('rakaz')" class="py-2 rounded-xl bg-white border border-amber-300 text-amber-950 font-black text-[11px] shadow-sm active:scale-95 transition">🎓 רכז מו"ר</button>
                         <button type="button" id="preview-btn-mashgiach" onclick="setAdminRolePreview('mashgiach')" class="py-2 rounded-xl bg-white border border-amber-300 text-amber-950 font-black text-[11px] shadow-sm active:scale-95 transition">🥬 משגיח</button>
                     </div>
@@ -2482,7 +2564,7 @@
                 <div id="settings-version-history-box" class="bg-blue-50/70 rounded-2xl p-3.5 border border-blue-200 space-y-2 text-xs">
                     <div class="font-black text-blue-950 flex items-center justify-between">
                         <span>🚀 התקדמות ושינויים בגרסאות</span>
-                        <span class="bg-amber-400 text-slate-950 px-2 py-0.5 rounded-full text-[10px]">v5.4.42 עדכני</span>
+                        <span class="bg-amber-400 text-slate-950 px-2 py-0.5 rounded-full text-[10px]">v5.4.49 עדכני</span>
                     </div>
                     <div class="space-y-1.5 text-[11px] text-slate-700">
                         <div class="p-2 rounded-xl bg-white border border-amber-200">
@@ -2730,7 +2812,7 @@
             </div>
             <input id="lock-soldier-name" type="text" placeholder="שם מלא של המשגיח" class="w-full rounded-xl border p-2.5 text-xs font-bold">
             <div class="grid grid-cols-2 gap-2">
-                <input id="lock-soldier-id" type="text" placeholder="מ.א." class="rounded-xl border p-2.5 text-xs font-bold">
+                <input id="lock-soldier-id" type="text" inputmode="numeric" pattern="[0-9]*" placeholder="מ.א." class="rounded-xl border p-2.5 text-xs font-bold">
                 <input id="lock-count" type="number" min="1" value="2" placeholder="כמות מנעולים" class="rounded-xl border p-2.5 text-xs font-bold">
             </div>
             <div>
@@ -2758,23 +2840,101 @@
         </div>
     </div>
 
-    <!-- חלון מעוצב לניהול כח אדם: משגיחי כשרות וטבחים -->
+    <!-- חלון מעוצב לניהול משגיחי כשרות או טבחים (מופרד) -->
     <div id="personnel-manager-modal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4">
         <div class="bg-white rounded-3xl w-full max-w-lg max-h-[92vh] flex flex-col overflow-hidden shadow-2xl border border-blue-200">
             <div class="kfir-gradient text-white p-4 flex items-center justify-between shrink-0">
                 <div>
-                    <h3 class="font-black text-base">👥 ניהול כח אדם — משגיחים וטבחים</h3>
-                    <p class="text-[11px] text-blue-200">תיקי משגיחים, ציוד, אירועים ותדרוכי טבחים — מסונכרן לענן</p>
+                    <h3 id="pm-modal-title" class="font-black text-base">🛡️ ניהול משגיחי כשרות והסמכות</h3>
+                    <p id="pm-modal-subtitle" class="text-[11px] text-blue-200">תיקי משגיחים, ציוד, הסמכות ואירועים — מסונכרן לענן</p>
                 </div>
                 <button type="button" onclick="closeModal('personnel-manager-modal')" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center font-black">✕</button>
             </div>
-            <div class="px-4 pt-3 pb-2 bg-slate-50 border-b border-slate-200 shrink-0">
+            <div id="pm-tabs-bar" class="hidden px-4 pt-3 pb-2 bg-slate-50 border-b border-slate-200 shrink-0">
                 <div class="grid grid-cols-2 gap-2 bg-slate-200/80 p-1 rounded-2xl text-xs font-black">
                     <button type="button" id="pm-tab-mashgichim" onclick="switchPersonnelManagerTab('mashgichim')" class="py-2 rounded-xl transition">🛡️ משגיחי כשרות</button>
                     <button type="button" id="pm-tab-cooks" onclick="switchPersonnelManagerTab('cooks')" class="py-2 rounded-xl transition">👨‍🍳 טבחים ותדרוכים</button>
                 </div>
             </div>
             <div id="personnel-manager-modal-body" class="p-4 space-y-3 overflow-y-auto custom-scroll flex-1 bg-slate-50/40"></div>
+        </div>
+    </div>
+
+    <!-- חלון תדרוך לעליית הגנ"ם בימי חמישי -->
+    <div id="haganam-briefing-modal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4">
+        <div class="bg-white rounded-3xl w-full max-w-lg max-h-[92vh] flex flex-col overflow-hidden shadow-2xl border border-amber-200">
+            <div class="kfir-gradient text-white p-4 flex items-center justify-between shrink-0">
+                <div>
+                    <h3 class="font-black text-base">🛡️ תדרוך לעליית הגנ"ם (ימי חמישי)</h3>
+                    <p class="text-[11px] text-blue-200">ניתן להוסיף, לערוך ולמחוק סעיפים — נשמר בענן</p>
+                </div>
+                <button type="button" onclick="closeModal('haganam-briefing-modal')" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center font-black">✕</button>
+            </div>
+            <div id="haganam-briefing-modal-body" class="p-4 space-y-3 overflow-y-auto custom-scroll flex-1 bg-slate-50/40"></div>
+        </div>
+    </div>
+
+    <!-- חלון תיעוד עשייה יום יומי (רכזי מו"ר ורב הבא"ח) -->
+    <div id="daily-activity-modal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4">
+        <div class="bg-white rounded-3xl w-full max-w-lg max-h-[92vh] flex flex-col overflow-hidden shadow-2xl border border-blue-200">
+            <div class="kfir-gradient text-white p-4 flex items-center justify-between shrink-0">
+                <div>
+                    <h3 class="font-black text-base">📝 תיעוד עשייה יום יומי</h3>
+                    <p class="text-[11px] text-blue-200">צילום מהמצלמה, גלריה, מלל, תאריך ושעה — שמור בענן</p>
+                </div>
+                <button type="button" onclick="closeModal('daily-activity-modal')" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center font-black">✕</button>
+            </div>
+            <div id="daily-activity-modal-body" class="p-4 space-y-3 overflow-y-auto custom-scroll flex-1 bg-slate-50/40"></div>
+        </div>
+    </div>
+
+    <!-- חלון תיעוד ימי ישיבה לפי פלוגה (רב הבא"ח ומפקדים) -->
+    <div id="yeshiva-days-modal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4">
+        <div class="bg-white rounded-3xl w-full max-w-lg max-h-[92vh] flex flex-col overflow-hidden shadow-2xl border border-indigo-200">
+            <div class="kfir-gradient text-white p-4 flex items-center justify-between shrink-0">
+                <div>
+                    <h3 class="font-black text-base">📖 תיעוד ימי ישיבה לפי פלוגה</h3>
+                    <p class="text-[11px] text-blue-200">פלוגות פלס ובקעות, כמות משתתפים ותאריך — שמור בענן</p>
+                </div>
+                <button type="button" onclick="closeModal('yeshiva-days-modal')" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center font-black">✕</button>
+            </div>
+            <div id="yeshiva-days-modal-body" class="p-4 space-y-3 overflow-y-auto custom-scroll flex-1 bg-slate-50/40"></div>
+        </div>
+    </div>
+
+    <!-- מודאל תצוגת תמונה / סרטון על כל המסך -->
+    <div id="fullscreen-media-modal" onclick="if(event.target===this) closeFullscreenMedia()" class="hidden fixed inset-0 z-[9999] bg-black/95 flex items-center justify-center p-2">
+        <button type="button" onclick="closeFullscreenMedia()" class="fixed top-4 left-4 z-10 w-10 h-10 rounded-full bg-white/20 hover:bg-white/30 text-white font-black text-lg flex items-center justify-center">✕</button>
+        <div id="fullscreen-media-content" class="w-full h-full flex items-center justify-center"></div>
+    </div>
+
+    <!-- מודאל רישום ועריכת אירוע משגיח (קם מאוחר / הגיע מאוחר / צ'ופר) -->
+    <div id="mashgiach-event-modal" class="hidden fixed inset-0 z-[60] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-3">
+        <div class="bg-white rounded-3xl w-full max-w-md overflow-hidden shadow-2xl border border-blue-200">
+            <div class="kfir-gradient text-white p-4 flex items-center justify-between">
+                <div>
+                    <h3 id="me-modal-title" class="font-black text-sm">📝 רישום אירוע משגיח</h3>
+                    <p id="me-modal-sub" class="text-[11px] text-blue-200">תאריך, שעה ופירוט האירוע — נשמר בענן</p>
+                </div>
+                <button type="button" onclick="closeModal('mashgiach-event-modal')" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center font-black">✕</button>
+            </div>
+            <div class="p-4 space-y-3">
+                <div class="grid grid-cols-2 gap-2">
+                    <div>
+                        <label class="block text-[11px] font-black text-slate-700 mb-1">תאריך</label>
+                        <input id="me-date" type="date" class="w-full rounded-xl border border-slate-300 bg-white p-2 text-xs font-bold">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-black text-slate-700 mb-1">שעה</label>
+                        <input id="me-time" type="time" class="w-full rounded-xl border border-slate-300 bg-white p-2 text-xs font-bold">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-[11px] font-black text-slate-700 mb-1">מלל / פירוט</label>
+                    <textarea id="me-note" rows="3" placeholder="לדוגמה: הגיע בשעה 09:15 בתאריך..." class="w-full rounded-xl border border-slate-300 bg-white p-2.5 text-xs font-bold"></textarea>
+                </div>
+                <button type="button" onclick="saveMashgiachEventModal()" class="w-full py-2.5 rounded-xl kfir-gradient text-white font-black text-xs shadow">💾 שמור אירוע לענן</button>
+            </div>
         </div>
     </div>
 
@@ -2794,7 +2954,7 @@
             </div>
             <div class="grid grid-cols-2 gap-2">
                 <input id="modal-tad-name" type="text" placeholder="שם מלא" class="rounded-xl border p-2 text-xs font-bold bg-slate-50">
-                <input id="modal-tad-id" type="text" placeholder="מ.א." class="rounded-xl border p-2 text-xs font-bold bg-slate-50">
+                <input id="modal-tad-id" type="text" inputmode="numeric" pattern="[0-9]*" placeholder="מ.א." class="rounded-xl border p-2 text-xs font-bold bg-slate-50">
             </div>
             <div>
                 <div class="flex justify-between text-[11px] font-bold text-slate-500 mb-1">
@@ -3248,7 +3408,7 @@
 
         function buildSharedStatePayload() {
             return {
-                version: '5.4.42',
+                version: '5.4.47',
                 updatedAt: Date.now(),
                 users: authorizedUsers,
                 deletedUserIds: deletedUserIdsMap,
@@ -3320,7 +3480,13 @@
                 tadratzLogs: tadratzLogs,
                 synagoguePortableEquipment: synagoguePortableEquipment,
                 kitchenettePointsAwardedByCamp: kitchenettePointsAwardedByCamp,
-                fridayChecklistItems: fridayChecklistItems
+                fridayChecklistItems: fridayChecklistItems,
+                dailyActivityLogs: dailyActivityLogs,
+                yeshivaDaysLog: yeshivaDaysLog,
+                haganamBriefingItems: haganamBriefingItems,
+                haganamBriefingItemsUpdatedAt: haganamBriefingItemsUpdatedAt,
+                haganamBriefingLogs: haganamBriefingLogs,
+                deletedActivityIds: deletedActivityIdsMap
             };
         }
 
@@ -3837,6 +4003,40 @@
             if (Array.isArray(parsed.fridayChecklistItems) && parsed.fridayChecklistItems.length > 0) {
                 fridayChecklistItems = parsed.fridayChecklistItems;
             }
+            if (parsed.deletedActivityIds && typeof parsed.deletedActivityIds === 'object') {
+                if (!deletedActivityIdsMap || typeof deletedActivityIdsMap !== 'object') deletedActivityIdsMap = {};
+                Object.keys(parsed.deletedActivityIds).forEach(function(dk) {
+                    deletedActivityIdsMap[dk] = Math.max(Number(deletedActivityIdsMap[dk] || 0), Number(parsed.deletedActivityIds[dk] || Date.now()));
+                });
+            }
+            if (Array.isArray(parsed.dailyActivityLogs)) {
+                dailyActivityLogs = mergeRecentUniqueByKey(parsed.dailyActivityLogs, dailyActivityLogs, function(it) {
+                    return it ? (it.id || ((it.date || '') + '|' + (it.time || '') + '|' + (it.authorId || ''))) : '';
+                }).filter(function(it) {
+                    return it && (!it.id || !deletedActivityIdsMap[String(it.id)]);
+                });
+            }
+            if (Array.isArray(parsed.yeshivaDaysLog)) {
+                yeshivaDaysLog = mergeRecentUniqueByKey(parsed.yeshivaDaysLog, yeshivaDaysLog, function(it) {
+                    return it ? (it.id || ((it.camp || '') + '|' + (it.company || '') + '|' + (it.date || ''))) : '';
+                }).filter(function(it) {
+                    return it && (!it.id || !deletedActivityIdsMap[String(it.id)]);
+                });
+            }
+            if (Array.isArray(parsed.haganamBriefingItems)) {
+                var incHgTs = Number(parsed.haganamBriefingItemsUpdatedAt || 0);
+                if (incHgTs >= Number(haganamBriefingItemsUpdatedAt || 0) || haganamBriefingItemsUpdatedAt === 0) {
+                    haganamBriefingItems = parsed.haganamBriefingItems.filter(function(it) { return it && it.text; });
+                    haganamBriefingItemsUpdatedAt = incHgTs;
+                }
+            }
+            if (Array.isArray(parsed.haganamBriefingLogs)) {
+                haganamBriefingLogs = mergeRecentUniqueByKey(parsed.haganamBriefingLogs, haganamBriefingLogs, function(it) {
+                    return it ? (it.id || ((it.date || '') + '|' + (it.briefer || ''))) : '';
+                }).filter(function(it) {
+                    return it && (!it.id || !deletedActivityIdsMap[String(it.id)]);
+                });
+            }
             return true;
         }
 
@@ -3885,9 +4085,10 @@
                         updatePendingBannersForUser(true);
                     }
                     try {
-                        if (typeof activeCommanderSubKey !== 'undefined' && activeCommanderSubKey && (manualTrigger || !isUserCurrentlyTyping())) {
+                        if (typeof activeCommanderSubKey !== 'undefined' && activeCommanderSubKey && (manualTrigger === true || !isUserCurrentlyTyping())) {
                             var cmdScreen = document.getElementById('screen-commanders');
-                            if (cmdScreen && cmdScreen.classList.contains('active') && typeof openCommanderSub === 'function') {
+                            var uModalOpen = document.getElementById('users-manager-modal') && !document.getElementById('users-manager-modal').classList.contains('hidden');
+                            if (cmdScreen && cmdScreen.classList.contains('active') && !(uModalOpen && activeCommanderSubKey === 'cmd-users') && typeof openCommanderSub === 'function') {
                                 openCommanderSub(activeCommanderSubKey, true);
                             }
                         }
@@ -3910,7 +4111,7 @@
                     var ab = document.getElementById('home-alerts-badge');
                     updateHomeAlertsBadge();
                     setCloudSyncBadge('מסונכרן ✓');
-                    if (manualTrigger) showToast('הנתונים רועננו מגיליון הנתונים!');
+                    if (manualTrigger === true) showToast('הנתונים רועננו מגיליון הנתונים!');
                 };
                 if (typeof google !== 'undefined' && google.script && google.script.run) {
                     setCloudSyncBadge('טוען...');
@@ -4328,6 +4529,18 @@
         var monthlyMashgichimList = [];
         var mashgichimAdminList = [];
         var deletedPersonnelIdsMap = {};
+        var dailyActivityLogs = [];
+        var yeshivaDaysLog = [];
+        var haganamBriefingItems = [
+            { id: 'hg-1', text: 'תדרוך בטיחות, נשק ונוהל פתיחה באש בעלייה להגנ"ם' },
+            { id: 'hg-2', text: 'בדיקת ציוד כשרות, פלטות, מיחמים וערכות שבת לעמדות' },
+            { id: 'hg-3', text: 'הכוונת זמני כניסת ויציאת שבת, קידוש והבדלה בעמדות' },
+            { id: 'hg-4', text: 'ווידוא קשר, שעות החלפה ודיווח חריגים לחמ"ל ולרבנות' },
+            { id: 'hg-5', text: 'נוהל שעת חירום, עזיבת עמדה ופינוי רפואי' }
+        ];
+        var haganamBriefingItemsUpdatedAt = 0;
+        var haganamBriefingLogs = [];
+        var deletedActivityIdsMap = {};
         var tadratzLogs = [];
         var lockSignaturesLog = [];
         var officeLocksStock = 0;
@@ -5661,7 +5874,7 @@
         }
 
         function getEffectiveUserRole() {
-            if (isPrimaryAdminReal() && (adminRolePreview === 'rakaz' || adminRolePreview === 'mashgiach')) {
+            if (isPrimaryAdminReal() && (adminRolePreview === 'rakaz' || adminRolePreview === 'mashgiach' || adminRolePreview === 'rav_bach')) {
                 return adminRolePreview;
             }
             return currentUser ? currentUser.role : 'commanders';
@@ -5672,13 +5885,14 @@
                 adminRolePreview = '';
                 return;
             }
-            if (role !== 'rakaz' && role !== 'mashgiach') role = '';
+            if (role !== 'rakaz' && role !== 'mashgiach' && role !== 'rav_bach') role = '';
             adminRolePreview = role;
             updateRoleBasedVisibility();
             if (typeof updateHomeScores === 'function') updateHomeScores();
             if (typeof updatePendingBannersForUser === 'function') updatePendingBannersForUser();
             if (typeof renderRemindersAndTasks === 'function' && currentScreenId === 'screen-reminders') renderRemindersAndTasks();
-            if (role === 'rakaz') showToast('👁️ מצב בדיקה: ככה רואה רכז מו"ר');
+            if (role === 'rav_bach') showToast('👁️ מצב בדיקה: ככה רואה רב הבא"ח');
+            else if (role === 'rakaz') showToast('👁️ מצב בדיקה: ככה רואה רכז מו"ר');
             else if (role === 'mashgiach') showToast('👁️ מצב בדיקה: ככה רואה משגיח כשרות');
             else showToast('↩️ חזרת לתצוגת מפקדים (רגיל)');
             if (typeof goHome === 'function') goHome();
@@ -5686,7 +5900,7 @@
 
         function hasCommanderAccess() {
             var role = getEffectiveUserRole();
-            return Boolean(currentUser && (role === 'commanders' || role === 'commanders_view'));
+            return Boolean(currentUser && (role === 'commanders' || role === 'commanders_view' || role === 'rav_bach'));
         }
 
         function canPrimaryEdit() {
@@ -5694,7 +5908,7 @@
         }
 
         function canCommanderEdit() {
-            return Boolean(currentUser && getEffectiveUserRole() === 'commanders');
+            return Boolean(currentUser && (getEffectiveUserRole() === 'commanders' || getEffectiveUserRole() === 'rav_bach'));
         }
 
         function updateRoleBasedVisibility() {
@@ -5708,10 +5922,10 @@
             var pBarRakaz = document.getElementById('preview-bar-rakaz-btn');
             var pBarMash = document.getElementById('preview-bar-mashgiach-btn');
             if (previewBanner) {
-                if (isRealAdmin && (adminRolePreview === 'rakaz' || adminRolePreview === 'mashgiach')) {
+                if (isRealAdmin && (adminRolePreview === 'rakaz' || adminRolePreview === 'mashgiach' || adminRolePreview === 'rav_bach')) {
                     previewBanner.classList.remove('hidden');
                     if (previewBannerLabel) {
-                        previewBannerLabel.textContent = 'מצב בדיקה: ' + (adminRolePreview === 'rakaz' ? 'רכז מו"ר' : 'משגיח כשרות');
+                        previewBannerLabel.textContent = 'מצב בדיקה: ' + (adminRolePreview === 'rav_bach' ? 'רב הבא"ח' : (adminRolePreview === 'rakaz' ? 'רכז מו"ר' : 'משגיח כשרות'));
                     }
                     if (pBarRakaz) {
                         pBarRakaz.className = adminRolePreview === 'rakaz'
@@ -5734,14 +5948,16 @@
                     previewBox.classList.remove('hidden');
                     var pStatus = document.getElementById('settings-role-preview-status');
                     if (pStatus) {
-                        pStatus.textContent = adminRolePreview === 'rakaz' ? 'בדיקה • רכז מו"ר' : (adminRolePreview === 'mashgiach' ? 'בדיקה • משגיח כשרות' : 'רגיל • מפקדים');
+                        pStatus.textContent = adminRolePreview === 'rav_bach' ? 'בדיקה • רב הבא"ח' : (adminRolePreview === 'rakaz' ? 'בדיקה • רכז מו"ר' : (adminRolePreview === 'mashgiach' ? 'בדיקה • משגיח כשרות' : 'רגיל • מפקדים'));
                     }
                     var bNorm = document.getElementById('preview-btn-normal');
+                    var bRav = document.getElementById('preview-btn-rav_bach');
                     var bRak = document.getElementById('preview-btn-rakaz');
                     var bMash = document.getElementById('preview-btn-mashgiach');
                     var activeCls = 'py-2 rounded-xl bg-blue-900 text-white font-black text-[11px] shadow-sm active:scale-95 transition';
                     var idleCls = 'py-2 rounded-xl bg-white border border-amber-300 text-amber-950 font-black text-[11px] shadow-sm active:scale-95 transition';
                     if (bNorm) bNorm.className = !adminRolePreview ? activeCls : idleCls;
+                    if (bRav) bRav.className = adminRolePreview === 'rav_bach' ? activeCls : idleCls;
                     if (bRak) bRak.className = adminRolePreview === 'rakaz' ? activeCls : idleCls;
                     if (bMash) bMash.className = adminRolePreview === 'mashgiach' ? activeCls : idleCls;
                 } else {
@@ -5765,6 +5981,17 @@
             if (rakazBtn) {
                 if (!isCmd && role === 'rakaz') rakazBtn.classList.remove('hidden');
                 else rakazBtn.classList.add('hidden');
+            }
+            var daHomeBtn = document.getElementById('home-daily-activity-btn');
+            var ydHomeBtn = document.getElementById('home-yeshiva-days-btn');
+            var isRavBach = (role === 'rav_bach');
+            if (daHomeBtn) {
+                if (isRavBach) daHomeBtn.classList.remove('hidden');
+                else daHomeBtn.classList.add('hidden');
+            }
+            if (ydHomeBtn) {
+                if (isRavBach) ydHomeBtn.classList.remove('hidden');
+                else ydHomeBtn.classList.add('hidden');
             }
             if (dmBtn) {
                 if (isCmd) dmBtn.classList.remove('hidden');
@@ -6546,6 +6773,7 @@
                             exitAppImmediately();
                         }
                     } else if (state.isActive === true) {
+                        exitConfirmAllowed = false;
                         window.__rabanutSuppressBackgroundExit = false;
                         if (__rabanutBgSuppressTimer) {
                             clearTimeout(__rabanutBgSuppressTimer);
@@ -9413,8 +9641,13 @@
 
         function toggleTorahBookDraft(bookId, checked) {
             if (checked) {
-                if (!torahDraftSelections[bookId]) torahDraftSelections[bookId] = 'תקין';
-                if (!torahDraftNusach[bookId]) torahDraftNusach[bookId] = '';
+                var existingBook = torahBooksData.find(function(b) { return b.id === bookId; });
+                if (!torahDraftSelections[bookId]) {
+                    torahDraftSelections[bookId] = (existingBook && (existingBook.status === 'תקין' || existingBook.status === 'לא תקין')) ? existingBook.status : 'תקין';
+                }
+                if (!torahDraftNusach[bookId]) {
+                    torahDraftNusach[bookId] = (existingBook && (existingBook.nusach === 'ספרדי' || existingBook.nusach === 'אשכנזי')) ? existingBook.nusach : '';
+                }
             } else {
                 delete torahDraftSelections[bookId];
                 delete torahDraftNusach[bookId];
@@ -9454,28 +9687,47 @@
             var synSel = document.getElementById('torah-selected-synagogue');
             var synName = synSel ? synSel.value : ((campSynagoguesList[currentCamp] || [])[0] || '');
             var assignCont = document.getElementById('torah-synagogues-assign-container');
-            var unassignedBooks = torahBooksData.filter(function(b) { return b.location.indexOf('במחסן') !== -1; });
-            var selectedCount = Object.keys(torahDraftSelections).length;
+            var selectedIds = Object.keys(torahDraftSelections);
+            var availableUnassigned = torahBooksData.filter(function(b) {
+                return !torahDraftSelections[b.id] && b.location.indexOf('במחסן') !== -1;
+            });
+            var availableAssigned = torahBooksData.filter(function(b) {
+                return !torahDraftSelections[b.id] && b.location.indexOf('במחסן') === -1;
+            });
+            var selectedBooks = torahBooksData.filter(function(b) { return Boolean(torahDraftSelections[b.id]); });
+            var selectedCount = selectedIds.length;
             if (assignCont) {
+                var selectOptions = '<option value="">-- בחר מספר צ\' / ספר תורה לשיבוץ או עדכון מיקום --</option>';
+                if (availableUnassigned.length > 0) {
+                    selectOptions += '<optgroup label="פנויים במחסן">' + availableUnassigned.map(function(b) {
+                        return '<option value="' + b.id + '">' + b.name + '</option>';
+                    }).join('') + '</optgroup>';
+                }
+                if (availableAssigned.length > 0) {
+                    selectOptions += '<optgroup label="משובצים כעת (העברת מיקום)">' + availableAssigned.map(function(b) {
+                        return '<option value="' + b.id + '">' + b.name + ' (כעת: ' + b.location + ')</option>';
+                    }).join('') + '</optgroup>';
+                }
                 assignCont.innerHTML =
                     '<div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">' +
                         '<div class="flex items-center justify-between">' +
-                            '<div class="font-black text-xs text-blue-950">🕍 שיבוץ מרובה של ספרי תורה עבור: ' + synName + '</div>' +
+                            '<div class="font-black text-xs text-blue-950">🕍 בחירת ספרי תורה (צ\') עבור: ' + synName + '</div>' +
                             '<span id="torah-multi-count" class="text-[10px] font-black bg-blue-100 text-blue-900 px-2 py-0.5 rounded-full">' + selectedCount + ' נבחרו</span>' +
                         '</div>' +
-                        '<div class="space-y-1.5 max-h-60 overflow-y-auto custom-scroll pr-0.5">' +
-                            (unassignedBooks.length === 0
-                                ? '<div class="text-xs text-slate-400 font-bold text-center py-2">כל ספרי התורה משובצים</div>'
-                                : unassignedBooks.map(function(b) {
-                                    var isSel = Boolean(torahDraftSelections[b.id]);
-                                    var stVal = torahDraftSelections[b.id] || '';
+                        '<select id="torah-book-select" onchange="if(this.value){ toggleTorahBookDraft(this.value, true); this.value=\'\'; }" class="w-full rounded-xl border border-blue-300 bg-white px-3 py-2.5 text-xs font-black text-blue-950 shadow-sm">' +
+                            selectOptions +
+                        '</select>' +
+                        '<div class="space-y-2">' +
+                            (selectedBooks.length === 0
+                                ? '<div class="text-[11px] text-slate-400 font-bold text-center py-2">בחר מספר צ\' מהרשימה למעלה כדי לעדכן מיקום, נוסח ותקינות</div>'
+                                : selectedBooks.map(function(b) {
+                                    var stVal = torahDraftSelections[b.id] || 'תקין';
                                     var nusVal = torahDraftNusach[b.id] || '';
-                                    return '<div class="p-2 rounded-xl ' + (isSel ? 'bg-blue-50/70 border border-blue-300' : 'bg-white border border-slate-200') + ' space-y-1.5 text-xs">' +
-                                        '<label class="flex items-center justify-between gap-2 font-bold cursor-pointer">' +
-                                            '<span class="text-slate-800">' + b.name + '</span>' +
-                                            '<input type="checkbox" value="' + b.id + '"' + (isSel ? ' checked' : '') + ' onchange="toggleTorahBookDraft(\'' + b.id + '\', this.checked)" class="torah-multi-chk w-4 h-4 accent-blue-800">' +
-                                        '</label>' +
-                                        (isSel ?
+                                    return '<div class="p-2.5 rounded-xl bg-blue-50/70 border border-blue-300 space-y-2 text-xs">' +
+                                        '<div class="flex items-center justify-between gap-2">' +
+                                            '<div class="font-black text-blue-950">' + b.name + (b.location.indexOf('במחסן') === -1 ? ' <span class="text-[10px] font-bold text-slate-500">(מגיע מ: ' + b.location + ')</span>' : '') + '</div>' +
+                                            '<button type="button" onclick="toggleTorahBookDraft(\'' + b.id + '\', false)" class="px-2 py-1 rounded-lg bg-white border border-slate-300 text-red-600 font-black text-[10px] shrink-0">הסר ✕</button>' +
+                                        '</div>' +
                                         '<div class="space-y-1.5 pt-1 border-t border-blue-200/80">' +
                                             '<div>' +
                                                 '<div class="text-[10px] font-bold text-slate-600 mb-1">סוג הספר (חובה לבחור):</div>' +
@@ -9499,7 +9751,7 @@
                                                     ? '<div class="text-[10px] font-black text-emerald-700">✔️ צולם מהמצלמה: ' + torahDraftMedia[b.id] + '</div>'
                                                     : '<div class="text-[10px] font-bold text-red-700">⚠️ חובה לצלם מהמצלמה ולציין סיבה</div>') +
                                             '</div>' : '') +
-                                        '</div>' : '') +
+                                        '</div>' +
                                     '</div>';
                                 }).join('')) +
                         '</div>' +
@@ -9893,20 +10145,29 @@
             var bar = document.getElementById('treklinim-companies-bar');
             if (bar) {
                 var htmlParts = [];
+                htmlParts.push('<div class="text-[11px] font-black text-blue-900">📋 בחר פלוגה לביקורת (' + pendingCompanies.length + ' ממתינות):</div>');
+                var treklinimOptions = '';
+                if (!selectedTreklinimCompany) {
+                    treklinimOptions += '<option value="">-- בחר פלוגה מהרשימה --</option>';
+                }
                 if (pendingCompanies.length > 0) {
-                    htmlParts.push('<div class="text-[11px] font-black text-blue-900">📋 טאבים לפלוגות ממתינות (' + pendingCompanies.length + '):</div>');
-                    htmlParts.push('<div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">' + pendingCompanies.map(function(comp) {
-                        var active = comp === selectedTreklinimCompany;
+                    treklinimOptions += pendingCompanies.map(function(comp) {
                         var stList = ensureTreklinimCompanyState(currentCamp, comp);
                         var answeredCount = stList.filter(function(s) { return s.status === 'תקין' || s.status === 'לא תקין'; }).length;
-                        return '<button type="button" onclick="selectTreklinimCompany(\'' + comp.replace(/'/g, "\\'") + '\')" class="w-full px-3 py-2 rounded-xl text-[11px] font-black border flex items-center justify-between transition text-right ' + (active ? 'bg-blue-900 text-white border-blue-900 shadow-sm' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-blue-50') + '">' +
-                            '<span class="truncate">' + comp + '</span>' +
-                            '<span class="text-[10px] px-1.5 py-0.5 rounded-full shrink-0 ' + (active ? 'bg-blue-700 text-white' : 'bg-slate-200 text-slate-700') + '">' + answeredCount + '/' + treklinimCheckItems.length + '</span>' +
-                        '</button>';
-                    }).join('') + '</div>');
+                        return '<option value="' + comp.replace(/"/g, '&quot;') + '"' + (comp === selectedTreklinimCompany ? ' selected' : '') + '>' + comp + ' (' + answeredCount + '/' + treklinimCheckItems.length + ')</option>';
+                    }).join('');
                 }
                 if (completedCompanies.length > 0) {
-                    htmlParts.push('<div class="pt-2 mt-1 border-t border-slate-200 text-[11px] font-black text-emerald-800">✅ פלוגות שמולאו (בתחתית — ניתן לערוך):</div>');
+                    treklinimOptions += '<optgroup label="פלוגות שמולאו (לעריכה)">' + completedCompanies.map(function(comp) {
+                        var subInfo = (treklinimSubmittedByCompany[currentCamp] && treklinimSubmittedByCompany[currentCamp][comp]) || {};
+                        var compPct = getCompanyTreklinimScore(currentCamp, comp);
+                        var statusTxt = (subInfo.locked || compPct === null) ? 'נעול 🔒' : (compPct + '%');
+                        return '<option value="' + comp.replace(/"/g, '&quot;') + '"' + (comp === selectedTreklinimCompany ? ' selected' : '') + '>✔️ ' + comp + ' (' + statusTxt + ')</option>';
+                    }).join('') + '</optgroup>';
+                }
+                htmlParts.push('<select id="treklinim-company-select" onchange="if(this.value) selectTreklinimCompany(this.value)" class="w-full rounded-xl border border-blue-300 bg-white px-3 py-2.5 text-xs font-black text-blue-950 shadow-sm">' + treklinimOptions + '</select>');
+                if (completedCompanies.length > 0) {
+                    htmlParts.push('<div class="pt-2 mt-1 border-t border-slate-200 text-[11px] font-black text-emerald-800">✅ פלוגות שמולאו (ניתן לערוך גם מהרשימה למעלה):</div>');
                     htmlParts.push('<div class="space-y-1.5">' + completedCompanies.map(function(comp) {
                         var active = comp === selectedTreklinimCompany;
                         var subInfo = (treklinimSubmittedByCompany[currentCamp] && treklinimSubmittedByCompany[currentCamp][comp]) || {};
@@ -10731,7 +10992,9 @@
                         '<div class="text-[10px] font-bold text-amber-900">ℹ️ הרשימה ושיבוצי ספרי התורה מתאפסים אוטומטית כל יום ראשון.</div>' +
                     '</div>';
             } else if (subKey === 'cmd-cooks') {
-                if (!silentRefresh && typeof openPersonnelManagerModal === 'function') {
+                if (!keepOpen && typeof openPersonnelManagerModal === 'function') {
+                    panel.classList.add('hidden');
+                    activeCommanderSubKey = null;
                     openPersonnelManagerModal('cooks');
                     return;
                 }
@@ -10833,7 +11096,7 @@
                     '<h4 class="font-black text-xs text-blue-950">תיעוד הדרכה חודשית למשגיח</h4>' +
                     '<div class="grid grid-cols-2 gap-2">' +
                         '<input id="mm-name" type="text" placeholder="שם מלא של המשגיח" class="rounded-xl border p-2 text-xs font-bold">' +
-                        '<input id="mm-id" type="text" placeholder="מ.א." class="rounded-xl border p-2 text-xs font-bold">' +
+                        '<input id="mm-id" type="text" inputmode="numeric" pattern="[0-9]*" placeholder="מ.א." class="rounded-xl border p-2 text-xs font-bold">' +
                     '</div>' +
                     '<input id="mm-topic" type="text" placeholder="נושא ההדרכה החודשית" class="w-full rounded-xl border p-2 text-xs font-bold">' +
                     '<button type="button" onclick="addMonthlyMashgiachTraining()" class="w-full py-2.5 rounded-xl kfir-gradient text-white font-black text-xs">רשום הדרכה חודשית</button>' : '') +
@@ -10846,7 +11109,9 @@
                         }).join('') +
                     '</div>';
             } else if (subKey === 'cmd-mashgichim-admin') {
-                if (!silentRefresh && typeof openPersonnelManagerModal === 'function') {
+                if (!keepOpen && typeof openPersonnelManagerModal === 'function') {
+                    panel.classList.add('hidden');
+                    activeCommanderSubKey = null;
                     openPersonnelManagerModal('mashgichim');
                     return;
                 }
@@ -10865,7 +11130,7 @@
                         '<div class="font-black text-xs text-blue-950">📁 פתיחת / עדכון תיק משגיח כשרות</div>' +
                         '<div class="grid grid-cols-2 gap-2">' +
                             '<input id="ma-name" type="text" placeholder="שם מלא" class="rounded-xl border p-2 text-xs font-bold bg-white">' +
-                            '<input id="ma-id" type="text" placeholder="מ.א." class="rounded-xl border p-2 text-xs font-bold bg-white">' +
+                            '<input id="ma-id" type="text" inputmode="numeric" pattern="[0-9]*" placeholder="מ.א." class="rounded-xl border p-2 text-xs font-bold bg-white">' +
                         '</div>' +
                         '<div class="grid grid-cols-2 gap-2">' +
                             '<div>' +
@@ -11305,7 +11570,7 @@
                     '<h4 class="font-black text-xs text-blue-950 pt-1">פתיחת בקשת חתימה על מנעולים לחייל</h4>' +
                     '<div class="grid grid-cols-2 gap-2">' +
                         '<input id="req-lock-name" type="text" placeholder="שם מלא של החייל" class="rounded-xl border p-2 text-xs font-bold">' +
-                        '<input id="req-lock-id" type="text" placeholder="מ.א. של החייל" class="rounded-xl border p-2 text-xs font-bold">' +
+                        '<input id="req-lock-id" type="text" inputmode="numeric" pattern="[0-9]*" placeholder="מ.א. של החייל" class="rounded-xl border p-2 text-xs font-bold">' +
                     '</div>' +
                     '<input id="req-lock-qty" type="number" min="1" value="2" placeholder="כמות מנעולים להחתמה" class="w-full rounded-xl border p-2 text-xs font-bold">' +
                     '<button type="button" onclick="createLockSignatureRequest()" class="w-full py-2.5 rounded-xl kfir-gradient text-white font-black text-xs">פתח בקשת חתימה לחייל</button>' : '') +
@@ -11430,7 +11695,7 @@
                     (allowEdit ?
                     '<div class="grid grid-cols-2 gap-2">' +
                         '<input id="tad-name" type="text" placeholder="שם מלא של החייל" class="rounded-xl border p-2 text-xs font-bold">' +
-                        '<input id="tad-id" type="text" placeholder="מ.א." class="rounded-xl border p-2 text-xs font-bold">' +
+                        '<input id="tad-id" type="text" inputmode="numeric" pattern="[0-9]*" placeholder="מ.א." class="rounded-xl border p-2 text-xs font-bold">' +
                     '</div>' +
                     '<div class="flex justify-between text-[11px] font-bold text-slate-500"><span>חתימת החייל על תדר"ץ:</span><button type="button" onclick="clearSignatureCanvas(\'tad-sig-canvas\')" class="text-red-600">נקה</button></div>' +
                     '<canvas id="tad-sig-canvas" class="w-full h-24 bg-slate-50 border-2 border-dashed border-indigo-300 rounded-xl touch-none"></canvas>' +
@@ -11513,11 +11778,11 @@
                     '<h4 class="font-black text-xs text-blue-950">הוספת / שיבוץ שם משתמש ומשמרת</h4>' +
                     '<input id="usr-name" type="text" placeholder="שם מלא" class="w-full rounded-xl border p-2 text-xs font-bold">' +
                     '<div class="grid grid-cols-3 gap-1.5">' +
-                        '<input id="usr-id" type="text" placeholder="מ.א." class="rounded-xl border p-2 text-xs font-bold">' +
+                        '<input id="usr-id" type="text" inputmode="numeric" pattern="[0-9]*" placeholder="מ.א." class="rounded-xl border p-2 text-xs font-bold">' +
                         '<select id="usr-role" onchange="toggleAddUserShiftVisibility(this.value)" class="rounded-xl border p-2 text-xs font-bold">' +
                             '<option value="mashgiach">משגיח כשרות</option>' +
                             '<option value="rakaz">רכז מו"ר</option>' +
-                            '<option value="commanders">מפקדים</option>' +
+                            '<option value="commanders">מפקדים</option><option value="rav_bach">רב הבא"ח</option>' +
                         '</select>' +
                         '<select id="usr-shift" class="rounded-xl border p-2 text-xs font-bold">' +
                             '<option value="">ללא משמרת</option>' +
@@ -11535,7 +11800,7 @@
                         visibleUsers.map(function(entry) {
                             var u = entry.u;
                             var idx = entry.idx;
-                            var roleLabel = (u.role === 'commanders' || u.role === 'commanders_view') ? 'מפקדים' : (u.role === 'mashgiach' ? 'משגיח' : 'רכז מו"ר');
+                            var roleLabel = u.role === 'rav_bach' ? 'רב הבא"ח (מפקדים)' : ((u.role === 'commanders' || u.role === 'commanders_view') ? 'מפקדים' : (u.role === 'mashgiach' ? 'משגיח' : 'רכז מו"ר'));
                             var shiftBadge = u.shift
                                 ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-black ' + (u.shift === "משמרת א'" ? 'bg-blue-100 text-blue-900' : 'bg-amber-100 text-amber-950') + '">' + u.shift + '</span>'
                                 : '';
@@ -11557,6 +11822,7 @@
                                         '<option value="mashgiach"' + (u.role === 'mashgiach' ? ' selected' : '') + '>משגיח</option>' +
                                         '<option value="rakaz"' + (u.role === 'rakaz' ? ' selected' : '') + '>רכז מו"ר</option>' +
                                         '<option value="commanders"' + ((u.role === 'commanders' || u.role === 'commanders_view') ? ' selected' : '') + '>מפקדים</option>' +
+                                '<option value="rav_bach"' + (u.role === 'rav_bach' ? ' selected' : '') + '>רב הבא"ח</option>' +
                                     '</select>' +
                                     (u.role === 'mashgiach' ? (
                                         '<span class="font-bold text-slate-500 mr-1">משמרת:</span>' +
@@ -13400,6 +13666,676 @@
             var m = document.getElementById('personnel-manager-modal');
             return Boolean(m && !m.classList.contains('hidden'));
         }
+                function syncDtHint(el) {
+            if (!el || !el.parentElement) return;
+            if (el.value) {
+                el.parentElement.classList.add('has-val');
+                el.classList.add('has-val');
+            } else {
+                el.parentElement.classList.remove('has-val');
+                el.classList.remove('has-val');
+            }
+        }
+
+        function openFullscreenMedia(src, isVideo) {
+            if (!src) return;
+            var modal = document.getElementById('fullscreen-media-modal');
+            var cont = document.getElementById('fullscreen-media-content');
+            if (!modal || !cont) return;
+            var isVid = Boolean(isVideo) || String(src).indexOf('data:video/') === 0 || /\.(mp4|webm|mov)(\?|$)/i.test(String(src));
+            if (isVid) {
+                cont.innerHTML = '<video src="' + src + '" controls autoplay playsinline class="max-w-full max-h-[90vh] rounded-2xl shadow-2xl"></video>';
+            } else {
+                cont.innerHTML = '<img src="' + src + '" class="max-w-full max-h-[90vh] object-contain rounded-2xl shadow-2xl">';
+            }
+            modal.classList.remove('hidden');
+        }
+        function closeFullscreenMedia() {
+            var modal = document.getElementById('fullscreen-media-modal');
+            var cont = document.getElementById('fullscreen-media-content');
+            if (cont) cont.innerHTML = '';
+            if (modal) modal.classList.add('hidden');
+        }
+        if (typeof document !== 'undefined' && !window.__rabanutGlobalMediaZoomBound) {
+            window.__rabanutGlobalMediaZoomBound = true;
+            document.addEventListener('click', function(ev) {
+                var t = ev && ev.target;
+                if (!t) return;
+                if (t.closest && t.closest('#fullscreen-media-modal')) return;
+                if (t.tagName === 'IMG' && t.src && !t.closest('button') && (t.src.indexOf('data:image/') === 0 || t.classList.contains('kfir-media-zoom'))) {
+                    openFullscreenMedia(t.src, false);
+                } else if (t.tagName === 'VIDEO' && (t.currentSrc || t.src)) {
+                    openFullscreenMedia(t.currentSrc || t.src, true);
+                }
+            });
+        }
+
+        var dailyActivityDraftPhotos = [];
+        var editingDailyActivityIdx = -1;
+        var dailyActivityDraftDate = '';
+        var dailyActivityDraftTime = '';
+        var dailyActivityDraftText = '';
+        function openDailyActivityModal() {
+            var modal = document.getElementById('daily-activity-modal');
+            if (!modal) return;
+            modal.classList.remove('hidden');
+            renderDailyActivityModal();
+        }
+        function captureDailyActivityCamera() {
+            if (typeof suppressBackgroundAutoExitTemporarily === 'function') suppressBackgroundAutoExitTemporarily();
+            var capCam = (typeof window !== 'undefined' && window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Camera)
+                ? window.Capacitor.Plugins.Camera : null;
+            if (capCam && typeof capCam.getPhoto === 'function') {
+                capCam.getPhoto({
+                    quality: 75,
+                    allowEditing: false,
+                    resultType: 'dataUrl',
+                    source: 'CAMERA'
+                }).then(function(photo) {
+                    if (photo && photo.dataUrl) {
+                        if (typeof compressChecklistImageDataUrl === 'function') {
+                            compressChecklistImageDataUrl(photo.dataUrl, function(compressed) {
+                                dailyActivityDraftPhotos.push(compressed || photo.dataUrl);
+                                renderDailyActivityModal();
+                            });
+                        } else {
+                            dailyActivityDraftPhotos.push(photo.dataUrl);
+                            renderDailyActivityModal();
+                        }
+                    }
+                }).catch(function() {
+                    showToast('הצילום בוטל');
+                });
+                return;
+            }
+            var camInput = document.getElementById('da-photo-camera');
+            if (camInput) camInput.click();
+        }
+        function handleDailyActivityPhotos(inputEl) {
+            if (!inputEl || !inputEl.files || !inputEl.files.length) return;
+            var dEl = document.getElementById('da-date');
+            var tEl = document.getElementById('da-time');
+            var xEl = document.getElementById('da-text');
+            if (dEl) dailyActivityDraftDate = dEl.value || '';
+            if (tEl) dailyActivityDraftTime = tEl.value || '';
+            if (xEl) dailyActivityDraftText = xEl.value || '';
+            var files = Array.prototype.slice.call(inputEl.files);
+            var remaining = files.length;
+            files.forEach(function(file) {
+                compressImageFileToDataUrl(file, function(dataUrl) {
+                    if (dataUrl) dailyActivityDraftPhotos.push(dataUrl);
+                    remaining--;
+                    if (remaining <= 0) {
+                        inputEl.value = '';
+                        renderDailyActivityModal();
+                    }
+                });
+            });
+        }
+        function removeDailyActivityDraftPhoto(pIdx) {
+            dailyActivityDraftPhotos.splice(pIdx, 1);
+            renderDailyActivityModal();
+        }
+        function editDailyActivityEntry(idx) {
+            var it = dailyActivityLogs[idx];
+            if (!it) return;
+            editingDailyActivityIdx = idx;
+            dailyActivityDraftDate = it.date || '';
+            dailyActivityDraftTime = it.time || '';
+            dailyActivityDraftText = it.text || '';
+            dailyActivityDraftPhotos = Array.isArray(it.photos) ? it.photos.slice() : [];
+            renderDailyActivityModal();
+            var body = document.getElementById('daily-activity-modal-body');
+            if (body) body.scrollTop = 0;
+        }
+        function cancelDailyActivityEdit() {
+            editingDailyActivityIdx = -1;
+            dailyActivityDraftDate = '';
+            dailyActivityDraftTime = '';
+            dailyActivityDraftText = '';
+            dailyActivityDraftPhotos = [];
+            renderDailyActivityModal();
+        }
+        function saveDailyActivityEntry() {
+            var dateEl = document.getElementById('da-date');
+            var timeEl = document.getElementById('da-time');
+            var textEl = document.getElementById('da-text');
+            var dateVal = dateEl ? dateEl.value : '';
+            var timeVal = timeEl ? timeEl.value : '';
+            var textVal = textEl ? textEl.value.trim() : '';
+            if (!textVal && dailyActivityDraftPhotos.length === 0) {
+                return showToast('הזן מלל או צרף לפחות תמונה אחת מהמצלמה/גלריה');
+            }
+            if (!dateVal) {
+                var nowD = new Date();
+                dateVal = nowD.getFullYear() + '-' + String(nowD.getMonth() + 1).padStart(2, '0') + '-' + String(nowD.getDate()).padStart(2, '0');
+            }
+            if (!timeVal) {
+                var nowT = new Date();
+                timeVal = String(nowT.getHours()).padStart(2, '0') + ':' + String(nowT.getMinutes()).padStart(2, '0');
+            }
+            if (editingDailyActivityIdx >= 0 && dailyActivityLogs[editingDailyActivityIdx]) {
+                var cur = dailyActivityLogs[editingDailyActivityIdx];
+                cur.date = dateVal;
+                cur.time = timeVal;
+                cur.text = textVal;
+                cur.photos = dailyActivityDraftPhotos.slice(0, 6);
+                cur.updatedAt = Date.now();
+                editingDailyActivityIdx = -1;
+                dailyActivityDraftDate = '';
+                dailyActivityDraftTime = '';
+                dailyActivityDraftText = '';
+                dailyActivityDraftPhotos = [];
+                saveStateSafely();
+                showToast('תיעוד העשייה עודכן ונשמר בענן!');
+                renderDailyActivityModal();
+                return;
+            }
+            var rec = {
+                id: 'da_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                date: dateVal,
+                time: timeVal,
+                text: textVal,
+                photos: dailyActivityDraftPhotos.slice(0, 6),
+                authorName: currentUser ? currentUser.name : 'משתמש',
+                authorId: currentUser ? currentUser.id : '',
+                authorRole: getEffectiveUserRole(),
+                createdAt: Date.now(),
+                updatedAt: Date.now()
+            };
+            dailyActivityLogs.unshift(rec);
+            dailyActivityDraftDate = '';
+            dailyActivityDraftTime = '';
+            dailyActivityDraftText = '';
+            dailyActivityDraftPhotos = [];
+            saveStateSafely();
+            if (typeof addArchiveEntry === 'function') {
+                addArchiveEntry('תיעוד יומי', 'all', 'תיעוד עשייה יומי (' + rec.authorName + ')', dateVal + ' ' + timeVal + (textVal ? (' • ' + textVal.slice(0, 80)) : ''));
+            }
+            if (typeof notifyCommandersPush === 'function') {
+                notifyCommandersPush('📝 תיעוד עשייה יום יומי', rec.authorName + ' (' + dateVal + ' ' + timeVal + ')' + (textVal ? (' • ' + textVal.slice(0, 60)) : ''));
+            }
+            if (typeof triggerCelebration === 'function') triggerCelebration();
+            showToast('תיעוד העשייה נשמר בהצלחה בענן!');
+            renderDailyActivityModal();
+        }
+        function removeDailyActivityEntry(idx) {
+            var item = dailyActivityLogs[idx];
+            if (!item) return;
+            if (!confirm('למחוק תיעוד זה?')) return;
+            if (item.id) deletedActivityIdsMap[String(item.id)] = Date.now();
+            dailyActivityLogs.splice(idx, 1);
+            if (editingDailyActivityIdx === idx) cancelDailyActivityEdit();
+            saveStateSafely();
+            showToast('התיעוד נמחק וסונכרן לענן');
+            renderDailyActivityModal();
+        }
+        function renderDailyActivityModal() {
+            var body = document.getElementById('daily-activity-modal-body');
+            if (!body) return;
+            var escD = function(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
+            var canEditEntry = function(it) {
+                var r = getEffectiveUserRole();
+                return canCommanderEdit() || r === 'rakaz' || r === 'rav_bach' || (currentUser && it.authorId && String(it.authorId) === String(currentUser.id));
+            };
+            var isEditing = editingDailyActivityIdx >= 0;
+            body.innerHTML =
+                '<div class="bg-white p-3.5 rounded-2xl border ' + (isEditing ? 'border-amber-400 ring-2 ring-amber-200' : 'border-blue-200') + ' shadow-sm space-y-2.5">' +
+                    '<div class="flex items-center justify-between">' +
+                        '<div class="font-black text-xs text-blue-950">' + (isEditing ? '✏️ עריכת תיעוד עשייה' : '➕ הוספת תיעוד עשייה יום יומי') + '</div>' +
+                        (isEditing ? '<button type="button" onclick="cancelDailyActivityEdit()" class="text-[11px] font-black text-rose-600">ביטול עריכה</button>' : '') +
+                    '</div>' +
+                    '<div class="grid grid-cols-2 gap-2">' +
+                        '<div class="kfir-dt-wrap ' + (dailyActivityDraftDate ? 'has-val' : '') + '">' +
+                            '<input id="da-date" type="date" value="' + escD(dailyActivityDraftDate) + '" onchange="dailyActivityDraftDate=this.value; syncDtHint(this)" class="w-full rounded-xl border border-slate-300 bg-white p-2 text-xs font-bold ' + (dailyActivityDraftDate ? 'has-val' : '') + '">' +
+                            '<span class="kfir-dt-hint">תאריך</span>' +
+                        '</div>' +
+                        '<div class="kfir-dt-wrap ' + (dailyActivityDraftTime ? 'has-val' : '') + '">' +
+                            '<input id="da-time" type="time" value="' + escD(dailyActivityDraftTime) + '" onchange="dailyActivityDraftTime=this.value; syncDtHint(this)" class="w-full rounded-xl border border-slate-300 bg-white p-2 text-xs font-bold ' + (dailyActivityDraftTime ? 'has-val' : '') + '">' +
+                            '<span class="kfir-dt-hint">שעה</span>' +
+                        '</div>' +
+                    '</div>' +
+                    '<textarea id="da-text" rows="3" oninput="dailyActivityDraftText=this.value" placeholder="תאר את העשייה היומיומית, ביקורים, ליווי כשרות או משימות..." class="w-full rounded-xl border border-slate-300 bg-white p-2.5 text-xs font-bold">' + escD(dailyActivityDraftText) + '</textarea>' +
+                    '<div class="grid grid-cols-2 gap-2">' +
+                        '<button type="button" onclick="captureDailyActivityCamera()" class="py-2 rounded-xl bg-blue-900 text-white font-black text-xs flex items-center justify-center gap-1.5 shadow-sm">📷 צלם מהמצלמה</button>' +
+                        '<button type="button" onclick="document.getElementById(\'da-photo-gallery\').click()" class="py-2 rounded-xl bg-indigo-50 text-indigo-900 border border-indigo-200 font-black text-xs flex items-center justify-center gap-1.5">🖼️ העלה מהגלריה</button>' +
+                        '<input id="da-photo-camera" type="file" accept="image/*" capture="environment" class="hidden" onchange="handleDailyActivityPhotos(this)">' +
+                        '<input id="da-photo-gallery" type="file" accept="image/*" multiple class="hidden" onchange="handleDailyActivityPhotos(this)">' +
+                    '</div>' +
+                    (dailyActivityDraftPhotos.length > 0 ?
+                    '<div class="flex flex-wrap gap-2 pt-1">' +
+                        dailyActivityDraftPhotos.map(function(src, pIdx) {
+                            return '<div class="relative w-16 h-16 rounded-xl overflow-hidden border border-slate-300">' +
+                                '<img src="' + src + '" onclick="openFullscreenMedia(this.src)" class="w-full h-full object-cover cursor-pointer">' +
+                                '<button type="button" onclick="removeDailyActivityDraftPhoto(' + pIdx + ')" class="absolute top-0.5 right-0.5 w-5 h-5 rounded-full bg-rose-600 text-white text-[10px] font-black flex items-center justify-center">✕</button>' +
+                            '</div>';
+                        }).join('') +
+                    '</div>' : '') +
+                    '<button type="button" onclick="saveDailyActivityEntry()" class="w-full py-2.5 rounded-xl kfir-gradient text-white font-black text-xs shadow">' + (isEditing ? '💾 שמור עדכון לענן' : '💾 שמור תיעוד עשייה לענן') + '</button>' +
+                '</div>' +
+                '<div class="space-y-2.5">' +
+                    (dailyActivityLogs.length === 0 ? '<div class="text-center text-xs font-bold text-slate-400 py-6 bg-white rounded-2xl border border-dashed">עדיין לא הוזנו תיעודים יומיים</div>' :
+                    dailyActivityLogs.map(function(it, idx) {
+                        var roleBadge = it.authorRole === 'rav_bach' ? 'רב הבא"ח' : (it.authorRole === 'rakaz' ? 'רכז מו"ר' : 'מפקדים');
+                        return '<div class="p-3.5 rounded-2xl bg-white border border-slate-200 shadow-sm text-xs space-y-2">' +
+                            '<div class="flex items-start justify-between gap-2">' +
+                                '<div>' +
+                                    '<div class="font-black text-blue-950">📝 ' + escD(it.authorName || 'משתמש') + ' <span class="px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 text-[10px]">' + roleBadge + '</span></div>' +
+                                    '<div class="text-[11px] font-bold text-slate-500 mt-0.5">📅 ' + escD(it.date || '') + ' • ⏰ ' + escD(it.time || '') + '</div>' +
+                                '</div>' +
+                                (canEditEntry(it) ?
+                                '<div class="flex items-center gap-1 shrink-0">' +
+                                    '<button type="button" onclick="editDailyActivityEntry(' + idx + ')" class="px-2 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 font-black text-[10px]">✏️ ערוך</button>' +
+                                    '<button type="button" onclick="removeDailyActivityEntry(' + idx + ')" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 font-black text-[10px]">מחק</button>' +
+                                '</div>' : '') +
+                            '</div>' +
+                            (it.text ? '<div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100 text-slate-800 font-bold whitespace-pre-line">' + escD(it.text) + '</div>' : '') +
+                            (Array.isArray(it.photos) && it.photos.length > 0 ?
+                            '<div class="flex flex-wrap gap-2">' +
+                                it.photos.map(function(src) {
+                                    return '<img src="' + src + '" onclick="openFullscreenMedia(this.src)" class="w-20 h-20 rounded-xl object-cover border border-slate-200 cursor-pointer">';
+                                }).join('') +
+                            '</div>' : '') +
+                        '</div>';
+                    }).join('')) +
+                '</div>';
+        }
+
+        var selectedYeshivaCampFilter = 'all';
+        var selectedYeshivaFormCamp = 'peles';
+        function openYeshivaDaysModal() {
+            var modal = document.getElementById('yeshiva-days-modal');
+            if (!modal) return;
+            modal.classList.remove('hidden');
+            renderYeshivaDaysModal();
+        }
+        function setYeshivaFormCamp(camp) {
+            selectedYeshivaFormCamp = (camp === 'bekaot') ? 'bekaot' : 'peles';
+            renderYeshivaDaysModal();
+        }
+        function saveYeshivaDayEntry() {
+            var compEl = document.getElementById('yd-company');
+            var countEl = document.getElementById('yd-participants');
+            var dateEl = document.getElementById('yd-date');
+            var notesEl = document.getElementById('yd-notes');
+            var comp = compEl ? compEl.value : '';
+            var countVal = countEl ? Number(countEl.value) : 0;
+            var dateVal = dateEl ? dateEl.value : '';
+            var notesVal = notesEl ? notesEl.value.trim() : '';
+            if (!comp) return showToast('בחר פלוגה');
+            if (!countEl || countEl.value === '' || isNaN(countVal) || countVal < 0) return showToast('הזן כמות משתתפים חיילים');
+            if (!dateVal) {
+                var nowD = new Date();
+                dateVal = nowD.getFullYear() + '-' + String(nowD.getMonth() + 1).padStart(2, '0') + '-' + String(nowD.getDate()).padStart(2, '0');
+            }
+            var campLabel = selectedYeshivaFormCamp === 'bekaot' ? 'מחנה בקעות' : 'מחנה פלס';
+            var rec = {
+                id: 'yd_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                camp: selectedYeshivaFormCamp,
+                campLabel: campLabel,
+                company: comp,
+                participants: countVal,
+                date: dateVal,
+                notes: notesVal,
+                authorName: currentUser ? currentUser.name : 'רב הבא"ח',
+                createdAt: Date.now(),
+                updatedAt: Date.now()
+            };
+            yeshivaDaysLog.unshift(rec);
+            saveStateSafely();
+            if (typeof addArchiveEntry === 'function') {
+                addArchiveEntry('ימי ישיבה', selectedYeshivaFormCamp, 'יום ישיבה: ' + comp + ' (' + countVal + ' חיילים)', dateVal + (notesVal ? (' • ' + notesVal) : ''));
+            }
+            if (typeof notifyCommandersPush === 'function') {
+                notifyCommandersPush('📖 תועד יום ישיבה', comp + ' (' + campLabel + ') • ' + countVal + ' חיילים • ' + dateVal);
+            }
+            if (typeof triggerCelebration === 'function') triggerCelebration();
+            showToast('יום הישיבה נשמר בהצלחה בענן!');
+            renderYeshivaDaysModal();
+        }
+        var haganamCheckedDraft = {};
+        var editingHaganamItemIdx = -1;
+        var editingHaganamLogIdx = -1;
+
+        function openHaganamBriefingModal() {
+            var modal = document.getElementById('haganam-briefing-modal');
+            if (!modal) return;
+            editingHaganamItemIdx = -1;
+            editingHaganamLogIdx = -1;
+            modal.classList.remove('hidden');
+            renderHaganamBriefingModal();
+        }
+        function toggleHaganamItemCheck(id, checked) {
+            if (checked) haganamCheckedDraft[id] = true;
+            else delete haganamCheckedDraft[id];
+        }
+        function addHaganamBriefingItem() {
+            var inp = document.getElementById('hg-new-item-text');
+            var val = inp ? inp.value.trim() : '';
+            if (!val) return showToast('הזן תוכן לסעיף התדרוך');
+            haganamBriefingItems.push({ id: 'hg-' + Date.now(), text: val });
+            haganamBriefingItemsUpdatedAt = Date.now();
+            if (inp) inp.value = '';
+            saveStateSafely();
+            showToast('סעיף תדרוך הגנ"ם נוסף ונשמר בענן');
+            renderHaganamBriefingModal();
+        }
+        function startEditHaganamItem(idx) {
+            editingHaganamItemIdx = idx;
+            renderHaganamBriefingModal();
+        }
+        function saveEditHaganamItem(idx) {
+            var inp = document.getElementById('hg-edit-item-' + idx);
+            var val = inp ? inp.value.trim() : '';
+            if (!val) return showToast('סעיף לא יכול להיות ריק');
+            if (haganamBriefingItems[idx]) {
+                haganamBriefingItems[idx].text = val;
+                haganamBriefingItemsUpdatedAt = Date.now();
+                editingHaganamItemIdx = -1;
+                saveStateSafely();
+                showToast('הסעיף עודכן ונשמר בענן');
+            }
+            renderHaganamBriefingModal();
+        }
+        function cancelEditHaganamItem() {
+            editingHaganamItemIdx = -1;
+            renderHaganamBriefingModal();
+        }
+        function deleteHaganamBriefingItem(idx) {
+            var item = haganamBriefingItems[idx];
+            if (!item) return;
+            if (!confirm('למחוק את הסעיף "' + item.text + '"?')) return;
+            delete haganamCheckedDraft[item.id];
+            haganamBriefingItems.splice(idx, 1);
+            haganamBriefingItemsUpdatedAt = Date.now();
+            if (editingHaganamItemIdx === idx) editingHaganamItemIdx = -1;
+            saveStateSafely();
+            showToast('הסעיף נמחק ונשמר בענן');
+            renderHaganamBriefingModal();
+        }
+        function saveHaganamBriefingLog() {
+            var dateEl = document.getElementById('hg-date');
+            var notesEl = document.getElementById('hg-notes');
+            var dateVal = dateEl ? dateEl.value : new Date().toISOString().slice(0, 10);
+            var notesVal = notesEl ? notesEl.value.trim() : '';
+            if (!dateVal) return showToast('יש לבחור תאריך');
+            var checkedCount = Object.keys(haganamCheckedDraft).filter(function(k) { return haganamCheckedDraft[k]; }).length;
+            var totalCount = haganamBriefingItems.length;
+            var userName = (currentUser && currentUser.name) ? currentUser.name : 'מפקד';
+            if (editingHaganamLogIdx >= 0 && haganamBriefingLogs[editingHaganamLogIdx]) {
+                var existing = haganamBriefingLogs[editingHaganamLogIdx];
+                existing.date = dateVal;
+                existing.notes = notesVal;
+                existing.checkedCount = checkedCount;
+                existing.totalCount = totalCount;
+                existing.updatedAt = new Date().toISOString();
+                editingHaganamLogIdx = -1;
+                saveStateSafely();
+                showToast('תיעוד תדרוך הגנ"ם עודכן בענן!');
+                renderHaganamBriefingModal();
+                return;
+            }
+            var rec = {
+                id: 'hglog-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+                date: dateVal,
+                briefer: userName,
+                notes: notesVal,
+                checkedCount: checkedCount,
+                totalCount: totalCount,
+                createdAt: new Date().toISOString()
+            };
+            haganamBriefingLogs.unshift(rec);
+            haganamCheckedDraft = {};
+            saveStateSafely();
+            if (typeof addArchiveEntry === 'function') {
+                addArchiveEntry('תדרוך הגנ"ם', currentCamp, 'תדרוך לעליית הגנ"ם (' + dateVal + ')', checkedCount + '/' + totalCount + ' סעיפים' + (notesVal ? (' • ' + notesVal) : ''));
+            }
+            showToast('תדרוך הגנ"ם נשמר בענן!');
+            renderHaganamBriefingModal();
+        }
+        function startEditHaganamLog(idx) {
+            editingHaganamLogIdx = idx;
+            renderHaganamBriefingModal();
+        }
+        function cancelEditHaganamLog() {
+            editingHaganamLogIdx = -1;
+            renderHaganamBriefingModal();
+        }
+        function deleteHaganamBriefingLog(idx) {
+            var item = haganamBriefingLogs[idx];
+            if (!item) return;
+            if (!confirm('למחוק תיעוד תדרוך הגנ"ם מתאריך ' + (item.date || '') + '?')) return;
+            if (item.id) deletedActivityIdsMap[String(item.id)] = Date.now();
+            haganamBriefingLogs.splice(idx, 1);
+            if (editingHaganamLogIdx === idx) editingHaganamLogIdx = -1;
+            saveStateSafely();
+            showToast('התיעוד נמחק וסונכרן לענן');
+            renderHaganamBriefingModal();
+        }
+        function renderHaganamBriefingModal() {
+            var body = document.getElementById('haganam-briefing-modal-body');
+            if (!body) return;
+            var escH = function(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
+            var todayIso = new Date().toISOString().slice(0, 10);
+            var editLog = (editingHaganamLogIdx >= 0 && haganamBriefingLogs[editingHaganamLogIdx]) ? haganamBriefingLogs[editingHaganamLogIdx] : null;
+            var formDate = editLog ? (editLog.date || todayIso) : todayIso;
+            var formNotes = editLog ? (editLog.notes || '') : '';
+
+            var itemsHtml = haganamBriefingItems.length === 0
+                ? '<div class="text-center text-xs text-slate-400 font-bold py-3">אין סעיפים עדיין — הוסף סעיף חדש למטה</div>'
+                : haganamBriefingItems.map(function(item, idx) {
+                    var isEd = editingHaganamItemIdx === idx;
+                    if (isEd) {
+                        return '<div class="p-2 rounded-xl bg-amber-50 border border-amber-300 space-y-1.5">' +
+                            '<input id="hg-edit-item-' + idx + '" type="text" value="' + escH(item.text).replace(/"/g, '&quot;') + '" class="w-full rounded-lg border border-amber-300 bg-white p-2 text-xs font-bold">' +
+                            '<div class="flex gap-1.5">' +
+                                '<button type="button" onclick="saveEditHaganamItem(' + idx + ')" class="flex-1 py-1.5 rounded-lg bg-emerald-600 text-white text-[11px] font-black">💾 שמור</button>' +
+                                '<button type="button" onclick="cancelEditHaganamItem()" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-600 text-[11px] font-black">ביטול</button>' +
+                            '</div>' +
+                        '</div>';
+                    }
+                    var checked = Boolean(haganamCheckedDraft[item.id]);
+                    return '<div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex items-start justify-between gap-2">' +
+                        '<label class="flex items-start gap-2 cursor-pointer flex-1">' +
+                            '<input type="checkbox" ' + (checked ? 'checked ' : '') + 'onchange="toggleHaganamItemCheck(\'' + escH(item.id) + '\', this.checked)" class="w-4 h-4 mt-0.5 accent-amber-600 shrink-0">' +
+                            '<span class="text-xs font-bold text-slate-800 leading-snug">' + (idx + 1) + '. ' + escH(item.text) + '</span>' +
+                        '</label>' +
+                        '<div class="flex items-center gap-1 shrink-0">' +
+                            '<button type="button" onclick="startEditHaganamItem(' + idx + ')" class="px-2 py-1 rounded-lg bg-white border border-slate-200 text-blue-700 text-[10px] font-black">✏️</button>' +
+                            '<button type="button" onclick="deleteHaganamBriefingItem(' + idx + ')" class="px-2 py-1 rounded-lg bg-white border border-red-200 text-red-600 text-[10px] font-black">🗑️</button>' +
+                        '</div>' +
+                    '</div>';
+                }).join('');
+
+            var logsHtml = haganamBriefingLogs.length === 0
+                ? '<div class="text-center text-xs text-slate-400 font-bold py-3 bg-white rounded-2xl border border-slate-200">עדיין לא תועדו תדרוכי הגנ"ם</div>'
+                : haganamBriefingLogs.slice(0, 20).map(function(l, idx) {
+                    return '<div class="bg-white p-3 rounded-2xl border border-amber-200 shadow-sm space-y-1.5">' +
+                        '<div class="flex items-center justify-between gap-2">' +
+                            '<div class="text-xs font-black text-blue-950">🛡️ ' + escH(l.date) + ' • ' + escH(l.briefer || 'מפקד') + '</div>' +
+                            '<div class="flex items-center gap-1">' +
+                                '<span class="text-[10px] font-black bg-amber-100 text-amber-900 px-2 py-0.5 rounded-full">' + (l.checkedCount || 0) + '/' + (l.totalCount || haganamBriefingItems.length) + ' סעיפים</span>' +
+                                '<button type="button" onclick="startEditHaganamLog(' + idx + ')" class="text-[10px] font-black text-blue-700 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-lg">ערוך</button>' +
+                                '<button type="button" onclick="deleteHaganamBriefingLog(' + idx + ')" class="text-[10px] font-black text-red-600 bg-red-50 border border-red-200 px-2 py-0.5 rounded-lg">מחק</button>' +
+                            '</div>' +
+                        '</div>' +
+                        (l.notes ? '<div class="text-xs font-bold text-slate-700 bg-slate-50 p-2 rounded-xl">' + escH(l.notes) + '</div>' : '') +
+                    '</div>';
+                }).join('');
+
+            body.innerHTML =
+                '<div class="bg-white p-3 rounded-2xl border border-amber-200 space-y-2.5 shadow-sm">' +
+                    '<div class="font-black text-xs text-amber-950">📋 סעיפי תדרוך לעליית הגנ"ם (ניתנים לעריכה ומחיקה)</div>' +
+                    '<div class="space-y-1.5">' + itemsHtml + '</div>' +
+                    '<div class="flex gap-1.5 pt-1">' +
+                        '<input id="hg-new-item-text" type="text" placeholder="הוסף סעיף חדש לתדרוך..." class="flex-1 rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-bold">' +
+                        '<button type="button" onclick="addHaganamBriefingItem()" class="px-3 py-2 rounded-xl bg-amber-500 text-slate-950 font-black text-xs shrink-0">+ הוסף</button>' +
+                    '</div>' +
+                '</div>' +
+                '<div class="bg-white p-3 rounded-2xl border border-blue-200 space-y-2 shadow-sm">' +
+                    '<div class="font-black text-xs text-blue-950">' + (editLog ? '✏️ עריכת תיעוד תדרוך הגנ"ם' : '🗓️ תיעוד ביצוע תדרוך חמישי') + '</div>' +
+                    '<div>' +
+                        '<div class="text-[10px] font-bold text-slate-500 mb-0.5">תאריך</div>' +
+                        '<input id="hg-date" type="date" value="' + formDate + '" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-bold">' +
+                    '</div>' +
+                    '<textarea id="hg-notes" rows="2" placeholder="הערות לתדרוך / שמות עולים / דגשים..." class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-bold">' + escH(formNotes) + '</textarea>' +
+                    '<div class="flex gap-2">' +
+                        '<button type="button" onclick="saveHaganamBriefingLog()" class="flex-1 py-2.5 rounded-xl kfir-gradient text-white font-black text-xs shadow">💾 ' + (editLog ? 'עדכן תדרוך בענן' : 'שמור תדרוך הגנ"ם לענן') + '</button>' +
+                        (editLog ? '<button type="button" onclick="cancelEditHaganamLog()" class="px-3 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-black text-xs border border-slate-300">ביטול</button>' : '') +
+                    '</div>' +
+                '</div>' +
+                '<div class="space-y-2">' +
+                    '<div class="text-xs font-black text-slate-700">📚 היסטוריית תדרוכי הגנ"ם (' + haganamBriefingLogs.length + ')</div>' +
+                    logsHtml +
+                '</div>';
+        }
+
+        function removeYeshivaDayEntry(idx) {
+            var item = yeshivaDaysLog[idx];
+            if (!item) return;
+            if (!confirm('למחוק תיעוד יום ישיבה זה?')) return;
+            if (item.id) deletedActivityIdsMap[String(item.id)] = Date.now();
+            yeshivaDaysLog.splice(idx, 1);
+            saveStateSafely();
+            showToast('יום הישיבה נמחק וסונכרן לענן');
+            renderYeshivaDaysModal();
+        }
+        function renderYeshivaDaysModal() {
+            var body = document.getElementById('yeshiva-days-modal-body');
+            if (!body) return;
+            var escY = function(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
+            var comps = (typeof campTreklinimCompanies !== 'undefined' && Array.isArray(campTreklinimCompanies[selectedYeshivaFormCamp]))
+                ? campTreklinimCompanies[selectedYeshivaFormCamp]
+                : [];
+            var filtered = yeshivaDaysLog.map(function(it, idx) { return { item: it, idx: idx }; }).filter(function(e) {
+                return selectedYeshivaCampFilter === 'all' || e.item.camp === selectedYeshivaCampFilter;
+            });
+            var totalSoldiers = filtered.reduce(function(sum, e) { return sum + Number(e.item.participants || 0); }, 0);
+            body.innerHTML =
+                '<div class="grid grid-cols-2 gap-2 text-center">' +
+                    '<div class="bg-white p-2.5 rounded-2xl border border-indigo-100 shadow-sm"><div class="text-base font-black text-indigo-950">' + filtered.length + '</div><div class="text-[10px] font-bold text-slate-500">ימי ישיבה שתועדו</div></div>' +
+                    '<div class="bg-white p-2.5 rounded-2xl border border-emerald-100 shadow-sm"><div class="text-base font-black text-emerald-700">' + totalSoldiers + '</div><div class="text-[10px] font-bold text-slate-500">סה"כ חיילים משתתפים</div></div>' +
+                '</div>' +
+                '<div class="bg-white p-3.5 rounded-2xl border border-indigo-200 shadow-sm space-y-2.5">' +
+                    '<div class="font-black text-xs text-indigo-950">➕ תיעוד יום ישיבה חדש</div>' +
+                    '<div class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-xl text-xs font-black">' +
+                        '<button type="button" onclick="setYeshivaFormCamp(\'peles\')" class="py-1.5 rounded-lg transition ' + (selectedYeshivaFormCamp === 'peles' ? 'bg-blue-900 text-white shadow' : 'text-slate-600') + '">מחנה פלס</button>' +
+                        '<button type="button" onclick="setYeshivaFormCamp(\'bekaot\')" class="py-1.5 rounded-lg transition ' + (selectedYeshivaFormCamp === 'bekaot' ? 'bg-blue-900 text-white shadow' : 'text-slate-600') + '">מחנה בקעות</button>' +
+                    '</div>' +
+                    '<select id="yd-company" class="w-full rounded-xl border border-slate-300 bg-white p-2 text-xs font-bold">' +
+                        comps.map(function(c) { return '<option value="' + escY(c) + '">' + escY(c) + '</option>'; }).join('') +
+                    '</select>' +
+                    '<div class="grid grid-cols-2 gap-2">' +
+                        '<input id="yd-participants" type="number" min="0" placeholder="כמות משתתפים (חיילים)" class="w-full rounded-xl border border-slate-300 bg-white p-2 text-xs font-bold">' +
+                        '<div class="kfir-dt-wrap">' +
+                            '<input id="yd-date" type="date" onchange="syncDtHint(this)" class="w-full rounded-xl border border-slate-300 bg-white p-2 text-xs font-bold">' +
+                            '<span class="kfir-dt-hint">תאריך</span>' +
+                        '</div>' +
+                    '</div>' +
+                    '<input id="yd-notes" type="text" placeholder="נושא / הערות (אופציונלי)" class="w-full rounded-xl border border-slate-300 bg-white p-2 text-xs font-bold">' +
+                    '<button type="button" onclick="saveYeshivaDayEntry()" class="w-full py-2.5 rounded-xl kfir-gradient text-white font-black text-xs shadow">💾 שמור יום ישיבה לענן</button>' +
+                '</div>' +
+                '<div class="grid grid-cols-3 gap-1.5 bg-slate-200/70 p-1 rounded-xl text-[11px] font-black">' +
+                    '<button type="button" onclick="selectedYeshivaCampFilter=\'all\'; renderYeshivaDaysModal()" class="py-1.5 rounded-lg ' + (selectedYeshivaCampFilter === 'all' ? 'bg-white text-blue-950 shadow-sm' : 'text-slate-600') + '">הכל</button>' +
+                    '<button type="button" onclick="selectedYeshivaCampFilter=\'peles\'; renderYeshivaDaysModal()" class="py-1.5 rounded-lg ' + (selectedYeshivaCampFilter === 'peles' ? 'bg-white text-blue-950 shadow-sm' : 'text-slate-600') + '">פלס</button>' +
+                    '<button type="button" onclick="selectedYeshivaCampFilter=\'bekaot\'; renderYeshivaDaysModal()" class="py-1.5 rounded-lg ' + (selectedYeshivaCampFilter === 'bekaot' ? 'bg-white text-blue-950 shadow-sm' : 'text-slate-600') + '">בקעות</button>' +
+                '</div>' +
+                '<div class="space-y-2">' +
+                    (filtered.length === 0 ? '<div class="text-center text-xs font-bold text-slate-400 py-6 bg-white rounded-2xl border border-dashed">עדיין לא תועדו ימי ישיבה</div>' :
+                    filtered.map(function(e) {
+                        var it = e.item;
+                        return '<div class="p-3 rounded-2xl bg-white border border-slate-200 shadow-sm text-xs flex items-start justify-between gap-2">' +
+                            '<div>' +
+                                '<div class="font-black text-indigo-950">📖 ' + escY(it.company) + ' <span class="text-[10px] font-bold text-slate-500">(' + escY(it.campLabel || '') + ')</span></div>' +
+                                '<div class="text-[11px] font-bold text-emerald-700 mt-0.5">👥 ' + Number(it.participants || 0) + ' חיילים משתתפים • 📅 ' + escY(it.date || '') + '</div>' +
+                                (it.notes ? '<div class="text-[11px] text-slate-600 mt-0.5">' + escY(it.notes) + '</div>' : '') +
+                            '</div>' +
+                            (canCommanderEdit() ? '<button type="button" onclick="removeYeshivaDayEntry(' + e.idx + ')" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 font-black text-[10px] shrink-0">מחק</button>' : '') +
+                        '</div>';
+                    }).join('')) +
+                '</div>';
+        }
+
+        var activeMeIdx = -1;
+        var activeMeEvIdx = -1;
+        var activeMeType = 'lateWakeup';
+        function openMashgiachEventModal(mIdx, evType, evIdx) {
+            var m = mashgichimAdminList[mIdx];
+            if (!m) return;
+            activeMeIdx = mIdx;
+            activeMeType = evType || 'lateWakeup';
+            activeMeEvIdx = (typeof evIdx === 'number' && evIdx >= 0) ? evIdx : -1;
+            var labelMap = {
+                lateWakeup: '⏰ קם מאוחר למשמרת',
+                lateArrival: '🚪 הגיע לבסיס מאוחר',
+                earlyBonusExit: '🌟 יצא מוקדם (בונוס)'
+            };
+            var tEl = document.getElementById('me-modal-title');
+            var sEl = document.getElementById('me-modal-sub');
+            if (tEl) tEl.textContent = (activeMeEvIdx >= 0 ? '✏️ עריכת ' : '') + (labelMap[activeMeType] || 'אירוע משגיח');
+            if (sEl) sEl.textContent = m.name + ' • מ.א. ' + m.id;
+            var dEl = document.getElementById('me-date');
+            var tmEl = document.getElementById('me-time');
+            var nEl = document.getElementById('me-note');
+            var now = new Date();
+            var defDate = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+            var defTime = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+            if (activeMeEvIdx >= 0 && Array.isArray(m.events) && m.events[activeMeEvIdx]) {
+                var existing = m.events[activeMeEvIdx];
+                if (dEl) dEl.value = existing.date || defDate;
+                if (tmEl) tmEl.value = existing.time || defTime;
+                if (nEl) nEl.value = existing.note || '';
+            } else {
+                if (dEl) dEl.value = defDate;
+                if (tmEl) tmEl.value = defTime;
+                if (nEl) nEl.value = '';
+            }
+            var modal = document.getElementById('mashgiach-event-modal');
+            if (modal) modal.classList.remove('hidden');
+        }
+        function saveMashgiachEventModal() {
+            var m = mashgichimAdminList[activeMeIdx];
+            if (!m) return;
+            if (!Array.isArray(m.events)) m.events = [];
+            var dEl = document.getElementById('me-date');
+            var tmEl = document.getElementById('me-time');
+            var nEl = document.getElementById('me-note');
+            var dateIso = dEl ? dEl.value : '';
+            var timeVal = tmEl ? tmEl.value : '';
+            var noteVal = nEl ? nEl.value.trim() : '';
+            var dateStr = dateIso ? dateIso.split('-').reverse().join('.') : new Date().toLocaleDateString('he-IL');
+            var evObj = {
+                type: activeMeType,
+                date: dateIso,
+                dateStr: dateStr,
+                time: timeVal,
+                note: noteVal,
+                updatedAt: Date.now()
+            };
+            if (activeMeEvIdx >= 0 && m.events[activeMeEvIdx]) {
+                m.events[activeMeEvIdx] = evObj;
+            } else {
+                m.events.unshift(evObj);
+            }
+            m.updatedAt = Date.now();
+            var labelMap = {
+                lateWakeup: 'קם מאוחר למשמרת',
+                lateArrival: 'הגיע לבסיס מאוחר',
+                earlyBonusExit: 'יצא מוקדם (בונוס ממני)'
+            };
+            if (typeof addArchiveEntry === 'function') {
+                addArchiveEntry('ביקורות', 'all', 'תיק משגיח (' + m.name + '): ' + (labelMap[activeMeType] || activeMeType), dateStr + (timeVal ? (' ' + timeVal) : '') + (noteVal ? (' • ' + noteVal) : ''));
+            }
+            saveStateSafely();
+            closeModal('mashgiach-event-modal');
+            showToast('נשמר בתיק של ' + m.name + ' וסונכרן לענן!');
+            if (typeof isPersonnelModalOpen === 'function' && isPersonnelModalOpen()) {
+                renderPersonnelManagerModal();
+            } else {
+                openCommanderSub('cmd-mashgichim-admin', true);
+            }
+        }
+
         function openPersonnelManagerModal(tab) {
             if (tab === 'cooks' || tab === 'mashgichim') activePersonnelTab = tab;
             var modal = document.getElementById('personnel-manager-modal');
@@ -13459,6 +14395,15 @@
         function renderPersonnelManagerModal() {
             var body = document.getElementById('personnel-manager-modal-body');
             if (!body) return;
+            var titleEl = document.getElementById('pm-modal-title');
+            var subEl = document.getElementById('pm-modal-subtitle');
+            if (activePersonnelTab === 'cooks') {
+                if (titleEl) titleEl.textContent = '👨‍🍳 תדרוכים והדרכות טבחים (מטבח)';
+                if (subEl) subEl.textContent = 'טבח חדש ותדרוכים רבעוניים (א\'-ד\') — מסונכרן לענן';
+            } else {
+                if (titleEl) titleEl.textContent = '🛡️ ניהול משגיחי כשרות והסמכות';
+                if (subEl) subEl.textContent = 'תיקי משגיחים, ציוד, הסמכות ואירועים — מסונכרן לענן';
+            }
             var tMa = document.getElementById('pm-tab-mashgichim');
             var tCo = document.getElementById('pm-tab-cooks');
             if (tMa) tMa.className = 'py-2 rounded-xl transition ' + (activePersonnelTab === 'mashgichim' ? 'bg-blue-900 text-white shadow' : 'text-slate-600');
@@ -13504,7 +14449,7 @@
                         '<div class="p-3 space-y-2.5">' +
                             '<div class="grid grid-cols-2 gap-2">' +
                                 '<input id="ma-name" type="text" placeholder="שם מלא" class="rounded-xl border border-slate-300 p-2 text-xs font-bold bg-white">' +
-                                '<input id="ma-id" type="text" placeholder="מ.א." class="rounded-xl border border-slate-300 p-2 text-xs font-bold bg-white">' +
+                                '<input id="ma-id" type="text" inputmode="numeric" pattern="[0-9]*" placeholder="מ.א." class="rounded-xl border border-slate-300 p-2 text-xs font-bold bg-white">' +
                             '</div>' +
                             '<div class="grid grid-cols-2 gap-2">' +
                                 '<div><label class="block text-[10px] font-bold text-slate-600 mb-0.5 pr-1">תאריך גיוס</label><input id="ma-enlist" type="date" class="w-full rounded-xl border border-slate-300 p-1.5 text-xs font-bold bg-white"></div>' +
@@ -13573,12 +14518,28 @@
                                 (allowEdit ?
                                 '<div class="pt-1 border-t border-slate-100 space-y-1.5">' +
                                     '<div class="flex items-center justify-between text-[10px] font-bold text-slate-500"><span>רישום אירוע משמעת / צ\'ופר:</span><span>מאוחר: ' + lateWakeCount + ' | איחור: ' + lateBaseCount + ' | בונוס: ' + bonusExitCount + '</span></div>' +
-                                    '<input id="ma-ev-note-' + mIdx + '" type="text" placeholder="הערה לאירוע (אופציונלי)..." class="w-full rounded-xl border border-slate-200 p-1.5 text-[11px] font-bold bg-slate-50">' +
                                     '<div class="grid grid-cols-3 gap-1.5 text-[10px] font-black">' +
-                                        '<button type="button" onclick="logMashgiachEvent(' + mIdx + ', \'lateWakeup\')" class="py-1.5 rounded-lg bg-amber-100 text-amber-900">⏰ קם מאוחר</button>' +
-                                        '<button type="button" onclick="logMashgiachEvent(' + mIdx + ', \'lateArrival\')" class="py-1.5 rounded-lg bg-rose-100 text-rose-900">🚪 הגיע מאוחר</button>' +
-                                        '<button type="button" onclick="logMashgiachEvent(' + mIdx + ', \'earlyBonusExit\')" class="py-1.5 rounded-lg bg-emerald-100 text-emerald-900">🌟 יצא מוקדם</button>' +
+                                        '<button type="button" onclick="openMashgiachEventModal(' + mIdx + ', \'lateWakeup\')" class="py-1.5 rounded-lg bg-amber-100 text-amber-900">⏰ קם מאוחר</button>' +
+                                        '<button type="button" onclick="openMashgiachEventModal(' + mIdx + ', \'lateArrival\')" class="py-1.5 rounded-lg bg-rose-100 text-rose-900">🚪 הגיע מאוחר</button>' +
+                                        '<button type="button" onclick="openMashgiachEventModal(' + mIdx + ', \'earlyBonusExit\')" class="py-1.5 rounded-lg bg-emerald-100 text-emerald-900">🌟 יצא מוקדם</button>' +
                                     '</div>' +
+                                    (evList.length > 0 ?
+                                    '<div class="space-y-1 pt-1">' +
+                                        evList.slice(0, 6).map(function(ev, eIdx) {
+                                            var evLbl = ev.type === 'lateWakeup' ? '⏰ קם מאוחר' : (ev.type === 'lateArrival' ? '🚪 הגיע מאוחר' : '🌟 יצא מוקדם');
+                                            return '<div class="flex items-center justify-between gap-1.5 bg-slate-50 border border-slate-200 rounded-xl px-2 py-1 text-[10px]">' +
+                                                '<div class="min-w-0">' +
+                                                    '<span class="font-black text-slate-800">' + evLbl + '</span>' +
+                                                    '<span class="text-slate-500 font-bold"> • ' + escP(ev.dateStr || ev.date || '') + (ev.time ? (' בשעה ' + escP(ev.time)) : '') + '</span>' +
+                                                    (ev.note ? ('<div class="text-slate-700 font-bold truncate">' + escP(ev.note) + '</div>') : '') +
+                                                '</div>' +
+                                                '<div class="flex items-center gap-1 shrink-0">' +
+                                                    '<button type="button" onclick="openMashgiachEventModal(' + mIdx + ', \'' + ev.type + '\', ' + eIdx + ')" class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 font-black">✏️</button>' +
+                                                    '<button type="button" onclick="removeMashgiachEvent(' + mIdx + ', ' + eIdx + ')" class="px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 font-black">✕</button>' +
+                                                '</div>' +
+                                            '</div>';
+                                        }).join('') +
+                                    '</div>' : '') +
                                 '</div>' : '') +
                             '</div>';
                         }).join('')) +
@@ -13878,7 +14839,7 @@
                     return;
                 }
                 if (typeof syncStateFromServer === 'function') {
-                    syncStateFromServer(true);
+                    syncStateFromServer('silent');
                 }
                 var curOnline = snapshotOnlineUserIdsMap();
                 var prevOnline = window._prevOnlineUsersMap || {};
@@ -13889,8 +14850,11 @@
                 });
                 window._prevOnlineUsersMap = curOnline;
                 var activeEl = document.activeElement;
-                var isTypingInModal = activeEl && modal.contains(activeEl) && (activeEl.tagName === 'INPUT' || activeEl.tagName === 'SELECT');
-                if (!isTypingInModal) {
+                var isTypingInModal = activeEl && modal.contains(activeEl) && (activeEl.tagName === 'INPUT' || activeEl.tagName === 'SELECT' || activeEl.tagName === 'TEXTAREA');
+                var uNameInput = modal.querySelector('#usr-name');
+                var uIdInput = modal.querySelector('#usr-id');
+                var hasDraftUserText = Boolean((uNameInput && uNameInput.value.trim()) || (uIdInput && uIdInput.value.trim()));
+                if (!isTypingInModal && !hasDraftUserText) {
                     renderUsersManagerModalBody();
                 }
             }, 6000);
