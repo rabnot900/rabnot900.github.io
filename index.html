@@ -402,7 +402,7 @@
     <div id="login-gate-overlay" class="fixed inset-0 z-[9999] kfir-gradient flex flex-col items-center justify-center p-5 text-white">
         <div class="w-full max-w-sm bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-6 shadow-2xl">
             <div class="flex flex-col items-center text-center mb-6">
-                <span class="text-[11px] font-black bg-amber-400 text-slate-950 px-3 py-0.5 rounded-full mb-2">בא"ח 900 • v5.4.39</span>
+                <span class="text-[11px] font-black bg-amber-400 text-slate-950 px-3 py-0.5 rounded-full mb-2">בא"ח 900 • v5.4.42</span>
                 <h1 class="text-2xl font-black tracking-tight">רבנות בא"ח כפיר</h1>
                 <p class="text-xs text-blue-200 mt-1">כניסה מאובטחת • מערכת ניהול, בקרה וכשרות</p>
             </div>
@@ -2346,7 +2346,7 @@
                     <div class="w-12 h-12 rounded-2xl kfir-gradient text-amber-300 flex items-center justify-center text-xl">⚙️</div>
                     <div>
                         <h2 class="text-base font-black text-slate-800">הגדרות ופרטי מערכת</h2>
-                        <p class="text-xs text-blue-600 font-bold">גרסת אפליקציה: v5.4.39 • בא"ח כפיר 900</p>
+                        <p class="text-xs text-blue-600 font-bold">גרסת אפליקציה: v5.4.42 • בא"ח כפיר 900</p>
                     </div>
                 </div>
                 <div class="bg-slate-50 rounded-2xl p-3 text-xs space-y-1.5 border border-slate-200">
@@ -2482,7 +2482,7 @@
                 <div id="settings-version-history-box" class="bg-blue-50/70 rounded-2xl p-3.5 border border-blue-200 space-y-2 text-xs">
                     <div class="font-black text-blue-950 flex items-center justify-between">
                         <span>🚀 התקדמות ושינויים בגרסאות</span>
-                        <span class="bg-amber-400 text-slate-950 px-2 py-0.5 rounded-full text-[10px]">v5.4.39 עדכני</span>
+                        <span class="bg-amber-400 text-slate-950 px-2 py-0.5 rounded-full text-[10px]">v5.4.42 עדכני</span>
                     </div>
                     <div class="space-y-1.5 text-[11px] text-slate-700">
                         <div class="p-2 rounded-xl bg-white border border-amber-200">
@@ -2755,6 +2755,26 @@
                 <button type="button" onclick="closeModal('users-manager-modal')" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center font-black">✕</button>
             </div>
             <div id="users-manager-modal-body" class="p-4 space-y-3 overflow-y-auto custom-scroll flex-1"></div>
+        </div>
+    </div>
+
+    <!-- חלון מעוצב לניהול כח אדם: משגיחי כשרות וטבחים -->
+    <div id="personnel-manager-modal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4">
+        <div class="bg-white rounded-3xl w-full max-w-lg max-h-[92vh] flex flex-col overflow-hidden shadow-2xl border border-blue-200">
+            <div class="kfir-gradient text-white p-4 flex items-center justify-between shrink-0">
+                <div>
+                    <h3 class="font-black text-base">👥 ניהול כח אדם — משגיחים וטבחים</h3>
+                    <p class="text-[11px] text-blue-200">תיקי משגיחים, ציוד, אירועים ותדרוכי טבחים — מסונכרן לענן</p>
+                </div>
+                <button type="button" onclick="closeModal('personnel-manager-modal')" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center font-black">✕</button>
+            </div>
+            <div class="px-4 pt-3 pb-2 bg-slate-50 border-b border-slate-200 shrink-0">
+                <div class="grid grid-cols-2 gap-2 bg-slate-200/80 p-1 rounded-2xl text-xs font-black">
+                    <button type="button" id="pm-tab-mashgichim" onclick="switchPersonnelManagerTab('mashgichim')" class="py-2 rounded-xl transition">🛡️ משגיחי כשרות</button>
+                    <button type="button" id="pm-tab-cooks" onclick="switchPersonnelManagerTab('cooks')" class="py-2 rounded-xl transition">👨‍🍳 טבחים ותדרוכים</button>
+                </div>
+            </div>
+            <div id="personnel-manager-modal-body" class="p-4 space-y-3 overflow-y-auto custom-scroll flex-1 bg-slate-50/40"></div>
         </div>
     </div>
 
@@ -3228,7 +3248,7 @@
 
         function buildSharedStatePayload() {
             return {
-                version: '5.4.39',
+                version: '5.4.42',
                 updatedAt: Date.now(),
                 users: authorizedUsers,
                 deletedUserIds: deletedUserIdsMap,
@@ -3290,7 +3310,17 @@
                 weeklyQuizHistory: weeklyQuizHistory,
                 userDeviceHealthByUserId: userDeviceHealthByUserId,
                 reportAuditMap: reportAuditMap,
-                journalDoneByDate: journalDoneByDate
+                journalDoneByDate: journalDoneByDate,
+                mashgichimAdminList: mashgichimAdminList,
+                deletedPersonnelIds: deletedPersonnelIdsMap,
+                havdalahStateByCamp: havdalahStateByCamp,
+                kaveretTrainedWorkers: kaveretTrainedWorkers,
+                monthlyMashgichimList: monthlyMashgichimList,
+                tapashHistoryLogs: tapashHistoryLogs,
+                tadratzLogs: tadratzLogs,
+                synagoguePortableEquipment: synagoguePortableEquipment,
+                kitchenettePointsAwardedByCamp: kitchenettePointsAwardedByCamp,
+                fridayChecklistItems: fridayChecklistItems
             };
         }
 
@@ -3606,7 +3636,42 @@
                     if (Array.isArray(parsed.preInspectionPrepByCamp[c])) preInspectionPrepByCamp[c] = parsed.preInspectionPrepByCamp[c];
                 });
             }
-            if (Array.isArray(parsed.cooksList)) cooksList = parsed.cooksList;
+            if (parsed.deletedPersonnelIds && typeof parsed.deletedPersonnelIds === 'object') {
+                if (!deletedPersonnelIdsMap || typeof deletedPersonnelIdsMap !== 'object') deletedPersonnelIdsMap = {};
+                Object.keys(parsed.deletedPersonnelIds).forEach(function(dk) {
+                    deletedPersonnelIdsMap[dk] = Math.max(Number(deletedPersonnelIdsMap[dk] || 0), Number(parsed.deletedPersonnelIds[dk] || Date.now()));
+                });
+            }
+            if (Array.isArray(parsed.cooksList)) {
+                cooksList = mergeRecentUniqueByKey(parsed.cooksList, cooksList, function(c) {
+                    return c ? (c.id || ((c.name || '') + '|' + (c.role || '') + '|' + (c.stage || '') + '|' + (c.briefedAt || ''))) : '';
+                }).filter(function(c) {
+                    return c && (!c.id || !deletedPersonnelIdsMap[String(c.id)]);
+                });
+            }
+            if (Array.isArray(parsed.mashgichimAdminList)) {
+                var maMergedMap = {};
+                var maOrder = [];
+                var addMaItem = function(item) {
+                    if (!item || typeof item !== 'object') return;
+                    var key = String(item.id || item.name || '').trim();
+                    if (!key) return;
+                    if (!Object.prototype.hasOwnProperty.call(maMergedMap, key)) {
+                        maMergedMap[key] = item;
+                        maOrder.push(key);
+                    } else {
+                        var prevItem = maMergedMap[key];
+                        if (Number(item.updatedAt || 0) >= Number(prevItem.updatedAt || 0)) {
+                            maMergedMap[key] = item;
+                        }
+                    }
+                };
+                if (Array.isArray(mashgichimAdminList)) mashgichimAdminList.forEach(addMaItem);
+                parsed.mashgichimAdminList.forEach(addMaItem);
+                mashgichimAdminList = maOrder.map(function(k) { return maMergedMap[k]; }).filter(function(m) {
+                    return m && !deletedPersonnelIdsMap['ma_' + String(m.id || '').trim()];
+                });
+            }
             if (Array.isArray(parsed.buildingFaultsLog)) {
                 buildingFaultsLog = mergeRecentUniqueByKey(parsed.buildingFaultsLog, buildingFaultsLog, function(f) {
                     return f ? (f.id || ((f.camp || '') + '|' + (f.location || '') + '|' + (f.description || '') + '|' + (f.date || ''))) : '';
@@ -3678,6 +3743,99 @@
                 if (typeof parsed.commanderCustomLabels.recruitment === 'string') commanderCustomLabels.recruitment = parsed.commanderCustomLabels.recruitment;
                 if (typeof parsed.commanderCustomLabels.machines === 'string') commanderCustomLabels.machines = parsed.commanderCustomLabels.machines;
                 if (typeof renderCommandersCustomLabels === 'function') renderCommandersCustomLabels();
+            }
+            if (Array.isArray(parsed.aiKnowledgeBase)) {
+                aiKnowledgeBase = mergeRecentUniqueByKey(parsed.aiKnowledgeBase, aiKnowledgeBase, function(it) {
+                    return it ? (it.id || ((it.title || '') + '|' + (it.category || ''))) : '';
+                });
+            }
+            if (parsed.shabbatManualOverride && typeof parsed.shabbatManualOverride === 'object') {
+                shabbatManualOverride = parsed.shabbatManualOverride;
+            }
+            if (parsed.shabbatInfo && typeof parsed.shabbatInfo === 'object') {
+                shabbatInfo = parsed.shabbatInfo;
+            }
+            if (typeof parsed.isErevChagToday === 'boolean') {
+                isErevChagToday = parsed.isErevChagToday;
+            }
+            if (parsed.autoSummaryConfig && typeof parsed.autoSummaryConfig === 'object') {
+                autoSummaryConfig = parsed.autoSummaryConfig;
+            }
+            if (parsed.shiftScheduleConfig && typeof parsed.shiftScheduleConfig === 'object') {
+                shiftScheduleConfig = parsed.shiftScheduleConfig;
+            }
+            if (typeof parsed.weeklyQuizVersion === 'number' && parsed.weeklyQuizVersion >= Number(weeklyQuizVersion || 1)) {
+                weeklyQuizVersion = parsed.weeklyQuizVersion;
+            }
+            if (parsed.weeklyQuizCompletionByUser && typeof parsed.weeklyQuizCompletionByUser === 'object') {
+                if (!weeklyQuizCompletionByUser || typeof weeklyQuizCompletionByUser !== 'object') weeklyQuizCompletionByUser = {};
+                Object.keys(parsed.weeklyQuizCompletionByUser).forEach(function(uid) {
+                    var incQ = parsed.weeklyQuizCompletionByUser[uid];
+                    var curQ = weeklyQuizCompletionByUser[uid];
+                    if (!curQ || Number((incQ && incQ.completedAt) || 0) >= Number((curQ && curQ.completedAt) || 0)) {
+                        weeklyQuizCompletionByUser[uid] = incQ;
+                    }
+                });
+            }
+            if (Array.isArray(parsed.weeklyQuizHistory)) {
+                weeklyQuizHistory = mergeRecentUniqueByKey(parsed.weeklyQuizHistory, weeklyQuizHistory, function(q) {
+                    return q ? (q.id || ((q.userId || '') + '|' + (q.date || '') + '|' + (q.score || ''))) : '';
+                });
+            }
+            if (parsed.reportAuditMap && typeof parsed.reportAuditMap === 'object') {
+                if (!reportAuditMap || typeof reportAuditMap !== 'object') reportAuditMap = {};
+                Object.keys(parsed.reportAuditMap).forEach(function(rk) {
+                    if (!reportAuditMap[rk]) reportAuditMap[rk] = parsed.reportAuditMap[rk];
+                });
+            }
+            if (parsed.journalDoneByDate && typeof parsed.journalDoneByDate === 'object') {
+                if (!journalDoneByDate || typeof journalDoneByDate !== 'object') journalDoneByDate = {};
+                Object.keys(parsed.journalDoneByDate).forEach(function(jk) {
+                    if (!journalDoneByDate[jk]) journalDoneByDate[jk] = parsed.journalDoneByDate[jk];
+                    else if (typeof parsed.journalDoneByDate[jk] === 'object' && typeof journalDoneByDate[jk] === 'object') {
+                        journalDoneByDate[jk] = Object.assign({}, journalDoneByDate[jk], parsed.journalDoneByDate[jk]);
+                    }
+                });
+            }
+            if (parsed.havdalahStateByCamp && typeof parsed.havdalahStateByCamp === 'object') {
+                ['peles', 'bekaot', 'saara'].forEach(function(c) {
+                    if (parsed.havdalahStateByCamp[c] && typeof parsed.havdalahStateByCamp[c] === 'object') {
+                        havdalahStateByCamp[c] = parsed.havdalahStateByCamp[c];
+                    }
+                });
+            }
+            if (Array.isArray(parsed.kaveretTrainedWorkers)) {
+                kaveretTrainedWorkers = mergeRecentUniqueByKey(parsed.kaveretTrainedWorkers, kaveretTrainedWorkers, function(w) {
+                    return w ? ((w.type || '') + '|' + (w.tz || '') + '|' + (w.topic || '')) : '';
+                });
+            }
+            if (Array.isArray(parsed.monthlyMashgichimList)) {
+                monthlyMashgichimList = mergeRecentUniqueByKey(parsed.monthlyMashgichimList, monthlyMashgichimList, function(m) {
+                    return m ? ((m.id || '') + '|' + (m.topic || '') + '|' + (m.nextDueDate || '')) : '';
+                });
+            }
+            if (Array.isArray(parsed.tapashHistoryLogs)) {
+                tapashHistoryLogs = mergeRecentUniqueByKey(parsed.tapashHistoryLogs, tapashHistoryLogs, function(t) {
+                    return t ? (t.id || ((t.camp || '') + '|' + (t.date || '') + '|' + (t.time || ''))) : '';
+                });
+            }
+            if (Array.isArray(parsed.tadratzLogs)) {
+                tadratzLogs = mergeRecentUniqueByKey(parsed.tadratzLogs, tadratzLogs, function(t) {
+                    return t ? ((t.id || '') + '|' + (t.name || '') + '|' + (t.date || '')) : '';
+                });
+            }
+            if (parsed.synagoguePortableEquipment && typeof parsed.synagoguePortableEquipment === 'object') {
+                synagoguePortableEquipment = Object.assign({}, synagoguePortableEquipment || {}, parsed.synagoguePortableEquipment);
+            }
+            if (parsed.kitchenettePointsAwardedByCamp && typeof parsed.kitchenettePointsAwardedByCamp === 'object') {
+                ['peles', 'bekaot', 'saara'].forEach(function(c) {
+                    if (typeof parsed.kitchenettePointsAwardedByCamp[c] === 'number') {
+                        kitchenettePointsAwardedByCamp[c] = Math.max(Number(kitchenettePointsAwardedByCamp[c] || 0), parsed.kitchenettePointsAwardedByCamp[c]);
+                    }
+                });
+            }
+            if (Array.isArray(parsed.fridayChecklistItems) && parsed.fridayChecklistItems.length > 0) {
+                fridayChecklistItems = parsed.fridayChecklistItems;
             }
             return true;
         }
@@ -4169,6 +4327,7 @@
         var cooksList = [];
         var monthlyMashgichimList = [];
         var mashgichimAdminList = [];
+        var deletedPersonnelIdsMap = {};
         var tadratzLogs = [];
         var lockSignaturesLog = [];
         var officeLocksStock = 0;
@@ -4637,6 +4796,9 @@
                                     appId: ONESIGNAL_APP_ID,
                                     allowLocalhostAsSecureOrigin: true
                                 });
+                                if (OneSignal.Notifications && typeof OneSignal.Notifications.requestPermission === 'function' && typeof Notification !== 'undefined' && Notification.permission === 'default') {
+                                    OneSignal.Notifications.requestPermission().catch(function() {});
+                                }
                                 if (OneSignal.Notifications && typeof OneSignal.Notifications.addEventListener === 'function') {
                                     OneSignal.Notifications.addEventListener('foregroundWillDisplay', function(event) {
                                         try {
@@ -5664,7 +5826,13 @@
         function getBiometricConfig() {
             try {
                 var raw = localStorage.getItem(BIOMETRIC_LOGIN_KEY);
-                return raw ? JSON.parse(raw) : null;
+                if (!raw) return null;
+                var parsed = JSON.parse(raw);
+                if (!parsed || !parsed.enabled || !parsed.personalId || !parsed.credId || parsed.fallbackMode) {
+                    try { localStorage.removeItem(BIOMETRIC_LOGIN_KEY); } catch (e2) {}
+                    return null;
+                }
+                return parsed;
             } catch (e) { return null; }
         }
 
@@ -5795,23 +5963,26 @@
                         }
                     }).then(function(cred) {
                         var credId = cred && cred.rawId ? bufferToBase64Url(cred.rawId) : '';
+                        if (!credId) {
+                            updateBiometricSettingsUI();
+                            showToast('לא התקבל מזהה ביומטרי תקין מהמכשיר');
+                            return;
+                        }
                         saveBiometricEnabledForCurrentUser(credId);
                         showToast('פתיחה עם טביעת אצבע הופעלה בהצלחה!');
                     }).catch(function(err) {
-                        // Fallback if iframe/WebView blocks WebAuthn API, otherwise cancel if user aborted
+                        updateBiometricSettingsUI();
                         if (err && (err.name === 'NotAllowedError' || err.name === 'AbortError')) {
-                            updateBiometricSettingsUI();
                             showToast('הפעלת טביעת האצבע בוטלה');
                         } else {
-                            saveBiometricEnabledForCurrentUser('');
-                            showToast('פתיחה עם טביעת אצבע הופעלה במכשיר זה!');
+                            showToast('אימות טביעת אצבע לא זמין בדפדפן או במכשיר זה');
                         }
                     });
                     return;
                 } catch (e) {}
             }
-            saveBiometricEnabledForCurrentUser('');
-            showToast('פתיחה עם טביעת אצבע הופעלה בהצלחה!');
+            updateBiometricSettingsUI();
+            showToast('טביעת אצבע אינה נתמכת בדפדפן זה (זמין באפליקציה או בדפדפן תומך)');
         }
 
         function completeBiometricSignIn(matched) {
@@ -5847,7 +6018,7 @@
             )) {
                 return;
             }
-            if (cfg.credId && typeof navigator !== 'undefined' && navigator.credentials && typeof navigator.credentials.get === 'function') {
+            if (cfg.credId && cfg.credId !== 'capacitor-native' && typeof window !== 'undefined' && window.isSecureContext && typeof navigator !== 'undefined' && navigator.credentials && typeof navigator.credentials.get === 'function') {
                 try {
                     var challenge = new Uint8Array(32);
                     if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(challenge);
@@ -5858,18 +6029,32 @@
                             userVerification: 'required',
                             timeout: 60000
                         }
-                    }).then(function() {
+                    }).then(function(assertion) {
+                        if (!assertion) {
+                            if (errEl) {
+                                errEl.textContent = 'אימות טביעת האצבע נכשל';
+                                errEl.classList.remove('hidden');
+                            }
+                            return;
+                        }
                         completeBiometricSignIn(matched);
                     }).catch(function() {
                         if (errEl) {
                             errEl.textContent = 'אימות טביעת האצבע בוטל או נכשל';
                             errEl.classList.remove('hidden');
                         }
+                        showToast('אימות טביעת האצבע בוטל או נכשל');
                     });
                     return;
                 } catch (e) {}
             }
-            completeBiometricSignIn(matched);
+            try { localStorage.removeItem(BIOMETRIC_LOGIN_KEY); } catch (eRemBio) {}
+            refreshBiometricLoginButton();
+            if (errEl) {
+                errEl.textContent = 'לא ניתן לאמת טביעת אצבע במכשיר זה. היכנס עם שם ומ.א. והפעל מחדש בהגדרות.';
+                errEl.classList.remove('hidden');
+            }
+            showToast('אימות טביעת אצבע נדרש — היכנס עם שם ומ.א.');
         }
 
         function applySavedLoginCredentials() {
@@ -10546,6 +10731,10 @@
                         '<div class="text-[10px] font-bold text-amber-900">ℹ️ הרשימה ושיבוצי ספרי התורה מתאפסים אוטומטית כל יום ראשון.</div>' +
                     '</div>';
             } else if (subKey === 'cmd-cooks') {
+                if (!silentRefresh && typeof openPersonnelManagerModal === 'function') {
+                    openPersonnelManagerModal('cooks');
+                    return;
+                }
                 var qMetaNow = getQuarterEndReminderMeta(new Date());
                 panel.innerHTML =
                     (qMetaNow.isWithinMonth ?
@@ -10657,6 +10846,10 @@
                         }).join('') +
                     '</div>';
             } else if (subKey === 'cmd-mashgichim-admin') {
+                if (!silentRefresh && typeof openPersonnelManagerModal === 'function') {
+                    openPersonnelManagerModal('mashgichim');
+                    return;
+                }
                 var upcomingReleases = getUpcomingMashgichimReleases();
                 var escM = function(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
                 panel.innerHTML =
@@ -13025,6 +13218,7 @@
                 nextBriefingLabel = d3.toLocaleDateString('he-IL');
             }
             cooksList.unshift({
+                id: 'cook_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
                 name: name,
                 role: role,
                 stage: stage,
@@ -13034,7 +13228,8 @@
                 briefedAt: briefedIso,
                 briefedLabel: briefedLabel,
                 nextBriefingDate: nextBriefingDate,
-                nextBriefingLabel: nextBriefingLabel
+                nextBriefingLabel: nextBriefingLabel,
+                updatedAt: Date.now()
             });
             if (typeof addArchiveEntry === 'function') {
                 addArchiveEntry('תדרוך טבחים', 'all', 'תדרוך טבח: ' + name + ' (' + role + ')', stage + ' • ' + topic + (nextBriefingLabel ? (' • תדרוך חוזר: ' + nextBriefingLabel) : ''));
@@ -13045,14 +13240,20 @@
             if (typeof saveStateSafely === 'function') saveStateSafely();
             triggerCelebration();
             showToast(isNew ? ('תדרוך טבח חדש נשמר! תזכורת בעוד 3 חודשים (' + nextBriefingLabel + ')') : ('תדרוך טבח (' + stage + ') נשמר!'));
-            openCommanderSub('cmd-cooks', true);
+            if (typeof isPersonnelModalOpen === 'function' && isPersonnelModalOpen()) { renderPersonnelManagerModal(); } else { openCommanderSub('cmd-cooks', true); }
         }
 
         function toggleCookQuarter(i) {
+            if (!cooksList[i]) return;
             cooksList[i].quarterDone = !cooksList[i].quarterDone;
+            cooksList[i].updatedAt = Date.now();
             if (typeof saveStateSafely === 'function') saveStateSafely();
             if (cooksList[i].quarterDone) triggerCelebration();
-            openCommanderSub('cmd-cooks', true);
+            if (typeof isPersonnelModalOpen === 'function' && isPersonnelModalOpen()) {
+                renderPersonnelManagerModal();
+            } else {
+                if (typeof isPersonnelModalOpen === 'function' && isPersonnelModalOpen()) { renderPersonnelManagerModal(); } else { openCommanderSub('cmd-cooks', true); }
+            }
         }
 
         function addKaveretWorker() {
@@ -13065,6 +13266,7 @@
             if (typeof addArchiveEntry === 'function') {
                 addArchiveEntry('כוורת', selectedKaveretBranch, 'תדרוך עובד כוורת: ' + fn + ' ' + ln, 'ת.ז. ' + tz + ' • נושא: ' + topic);
             }
+            saveStateSafely();
             triggerCelebration();
             showToast('תדרוך עובד כוורת נשמר!');
             openCommanderSub('cmd-kaveret', true);
@@ -13082,6 +13284,7 @@
             if (typeof addArchiveEntry === 'function') {
                 addArchiveEntry('משגיחים', 'all', 'הדרכה חודשית למשגיח: ' + name, 'מ.א. ' + id + ' • נושא: ' + topic);
             }
+            saveStateSafely();
             triggerCelebration();
             showToast('הדרכה חודשית נרשמה!');
             openCommanderSub('cmd-mashgichim-monthly', true);
@@ -13134,29 +13337,47 @@
         }
 
         function addMashgiachAdminRecord() {
-            var name = document.getElementById('ma-name').value.trim();
-            var id = document.getElementById('ma-id').value.trim();
-            var enlistDate = (document.getElementById('ma-enlist') || {}).value || '';
-            var releaseDate = (document.getElementById('ma-release') || {}).value || '';
+            var nameEl = document.querySelector('#personnel-manager-modal #ma-name') || document.getElementById('ma-name');
+            var idEl = document.querySelector('#personnel-manager-modal #ma-id') || document.getElementById('ma-id');
+            var enlistEl = document.querySelector('#personnel-manager-modal #ma-enlist') || document.getElementById('ma-enlist');
+            var releaseEl = document.querySelector('#personnel-manager-modal #ma-release') || document.getElementById('ma-release');
+            var foodEl = document.querySelector('#personnel-manager-modal #ma-food') || document.getElementById('ma-food');
+            var riceEl = document.querySelector('#personnel-manager-modal #ma-rice') || document.getElementById('ma-rice');
+            var idfoodEl = document.querySelector('#personnel-manager-modal #ma-idfood') || document.getElementById('ma-idfood');
+            var mattressSignedEl = document.querySelector('#personnel-manager-modal #ma-mattress-signed') || document.getElementById('ma-mattress-signed');
+            var mattressCmdEl = document.querySelector('#personnel-manager-modal #ma-mattress-commander') || document.getElementById('ma-mattress-commander');
+            var hasLockerEl = document.querySelector('#personnel-manager-modal #ma-has-locker') || document.getElementById('ma-has-locker');
+            var lockerSignerEl = document.querySelector('#personnel-manager-modal #ma-locker-signer') || document.getElementById('ma-locker-signer');
+
+            var name = nameEl ? nameEl.value.trim() : '';
+            var id = idEl ? idEl.value.trim() : '';
+            var enlistDate = enlistEl ? enlistEl.value : '';
+            var releaseDate = releaseEl ? releaseEl.value : '';
             if (!name || !id) return showToast('מלא שם מלא ומ.א.');
+            var foodVal = foodEl ? foodEl.value : '';
+            var riceVal = riceEl ? riceEl.value : '';
+            var idfoodVal = idfoodEl ? idfoodEl.value : '';
+            if (!foodVal || !riceVal || !idfoodVal) {
+                return showToast('יש לסמן כן או לא עבור תיק מזון, מכונת אורז והרשאת idfood');
+            }
             var existingIdx = mashgichimAdminList.findIndex(function(m) { return String(m.id) === String(id); });
-            var mattressSignedEl = document.getElementById('ma-mattress-signed');
-            var mattressCmdEl = document.getElementById('ma-mattress-commander');
-            var hasLockerEl = document.getElementById('ma-has-locker');
-            var lockerSignerEl = document.getElementById('ma-locker-signer');
+            if (deletedPersonnelIdsMap && deletedPersonnelIdsMap['ma_' + String(id).trim()]) {
+                delete deletedPersonnelIdsMap['ma_' + String(id).trim()];
+            }
             var rec = {
                 name: name,
                 id: id,
                 enlistDate: enlistDate,
                 releaseDate: releaseDate,
-                foodFile: document.getElementById('ma-food').value,
-                riceForm: document.getElementById('ma-rice').value,
-                idfoodPerm: document.getElementById('ma-idfood').value,
-                mattressSigned: mattressSignedEl ? mattressSignedEl.value : 'לא',
+                foodFile: foodVal,
+                riceForm: riceVal,
+                idfoodPerm: idfoodVal,
+                mattressSigned: (mattressSignedEl && mattressSignedEl.value) ? mattressSignedEl.value : 'טרם סומן',
                 mattressCommander: mattressCmdEl ? mattressCmdEl.value.trim() : '',
-                hasLocker: hasLockerEl ? hasLockerEl.value : 'לא',
-                lockerSigner: lockerSignerEl ? lockerSignerEl.value : 'ארונית לא חתומה',
-                events: existingIdx !== -1 && Array.isArray(mashgichimAdminList[existingIdx].events) ? mashgichimAdminList[existingIdx].events : []
+                hasLocker: (hasLockerEl && hasLockerEl.value) ? hasLockerEl.value : 'טרם סומן',
+                lockerSigner: (lockerSignerEl && lockerSignerEl.value) ? lockerSignerEl.value : 'טרם סומן',
+                events: existingIdx !== -1 && Array.isArray(mashgichimAdminList[existingIdx].events) ? mashgichimAdminList[existingIdx].events : [],
+                updatedAt: Date.now()
             };
             if (existingIdx !== -1) {
                 mashgichimAdminList[existingIdx] = rec;
@@ -13165,8 +13386,284 @@
             }
             saveStateSafely();
             checkMashgichimReleaseAlerts();
-            showToast('תיק המשגיח נשמר בהצלחה!');
-            openCommanderSub('cmd-mashgichim-admin', true);
+            showToast('תיק המשגיח נשמר בהצלחה וסונכרן לענן!');
+            if (typeof isPersonnelModalOpen === 'function' && isPersonnelModalOpen()) {
+                renderPersonnelManagerModal();
+            } else {
+                if (typeof isPersonnelModalOpen === 'function' && isPersonnelModalOpen()) { renderPersonnelManagerModal(); } else { openCommanderSub('cmd-mashgichim-admin', true); }
+            }
+        }
+
+        var activePersonnelTab = 'mashgichim';
+        var personnelSearchQuery = '';
+        function isPersonnelModalOpen() {
+            var m = document.getElementById('personnel-manager-modal');
+            return Boolean(m && !m.classList.contains('hidden'));
+        }
+        function openPersonnelManagerModal(tab) {
+            if (tab === 'cooks' || tab === 'mashgichim') activePersonnelTab = tab;
+            var modal = document.getElementById('personnel-manager-modal');
+            if (!modal) return;
+            modal.classList.remove('hidden');
+            renderPersonnelManagerModal();
+        }
+        function switchPersonnelManagerTab(tab) {
+            activePersonnelTab = tab === 'cooks' ? 'cooks' : 'mashgichim';
+            personnelSearchQuery = '';
+            renderPersonnelManagerModal();
+        }
+        function setPersonnelMaToggle(fieldId, val) {
+            var input = document.querySelector('#personnel-manager-modal #' + fieldId) || document.getElementById(fieldId);
+            if (!input) return;
+            input.value = val;
+            var yesBtn = document.querySelector('#personnel-manager-modal #' + fieldId + '-yes') || document.getElementById(fieldId + '-yes');
+            var noBtn = document.querySelector('#personnel-manager-modal #' + fieldId + '-no') || document.getElementById(fieldId + '-no');
+            if (yesBtn) {
+                yesBtn.className = 'py-1.5 rounded-lg font-black text-xs border transition ' + (val === 'כן' ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm' : 'bg-white text-slate-600 border-slate-300');
+            }
+            if (noBtn) {
+                noBtn.className = 'py-1.5 rounded-lg font-black text-xs border transition ' + (val === 'לא' ? 'bg-rose-600 text-white border-rose-600 shadow-sm' : 'bg-white text-slate-600 border-slate-300');
+            }
+        }
+        function removeMashgiachAdminRecord(idx) {
+            var m = mashgichimAdminList[idx];
+            if (!m) return;
+            if (!confirm('להסיר את תיק המשגיח של ' + m.name + ' (מ.א. ' + m.id + ')?')) return;
+            if (!deletedPersonnelIdsMap || typeof deletedPersonnelIdsMap !== 'object') deletedPersonnelIdsMap = {};
+            deletedPersonnelIdsMap['ma_' + String(m.id || '').trim()] = Date.now();
+            mashgichimAdminList.splice(idx, 1);
+            saveStateSafely();
+            showToast('תיק המשגיח הוסר וסונכרן לענן');
+            renderPersonnelManagerModal();
+        }
+        function removeCookRecord(idx) {
+            var c = cooksList[idx];
+            if (!c) return;
+            if (!confirm('להסיר את תדרוך הטבח של ' + c.name + '?')) return;
+            if (c.id) {
+                if (!deletedPersonnelIdsMap || typeof deletedPersonnelIdsMap !== 'object') deletedPersonnelIdsMap = {};
+                deletedPersonnelIdsMap[String(c.id)] = Date.now();
+            }
+            cooksList.splice(idx, 1);
+            saveStateSafely();
+            showToast('תדרוך הטבח הוסר וסונכרן לענן');
+            renderPersonnelManagerModal();
+        }
+        function setCookQuickTopic(topic) {
+            var el = document.querySelector('#personnel-manager-modal #cook-topic') || document.getElementById('cook-topic');
+            if (!el) return;
+            var cur = el.value.trim();
+            if (!cur) el.value = topic;
+            else if (cur.indexOf(topic) === -1) el.value = cur + ', ' + topic;
+        }
+        function renderPersonnelManagerModal() {
+            var body = document.getElementById('personnel-manager-modal-body');
+            if (!body) return;
+            var tMa = document.getElementById('pm-tab-mashgichim');
+            var tCo = document.getElementById('pm-tab-cooks');
+            if (tMa) tMa.className = 'py-2 rounded-xl transition ' + (activePersonnelTab === 'mashgichim' ? 'bg-blue-900 text-white shadow' : 'text-slate-600');
+            if (tCo) tCo.className = 'py-2 rounded-xl transition ' + (activePersonnelTab === 'cooks' ? 'bg-blue-900 text-white shadow' : 'text-slate-600');
+            var allowEdit = (typeof isCommander === 'function' ? isCommander() : true);
+            var escP = function(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
+            var q = (personnelSearchQuery || '').trim().toLowerCase();
+
+            if (activePersonnelTab === 'mashgichim') {
+                var upcomingReleases = getUpcomingMashgichimReleases();
+                var foodOkCount = mashgichimAdminList.filter(function(m) { return m.foodFile === 'כן'; }).length;
+                var filteredMa = mashgichimAdminList.map(function(m, idx) { return { item: m, idx: idx }; }).filter(function(entry) {
+                    if (!q) return true;
+                    return (String(entry.item.name || '').toLowerCase().indexOf(q) !== -1) || (String(entry.item.id || '').toLowerCase().indexOf(q) !== -1);
+                });
+                var mkTogglePill = function(fid, label) {
+                    return '<div class="bg-white p-2 rounded-xl border border-slate-200">' +
+                        '<div class="text-[11px] font-black text-slate-700 mb-1.5 text-center">' + label + '</div>' +
+                        '<input id="' + fid + '" type="hidden" value="">' +
+                        '<div class="grid grid-cols-2 gap-1.5">' +
+                            '<button type="button" id="' + fid + '-yes" onclick="setPersonnelMaToggle(\'' + fid + '\', \'כן\')" class="py-1.5 rounded-lg font-black text-xs border bg-white text-slate-600 border-slate-300 transition">כן</button>' +
+                            '<button type="button" id="' + fid + '-no" onclick="setPersonnelMaToggle(\'' + fid + '\', \'לא\')" class="py-1.5 rounded-lg font-black text-xs border bg-white text-slate-600 border-slate-300 transition">לא</button>' +
+                        '</div>' +
+                    '</div>';
+                };
+                body.innerHTML =
+                    '<div class="grid grid-cols-3 gap-2 text-center">' +
+                        '<div class="bg-white p-2.5 rounded-2xl border border-blue-100 shadow-sm"><div class="text-base font-black text-blue-950">' + mashgichimAdminList.length + '</div><div class="text-[10px] font-bold text-slate-500">משגיחים בתיק</div></div>' +
+                        '<div class="bg-white p-2.5 rounded-2xl border border-emerald-100 shadow-sm"><div class="text-base font-black text-emerald-700">' + foodOkCount + '</div><div class="text-[10px] font-bold text-slate-500">תיקי מזון מוכנים</div></div>' +
+                        '<div class="bg-white p-2.5 rounded-2xl border border-rose-100 shadow-sm"><div class="text-base font-black text-rose-600">' + upcomingReleases.length + '</div><div class="text-[10px] font-bold text-slate-500">שחרור בקרוב</div></div>' +
+                    '</div>' +
+                    (upcomingReleases.length > 0 ?
+                    '<div class="p-3 rounded-2xl bg-rose-50 border border-rose-300 space-y-1">' +
+                        '<div class="font-black text-xs text-rose-900">⚠️ התראת שחרור (30 יום הקרובים):</div>' +
+                        upcomingReleases.map(function(u) {
+                            return '<div class="text-[11px] font-extrabold text-rose-950 bg-white px-2.5 py-1 rounded-xl border border-rose-200">• ' + escP(u.name) + ' (מ.א. ' + escP(u.id) + ') — עוד ' + u.daysLeft + ' ימים (' + escP(u.releaseDate) + ')</div>';
+                        }).join('') +
+                    '</div>' : '') +
+                    '<input type="text" value="' + escP(personnelSearchQuery) + '" oninput="personnelSearchQuery=this.value; renderPersonnelManagerModal()" placeholder="🔍 חיפוש משגיח לפי שם או מ.א..." class="w-full rounded-2xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-bold shadow-sm">' +
+                    (allowEdit ?
+                    '<details class="bg-white rounded-2xl border border-blue-200 shadow-sm overflow-hidden" open>' +
+                        '<summary class="p-3 font-black text-xs text-blue-950 bg-blue-50/70 cursor-pointer flex items-center justify-between"><span>➕ הוספת / עדכון תיק משגיח כשרות</span><span class="text-[10px] text-blue-700">סמן כן / לא</span></summary>' +
+                        '<div class="p-3 space-y-2.5">' +
+                            '<div class="grid grid-cols-2 gap-2">' +
+                                '<input id="ma-name" type="text" placeholder="שם מלא" class="rounded-xl border border-slate-300 p-2 text-xs font-bold bg-white">' +
+                                '<input id="ma-id" type="text" placeholder="מ.א." class="rounded-xl border border-slate-300 p-2 text-xs font-bold bg-white">' +
+                            '</div>' +
+                            '<div class="grid grid-cols-2 gap-2">' +
+                                '<div><label class="block text-[10px] font-bold text-slate-600 mb-0.5 pr-1">תאריך גיוס</label><input id="ma-enlist" type="date" class="w-full rounded-xl border border-slate-300 p-1.5 text-xs font-bold bg-white"></div>' +
+                                '<div><label class="block text-[10px] font-bold text-slate-600 mb-0.5 pr-1">תאריך שחרור</label><input id="ma-release" type="date" class="w-full rounded-xl border border-slate-300 p-1.5 text-xs font-bold bg-white"></div>' +
+                            '</div>' +
+                            '<div class="grid grid-cols-3 gap-2">' +
+                                mkTogglePill('ma-food', 'תיק מזון') +
+                                mkTogglePill('ma-rice', 'מכונת אורז') +
+                                mkTogglePill('ma-idfood', 'הרשאת idfood') +
+                            '</div>' +
+                            '<div class="grid grid-cols-2 gap-2">' +
+                                mkTogglePill('ma-mattress-signed', '🛏️ מזרון ע"ש מפקד?') +
+                                mkTogglePill('ma-has-locker', '🗄️ יש לחייל ארונית?') +
+                            '</div>' +
+                            '<div class="grid grid-cols-2 gap-2 text-[11px]">' +
+                                '<input id="ma-mattress-commander" type="text" placeholder="שם המפקד החתום (מזרון)" class="rounded-xl border border-slate-300 bg-white p-2 font-bold">' +
+                                '<select id="ma-locker-signer" class="rounded-xl border border-slate-300 bg-white p-2 font-bold">' +
+                                    '<option value="">מי חתום על הארונית? (בחר)</option>' +
+                                    '<option value="החייל">החייל</option>' +
+                                    '<option value="המפקד">המפקד</option>' +
+                                    '<option value="ארונית לא חתומה">ארונית לא חתומה</option>' +
+                                '</select>' +
+                            '</div>' +
+                            '<button type="button" onclick="addMashgiachAdminRecord()" class="w-full py-2.5 rounded-xl kfir-gradient text-white font-black text-xs shadow">💾 שמור תיק משגיח לענן</button>' +
+                        '</div>' +
+                    '</details>' : '') +
+                    '<div class="space-y-2.5">' +
+                        (filteredMa.length === 0 ? '<div class="text-center text-xs font-bold text-slate-400 py-6 bg-white rounded-2xl border border-dashed">אין תיקי משגיחים תואמים עדיין</div>' :
+                        filteredMa.map(function(entry) {
+                            var m = entry.item;
+                            var mIdx = entry.idx;
+                            var evList = Array.isArray(m.events) ? m.events : [];
+                            var lateWakeCount = evList.filter(function(e) { return e.type === 'lateWakeup'; }).length;
+                            var lateBaseCount = evList.filter(function(e) { return e.type === 'lateArrival'; }).length;
+                            var bonusExitCount = evList.filter(function(e) { return e.type === 'earlyBonusExit'; }).length;
+                            var relWarn = '';
+                            if (m.releaseDate) {
+                                var dLeft = getDaysUntilDate(m.releaseDate);
+                                if (dLeft !== null && dLeft >= 0 && dLeft <= 30) {
+                                    relWarn = '<span class="px-2 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-black">⚠️ משתחרר בעוד ' + dLeft + ' ימים</span>';
+                                }
+                            }
+                            var badgeCls = function(v) {
+                                if (v === 'כן') return 'bg-emerald-100 text-emerald-900 border-emerald-200';
+                                if (v === 'לא') return 'bg-rose-100 text-rose-900 border-rose-200';
+                                return 'bg-slate-100 text-slate-600 border-slate-200';
+                            };
+                            return '<div class="p-3.5 rounded-2xl bg-white border border-slate-200 shadow-sm text-xs space-y-2.5">' +
+                                '<div class="flex items-center justify-between gap-2">' +
+                                    '<div><div class="font-black text-sm text-blue-950">🛡️ ' + escP(m.name) + '</div><div class="text-[11px] font-bold text-slate-500">מ.א. ' + escP(m.id) + '</div></div>' +
+                                    '<div class="flex items-center gap-1.5">' + relWarn + (allowEdit ? '<button type="button" onclick="removeMashgiachAdminRecord(' + mIdx + ')" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 font-black text-[10px]">הסר</button>' : '') + '</div>' +
+                                '</div>' +
+                                '<div class="grid grid-cols-2 gap-1.5 text-[10px] font-bold text-slate-600 bg-slate-50 p-2 rounded-xl border border-slate-100">' +
+                                    '<div>📅 גיוס: <span class="text-slate-900 font-black">' + escP(m.enlistDate || 'לא הוזן') + '</span></div>' +
+                                    '<div>🎓 שחרור: <span class="text-slate-900 font-black">' + escP(m.releaseDate || 'לא הוזן') + '</span></div>' +
+                                '</div>' +
+                                '<div class="grid grid-cols-3 gap-1.5 text-[10px] font-black text-center">' +
+                                    '<div class="px-1.5 py-1.5 rounded-xl border ' + badgeCls(m.foodFile) + '">תיק מזון: ' + escP(m.foodFile || 'טרם סומן') + '</div>' +
+                                    '<div class="px-1.5 py-1.5 rounded-xl border ' + badgeCls(m.riceForm) + '">מכונת אורז: ' + escP(m.riceForm || 'טרם סומן') + '</div>' +
+                                    '<div class="px-1.5 py-1.5 rounded-xl border ' + badgeCls(m.idfoodPerm) + '">idfood: ' + escP(m.idfoodPerm || 'טרם סומן') + '</div>' +
+                                '</div>' +
+                                '<div class="grid grid-cols-2 gap-1.5 text-[10px] font-black">' +
+                                    '<div class="px-2 py-1.5 rounded-xl border ' + badgeCls(m.mattressSigned) + '">🛏️ מזרון ע"ש מפקד: ' + escP(m.mattressSigned || 'טרם סומן') + (m.mattressSigned === 'כן' && m.mattressCommander ? (' (' + escP(m.mattressCommander) + ')') : '') + '</div>' +
+                                    '<div class="px-2 py-1.5 rounded-xl border ' + badgeCls(m.hasLocker) + '">🗄️ ארונית: ' + (m.hasLocker === 'כן' ? ('יש • ' + escP(m.lockerSigner || 'לא צוין')) : escP(m.hasLocker || 'טרם סומן')) + '</div>' +
+                                '</div>' +
+                                (allowEdit ?
+                                '<div class="pt-1 border-t border-slate-100 space-y-1.5">' +
+                                    '<div class="flex items-center justify-between text-[10px] font-bold text-slate-500"><span>רישום אירוע משמעת / צ\'ופר:</span><span>מאוחר: ' + lateWakeCount + ' | איחור: ' + lateBaseCount + ' | בונוס: ' + bonusExitCount + '</span></div>' +
+                                    '<input id="ma-ev-note-' + mIdx + '" type="text" placeholder="הערה לאירוע (אופציונלי)..." class="w-full rounded-xl border border-slate-200 p-1.5 text-[11px] font-bold bg-slate-50">' +
+                                    '<div class="grid grid-cols-3 gap-1.5 text-[10px] font-black">' +
+                                        '<button type="button" onclick="logMashgiachEvent(' + mIdx + ', \'lateWakeup\')" class="py-1.5 rounded-lg bg-amber-100 text-amber-900">⏰ קם מאוחר</button>' +
+                                        '<button type="button" onclick="logMashgiachEvent(' + mIdx + ', \'lateArrival\')" class="py-1.5 rounded-lg bg-rose-100 text-rose-900">🚪 הגיע מאוחר</button>' +
+                                        '<button type="button" onclick="logMashgiachEvent(' + mIdx + ', \'earlyBonusExit\')" class="py-1.5 rounded-lg bg-emerald-100 text-emerald-900">🌟 יצא מוקדם</button>' +
+                                    '</div>' +
+                                '</div>' : '') +
+                            '</div>';
+                        }).join('')) +
+                    '</div>';
+            } else {
+                var qMetaNow = getQuarterEndReminderMeta(new Date());
+                var doneCooks = cooksList.filter(function(c) { return c.quarterDone; }).length;
+                var newCooks = cooksList.filter(function(c) { return c.isNewCook; }).length;
+                var filteredCooks = cooksList.map(function(c, idx) { return { item: c, idx: idx }; }).filter(function(entry) {
+                    if (!q) return true;
+                    return (String(entry.item.name || '').toLowerCase().indexOf(q) !== -1) || (String(entry.item.role || '').toLowerCase().indexOf(q) !== -1) || (String(entry.item.trainedContent || '').toLowerCase().indexOf(q) !== -1);
+                });
+                body.innerHTML =
+                    '<div class="grid grid-cols-3 gap-2 text-center">' +
+                        '<div class="bg-white p-2.5 rounded-2xl border border-blue-100 shadow-sm"><div class="text-base font-black text-blue-950">' + cooksList.length + '</div><div class="text-[10px] font-bold text-slate-500">תדרוכי טבחים</div></div>' +
+                        '<div class="bg-white p-2.5 rounded-2xl border border-emerald-100 shadow-sm"><div class="text-base font-black text-emerald-700">' + doneCooks + '</div><div class="text-[10px] font-bold text-slate-500">בוצעו</div></div>' +
+                        '<div class="bg-white p-2.5 rounded-2xl border border-amber-100 shadow-sm"><div class="text-base font-black text-amber-700">' + newCooks + '</div><div class="text-[10px] font-bold text-slate-500">טבחים חדשים</div></div>' +
+                    '</div>' +
+                    (qMetaNow.isWithinMonth ?
+                    '<div class="p-2.5 rounded-2xl bg-amber-50 border border-amber-300 text-xs font-black text-amber-950 flex items-center justify-between gap-2">' +
+                        '<span>⚠️ נותרו ' + qMetaNow.daysLeft + ' ימים לסוף ' + qMetaNow.qLabel + '</span>' +
+                        '<span class="text-[10px] bg-amber-200 px-2 py-0.5 rounded-full">חובה לתדרך טבחים</span>' +
+                    '</div>' : '') +
+                    '<input type="text" value="' + escP(personnelSearchQuery) + '" oninput="personnelSearchQuery=this.value; renderPersonnelManagerModal()" placeholder="🔍 חיפוש טבח לפי שם, תפקיד או נושא..." class="w-full rounded-2xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-bold shadow-sm">' +
+                    (allowEdit ?
+                    '<details class="bg-white rounded-2xl border border-blue-200 shadow-sm overflow-hidden" open>' +
+                        '<summary class="p-3 font-black text-xs text-blue-950 bg-blue-50/70 cursor-pointer flex items-center justify-between"><span>➕ הוספת תדרוך טבח</span><span class="text-[10px] text-blue-700">נשמר בענן</span></summary>' +
+                        '<div class="p-3 space-y-2.5">' +
+                            '<div class="grid grid-cols-2 gap-2">' +
+                                '<input id="cook-name" type="text" placeholder="שם מלא של הטבח" class="rounded-xl border border-slate-300 p-2 text-xs font-bold bg-white">' +
+                                '<select id="cook-role" class="rounded-xl border border-slate-300 p-2 text-xs font-bold bg-white">' +
+                                    '<option value="אחמ&quot;ש">אחמ"ש</option>' +
+                                    '<option value="קונדיטור">קונדיטור</option>' +
+                                    '<option value="סלטייה">סלטייה</option>' +
+                                    '<option value="טבח מטבח">טבח מטבח</option>' +
+                                '</select>' +
+                            '</div>' +
+                            '<div class="p-2.5 rounded-xl bg-amber-50/70 border border-amber-200 space-y-2">' +
+                                '<div class="font-black text-xs text-amber-950">סוג תדרוך:</div>' +
+                                '<div class="grid grid-cols-2 gap-2 text-xs font-black">' +
+                                    '<button type="button" id="cook-isnew-yes" onclick="setCookNewMode(true)" class="py-1.5 rounded-xl bg-white border border-amber-300 text-slate-700 transition">🆕 טבח חדש (3 חודשים)</button>' +
+                                    '<button type="button" id="cook-isnew-no" onclick="setCookNewMode(false)" class="py-1.5 rounded-xl bg-blue-900 text-white shadow transition">📅 תדרוך רבעוני</button>' +
+                                '</div>' +
+                                '<input id="cook-is-new-flag" type="hidden" value="0">' +
+                                '<div id="cook-quarters-wrap">' +
+                                    '<select id="cook-stage" class="w-full rounded-xl border border-slate-300 p-2 text-xs font-bold bg-white">' +
+                                        '<option value="רבעון א\'">📅 תדרוך רבעון א\'</option>' +
+                                        '<option value="רבעון ב\'">📅 תדרוך רבעון ב\'</option>' +
+                                        '<option value="רבעון ג\'">📅 תדרוך רבעון ג\'</option>' +
+                                        '<option value="רבעון ד\'">📅 תדרוך רבעון ד\'</option>' +
+                                    '</select>' +
+                                '</div>' +
+                            '</div>' +
+                            '<input id="cook-topic" type="text" placeholder="תוכן שתודרך (לדוגמה: הפרדת כלים, ניפוי קמח)" class="w-full rounded-xl border border-slate-300 p-2 text-xs font-bold bg-white">' +
+                            '<div class="flex flex-wrap gap-1.5">' +
+                                '<button type="button" onclick="setCookQuickTopic(\'הפרדת כלים בשר/חלב\')" class="px-2 py-1 rounded-full bg-slate-100 text-slate-700 text-[10px] font-black border border-slate-200">+ הפרדת כלים</button>' +
+                                '<button type="button" onclick="setCookQuickTopic(\'ניפוי קמח ובדיקת קטניות\')" class="px-2 py-1 rounded-full bg-slate-100 text-slate-700 text-[10px] font-black border border-slate-200">+ ניפוי קמח</button>' +
+                                '<button type="button" onclick="setCookQuickTopic(\'בדיקת ירק עלים\')" class="px-2 py-1 rounded-full bg-slate-100 text-slate-700 text-[10px] font-black border border-slate-200">+ ירק עלים</button>' +
+                                '<button type="button" onclick="setCookQuickTopic(\'שמירת שבת במטבח\')" class="px-2 py-1 rounded-full bg-slate-100 text-slate-700 text-[10px] font-black border border-slate-200">+ נהלי שבת</button>' +
+                            '</div>' +
+                            '<button type="button" onclick="addCookRecord()" class="w-full py-2.5 rounded-xl kfir-gradient text-white font-black text-xs shadow">💾 שמור תדרוך טבח לענן</button>' +
+                        '</div>' +
+                    '</details>' : '') +
+                    '<div class="space-y-2.5">' +
+                        (filteredCooks.length === 0 ? '<div class="text-center text-xs font-bold text-slate-400 py-6 bg-white rounded-2xl border border-dashed">אין תדרוכי טבחים תואמים עדיין</div>' :
+                        filteredCooks.map(function(entry) {
+                            var c = entry.item;
+                            var i = entry.idx;
+                            return '<div class="p-3.5 rounded-2xl bg-white border border-slate-200 shadow-sm text-xs space-y-2">' +
+                                '<div class="flex items-start justify-between gap-2">' +
+                                    '<div>' +
+                                        '<div class="font-black text-sm text-blue-950">👨‍🍳 ' + escP(c.name) + ' <span class="text-[11px] font-bold text-slate-500">(' + escP(c.role) + ')</span></div>' +
+                                        '<div class="text-[11px] font-bold text-blue-700 mt-0.5">' + escP(c.stage || 'רבעון א\'') + (c.briefedLabel ? (' • תודרך בתאריך ' + escP(c.briefedLabel)) : '') + '</div>' +
+                                    '</div>' +
+                                    '<div class="flex items-center gap-1.5 shrink-0">' +
+                                        (allowEdit ? '<button type="button" onclick="toggleCookQuarter(' + i + ')" class="px-2.5 py-1 rounded-lg text-[10px] font-black ' + (c.quarterDone ? 'bg-emerald-600 text-white' : 'bg-amber-100 text-amber-900') + '">' + (c.quarterDone ? '✔️ בוצע' : 'סמן בוצע') + '</button>' : '') +
+                                        (allowEdit ? '<button type="button" onclick="removeCookRecord(' + i + ')" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 font-black text-[10px]">הסר</button>' : '') +
+                                    '</div>' +
+                                '</div>' +
+                                '<div class="p-2 rounded-xl bg-slate-50 border border-slate-100 text-[11px] text-slate-700 font-bold">📝 תוכן התדרוך: ' + escP(c.trainedContent) + '</div>' +
+                                (c.nextBriefingDate ? '<div class="text-[10px] font-black text-amber-800 bg-amber-50 px-2.5 py-1 rounded-lg border border-amber-200">⏰ תזכורת תדרוך חוזר (3 חודשים): ' + escP(c.nextBriefingLabel || c.nextBriefingDate) + '</div>' : '') +
+                            '</div>';
+                        }).join('')) +
+                    '</div>';
+            }
         }
 
         function updateMashgiachDates(idx) {
@@ -13175,10 +13672,11 @@
             var rEl = document.getElementById('ma-edit-release-' + idx);
             if (eEl) mashgichimAdminList[idx].enlistDate = eEl.value || '';
             if (rEl) mashgichimAdminList[idx].releaseDate = rEl.value || '';
+            mashgichimAdminList[idx].updatedAt = Date.now();
             saveStateSafely();
             checkMashgichimReleaseAlerts();
             showToast('תאריכי גיוס/שחרור עודכנו בתיק המשגיח');
-            openCommanderSub('cmd-mashgichim-admin', true);
+            if (typeof isPersonnelModalOpen === 'function' && isPersonnelModalOpen()) { renderPersonnelManagerModal(); } else { openCommanderSub('cmd-mashgichim-admin', true); }
         }
 
         function updateMashgiachGear(idx) {
@@ -13191,9 +13689,10 @@
             if (mcEl) mashgichimAdminList[idx].mattressCommander = mcEl.value.trim();
             if (lEl) mashgichimAdminList[idx].hasLocker = lEl.value || 'לא';
             if (lsEl) mashgichimAdminList[idx].lockerSigner = lsEl.value || 'ארונית לא חתומה';
+            mashgichimAdminList[idx].updatedAt = Date.now();
             saveStateSafely();
             showToast('פרטי מזרון וארונית עודכנו בתיק המשגיח');
-            openCommanderSub('cmd-mashgichim-admin', true);
+            if (typeof isPersonnelModalOpen === 'function' && isPersonnelModalOpen()) { renderPersonnelManagerModal(); } else { openCommanderSub('cmd-mashgichim-admin', true); }
         }
 
         function logMashgiachEvent(idx, evType) {
@@ -13205,6 +13704,7 @@
             var now = new Date();
             var dateStr = now.toLocaleDateString('he-IL');
             m.events.unshift({ type: evType, dateStr: dateStr, note: note });
+            m.updatedAt = Date.now();
             if (noteEl) noteEl.value = '';
             var labelMap = {
                 lateWakeup: 'קם מאוחר למשמרת',
@@ -13216,15 +13716,16 @@
             }
             saveStateSafely();
             showToast('נרשם בתיק של ' + m.name + ': ' + (labelMap[evType] || ''));
-            openCommanderSub('cmd-mashgichim-admin', true);
+            if (typeof isPersonnelModalOpen === 'function' && isPersonnelModalOpen()) { renderPersonnelManagerModal(); } else { openCommanderSub('cmd-mashgichim-admin', true); }
         }
 
         function removeMashgiachEvent(mIdx, eIdx) {
             var m = mashgichimAdminList[mIdx];
             if (!m || !Array.isArray(m.events)) return;
             m.events.splice(eIdx, 1);
+            m.updatedAt = Date.now();
             saveStateSafely();
-            openCommanderSub('cmd-mashgichim-admin', true);
+            if (typeof isPersonnelModalOpen === 'function' && isPersonnelModalOpen()) { renderPersonnelManagerModal(); } else { openCommanderSub('cmd-mashgichim-admin', true); }
         }
 
         function addFridayChecklistItemByCommander() {
@@ -13232,12 +13733,14 @@
             var text = input ? input.value.trim() : '';
             if (!text) return showToast('הזן תוכן סעיף לצ\'ק ליסט יום שישי');
             fridayChecklistItems.push(text);
+            saveStateSafely();
             showToast('סעיף חדש נוסף לצ\'ק ליסט יום שישי!');
             openCommanderSub('cmd-friday-checklist', true);
         }
 
         function removeFridayChecklistItemByCommander(idx) {
             fridayChecklistItems.splice(idx, 1);
+            saveStateSafely();
             showToast('הסעיף הוסר מצ\'ק ליסט יום שישי');
             openCommanderSub('cmd-friday-checklist', true);
         }
