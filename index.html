@@ -402,7 +402,7 @@
     <div id="login-gate-overlay" class="fixed inset-0 z-[9999] kfir-gradient flex flex-col items-center justify-center p-5 text-white">
         <div class="w-full max-w-sm bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-6 shadow-2xl">
             <div class="flex flex-col items-center text-center mb-6">
-                <span class="text-[11px] font-black bg-amber-400 text-slate-950 px-3 py-0.5 rounded-full mb-2">בא"ח 900 • v5.4.37</span>
+                <span class="text-[11px] font-black bg-amber-400 text-slate-950 px-3 py-0.5 rounded-full mb-2">בא"ח 900 • v5.4.38</span>
                 <h1 class="text-2xl font-black tracking-tight">רבנות בא"ח כפיר</h1>
                 <p class="text-xs text-blue-200 mt-1">כניסה מאובטחת • מערכת ניהול, בקרה וכשרות</p>
             </div>
@@ -2346,7 +2346,7 @@
                     <div class="w-12 h-12 rounded-2xl kfir-gradient text-amber-300 flex items-center justify-center text-xl">⚙️</div>
                     <div>
                         <h2 class="text-base font-black text-slate-800">הגדרות ופרטי מערכת</h2>
-                        <p class="text-xs text-blue-600 font-bold">גרסת אפליקציה: v5.4.37 • בא"ח כפיר 900</p>
+                        <p class="text-xs text-blue-600 font-bold">גרסת אפליקציה: v5.4.38 • בא"ח כפיר 900</p>
                     </div>
                 </div>
                 <div class="bg-slate-50 rounded-2xl p-3 text-xs space-y-1.5 border border-slate-200">
@@ -2482,7 +2482,7 @@
                 <div id="settings-version-history-box" class="bg-blue-50/70 rounded-2xl p-3.5 border border-blue-200 space-y-2 text-xs">
                     <div class="font-black text-blue-950 flex items-center justify-between">
                         <span>🚀 התקדמות ושינויים בגרסאות</span>
-                        <span class="bg-amber-400 text-slate-950 px-2 py-0.5 rounded-full text-[10px]">v5.4.37 עדכני</span>
+                        <span class="bg-amber-400 text-slate-950 px-2 py-0.5 rounded-full text-[10px]">v5.4.38 עדכני</span>
                     </div>
                     <div class="space-y-1.5 text-[11px] text-slate-700">
                         <div class="p-2 rounded-xl bg-white border border-amber-200">
@@ -3228,7 +3228,7 @@
 
         function buildSharedStatePayload() {
             return {
-                version: '5.4.37',
+                version: '5.4.38',
                 updatedAt: Date.now(),
                 users: authorizedUsers,
                 deletedUserIds: deletedUserIdsMap,
@@ -3572,6 +3572,18 @@
                     if (!authorizedUsers.some(function(u) { return u.id === PRIMARY_ADMIN_ID; })) {
                         authorizedUsers.unshift({ name: 'אליהו אלקסלסי', id: PRIMARY_ADMIN_ID, role: 'commanders' });
                     }
+                }
+            }
+            if (isUserAuthenticated && currentUser && normalizeAuthId(currentUser.id) !== PRIMARY_ADMIN_ID) {
+                var curUidCheck = normalizeAuthId(currentUser.id);
+                var isStillAuthorized = authorizedUsers.some(function(u) { return normalizeAuthId(u.id) === curUidCheck; });
+                if (deletedUserIdsMap[curUidCheck] || !isStillAuthorized) {
+                    isUserAuthenticated = false;
+                    try { localStorage.removeItem('kfir_remembered_login_v1'); } catch (eRem) {}
+                    try { localStorage.removeItem(BIOMETRIC_LOGIN_KEY); } catch (eBio) {}
+                    if (typeof setAppShellLocked === 'function') setAppShellLocked(true);
+                    if (typeof openLoginModal === 'function') openLoginModal(true);
+                    if (typeof showToast === 'function') showToast('⛔ הגישה שלך הוסרה מרשימת המורשים');
                 }
             }
             if (Array.isArray(parsed.tickerAnnouncements) && parsed.tickerAnnouncements.length > 0) {
