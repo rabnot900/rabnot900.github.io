@@ -402,7 +402,7 @@
     <div id="login-gate-overlay" class="fixed inset-0 z-[9999] kfir-gradient flex flex-col items-center justify-center p-5 text-white">
         <div class="w-full max-w-sm bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-6 shadow-2xl">
             <div class="flex flex-col items-center text-center mb-6">
-                <span class="text-[11px] font-black bg-amber-400 text-slate-950 px-3 py-0.5 rounded-full mb-2">בא"ח 900 • v5.4.38</span>
+                <span class="text-[11px] font-black bg-amber-400 text-slate-950 px-3 py-0.5 rounded-full mb-2">בא"ח 900 • v5.4.39</span>
                 <h1 class="text-2xl font-black tracking-tight">רבנות בא"ח כפיר</h1>
                 <p class="text-xs text-blue-200 mt-1">כניסה מאובטחת • מערכת ניהול, בקרה וכשרות</p>
             </div>
@@ -2346,7 +2346,7 @@
                     <div class="w-12 h-12 rounded-2xl kfir-gradient text-amber-300 flex items-center justify-center text-xl">⚙️</div>
                     <div>
                         <h2 class="text-base font-black text-slate-800">הגדרות ופרטי מערכת</h2>
-                        <p class="text-xs text-blue-600 font-bold">גרסת אפליקציה: v5.4.38 • בא"ח כפיר 900</p>
+                        <p class="text-xs text-blue-600 font-bold">גרסת אפליקציה: v5.4.39 • בא"ח כפיר 900</p>
                     </div>
                 </div>
                 <div class="bg-slate-50 rounded-2xl p-3 text-xs space-y-1.5 border border-slate-200">
@@ -2482,7 +2482,7 @@
                 <div id="settings-version-history-box" class="bg-blue-50/70 rounded-2xl p-3.5 border border-blue-200 space-y-2 text-xs">
                     <div class="font-black text-blue-950 flex items-center justify-between">
                         <span>🚀 התקדמות ושינויים בגרסאות</span>
-                        <span class="bg-amber-400 text-slate-950 px-2 py-0.5 rounded-full text-[10px]">v5.4.38 עדכני</span>
+                        <span class="bg-amber-400 text-slate-950 px-2 py-0.5 rounded-full text-[10px]">v5.4.39 עדכני</span>
                     </div>
                     <div class="space-y-1.5 text-[11px] text-slate-700">
                         <div class="p-2 rounded-xl bg-white border border-amber-200">
@@ -3228,7 +3228,7 @@
 
         function buildSharedStatePayload() {
             return {
-                version: '5.4.38',
+                version: '5.4.39',
                 updatedAt: Date.now(),
                 users: authorizedUsers,
                 deletedUserIds: deletedUserIdsMap,
@@ -11346,11 +11346,15 @@
                             var shiftBadge = u.shift
                                 ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-black ' + (u.shift === "משמרת א'" ? 'bg-blue-100 text-blue-900' : 'bg-amber-100 text-amber-950') + '">' + u.shift + '</span>'
                                 : '';
+                            var isOnlineNow = Boolean(entry.health && entry.health.at && (Date.now() - Number(entry.health.at)) <= 120000);
+                            var onlineNowBadge = isOnlineNow
+                                ? '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 text-[10px] font-black"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span>מחובר כעת</span>'
+                                : '';
                             var lastLoginTxt = (entry.health && entry.health.lastSeen) ? ('🕒 התחברות אחרונה: ' + entry.health.lastSeen) : '🕒 טרם התחבר';
                             var lastLoginCls = (entry.health && entry.health.lastSeen) ? 'text-emerald-700' : 'text-slate-400';
-                            return '<div class="p-2.5 rounded-xl bg-slate-50 border text-xs space-y-1.5">' +
+                            return '<div class="p-2.5 rounded-xl ' + (isOnlineNow ? 'bg-emerald-50/50 border-emerald-300' : 'bg-slate-50') + ' border text-xs space-y-1.5">' +
                                 '<div class="flex items-center justify-between gap-2">' +
-                                    '<div><div class="font-black text-slate-800 flex items-center gap-1.5">' + u.name + ' ' + shiftBadge + '</div><div class="text-[11px] text-slate-500 font-bold">מ.א. ' + u.id + ' • ' + roleLabel + '</div><div class="text-[10px] font-black ' + lastLoginCls + ' mt-0.5">' + lastLoginTxt + '</div></div>' +
+                                    '<div><div class="font-black text-slate-800 flex items-center gap-1.5 flex-wrap">' + u.name + ' ' + onlineNowBadge + ' ' + shiftBadge + '</div><div class="text-[11px] text-slate-500 font-bold">מ.א. ' + u.id + ' • ' + roleLabel + '</div><div class="text-[10px] font-black ' + lastLoginCls + ' mt-0.5">' + lastLoginTxt + '</div></div>' +
                                     (allowEdit && u.id !== PRIMARY_ADMIN_ID ? '<button type="button" onclick="removeAuthorizedUser(' + idx + ')" class="text-red-600 font-black px-2 py-0.5 rounded bg-red-50">הסר</button>' : '') +
                                 '</div>' +
                                 (allowEdit ?
@@ -13346,11 +13350,55 @@
             openCommanderSub('cmd-tadratz', true);
         }
 
+        function snapshotOnlineUserIdsMap() {
+            var map = {};
+            var now = Date.now();
+            if (userDeviceHealthByUserId && typeof userDeviceHealthByUserId === 'object') {
+                Object.keys(userDeviceHealthByUserId).forEach(function(uid) {
+                    var h = userDeviceHealthByUserId[uid];
+                    if (h && h.at && (now - Number(h.at)) <= 120000) {
+                        map[normalizeAuthId(uid)] = h.name || uid;
+                    }
+                });
+            }
+            return map;
+        }
+
+        function startUsersModalLivePolling() {
+            if (window._usersModalLivePoll) clearInterval(window._usersModalLivePoll);
+            window._prevOnlineUsersMap = snapshotOnlineUserIdsMap();
+            window._usersModalLivePoll = setInterval(function() {
+                var modal = document.getElementById('users-manager-modal');
+                if (!modal || modal.classList.contains('hidden')) {
+                    clearInterval(window._usersModalLivePoll);
+                    window._usersModalLivePoll = null;
+                    return;
+                }
+                if (typeof syncStateFromServer === 'function') {
+                    syncStateFromServer(true);
+                }
+                var curOnline = snapshotOnlineUserIdsMap();
+                var prevOnline = window._prevOnlineUsersMap || {};
+                Object.keys(curOnline).forEach(function(uid) {
+                    if (!prevOnline[uid] && uid !== normalizeAuthId(currentUser && currentUser.id)) {
+                        showToast('🟢 ' + curOnline[uid] + ' התחבר לאפליקציה כעת!');
+                    }
+                });
+                window._prevOnlineUsersMap = curOnline;
+                var activeEl = document.activeElement;
+                var isTypingInModal = activeEl && modal.contains(activeEl) && (activeEl.tagName === 'INPUT' || activeEl.tagName === 'SELECT');
+                if (!isTypingInModal) {
+                    renderUsersManagerModalBody();
+                }
+            }, 6000);
+        }
+
         function openUsersManagerModal() {
             var modal = document.getElementById('users-manager-modal');
             if (!modal) return openCommanderSub('cmd-users');
             renderUsersManagerModalBody();
             modal.classList.remove('hidden');
+            startUsersModalLivePolling();
         }
 
         function renderUsersManagerModalBody() {
@@ -16408,6 +16456,14 @@
             } catch (e) { return 'default'; }
         }
 
+        if (!window._presenceHeartbeatStarted) {
+            window._presenceHeartbeatStarted = true;
+            setInterval(function() {
+                if (typeof isUserAuthenticated !== 'undefined' && isUserAuthenticated && typeof reportCurrentUserDeviceHealth === 'function') {
+                    reportCurrentUserDeviceHealth(true);
+                }
+            }, 45000);
+        }
         function reportCurrentUserDeviceHealth(saveToCloud) {
             if (!currentUser || !currentUser.id) return;
             var uid = String(currentUser.id);
