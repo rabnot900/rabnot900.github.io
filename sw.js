@@ -1,4 +1,4 @@
-var CACHE_NAME = 'rabanut-kfir-v5-cache-105';
+var CACHE_NAME = 'rabanut-kfir-v5-cache-203';
 var ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -29,9 +29,21 @@ self.addEventListener('activate', function(event) {
 
 self.addEventListener('fetch', function(event) {
   if (event.request.method !== 'GET') return;
+  var url = event.request.url || '';
+  if (url.indexOf('script.google.com') !== -1 || url.indexOf('onesignal.com') !== -1 || url.indexOf('open-meteo.com') !== -1 || url.indexOf('hebcal.com') !== -1) {
+    return;
+  }
   event.respondWith(
-    fetch(event.request).catch(function() {
-      return caches.match(event.request);
+    caches.open(CACHE_NAME).then(function(cache) {
+      return cache.match(event.request).then(function(cached) {
+        var fetchPromise = fetch(event.request).then(function(networkResp) {
+          if (networkResp && (networkResp.status === 200 || networkResp.type === 'opaque')) {
+            try { cache.put(event.request, networkResp.clone()); } catch (e) {}
+          }
+          return networkResp;
+        }).catch(function() { return cached; });
+        return cached || fetchPromise;
+      });
     })
   );
 });
