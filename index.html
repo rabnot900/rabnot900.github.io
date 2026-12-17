@@ -508,6 +508,48 @@
                 opacity: 0.42;
             }
         }
+        @keyframes dcOpenBorderPulse {
+            0%, 100% { border-color: rgba(16, 185, 129, 0.55); box-shadow: 0 6px 20px -4px rgba(16, 185, 129, 0.22); }
+            50% { border-color: rgba(5, 150, 105, 0.95); box-shadow: 0 8px 26px -4px rgba(16, 185, 129, 0.42); }
+        }
+        @keyframes friOpenBorderPulse {
+            0%, 100% { border-color: rgba(245, 158, 11, 0.58); box-shadow: 0 6px 20px -4px rgba(245, 158, 11, 0.25); }
+            50% { border-color: rgba(217, 119, 6, 0.98); box-shadow: 0 8px 26px -4px rgba(245, 158, 11, 0.46); }
+        }
+        .dc-open-card {
+            position: relative !important;
+            overflow: hidden !important;
+            background: linear-gradient(135deg, #ffffff 0%, #ecfdf5 100%) !important;
+            border-width: 1.5px !important;
+            animation: dcOpenBorderPulse 1.8s ease-in-out infinite !important;
+        }
+        .dc-open-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+            background: repeating-linear-gradient(-45deg, #10b981 0px, #10b981 7px, #0f766e 7px, #0f766e 14px);
+            background-size: 28px 28px;
+            animation: dcClosedStripeSlide 1.3s linear infinite;
+            pointer-events: none;
+        }
+        .fri-open-card {
+            position: relative !important;
+            overflow: hidden !important;
+            background: linear-gradient(135deg, #ffffff 0%, #fffbeb 100%) !important;
+            border-width: 1.5px !important;
+            animation: friOpenBorderPulse 1.9s ease-in-out infinite !important;
+        }
+        .fri-open-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+            background: repeating-linear-gradient(-45deg, #f59e0b 0px, #f59e0b 7px, #1e293b 7px, #1e293b 14px);
+            background-size: 28px 28px;
+            animation: dcClosedStripeSlide 1.4s linear infinite;
+            pointer-events: none;
+        }
         .dc-closed-card {
             position: relative !important;
             overflow: hidden !important;
@@ -558,6 +600,64 @@
         }
         .dc-beacon-dot.dc-b1 { animation: dcBeaconAltA 1.15s ease-in-out infinite; }
         .dc-beacon-dot.dc-b2 { animation: dcBeaconAltB 1.15s ease-in-out infinite; }
+        @keyframes dcOpenBeaconAltA {
+            0%, 44% {
+                background-color: #10b981;
+                box-shadow: 0 0 8px 2px rgba(16, 185, 129, 0.95), 0 0 16px rgba(16, 185, 129, 0.55);
+                transform: scale(1.18);
+                opacity: 1;
+            }
+            50%, 94% {
+                background-color: #064e3b;
+                box-shadow: none;
+                transform: scale(0.86);
+                opacity: 0.45;
+            }
+            100% {
+                background-color: #10b981;
+                box-shadow: 0 0 8px 2px rgba(16, 185, 129, 0.95);
+                transform: scale(1.18);
+                opacity: 1;
+            }
+        }
+        @keyframes dcOpenBeaconAltB {
+            0%, 44% {
+                background-color: #064e3b;
+                box-shadow: none;
+                transform: scale(0.86);
+                opacity: 0.45;
+            }
+            50%, 94% {
+                background-color: #10b981;
+                box-shadow: 0 0 8px 2px rgba(16, 185, 129, 0.95), 0 0 16px rgba(16, 185, 129, 0.55);
+                transform: scale(1.18);
+                opacity: 1;
+            }
+            100% {
+                background-color: #064e3b;
+                box-shadow: none;
+                transform: scale(0.86);
+                opacity: 0.45;
+            }
+        }
+        .dc-open-badge {
+            display: inline-flex !important;
+            align-items: center !important;
+            gap: 5px !important;
+            padding: 3px 9px !important;
+            border-radius: 9999px !important;
+            background: linear-gradient(180deg, #065f46 0%, #064e3b 100%) !important;
+            border: 1px solid rgba(52, 211, 153, 0.78) !important;
+            color: #d1fae5 !important;
+            font-size: 10px !important;
+            font-weight: 900 !important;
+            letter-spacing: 0.01em !important;
+            white-space: nowrap !important;
+            flex-shrink: 0 !important;
+            box-shadow: 0 2px 12px rgba(16, 185, 129, 0.38) !important;
+        }
+        .dc-beacon-dot.dc-ob1 { animation: dcOpenBeaconAltA 1.15s ease-in-out infinite; }
+        .dc-beacon-dot.dc-ob2 { animation: dcOpenBeaconAltB 1.15s ease-in-out infinite; }
 
         /* אנימציות החלפה נוספות לפס העדכונים (ללא קפיצות וללא נקודות ...) */
         @keyframes tickerCharSoftFadeIn {
@@ -599,7 +699,7 @@
     <div id="login-gate-overlay" class="fixed inset-0 z-[9999] kfir-gradient flex flex-col items-center justify-center p-5 text-white">
         <div class="w-full max-w-sm bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-6 shadow-2xl">
             <div class="flex flex-col items-center text-center mb-6">
-                <span class="text-[11px] font-black bg-amber-400 text-slate-950 px-3 py-0.5 rounded-full mb-2">בא"ח 900 • v5.4.154</span>
+                <span class="text-[11px] font-black bg-amber-400 text-slate-950 px-3 py-0.5 rounded-full mb-2">בא"ח 900 • v5.4.162</span>
                 <h1 class="text-2xl font-black tracking-tight">רבנות בא"ח כפיר</h1>
                 <p class="text-xs text-blue-200 mt-1">כניסה מאובטחת • מערכת ניהול, בקרה וכשרות</p>
             </div>
@@ -706,7 +806,7 @@
                 </div>
 
                 <!-- ספירה לאחור למועד הקרוב מזמני היום -->
-                <button type="button" onclick="showScreen('screen-soldier-info')" class="w-full pt-2 border-t border-slate-100 space-y-1.5 text-right block active:opacity-80 transition">
+                <button type="button" onclick="openSoldierInfoToZmanim()" class="w-full pt-2 border-t border-slate-100 space-y-1.5 text-right block active:opacity-80 transition">
                     <div class="flex items-center justify-between gap-2">
                         <div class="flex items-center gap-1.5 min-w-0">
                             <span class="text-xs shrink-0">🕒</span>
@@ -1159,6 +1259,20 @@
                     <div class="flex items-center gap-1.5 shrink-0">
                         <span id="dash-prog-synagogue" class="whitespace-nowrap shrink-0 px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200 text-[10px] font-black">0/0</span>
                         <span class="text-slate-400 font-black kfir-enter-chevrons"><i aria-hidden="true">›</i><i aria-hidden="true">›</i><i aria-hidden="true">›</i></span>
+                    </div>
+                </button>
+
+                <button type="button" id="rakaz-synagogue-ac-btn" onclick="openSynagogueAcModal()" class="w-full bg-white p-4 rounded-2xl card-shadow border border-sky-200 flex items-center justify-between active:scale-[0.98] transition text-right">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center text-lg">❄️</div>
+                        <div>
+                            <h4 class="font-extrabold text-sm text-slate-800">ניקיון פילטרים למזגנים בבית הכנסת</h4>
+                            <p class="text-[11px] text-sky-700 font-bold">חובה אחת לחודשיים • ימין, אמצע, שמאל, מאחור</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <span id="dash-prog-syn-ac" class="whitespace-nowrap shrink-0 px-2 py-0.5 rounded-full bg-sky-50 text-sky-800 border border-sky-200 text-[10px] font-black">מעקב</span>
+                        <span class="text-sky-500 font-black kfir-enter-chevrons"><i aria-hidden="true">›</i><i aria-hidden="true">›</i><i aria-hidden="true">›</i></span>
                     </div>
                 </button>
 
@@ -2262,6 +2376,21 @@
                 <div id="cmd-panel-cmd-warehouse-binders" class="commander-inline-panel hidden bg-white p-4 rounded-2xl card-shadow border border-indigo-200 space-y-3"></div>
             </div>
 
+            <!-- 26. פרטי משק/ית ת"ש (נצח יהודה + חייל כללי) -->
+            <div data-cmd-group="logistics" class="space-y-1.5">
+                <button type="button" onclick="openCommanderSub('cmd-tash-contacts')" class="w-full bg-white p-3.5 rounded-2xl card-shadow border border-indigo-200 flex items-center justify-between text-right">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-800 flex items-center justify-center text-lg">🤝</div>
+                        <div class="leading-tight">
+                            <h4 class="font-extrabold text-sm text-slate-800">26. פרטי משק/ית ת"ש (נצח יהודה + כללי)</h4>
+                            <p class="text-[11px] text-slate-500 mt-0.5">עדכון שמות וטלפונים ב"מידע לחייל"</p>
+                        </div>
+                    </div>
+                    <span class="text-indigo-500 kfir-enter-chevrons"><i aria-hidden="true">›</i><i aria-hidden="true">›</i><i aria-hidden="true">›</i></span>
+                </button>
+                <div id="cmd-panel-cmd-tash-contacts" class="commander-inline-panel hidden bg-white p-4 rounded-2xl card-shadow border border-indigo-200 space-y-3"></div>
+            </div>
+
             <!-- יומן משולב ותזכורות מתחת למפקדים -->
 
         </section>
@@ -2561,6 +2690,63 @@
                 </div>
             </div>
 
+            <!-- קוד מנעול מקווה כלים -->
+            <div id="si-card-mikveh-code" class="bg-white rounded-2xl card-shadow border border-cyan-200 p-3.5 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="w-9 h-9 rounded-xl bg-cyan-100 text-cyan-800 flex items-center justify-center shrink-0 text-base">🔑</div>
+                    <div class="min-w-0">
+                        <h3 class="font-black text-sm text-blue-950 truncate">קוד מנעול מקווה כלים</h3>
+                        <p class="text-[11px] text-slate-500 font-bold">לחץ להעתקה מהירה</p>
+                    </div>
+                </div>
+                <button type="button" onclick="copyMikvehLockCode()" class="shrink-0 px-3 py-1.5 rounded-xl bg-cyan-50 hover:bg-cyan-100 border border-cyan-300 text-cyan-950 font-black text-sm tracking-widest flex items-center gap-1.5 active:scale-95 transition">
+                    <span dir="ltr">3.3.3.3</span>
+                    <span class="text-xs">📋</span>
+                </button>
+            </div>
+
+            <!-- כרטיס משק/ית ת"ש (נצח יהודה + חייל כללי) -->
+            <div id="si-card-tash" class="bg-white rounded-2xl card-shadow border border-indigo-200 overflow-hidden">
+                <button type="button" onclick="toggleSoldierSection('tash')" class="w-full p-3.5 flex items-center justify-between gap-2 text-right hover:bg-indigo-50/40 transition">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <div class="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-800 flex items-center justify-center shrink-0 text-base">🤝</div>
+                        <div class="min-w-0">
+                            <h3 class="font-black text-sm text-blue-950 truncate">פנייה למשק/ית ת"ש</h3>
+                            <p class="text-[11px] text-slate-500 font-bold truncate">נצח יהודה וחייל כללי • שיחה ווואטסאפ ישיר</p>
+                        </div>
+                    </div>
+                    <span id="si-arrow-tash" class="text-slate-400 font-black text-sm shrink-0 transition-transform kfir-enter-chevrons"><i aria-hidden="true">›</i><i aria-hidden="true">›</i><i aria-hidden="true">›</i></span>
+                </button>
+                <div id="si-body-tash" class="hidden px-3.5 pb-3.5 pt-2 border-t border-indigo-100 space-y-2.5">
+                    <div class="p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="min-w-0">
+                                <div class="text-[10px] font-black text-emerald-800">משק/ית ת"ש • חיילי נצח יהודה</div>
+                                <div id="soldier-tash-netzach-name" class="text-xs font-black text-blue-950 truncate">טרם עודכן שם</div>
+                            </div>
+                            <div class="shrink-0 bg-white px-2.5 py-1 rounded-lg border border-emerald-200 text-xs font-black text-slate-800" dir="ltr" id="soldier-tash-netzach-phone">—</div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" onclick="callTashContact('netzach')" class="py-2 px-3 rounded-xl bg-blue-900 hover:bg-blue-800 text-white font-black text-[11px] flex items-center justify-center gap-1 shadow active:scale-95 transition">📞 התקשר</button>
+                            <button type="button" onclick="whatsappTashContact('netzach')" class="py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-[11px] flex items-center justify-center gap-1 shadow active:scale-95 transition">💬 וואטסאפ</button>
+                        </div>
+                    </div>
+                    <div class="p-2.5 rounded-xl bg-indigo-50/70 border border-indigo-200 space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="min-w-0">
+                                <div class="text-[10px] font-black text-indigo-800">משק/ית ת"ש • חייל כללי</div>
+                                <div id="soldier-tash-general-name" class="text-xs font-black text-blue-950 truncate">טרם עודכן שם</div>
+                            </div>
+                            <div class="shrink-0 bg-white px-2.5 py-1 rounded-lg border border-indigo-200 text-xs font-black text-slate-800" dir="ltr" id="soldier-tash-general-phone">—</div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" onclick="callTashContact('general')" class="py-2 px-3 rounded-xl bg-blue-900 hover:bg-blue-800 text-white font-black text-[11px] flex items-center justify-center gap-1 shadow active:scale-95 transition">📞 התקשר</button>
+                            <button type="button" onclick="whatsappTashContact('general')" class="py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-[11px] flex items-center justify-center gap-1 shadow active:scale-95 transition">💬 וואטסאפ</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <!-- דגשים חשובים (מצומצם כברירת מחדל) -->
             <div id="si-card-notes" class="bg-white rounded-2xl card-shadow border border-blue-100 overflow-hidden">
                 <button type="button" onclick="toggleSoldierSection('notes')" class="w-full p-3.5 flex items-center justify-between gap-2 text-right hover:bg-blue-50/40 transition">
@@ -2583,7 +2769,7 @@
                 </div>
             </div>
             <!-- כרטיס זמני היום בבא"ח (תמיד פתוח כברירת מחדל) -->
-            <div id="soldier-zmanim-card" class="bg-white p-4 rounded-2xl card-shadow border border-amber-200 space-y-2.5">
+            <div id="soldier-zmanim-card" class="bg-white p-4 rounded-2xl card-shadow border border-amber-200 space-y-2.5 scroll-mt-20 transition-shadow duration-300">
                 <div class="flex items-center justify-between gap-2">
                     <div class="flex items-center gap-2.5 min-w-0">
                         <div class="w-10 h-10 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center shrink-0 shadow-sm text-lg">☀️</div>
@@ -2692,7 +2878,7 @@
                     <div class="w-12 h-12 rounded-2xl kfir-gradient text-amber-300 flex items-center justify-center text-xl">⚙️</div>
                     <div>
                         <h2 class="text-base font-black text-slate-800">הגדרות ופרטי מערכת</h2>
-                        <p class="text-xs text-blue-600 font-bold">גרסת אפליקציה: v5.4.154 • בא"ח כפיר 900</p>
+                        <p class="text-xs text-blue-600 font-bold">גרסת אפליקציה: v5.4.162 • בא"ח כפיר 900</p>
                     </div>
                 </div>
                 <div class="bg-slate-50 rounded-2xl p-3 text-xs space-y-1.5 border border-slate-200">
@@ -2796,6 +2982,10 @@
                         <span class="font-black text-sky-950">🩺 אבחון מכשיר והרשאות (מנהלים)</span>
                         <button type="button" onclick="refreshDeviceDiagBox()" class="px-2 py-0.5 rounded-lg bg-white border border-sky-300 text-sky-900 font-black text-[10px]">רענן</button>
                     </div>
+            <button type="button" onclick="maybeShowBatteryUnrestrictedPrompt(true)" class="w-full py-2.5 px-3 rounded-2xl bg-blue-50 hover:bg-blue-100 border border-blue-200 text-blue-950 font-black text-xs flex items-center justify-between gap-2 active:scale-95 transition">
+                <span>🔔⏰🔋 הגדרות הרשאות והתראות (מניעת שינה)</span>
+                <span class="text-[11px] font-bold text-blue-700">פתח ›</span>
+            </button>
                     <div id="settings-device-diag-rows" class="space-y-1 text-[11px]"></div>
                     <button type="button" onclick="runDeviceCameraDiagnostic()" class="w-full py-2 rounded-xl bg-sky-700 hover:bg-sky-800 text-white font-black text-[11px] shadow-sm active:scale-95 transition">📷 בדוק הרשאת מצלמה עכשיו</button>
                 </div>
@@ -2824,11 +3014,11 @@
                     <div class="grid grid-cols-2 gap-2">
                         <div>
                             <label class="block text-[10px] font-black text-indigo-950 mb-1">גרסה מינימלית נדרשת</label>
-                            <input id="force-update-min-version" type="text" dir="ltr" placeholder="5.4.154" class="w-full rounded-xl border border-indigo-200 bg-white p-2 text-xs font-black text-center">
+                            <input id="force-update-min-version" type="text" dir="ltr" placeholder="5.4.162" class="w-full rounded-xl border border-indigo-200 bg-white p-2 text-xs font-black text-center">
                         </div>
                         <div>
                             <label class="block text-[10px] font-black text-indigo-950 mb-1">הגרסה הנוכחית שלך</label>
-                            <div id="force-update-current-ver-label" dir="ltr" class="w-full rounded-xl border border-slate-200 bg-slate-100 p-2 text-xs font-black text-center text-slate-700">5.4.154</div>
+                            <div id="force-update-current-ver-label" dir="ltr" class="w-full rounded-xl border border-slate-200 bg-slate-100 p-2 text-xs font-black text-center text-slate-700">5.4.162</div>
                         </div>
                     </div>
                     <div>
@@ -2861,7 +3051,7 @@
                 <div id="settings-version-history-box" class="bg-blue-50/70 rounded-2xl p-3.5 border border-blue-200 space-y-2 text-xs">
                     <div class="font-black text-blue-950 flex items-center justify-between">
                         <span>🚀 התקדמות ושינויים בגרסאות</span>
-                        <span class="bg-amber-400 text-slate-950 px-2 py-0.5 rounded-full text-[10px]">v5.4.154 עדכני</span>
+                        <span class="bg-amber-400 text-slate-950 px-2 py-0.5 rounded-full text-[10px]">v5.4.162 עדכני</span>
                     </div>
                     <div class="space-y-1.5 text-[11px] text-slate-700">
                         <div class="p-2 rounded-xl bg-white border border-amber-200">
@@ -2910,7 +3100,7 @@
     <div id="updates-ticker-bar" class="fixed bottom-20 left-0 right-0 max-w-[400px] mx-auto ticker-bar-aurora text-amber-300 text-[11px] font-bold py-1 px-4 text-center z-20 border-t border-blue-400/70 overflow-hidden rounded-t-xl">
         <div id="updates-ticker-wrap" class="flex items-center justify-center gap-1.5 whitespace-nowrap min-w-0 max-w-full overflow-hidden">
             <span class="ticker-sparkle-icon shrink-0">✨</span>
-            <span id="updates-ticker-text" dir="rtl" class="inline-block min-w-0 max-w-full overflow-hidden" style="unicode-bidi: isolate; text-overflow: clip;">📢 ברוכים הבאים למערכת רבנות בא"ח כפיר • גרסה <bdi dir="ltr">v5.4.154</bdi></span>
+            <span id="updates-ticker-text" dir="rtl" class="inline-block min-w-0 max-w-full overflow-hidden" style="unicode-bidi: isolate; text-overflow: clip;">📢 ברוכים הבאים למערכת רבנות בא"ח כפיר • גרסה <bdi dir="ltr">v5.4.162</bdi></span>
             <span class="ticker-sparkle-icon shrink-0">✨</span>
         </div>
     </div>
@@ -3199,9 +3389,16 @@
                 <button type="button" onclick="closeModal('locks-modal')" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center font-black">✕</button>
             </div>
             <input id="lock-soldier-name" type="text" placeholder="שם מלא של המשגיח" class="w-full rounded-xl border p-2.5 text-xs font-bold">
+            <input id="lock-soldier-id" type="text" inputmode="numeric" pattern="[0-9]*" placeholder="מ.א." class="w-full rounded-xl border p-2.5 text-xs font-bold">
             <div class="grid grid-cols-2 gap-2">
-                <input id="lock-soldier-id" type="text" inputmode="numeric" pattern="[0-9]*" placeholder="מ.א." class="rounded-xl border p-2.5 text-xs font-bold">
-                <input id="lock-count" type="number" min="1" value="2" placeholder="כמות מנעולים" class="rounded-xl border p-2.5 text-xs font-bold">
+                <div>
+                    <label class="block text-[10px] font-black text-slate-600 mb-0.5">כמות מנעולים</label>
+                    <input id="lock-count" type="number" min="1" value="2" placeholder="כמות מנעולים" class="w-full rounded-xl border p-2.5 text-xs font-bold">
+                </div>
+                <div>
+                    <label class="block text-[10px] font-black text-slate-600 mb-0.5">כמות מפתחות (ברירת מחדל 1)</label>
+                    <input id="lock-keys-count" type="number" min="0" value="1" placeholder="כמות מפתחות" class="w-full rounded-xl border p-2.5 text-xs font-bold">
+                </div>
             </div>
             <div>
                 <div class="flex justify-between text-[11px] font-bold text-slate-500 mb-1">
@@ -3936,6 +4133,18 @@
                 if (parsed && typeof parsed.officeLocksStock === 'number') {
                     officeLocksStock = Math.max(0, parsed.officeLocksStock);
                 }
+                if (parsed && typeof parsed.officeKeysStock === 'number') {
+                    officeKeysStock = Math.max(0, parsed.officeKeysStock);
+                }
+                if (parsed && parsed.tashContacts && typeof parsed.tashContacts === 'object') {
+                    tashContacts = Object.assign({ netzach: { name: '', phone: '' }, general: { name: '', phone: '' } }, parsed.tashContacts);
+                }
+                if (parsed && parsed.synagogueAcConfig && typeof parsed.synagogueAcConfig === 'object') {
+                    synagogueAcConfig = parsed.synagogueAcConfig;
+                }
+                if (parsed && parsed.tapashMonthlyAcCleaning && typeof parsed.tapashMonthlyAcCleaning === 'object') {
+                    tapashMonthlyAcCleaning = parsed.tapashMonthlyAcCleaning;
+                }
                 if (parsed && Array.isArray(parsed.lockSignaturesLog)) {
                     lockSignaturesLog = parsed.lockSignaturesLog;
                 }
@@ -4001,7 +4210,7 @@
 
         function buildSharedStatePayload() {
             return {
-                version: '5.4.154',
+                version: '5.4.162',
                 updatedAt: Date.now(),
                 users: authorizedUsers,
                 deletedUserIds: deletedUserIdsMap,
@@ -4023,6 +4232,10 @@
                 aiKnowledgeBase: aiKnowledgeBase,
                 combinedCalendarEvents: combinedCalendarEvents,
                 officeLocksStock: officeLocksStock,
+                officeKeysStock: officeKeysStock,
+                tashContacts: tashContacts,
+                synagogueAcConfig: synagogueAcConfig,
+                tapashMonthlyAcCleaning: tapashMonthlyAcCleaning,
                 lockSignaturesLog: lockSignaturesLog,
                 pendingLockRequests: pendingLockRequests,
                 pendingTadratzRequests: pendingTadratzRequests,
@@ -4547,6 +4760,16 @@
             if (Array.isArray(parsed.torahBooksData) && parsed.torahBooksData.length > 0) torahBooksData = parsed.torahBooksData;
             if (Array.isArray(parsed.combinedCalendarEvents)) combinedCalendarEvents = parsed.combinedCalendarEvents;
             if (typeof parsed.officeLocksStock === 'number') officeLocksStock = Math.max(0, parsed.officeLocksStock);
+            if (typeof parsed.officeKeysStock === 'number') officeKeysStock = Math.max(0, parsed.officeKeysStock);
+            if (parsed.tashContacts && typeof parsed.tashContacts === 'object') {
+                tashContacts = Object.assign({ netzach: { name: '', phone: '' }, general: { name: '', phone: '' } }, tashContacts, parsed.tashContacts);
+            }
+            if (parsed.synagogueAcConfig && typeof parsed.synagogueAcConfig === 'object') {
+                synagogueAcConfig = Object.assign({}, synagogueAcConfig, parsed.synagogueAcConfig);
+            }
+            if (parsed.tapashMonthlyAcCleaning && typeof parsed.tapashMonthlyAcCleaning === 'object') {
+                tapashMonthlyAcCleaning = Object.assign({}, tapashMonthlyAcCleaning, parsed.tapashMonthlyAcCleaning);
+            }
             if (Array.isArray(parsed.lockSignaturesLog)) lockSignaturesLog = parsed.lockSignaturesLog;
             if (Array.isArray(parsed.pendingLockRequests)) pendingLockRequests = parsed.pendingLockRequests;
             if (parsed.closedTadratzIds && typeof parsed.closedTadratzIds === 'object') {
@@ -4762,7 +4985,9 @@
                     var prevAlertsLen = Array.isArray(pushAlertsLog) ? pushAlertsLog.length : 0;
                     applyParsedStateObject(parsed);
                     var nextAlertsLen = Array.isArray(pushAlertsLog) ? pushAlertsLog.length : 0;
-                    if (prevAlertsLen > 0 && nextAlertsLen > prevAlertsLen && typeof hasCommanderAccess === 'function' && hasCommanderAccess()) {
+                    var _isFirstCloudSync = !window._kfirFirstCloudSyncDone;
+                    window._kfirFirstCloudSyncDone = true;
+                    if (!_isFirstCloudSync && prevAlertsLen > 0 && nextAlertsLen > prevAlertsLen && typeof hasCommanderAccess === 'function' && hasCommanderAccess()) {
                         var latestAlertMsg = String(pushAlertsLog[0] || 'הוזן עדכון חדש');
                         var _lastSeenAlert = '';
                         try { _lastSeenAlert = localStorage.getItem('rabanut_last_remote_alert_v1') || ''; } catch (e) {}
@@ -4775,6 +5000,7 @@
                         }
                     } else if (nextAlertsLen > 0 && pushAlertsLog[0]) {
                         try { localStorage.setItem('rabanut_last_remote_alert_v1', String(pushAlertsLog[0])); } catch (e) {}
+                        try { localStorage.setItem('rabanut_last_notified_archive_alert_v1', String(pushAlertsLog[0])); } catch (e) {}
                     }
                     if (typeof checkIncomingCommanderMessagesForUser === 'function') {
                         checkIncomingCommanderMessagesForUser();
@@ -5281,10 +5507,10 @@
         var haganamBriefingItemsUpdatedAt = 0;
         var haganamBriefingLogs = [];
         var deletedActivityIdsMap = {};
-        var CURRENT_APP_VERSION = '5.4.154';
+        var CURRENT_APP_VERSION = '5.4.162';
         var forceAppUpdateConfig = {
             enabled: false,
-            minVersion: '5.4.154',
+            minVersion: '5.4.162',
             message: 'קיימת גרסה חדשה של האפליקציה עם שיפורים ותיקונים חשובים. יש לעדכן כדי להמשיך.',
             updateUrl: 'https://play.google.com/store/apps/details?id=il.co.rabanut.kfir',
             updatedAt: 0
@@ -5292,6 +5518,13 @@
         var tadratzLogs = [];
         var lockSignaturesLog = [];
         var officeLocksStock = 0;
+        var officeKeysStock = 0;
+        var tashContacts = {
+            netzach: { name: '', phone: '' },
+            general: { name: '', phone: '' }
+        };
+        var synagogueAcConfig = {};
+        var tapashMonthlyAcCleaning = {};
         var pendingLockRequests = [];
         var selectedWarehouseCamp = 'peles';
         var activeWarehouseCategory = null;
@@ -6627,7 +6860,9 @@
                     var mTitle = '⏰ תזכורת יומן כשרות';
                     var nowTimeLabel = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
                     var mBody = 'השעה כעת ' + nowTimeLabel + ' (' + activeShift + ' בבסיס) — חלפה שעת היעד (' + mashgiachTimeLabel + ') וטרם סומן "מילאתי" ביומן הכשרות להיום!';
-                    if (Array.isArray(pushAlertsLog)) pushAlertsLog.unshift(mTitle + ': ' + mBody);
+                    if (Array.isArray(pushAlertsLog) && !pushAlertsLog.some(function(x) { return String(x).indexOf(mTitle) !== -1 && String(x).indexOf(todayKey) !== -1; })) {
+                        pushAlertsLog.unshift(mTitle + ': ' + mBody + ' [' + todayKey + ']');
+                    }
                     if (typeof triggerSystemNotification === 'function') triggerSystemNotification(mTitle, mBody, 'kfir_journal_m_' + todayKey);
                     if (typeof showToast === 'function') showToast(mBody);
                     if (typeof sendCloudPushNotification === 'function') sendCloudPushNotification({ targetShift: activeShift, title: mTitle, body: mBody });
@@ -7404,22 +7639,39 @@
 
         function getCapacitorBiometricPlugin() {
             if (typeof window === 'undefined' || !window.Capacitor || !window.Capacitor.Plugins) return null;
-            return window.Capacitor.Plugins.BiometricAuthNative || window.Capacitor.Plugins.BiometricAuth || null;
+            return window.Capacitor.Plugins.NativeBiometric || window.Capacitor.Plugins.BiometricAuthNative || window.Capacitor.Plugins.BiometricAuth || null;
         }
 
         function runCapacitorBiometricAuth(reasonText, onSuccess, onError) {
             var capBio = getCapacitorBiometricPlugin();
             if (!capBio) return false;
+            var msg = reasonText || 'אשר טביעת אצבע';
+            // @capgo/capacitor-native-biometric uses NativeBiometric.verifyIdentity()
+            if (typeof capBio.verifyIdentity === 'function') {
+                capBio.verifyIdentity({
+                    reason: msg,
+                    title: 'רבנות בא"ח כפיר',
+                    subtitle: msg,
+                    description: 'אמת את זהותך להמשך',
+                    negativeButtonText: 'ביטול',
+                    useFallback: true
+                }).then(function() {
+                    if (onSuccess) onSuccess();
+                }).catch(function(err) {
+                    if (onError) onError(err);
+                });
+                return true;
+            }
             var fn = (typeof capBio.internalAuthenticate === 'function')
                 ? capBio.internalAuthenticate
                 : (typeof capBio.authenticate === 'function' ? capBio.authenticate : null);
             if (!fn) return false;
             fn.call(capBio, {
-                reason: reasonText || 'אשר טביעת אצבע',
+                reason: msg,
                 cancelTitle: 'ביטול',
                 allowDeviceCredential: true,
                 androidTitle: 'רבנות בא"ח כפיר',
-                androidSubtitle: reasonText || 'אימות ביומטרי',
+                androidSubtitle: msg,
                 androidConfirmationRequired: false
             }).then(function() {
                 if (onSuccess) onSuccess();
@@ -8014,14 +8266,24 @@
                 return;
             }
 
+            var nowWeb = Date.now();
+            if (lastBackPressAt && (nowWeb - lastBackPressAt) < 2200) {
+                if (doubleBackResetTimer) {
+                    clearTimeout(doubleBackResetTimer);
+                    doubleBackResetTimer = null;
+                }
+                exitAppImmediately();
+                return;
+            }
             if (doubleBackResetTimer) {
                 clearTimeout(doubleBackResetTimer);
                 doubleBackResetTimer = null;
             }
-            lastBackPressAt = Date.now();
+            lastBackPressAt = nowWeb;
             showToast('לחץ שוב "אחורה" ליציאה מהאפליקציה');
             doubleBackResetTimer = setTimeout(function() {
                 doubleBackResetTimer = null;
+                lastBackPressAt = 0;
                 if (historyPushDepth === 0 && !exitConfirmAllowed) {
                     pushGuardHistoryState(currentScreenId || 'screen-home');
                 }
@@ -8384,17 +8646,19 @@
                 var dWinOpen = (typeof isDailyChecklistWindowOpen === 'function') ? isDailyChecklistWindowOpen() : false;
                 if (dBadge) {
                     if (dComplete) {
-                        if (dCardBtn) dCardBtn.classList.remove('dc-closed-card');
+                        if (dCardBtn) { dCardBtn.classList.remove('dc-closed-card'); dCardBtn.classList.remove('dc-open-card'); }
                         dBadge.textContent = '✅ ' + dTotal + '/' + dTotal;
                         dBadge.className = 'whitespace-nowrap shrink-0 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 text-[10px] font-black';
                     } else if (!dWinOpen) {
-                        if (dCardBtn) dCardBtn.classList.add('dc-closed-card');
+                        if (dCardBtn) { dCardBtn.classList.remove('dc-open-card'); dCardBtn.classList.add('dc-closed-card'); }
                         dBadge.innerHTML = (typeof renderDailyChecklistClosedBadgeHtml === 'function') ? renderDailyChecklistClosedBadgeHtml() : 'סגור כעת';
                         dBadge.className = 'dc-closed-badge';
                     } else {
-                        if (dCardBtn) dCardBtn.classList.remove('dc-closed-card');
-                        dBadge.textContent = dDone + '/' + dTotal;
-                        dBadge.className = 'whitespace-nowrap shrink-0 px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200 text-[10px] font-black';
+                        if (dCardBtn) { dCardBtn.classList.remove('dc-closed-card'); dCardBtn.classList.add('dc-open-card'); }
+                        dBadge.innerHTML = (typeof renderDailyChecklistOpenBadgeHtml === 'function')
+                            ? renderDailyChecklistOpenBadgeHtml(dDone, dTotal)
+                            : ('● פתוח כעת' + (dTotal > 0 ? ' • ' + dDone + '/' + dTotal : ''));
+                        dBadge.className = 'dc-open-badge';
                     }
                 }
                 mDoneMap['mashgiach-daily-checklist-btn'] = dComplete;
@@ -8699,6 +8963,29 @@
             var willOpen = body.classList.contains('hidden');
             body.classList.toggle('hidden');
             if (arrow) arrow.style.transform = willOpen ? 'rotate(180deg)' : '';
+        }
+
+        function openSoldierInfoToZmanim() {
+            if (typeof showScreen === 'function') showScreen('screen-soldier-info');
+            if (typeof switchSoldierInfoTab === 'function') switchSoldierInfoTab('all');
+            if (typeof renderSoldierZmanimCard === 'function') {
+                try { renderSoldierZmanimCard(); } catch(e) {}
+            }
+            setTimeout(function() {
+                var zCard = document.getElementById('soldier-zmanim-card');
+                if (!zCard) return;
+                zCard.classList.remove('hidden');
+                try {
+                    zCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                } catch(e) {
+                    var rect = zCard.getBoundingClientRect();
+                    window.scrollTo(0, Math.max(0, window.pageYOffset + rect.top - 80));
+                }
+                zCard.classList.add('ring-4', 'ring-amber-400/70');
+                setTimeout(function() {
+                    zCard.classList.remove('ring-4', 'ring-amber-400/70');
+                }, 1500);
+            }, 120);
         }
 
         function switchSoldierInfoTab(tabKey) {
@@ -9847,14 +10134,18 @@
             var name = document.getElementById('lock-soldier-name').value.trim();
             var id = document.getElementById('lock-soldier-id').value.trim();
             var locks = parseInt(document.getElementById('lock-count').value, 10) || 1;
+            var keysEl = document.getElementById('lock-keys-count');
+            var keys = keysEl ? Math.max(0, parseInt(keysEl.value, 10)) : 1;
+            if (isNaN(keys)) keys = 1;
             if (!name || !id) return showToast('יש להזין שם מלא ומ.א.');
-            lockSignaturesLog.unshift({ name: name, id: id, locks: locks, date: new Date().toLocaleDateString('he-IL') });
+            lockSignaturesLog.unshift({ name: name, id: id, locks: locks, keys: keys, date: new Date().toLocaleDateString('he-IL') });
             pendingLockRequests.forEach(function(r) { if (r.soldierId === id) r.signed = true; });
             officeLocksStock = Math.max(0, Number(officeLocksStock || 0) - locks);
+            officeKeysStock = Math.max(0, Number(officeKeysStock || 0) - keys);
             saveStateSafely();
             closeModal('locks-modal');
             triggerCelebration();
-            showToast('חתימת מנעולים (' + locks + ') נשמרה! נשארו במשרד: ' + officeLocksStock);
+            showToast('נשמר: ' + locks + ' מנעולים • ' + keys + ' מפתחות! נשארו במחסן: ' + officeLocksStock + ' מנעולים, ' + officeKeysStock + ' מפתחות');
         }
 
         // מבחן כשרות שבועי עם ערבוב אקראי, נעילת תשובות נכונות ותצוגת תוצאות משופרת
@@ -11323,7 +11614,7 @@
                             '<input type="text" value="' + st.reason.replace(/"/g, '&quot;') + '" onchange="tapashItemsState[' + idx + '].reason = this.value; saveTapashDraft(false);" placeholder="פרט סיבה למה לא בוצע..." class="w-full rounded-xl border border-red-200 bg-white p-2 text-xs font-bold">' +
                         '</div>' : '') +
                     '</div>';
-                }).join('');
+                }).join('') + renderTapashMonthlyAcCardHtml();
             }
             var doneCount = tapashItemsState.filter(function(s) { return s.status === 'בוצע'; }).length;
             var el = document.getElementById('tapash-live-score');
@@ -11447,7 +11738,9 @@
             if (!btn) return;
             if (isFridayChecklistAvailableNow(nowOverride)) {
                 btn.classList.remove('hidden');
+                btn.classList.add('fri-open-card');
             } else {
+                btn.classList.remove('fri-open-card');
                 btn.classList.add('hidden');
             }
         }
@@ -13139,7 +13432,7 @@
         }
 
         var selectedCommanderCategory = 'reports';
-        var COMMANDER_SUB_GROUP_MAP = {"cmd-tadratz": "briefings", "cmd-cooks": "briefings", "cmd-kaveret": "briefings", "cmd-mashgichim-monthly": "briefings", "cmd-mashgichim-admin": "briefings", "cmd-quiz-history": "briefings", "cmd-tapash-view": "reports", "cmd-friday-checklist": "reports", "cmd-daily-checklist": "reports", "cmd-building-faults": "reports", "cmd-mezuzot": "reports", "cmd-pre-inspection-prep": "reports", "cmd-weekly-report-export": "reports", "cmd-inspection-stats": "reports", "cmd-system-archive": "reports", "cmd-combined-calendar": "reminders", "cmd-ai-kb": "reminders", "cmd-shabbat-quiz": "reminders", "cmd-user-reminders": "reminders", "cmd-module-info": "reminders", "cmd-holiday-halacha": "reminders", "cmd-synagogues-edit": "logistics", "cmd-locks-request": "logistics", "cmd-hopal-contact": "logistics", "cmd-warehouse-low-stock": "logistics", "cmd-cache-reset-access": "users", "cmd-warehouse-binders": "logistics"};
+        var COMMANDER_SUB_GROUP_MAP = {"cmd-tadratz": "briefings", "cmd-cooks": "briefings", "cmd-kaveret": "briefings", "cmd-mashgichim-monthly": "briefings", "cmd-mashgichim-admin": "briefings", "cmd-quiz-history": "briefings", "cmd-tapash-view": "reports", "cmd-friday-checklist": "reports", "cmd-daily-checklist": "reports", "cmd-building-faults": "reports", "cmd-mezuzot": "reports", "cmd-pre-inspection-prep": "reports", "cmd-weekly-report-export": "reports", "cmd-inspection-stats": "reports", "cmd-system-archive": "reports", "cmd-combined-calendar": "reminders", "cmd-ai-kb": "reminders", "cmd-shabbat-quiz": "reminders", "cmd-user-reminders": "reminders", "cmd-module-info": "reminders", "cmd-holiday-halacha": "reminders", "cmd-synagogues-edit": "logistics", "cmd-locks-request": "logistics", "cmd-hopal-contact": "logistics", "cmd-warehouse-low-stock": "logistics", "cmd-cache-reset-access": "users", "cmd-warehouse-binders": "logistics", "cmd-tash-contacts": "logistics"};
 
         function selectCommanderCategory(cat) {
             selectedCommanderCategory = cat || 'all';
@@ -13301,9 +13594,19 @@
                         return '<div class="p-2.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">' +
                             '<div class="font-black text-xs text-blue-950">' + campLabels[c] + '</div>' +
                             (campSynagoguesList[c] || []).map(function(sName, sIdx) {
-                                return '<div class="flex items-center gap-1.5">' +
-                                    '<input type="text" value="' + sName.replace(/"/g, '&quot;') + '" ' + (allowEdit ? 'onchange="renameSynagogueInCamp(\'' + c + '\', ' + sIdx + ', this.value)"' : 'readonly') + ' class="flex-1 rounded-xl border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-bold text-slate-800">' +
-                                    (allowEdit && campSynagoguesList[c].length > 1 ? '<button type="button" onclick="removeSynagogueFromCamp(\'' + c + '\', ' + sIdx + ')" class="px-2 py-1.5 rounded-xl bg-red-50 text-red-600 font-black text-[11px]">🗑️</button>' : '') +
+                                var acKey = c + '::' + sName;
+                                var acCfg = (synagogueAcConfig && synagogueAcConfig[acKey]) ? synagogueAcConfig[acKey] : { right: 0, center: 0, left: 0, back: 0, lastCleanedAt: 0 };
+                                return '<div class="p-2 rounded-xl bg-white border border-slate-200 space-y-1.5">' +
+                                    '<div class="flex items-center gap-1.5">' +
+                                        '<input type="text" value="' + sName.replace(/"/g, '&quot;') + '" ' + (allowEdit ? 'onchange="renameSynagogueInCamp(\'' + c + '\', ' + sIdx + ', this.value)"' : 'readonly') + ' class="flex-1 rounded-xl border border-slate-300 bg-slate-50 px-2.5 py-1.5 text-xs font-bold text-slate-800">' +
+                                        (allowEdit && campSynagoguesList[c].length > 1 ? '<button type="button" onclick="removeSynagogueFromCamp(\'' + c + '\', ' + sIdx + ')" class="px-2 py-1.5 rounded-xl bg-red-50 text-red-600 font-black text-[11px]">🗑️</button>' : '') +
+                                    '</div>' +
+                                    '<div class="grid grid-cols-4 gap-1 text-[10px] font-black text-sky-900">' +
+                                        '<label class="text-center">ימין<input type="number" min="0" value="' + (acCfg.right || 0) + '" ' + (allowEdit ? 'onchange="updateSynagogueAcCount(\'' + c + '\', ' + sIdx + ', \'right\', this.value)"' : 'readonly') + ' class="w-full mt-0.5 rounded-lg border border-sky-200 bg-sky-50/50 py-1 text-center font-black text-xs"></label>' +
+                                        '<label class="text-center">אמצע<input type="number" min="0" value="' + (acCfg.center || 0) + '" ' + (allowEdit ? 'onchange="updateSynagogueAcCount(\'' + c + '\', ' + sIdx + ', \'center\', this.value)"' : 'readonly') + ' class="w-full mt-0.5 rounded-lg border border-sky-200 bg-sky-50/50 py-1 text-center font-black text-xs"></label>' +
+                                        '<label class="text-center">שמאל<input type="number" min="0" value="' + (acCfg.left || 0) + '" ' + (allowEdit ? 'onchange="updateSynagogueAcCount(\'' + c + '\', ' + sIdx + ', \'left\', this.value)"' : 'readonly') + ' class="w-full mt-0.5 rounded-lg border border-sky-200 bg-sky-50/50 py-1 text-center font-black text-xs"></label>' +
+                                        '<label class="text-center">מאחור<input type="number" min="0" value="' + (acCfg.back || 0) + '" ' + (allowEdit ? 'onchange="updateSynagogueAcCount(\'' + c + '\', ' + sIdx + ', \'back\', this.value)"' : 'readonly') + ' class="w-full mt-0.5 rounded-lg border border-sky-200 bg-sky-50/50 py-1 text-center font-black text-xs"></label>' +
+                                    '</div>' +
                                 '</div>';
                             }).join('') +
                         '</div>';
@@ -14007,6 +14310,15 @@
                             '<input id="office-locks-stock-input" type="number" min="0" value="' + stockNum + '" placeholder="סך המנעולים במשרד..." class="flex-1 rounded-xl border border-slate-300 bg-white p-1.5 text-xs font-black text-center">' +
                             '<button type="button" onclick="updateOfficeLocksStock()" class="px-3 py-1.5 rounded-xl bg-blue-900 hover:bg-blue-800 text-white font-black text-[11px] shrink-0">עדכן מלאי</button>' +
                         '</div>' : '') +
+                        '<div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-200">' +
+                            '<span class="text-xs font-black text-slate-800">🔑 מפתחות שנשארו במחסן:</span>' +
+                            '<span class="px-2.5 py-0.5 rounded-full border text-xs font-black ' + (Math.max(0, Number(officeKeysStock || 0)) === 0 ? 'bg-rose-100 text-rose-800 border-rose-200' : 'bg-indigo-100 text-indigo-800 border-indigo-200') + '">' + Math.max(0, Number(officeKeysStock || 0)) + ' מפתחות</span>' +
+                        '</div>' +
+                        (allowEdit ?
+                        '<div class="flex items-center gap-1.5">' +
+                            '<input id="office-keys-stock-input" type="number" min="0" value="' + Math.max(0, Number(officeKeysStock || 0)) + '" placeholder="סך המפתחות במחסן..." class="flex-1 rounded-xl border border-slate-300 bg-white p-1.5 text-xs font-black text-center">' +
+                            '<button type="button" onclick="updateOfficeKeysStock()" class="px-3 py-1.5 rounded-xl bg-indigo-800 hover:bg-indigo-700 text-white font-black text-[11px] shrink-0">עדכן מפתחות</button>' +
+                        '</div>' : '') +
                     '</div>' +
                     (allowEdit ?
                     '<h4 class="font-black text-xs text-blue-950 pt-1">פתיחת בקשת חתימה על מנעולים לחייל</h4>' +
@@ -14018,7 +14330,7 @@
                     '<button type="button" onclick="createLockSignatureRequest()" class="w-full py-2.5 rounded-xl kfir-gradient text-white font-black text-xs">פתח בקשת חתימה לחייל</button>' : '') +
                     '<div class="space-y-1.5 pt-2 border-t">' +
                         (lockSignaturesLog.length ? lockSignaturesLog.map(function(l) {
-                            return '<div class="p-2 rounded-xl bg-slate-50 border text-xs flex justify-between font-bold"><span>' + esc(l.name) + ' (' + esc(l.id) + ')</span><span class="text-blue-800">' + l.locks + ' מנעולים</span></div>';
+                            return '<div class="p-2 rounded-xl bg-slate-50 border text-xs flex justify-between font-bold"><span>' + esc(l.name) + ' (' + esc(l.id) + ')</span><span class="text-blue-800">' + l.locks + ' מנעולים • ' + (typeof l.keys === 'number' ? l.keys : 1) + ' מפתחות</span></div>';
                         }).join('') : '<div class="text-[11px] text-slate-400 font-bold text-center py-1">אין החתמות מנעולים עדיין</div>') +
                     '</div>';
             } else if (subKey === 'cmd-tadratz') {
@@ -14699,6 +15011,8 @@
                         '<textarea id="cmd-hol-notes-input" rows="2" placeholder="הלכות קצרות והנחיות לבא&quot;ח..." class="w-full rounded-xl border p-2.5 text-xs font-bold bg-white">' + cNotes.replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</textarea>' +
                         '<button type="button" onclick="saveHolidayHalachaFromCommanders()" class="w-full py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-black text-xs shadow-sm active:scale-95 transition">שמור ועדכן במסך הבית</button>' +
                     '</div>' : '');
+            } else if (subKey === 'cmd-tash-contacts') {
+                renderTashContactsCmdPanel(panel, allowEdit);
             } else if (subKey === 'cmd-warehouse-binders') {
                 renderWarehouseBindersPanel(panel, allowEdit);
             } else if (subKey === 'cmd-warehouse-low-stock') {
@@ -16401,6 +16715,359 @@
             if (typeof saveStateSafely === 'function') saveStateSafely();
             showToast('הקלסר נמחק מהרשימה');
             renderWarehouseBindersPanel(document.getElementById('cmd-panel-cmd-warehouse-binders'), canCommanderEdit());
+        }
+
+        // === Mikveh Lock Code, Tash NCO Contacts, Synagogue AC Cleaning, Tapash Monthly AC, Keys Stock ===
+        function copyMikvehLockCode() {
+            var code = '3.3.3.3';
+            if (navigator && navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(code).then(function() { showToast('קוד מקווה כלים (3.3.3.3) הועתק ✓'); }).catch(function() { showToast('קוד מקווה כלים: 3.3.3.3'); });
+            } else {
+                showToast('קוד מקווה כלים: 3.3.3.3');
+            }
+        }
+
+        function formatPhoneForWa(raw) {
+            var digits = String(raw || '').replace(/\D/g, '');
+            if (!digits) return '';
+            if (digits.indexOf('0') === 0) return '972' + digits.slice(1);
+            if (digits.indexOf('972') === 0) return digits;
+            return '972' + digits;
+        }
+
+        function updateTashContactsUI() {
+            var nName = (tashContacts && tashContacts.netzach && tashContacts.netzach.name) ? tashContacts.netzach.name : 'טרם עודכן שם';
+            var nPhone = (tashContacts && tashContacts.netzach && tashContacts.netzach.phone) ? tashContacts.netzach.phone : '—';
+            var gName = (tashContacts && tashContacts.general && tashContacts.general.name) ? tashContacts.general.name : 'טרם עודכן שם';
+            var gPhone = (tashContacts && tashContacts.general && tashContacts.general.phone) ? tashContacts.general.phone : '—';
+            var el;
+            el = document.getElementById('soldier-tash-netzach-name'); if (el) el.textContent = nName;
+            el = document.getElementById('soldier-tash-netzach-phone'); if (el) el.textContent = nPhone;
+            el = document.getElementById('soldier-tash-general-name'); if (el) el.textContent = gName;
+            el = document.getElementById('soldier-tash-general-phone'); if (el) el.textContent = gPhone;
+        }
+
+        function callTashContact(kind) {
+            var rec = (tashContacts && tashContacts[kind]) ? tashContacts[kind] : null;
+            var ph = rec && rec.phone ? String(rec.phone).replace(/[^\d+]/g, '') : '';
+            if (!ph) return showToast('מספר הטלפון טרם עודכן ע״י המפקדים');
+            window.location.href = 'tel:' + ph;
+        }
+
+        function whatsappTashContact(kind) {
+            var rec = (tashContacts && tashContacts[kind]) ? tashContacts[kind] : null;
+            var wa = rec && rec.phone ? formatPhoneForWa(rec.phone) : '';
+            if (!wa) return showToast('מספר הטלפון טרם עודכן ע״י המפקדים');
+            window.open('https://wa.me/' + wa, '_blank', 'noopener,noreferrer');
+        }
+
+        function renderTashContactsCmdPanel(panel, allowEdit) {
+            if (!panel) return;
+            var nz = (tashContacts && tashContacts.netzach) ? tashContacts.netzach : { name: '', phone: '' };
+            var gn = (tashContacts && tashContacts.general) ? tashContacts.general : { name: '', phone: '' };
+            panel.innerHTML =
+                '<div class="space-y-3 text-xs">' +
+                    '<div class="p-3 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-2">' +
+                        '<div class="font-black text-emerald-950">משק/ית ת"ש — חיילי נצח יהודה</div>' +
+                        '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">' +
+                            '<input id="cmd-tash-netzach-name" type="text" value="' + esc(nz.name || '') + '" placeholder="שם משק/ית ת&quot;ש נצח יהודה" ' + (allowEdit ? '' : 'readonly') + ' class="rounded-xl border border-slate-300 bg-white p-2 text-xs font-bold">' +
+                            '<input id="cmd-tash-netzach-phone" type="tel" dir="ltr" value="' + esc(nz.phone || '') + '" placeholder="050-0000000" ' + (allowEdit ? '' : 'readonly') + ' class="rounded-xl border border-slate-300 bg-white p-2 text-xs font-bold text-left">' +
+                        '</div>' +
+                    '</div>' +
+                    '<div class="p-3 rounded-2xl bg-indigo-50/70 border border-indigo-200 space-y-2">' +
+                        '<div class="font-black text-indigo-950">משק/ית ת"ש — חייל כללי</div>' +
+                        '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">' +
+                            '<input id="cmd-tash-general-name" type="text" value="' + esc(gn.name || '') + '" placeholder="שם משק/ית ת&quot;ש כללי" ' + (allowEdit ? '' : 'readonly') + ' class="rounded-xl border border-slate-300 bg-white p-2 text-xs font-bold">' +
+                            '<input id="cmd-tash-general-phone" type="tel" dir="ltr" value="' + esc(gn.phone || '') + '" placeholder="050-0000000" ' + (allowEdit ? '' : 'readonly') + ' class="rounded-xl border border-slate-300 bg-white p-2 text-xs font-bold text-left">' +
+                        '</div>' +
+                    '</div>' +
+                    (allowEdit ? '<button type="button" onclick="saveTashContactsFromCmd()" class="w-full py-2.5 rounded-xl kfir-gradient text-white font-black text-xs shadow">💾 שמור פרטי משק/ית ת"ש לענן</button>' : '') +
+                '</div>';
+        }
+
+        function saveTashContactsFromCmd() {
+            tashContacts = {
+                netzach: {
+                    name: (document.getElementById('cmd-tash-netzach-name') || {}).value ? document.getElementById('cmd-tash-netzach-name').value.trim() : '',
+                    phone: (document.getElementById('cmd-tash-netzach-phone') || {}).value ? document.getElementById('cmd-tash-netzach-phone').value.trim() : ''
+                },
+                general: {
+                    name: (document.getElementById('cmd-tash-general-name') || {}).value ? document.getElementById('cmd-tash-general-name').value.trim() : '',
+                    phone: (document.getElementById('cmd-tash-general-phone') || {}).value ? document.getElementById('cmd-tash-general-phone').value.trim() : ''
+                }
+            };
+            updateTashContactsUI();
+            if (typeof saveStateSafely === 'function') saveStateSafely();
+            showToast('פרטי משק/ית ת"ש עודכנו ונשמרו בענן ✓');
+        }
+
+        function updateOfficeKeysStock() {
+            var inp = document.getElementById('office-keys-stock-input');
+            var val = inp ? parseInt(inp.value, 10) : 0;
+            if (isNaN(val) || val < 0) val = 0;
+            officeKeysStock = val;
+            if (typeof saveStateSafely === 'function') saveStateSafely();
+            openCommanderSub('cmd-locks-request', true);
+            showToast('מלאי המפתחות במחסן עודכן ל-' + officeKeysStock);
+        }
+
+        function ensureSynagogueAcEntry(key) {
+            if (!synagogueAcConfig || typeof synagogueAcConfig !== 'object') synagogueAcConfig = {};
+            if (!synagogueAcConfig[key] || typeof synagogueAcConfig[key] !== 'object') {
+                synagogueAcConfig[key] = { right: 0, center: 0, left: 0, back: 0, cleaned: { right: 0, center: 0, left: 0, back: 0 }, lastCleanedAt: 0, lastCleanedBy: '', lastPartialAt: 0, lastPartialBy: '' };
+            }
+            var e = synagogueAcConfig[key];
+            if (!e.cleaned || typeof e.cleaned !== 'object') {
+                e.cleaned = { right: 0, center: 0, left: 0, back: 0 };
+            }
+            ['right', 'center', 'left', 'back'].forEach(function(p) {
+                var maxV = Math.max(0, parseInt(e[p], 10) || 0);
+                e[p] = maxV;
+                var curC = Math.max(0, parseInt(e.cleaned[p], 10) || 0);
+                e.cleaned[p] = Math.min(maxV, curC);
+            });
+            return e;
+        }
+
+        function updateSynagogueAcCount(camp, sIdx, pos, val) {
+            var sName = (campSynagoguesList[camp] && campSynagoguesList[camp][sIdx]) ? campSynagoguesList[camp][sIdx] : '';
+            if (!sName) return;
+            var key = camp + '::' + sName;
+            var entry = ensureSynagogueAcEntry(key);
+            entry[pos] = Math.max(0, parseInt(val, 10) || 0);
+            if (entry.cleaned[pos] > entry[pos]) entry.cleaned[pos] = entry[pos];
+            if (typeof saveStateSafely === 'function') saveStateSafely();
+        }
+
+        function openSynagogueAcModal() {
+            renderSynagogueAcModalBody();
+            var m = document.getElementById('synagogue-ac-modal');
+            if (m) m.classList.remove('hidden');
+        }
+
+        function adjustSynagogueAcCleaned(camp, sIdx, pos, delta) {
+            var sName = (campSynagoguesList[camp] && campSynagoguesList[camp][sIdx]) ? campSynagoguesList[camp][sIdx] : '';
+            if (!sName) return;
+            var key = camp + '::' + sName;
+            var entry = ensureSynagogueAcEntry(key);
+            var maxV = Number(entry[pos] || 0);
+            var curV = Number(entry.cleaned[pos] || 0);
+            var nextV = Math.max(0, Math.min(maxV, curV + delta));
+            setSynagogueAcCleaned(camp, sIdx, pos, nextV);
+        }
+
+        function setSynagogueAcCleaned(camp, sIdx, pos, val) {
+            var sName = (campSynagoguesList[camp] && campSynagoguesList[camp][sIdx]) ? campSynagoguesList[camp][sIdx] : '';
+            if (!sName) return;
+            var key = camp + '::' + sName;
+            var entry = ensureSynagogueAcEntry(key);
+            var maxV = Number(entry[pos] || 0);
+            var nextV = Math.max(0, Math.min(maxV, parseInt(val, 10) || 0));
+            entry.cleaned[pos] = nextV;
+            entry.lastPartialAt = Date.now();
+            entry.lastPartialBy = (currentUser && currentUser.name) ? currentUser.name : '';
+
+            var totalAc = Number(entry.right || 0) + Number(entry.center || 0) + Number(entry.left || 0) + Number(entry.back || 0);
+            var totalCleaned = Number(entry.cleaned.right || 0) + Number(entry.cleaned.center || 0) + Number(entry.cleaned.left || 0) + Number(entry.cleaned.back || 0);
+
+            if (totalAc > 0 && totalCleaned >= totalAc) {
+                entry.lastCleanedAt = Date.now();
+                entry.lastCleanedBy = entry.lastPartialBy;
+                showToast('כל המזגנים ב-' + sName + ' הושלמו! ✓ (יעד הבא בעוד חודשיים)');
+            } else if (totalCleaned < totalAc && entry.lastCleanedAt) {
+                entry.lastCleanedAt = 0;
+                entry.lastCleanedBy = '';
+            }
+            if (typeof saveStateSafely === 'function') saveStateSafely();
+            renderSynagogueAcModalBody();
+        }
+
+        function saveSynagogueAcPartial(camp, sIdx) {
+            var sName = (campSynagoguesList[camp] && campSynagoguesList[camp][sIdx]) ? campSynagoguesList[camp][sIdx] : '';
+            if (!sName) return;
+            var key = camp + '::' + sName;
+            var entry = ensureSynagogueAcEntry(key);
+            entry.lastPartialAt = Date.now();
+            entry.lastPartialBy = (currentUser && currentUser.name) ? currentUser.name : '';
+            var totalAc = Number(entry.right || 0) + Number(entry.center || 0) + Number(entry.left || 0) + Number(entry.back || 0);
+            var totalCleaned = Number(entry.cleaned.right || 0) + Number(entry.cleaned.center || 0) + Number(entry.cleaned.left || 0) + Number(entry.cleaned.back || 0);
+            if (totalAc > 0 && totalCleaned >= totalAc) {
+                entry.lastCleanedAt = Date.now();
+                entry.lastCleanedBy = entry.lastPartialBy;
+            }
+            if (typeof saveStateSafely === 'function') saveStateSafely();
+            renderSynagogueAcModalBody();
+            showToast('התקדמות נשמרה ל-' + sName + ' (' + totalCleaned + '/' + totalAc + ' מזגנים)');
+        }
+
+        function markSynagogueAcCleaned(camp, sIdx) {
+            var sName = (campSynagoguesList[camp] && campSynagoguesList[camp][sIdx]) ? campSynagoguesList[camp][sIdx] : '';
+            if (!sName) return;
+            var key = camp + '::' + sName;
+            var entry = ensureSynagogueAcEntry(key);
+            ['right', 'center', 'left', 'back'].forEach(function(p) {
+                entry.cleaned[p] = Number(entry[p] || 0);
+            });
+            entry.lastCleanedAt = Date.now();
+            entry.lastCleanedBy = (currentUser && currentUser.name) ? currentUser.name : '';
+            entry.lastPartialAt = entry.lastCleanedAt;
+            entry.lastPartialBy = entry.lastCleanedBy;
+            if (typeof saveStateSafely === 'function') saveStateSafely();
+            renderSynagogueAcModalBody();
+            showToast('כל הפילטרים סומנו כנקיים ב-' + sName + ' ✓ (יעד הבא בעוד חודשיים)');
+        }
+
+        function cancelSynagogueAcCleaning(camp, sIdx) {
+            var sName = (campSynagoguesList[camp] && campSynagoguesList[camp][sIdx]) ? campSynagoguesList[camp][sIdx] : '';
+            if (!sName) return;
+            var key = camp + '::' + sName;
+            var entry = ensureSynagogueAcEntry(key);
+            entry.cleaned = { right: 0, center: 0, left: 0, back: 0 };
+            entry.lastCleanedAt = 0;
+            entry.lastCleanedBy = '';
+            entry.lastPartialAt = 0;
+            entry.lastPartialBy = '';
+            if (typeof saveStateSafely === 'function') saveStateSafely();
+            renderSynagogueAcModalBody();
+            showToast('הניקיון ב-' + sName + ' בוטל ואופס');
+        }
+
+        function renderSynagogueAcModalBody() {
+            var body = document.getElementById('synagogue-ac-modal-body');
+            if (!body) return;
+            var c = (typeof currentCamp !== 'undefined' && currentCamp) ? currentCamp : 'peles';
+            var campLabels = { peles: 'מחנה פלס', bekaot: 'מחנה בקעות', saara: 'מחנה סערה' };
+            var syns = (campSynagoguesList && Array.isArray(campSynagoguesList[c])) ? campSynagoguesList[c] : [];
+            var sixtyDaysMs = 60 * 24 * 60 * 60 * 1000;
+            var posLabels = [
+                { key: 'right', label: 'צד ימין' },
+                { key: 'center', label: 'אמצע' },
+                { key: 'left', label: 'שמאל' },
+                { key: 'back', label: 'מאחור' }
+            ];
+            body.innerHTML =
+                '<div class="p-2.5 rounded-2xl bg-sky-50 border border-sky-200 font-black text-sky-950 text-center">' +
+                    (campLabels[c] || c) + ' • חובה לנקות את כל המזגנים אחת לחודשיים<div class="text-[10px] font-bold text-sky-700 mt-0.5">ניתן לעדכן ניקיון חלקי ולשמור — המשך בשבוע הבא</div>' +
+                '</div>' +
+                (syns.length === 0 ? '<div class="text-center text-slate-400 font-bold py-6">לא הוגדרו בתי כנסת במחנה זה</div>' :
+                syns.map(function(sName, sIdx) {
+                    var key = c + '::' + sName;
+                    var cfg = ensureSynagogueAcEntry(key);
+                    var totalAc = Number(cfg.right || 0) + Number(cfg.center || 0) + Number(cfg.left || 0) + Number(cfg.back || 0);
+                    var totalCleaned = Number(cfg.cleaned.right || 0) + Number(cfg.cleaned.center || 0) + Number(cfg.cleaned.left || 0) + Number(cfg.cleaned.back || 0);
+                    var pct = totalAc > 0 ? Math.min(100, Math.round((totalCleaned / totalAc) * 100)) : (cfg.lastCleanedAt ? 100 : 0);
+                    var lastTs = Number(cfg.lastCleanedAt || 0);
+                    var partTs = Number(cfg.lastPartialAt || 0);
+                    var daysSince = lastTs ? Math.floor((Date.now() - lastTs) / (24 * 60 * 60 * 1000)) : null;
+                    var daysLeft = lastTs ? Math.max(0, 60 - daysSince) : 0;
+                    var isCompleteFresh = lastTs && (Date.now() - lastTs) < sixtyDaysMs;
+                    var isPartial = !isCompleteFresh && totalCleaned > 0;
+                    var stCls = isCompleteFresh ? (daysLeft <= 10 ? 'bg-amber-100 text-amber-900 border-amber-200' : 'bg-emerald-100 text-emerald-800 border-emerald-200') : (isPartial ? 'bg-sky-100 text-sky-900 border-sky-300' : 'bg-rose-100 text-rose-800 border-rose-200');
+                    var stTxt = isCompleteFresh ? ('הושלם • עוד ' + daysLeft + ' ימים') : (isPartial ? ('בתהליך • ' + totalCleaned + '/' + totalAc + ' נוקו') : (!lastTs ? 'טרם נוקה' : 'נדרש ניקיון חדש'));
+                    var barColor = isCompleteFresh ? 'bg-emerald-500' : (isPartial ? 'bg-sky-500' : 'bg-rose-400');
+
+                    return '<div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">' +
+                        '<div class="flex items-center justify-between gap-2">' +
+                            '<div class="font-black text-blue-950 text-sm">🕍 ' + esc(sName) + '</div>' +
+                            '<span class="px-2 py-0.5 rounded-full border text-[10px] font-black whitespace-nowrap ' + stCls + '">' + stTxt + '</span>' +
+                        '</div>' +
+                        '<div class="space-y-1">' +
+                            '<div class="flex items-center justify-between text-[10px] font-black text-slate-600">' +
+                                '<span>התקדמות ניקיון</span>' +
+                                '<span>' + totalCleaned + '/' + totalAc + ' (' + pct + '%)</span>' +
+                            '</div>' +
+                            '<div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden">' +
+                                '<div class="h-full rounded-full transition-all duration-300 ' + barColor + '" style="width:' + pct + '%"></div>' +
+                            '</div>' +
+                        '</div>' +
+                        '<div class="grid grid-cols-2 gap-2 text-[10px] font-black">' +
+                            posLabels.map(function(p) {
+                                var tot = Number(cfg[p.key] || 0);
+                                var cln = Number(cfg.cleaned[p.key] || 0);
+                                var sideDone = tot > 0 && cln >= tot;
+                                var boxCls = sideDone ? 'bg-emerald-50 border-emerald-300 text-emerald-900' : (cln > 0 ? 'bg-sky-50 border-sky-300 text-sky-900' : 'bg-white border-slate-200 text-slate-700');
+                                return '<div class="p-2 rounded-xl border ' + boxCls + ' space-y-1.5">' +
+                                    '<div class="flex items-center justify-between">' +
+                                        '<span>' + p.label + '</span>' +
+                                        '<span class="text-[10px]">' + (sideDone ? '✓ ' : '') + cln + '/' + tot + '</span>' +
+                                    '</div>' +
+                                    '<div class="flex items-center justify-between gap-1">' +
+                                        '<button type="button" ' + (cln <= 0 ? 'disabled ' : '') + 'onclick="adjustSynagogueAcCleaned(\'' + c + '\', ' + sIdx + ', \'' + p.key + '\', -1)" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 disabled:opacity-35 text-slate-800 font-black text-sm flex items-center justify-center">−</button>' +
+                                        '<input type="number" min="0" max="' + tot + '" value="' + cln + '" onchange="setSynagogueAcCleaned(\'' + c + '\', ' + sIdx + ', \'' + p.key + '\', this.value)" class="w-10 text-center bg-white border border-slate-200 rounded-lg py-0.5 text-xs font-black text-blue-950" />' +
+                                        '<button type="button" ' + (cln >= tot ? 'disabled ' : '') + 'onclick="adjustSynagogueAcCleaned(\'' + c + '\', ' + sIdx + ', \'' + p.key + '\', 1)" class="w-7 h-7 rounded-lg bg-sky-600 hover:bg-sky-700 disabled:opacity-35 text-white font-black text-sm flex items-center justify-center">+</button>' +
+                                    '</div>' +
+                                '</div>';
+                            }).join('') +
+                        '</div>' +
+                        '<div class="flex items-center justify-between text-[10px] font-bold text-slate-500">' +
+                            '<span>' + (lastTs ? ('הושלם: ' + new Date(lastTs).toLocaleDateString('he-IL') + (cfg.lastCleanedBy ? (' (' + esc(cfg.lastCleanedBy) + ')') : '')) : (partTs ? ('עודכן לאחרונה: ' + new Date(partTs).toLocaleDateString('he-IL') + (cfg.lastPartialBy ? (' (' + esc(cfg.lastPartialBy) + ')') : '')) : 'טרם תועד ניקיון')) + '</span>' +
+                            '<span>יעד: כל 60 יום</span>' +
+                        '</div>' +
+                        '<div class="grid grid-cols-2 gap-2">' +
+                            '<button type="button" onclick="saveSynagogueAcPartial(\'' + c + '\', ' + sIdx + ')" class="py-2 rounded-xl bg-sky-700 hover:bg-sky-800 text-white font-black text-[11px] shadow active:scale-95 transition">💾 שמור התקדמות</button>' +
+                            '<button type="button" onclick="markSynagogueAcCleaned(\'' + c + '\', ' + sIdx + ')" class="py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-[11px] shadow active:scale-95 transition">✓ סמן הכל נוקה</button>' +
+                        '</div>' +
+                        ((totalCleaned > 0 || lastTs > 0) ?
+                            '<button type="button" onclick="cancelSynagogueAcCleaning(\'' + c + '\', ' + sIdx + ')" class="w-full py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 font-black text-[11px] active:scale-95 transition">↩️ בטל ניקיון ואפס</button>'
+                        : '') +
+                    '</div>';
+                }).join(''));
+        }
+
+        function getTapashMonthKey() {
+            var d = new Date();
+            return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+        }
+
+        function handleTapashMonthlyAcPhoto(input) {
+            var file = input && input.files && input.files[0];
+            if (!file) return;
+            var mk = getTapashMonthKey();
+            var c = (typeof currentCamp !== 'undefined' && currentCamp) ? currentCamp : 'peles';
+            var key = c + '::' + mk;
+            if (!tapashMonthlyAcCleaning || typeof tapashMonthlyAcCleaning !== 'object') tapashMonthlyAcCleaning = {};
+            if (!tapashMonthlyAcCleaning[key]) tapashMonthlyAcCleaning[key] = { done: false, mediaName: '', at: '', by: '' };
+            tapashMonthlyAcCleaning[key].mediaName = file.name || ('ac_' + Date.now() + '.jpg');
+            tapashMonthlyAcCleaning[key].at = new Date().toLocaleDateString('he-IL');
+            if (typeof saveStateSafely === 'function') saveStateSafely();
+            renderTapashScreenItems();
+            showToast('צילום ניקיון פילטר מזגן נשמר ✓');
+        }
+
+        function toggleTapashMonthlyAcDone() {
+            var mk = getTapashMonthKey();
+            var c = (typeof currentCamp !== 'undefined' && currentCamp) ? currentCamp : 'peles';
+            var key = c + '::' + mk;
+            if (!tapashMonthlyAcCleaning || typeof tapashMonthlyAcCleaning !== 'object') tapashMonthlyAcCleaning = {};
+            var cur = tapashMonthlyAcCleaning[key] || { done: false, mediaName: '', at: '', by: '' };
+            cur.done = !cur.done;
+            cur.at = new Date().toLocaleDateString('he-IL');
+            cur.by = (currentUser && currentUser.name) ? currentUser.name : '';
+            tapashMonthlyAcCleaning[key] = cur;
+            if (typeof saveStateSafely === 'function') saveStateSafely();
+            renderTapashScreenItems();
+            showToast(cur.done ? 'ניקיון פילטר מזגן חודשי הושלם ✓' : 'סימון ניקיון פילטר מזגן בוטל');
+        }
+
+        function renderTapashMonthlyAcCardHtml() {
+            var mk = getTapashMonthKey();
+            var c = (typeof currentCamp !== 'undefined' && currentCamp) ? currentCamp : 'peles';
+            var key = c + '::' + mk;
+            var rec = (tapashMonthlyAcCleaning && tapashMonthlyAcCleaning[key]) ? tapashMonthlyAcCleaning[key] : { done: false, mediaName: '', at: '', by: '' };
+            return '<div class="p-3 rounded-2xl ' + (rec.done ? 'bg-emerald-50/70 border border-emerald-300' : 'bg-sky-50/80 border-2 border-sky-300') + ' space-y-2 text-xs mt-2">' +
+                '<div class="flex items-center justify-between gap-2">' +
+                    '<div class="font-black text-sky-950">❄️ משימה חודשית: ניקיון פילטר למזגן</div>' +
+                    '<span class="px-2 py-0.5 rounded-full text-[10px] font-black ' + (rec.done ? 'bg-emerald-600 text-white' : 'bg-sky-700 text-white') + '">' + (rec.done ? '✔️ בוצע החודש' : 'פעם בחודש') + '</span>' +
+                '</div>' +
+                '<label class="block w-full py-2 px-3 rounded-xl bg-white border-2 border-dashed border-sky-400 text-sky-900 font-black text-[11px] text-center cursor-pointer active:scale-95 transition">' +
+                    (rec.mediaName ? ('✔️ צולם: ' + esc(rec.mediaName)) : '📷 צלם פילטר מזגן לאחר ניקיון') +
+                    '<input type="file" accept="image/*" capture="environment" onclick="this.value=null" onchange="handleTapashMonthlyAcPhoto(this)" class="sr-only">' +
+                '</label>' +
+                '<button type="button" onclick="toggleTapashMonthlyAcDone()" class="w-full py-2 rounded-xl font-black text-xs transition ' + (rec.done ? 'bg-emerald-600 text-white shadow' : 'bg-sky-700 hover:bg-sky-800 text-white shadow') + '">' +
+                    (rec.done ? '✔️ ניקיון פילטר מזגן הושלם החודש' : 'סמן כבוצע החודש ✓') +
+                '</button>' +
+                (rec.at ? '<div class="text-[10px] font-bold text-slate-600">עודכן: ' + esc(rec.at) + (rec.by ? (' • ' + esc(rec.by)) : '') + '</div>' : '') +
+            '</div>';
         }
 
         function toggleCookQuarter(i) {
@@ -18596,6 +19263,11 @@
             return '<span class="dc-beacon-dot dc-b1" aria-hidden="true"></span><span>סגור כעת</span><span class="dc-beacon-dot dc-b2" aria-hidden="true"></span>';
         }
 
+        function renderDailyChecklistOpenBadgeHtml(doneCount, totalCount) {
+            var suffix = (typeof totalCount === 'number' && totalCount > 0) ? (' • ' + (doneCount || 0) + '/' + totalCount) : '';
+            return '<span class="dc-beacon-dot dc-ob1" aria-hidden="true"></span><span>פתוח כעת' + suffix + '</span><span class="dc-beacon-dot dc-ob2" aria-hidden="true"></span>';
+        }
+
         function updateDailyChecklistDashboardCard() {
             var cardBtn = document.getElementById('mashgiach-daily-checklist-btn');
             var badge = document.getElementById('daily-checklist-dash-badge');
@@ -18604,21 +19276,23 @@
             var rec = getTodayDailyChecklistRecord();
             var winOpen = isDailyChecklistWindowOpen();
             if (rec && rec.done) {
-                if (cardBtn) cardBtn.classList.remove('dc-closed-card');
+                if (cardBtn) { cardBtn.classList.remove('dc-closed-card'); cardBtn.classList.remove('dc-open-card'); }
                 if (badge) {
                     badge.textContent = '✔️ ' + rec.score + '%';
                     badge.className = 'whitespace-nowrap shrink-0 px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-black';
                 }
                 if (sub) sub.textContent = 'הושלם היום (' + (rec.by || '') + ' • ' + (rec.at || '') + ')';
             } else if (winOpen) {
-                if (cardBtn) cardBtn.classList.remove('dc-closed-card');
+                var dcTot = Array.isArray(dailyChecklistQuestions) ? dailyChecklistQuestions.length : 0;
+                var dcDn = Array.isArray(dailyChecklistDraftAnswers) ? dailyChecklistDraftAnswers.filter(Boolean).length : 0;
+                if (cardBtn) { cardBtn.classList.remove('dc-closed-card'); cardBtn.classList.add('dc-open-card'); }
                 if (badge) {
-                    badge.textContent = 'פתוח כעת';
-                    badge.className = 'whitespace-nowrap shrink-0 px-2 py-0.5 rounded-full bg-indigo-600 text-white text-[10px] font-black animate-pulse';
+                    badge.innerHTML = renderDailyChecklistOpenBadgeHtml(dcDn, dcTot);
+                    badge.className = 'dc-open-badge';
                 }
                 if (sub) sub.textContent = 'פתוח למילוי עד 23:00 • חובה להשלים את כל השאלות';
             } else {
-                if (cardBtn) cardBtn.classList.add('dc-closed-card');
+                if (cardBtn) { cardBtn.classList.remove('dc-open-card'); cardBtn.classList.add('dc-closed-card'); }
                 if (badge) {
                     badge.innerHTML = renderDailyChecklistClosedBadgeHtml();
                     badge.className = 'dc-closed-badge';
@@ -19043,6 +19717,209 @@
             if (typeof saveSharedStateToCloud === 'function') saveSharedStateToCloud();
             showToast('צ\'ק ליסט יומי נשמר! ציון: ' + score + '% ✓');
             setTimeout(function() { showScreen('screen-camp-dashboard'); }, 600);
+        }
+
+        function setPermHubBtnState(btnId, granted) {
+            var btn = document.getElementById(btnId);
+            if (!btn) return;
+            if (granted) {
+                btn.textContent = '✓ מופעל';
+                btn.className = 'shrink-0 px-3.5 py-1.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 font-black text-xs transition';
+            } else {
+                btn.textContent = 'הפעלה';
+                btn.className = 'shrink-0 px-4 py-1.5 rounded-full bg-blue-600 hover:bg-blue-700 text-white font-black text-xs shadow active:scale-95 transition';
+            }
+        }
+
+        function refreshPermissionsHubStatus() {
+            try {
+                var capNotif = (typeof getCapacitorLocalNotificationsPlugin === 'function') ? getCapacitorLocalNotificationsPlugin() : null;
+                if (capNotif && typeof capNotif.checkPermissions === 'function') {
+                    capNotif.checkPermissions().then(function(res) {
+                        setPermHubBtnState('perm-btn-notif', res && res.display === 'granted');
+                    }).catch(function() {});
+                } else if (typeof Notification !== 'undefined') {
+                    setPermHubBtnState('perm-btn-notif', Notification.permission === 'granted');
+                }
+                if (capNotif && typeof capNotif.checkExactNotificationSetting === 'function') {
+                    capNotif.checkExactNotificationSetting().then(function(res) {
+                        setPermHubBtnState('perm-btn-exact', res && res.exact_alarm === 'granted');
+                    }).catch(function() {});
+                } else {
+                    setPermHubBtnState('perm-btn-exact', false);
+                }
+                var nativePerm = (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.KfirPermissions) ? window.Capacitor.Plugins.KfirPermissions : null;
+                if (nativePerm && typeof nativePerm.isIgnoringBatteryOptimizations === 'function') {
+                    nativePerm.isIgnoringBatteryOptimizations().then(function(res) {
+                        setPermHubBtnState('perm-btn-battery', Boolean(res && res.granted));
+                    }).catch(function() {});
+                }
+            } catch (e) {}
+        }
+
+        function handlePermHubNotifications() {
+            try {
+                var capNotif = (typeof getCapacitorLocalNotificationsPlugin === 'function') ? getCapacitorLocalNotificationsPlugin() : null;
+                if (capNotif && typeof capNotif.requestPermissions === 'function') {
+                    capNotif.requestPermissions().then(function(res) {
+                        var ok = Boolean(res && res.display === 'granted');
+                        setPermHubBtnState('perm-btn-notif', ok);
+                        if (typeof showToast === 'function') showToast(ok ? 'אישור התראות הופעל ✓' : 'אישור התראות נחסם');
+                        syncScheduledKosherJournalAlarms();
+                    }).catch(function() {});
+                } else if (typeof Notification !== 'undefined' && typeof Notification.requestPermission === 'function') {
+                    Notification.requestPermission().then(function(p) {
+                        setPermHubBtnState('perm-btn-notif', p === 'granted');
+                        if (typeof showToast === 'function') showToast(p === 'granted' ? 'אישור התראות הופעל ✓' : 'אישור התראות נחסם');
+                    }).catch(function() {});
+                }
+            } catch (e) {}
+        }
+
+        function handlePermHubExactAlarm() {
+            try {
+                var capNotif = (typeof getCapacitorLocalNotificationsPlugin === 'function') ? getCapacitorLocalNotificationsPlugin() : null;
+                if (capNotif && typeof capNotif.changeExactNotificationSetting === 'function') {
+                    capNotif.changeExactNotificationSetting().then(function() {
+                        setTimeout(refreshPermissionsHubStatus, 500);
+                    }).catch(function() {
+                        if (typeof showToast === 'function') showToast('פתח הגדרות ← אפליקציות ← רבנות בא"ח כפיר ← התראות ותזכורות');
+                    });
+                } else {
+                    if (typeof showToast === 'function') showToast('זמין באפליקציית אנדרואיד (התראות ותזכורות)');
+                }
+            } catch (e) {}
+        }
+
+        function handlePermHubBattery() {
+            try {
+                var nativePerm = (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.KfirPermissions) ? window.Capacitor.Plugins.KfirPermissions : null;
+                if (nativePerm && typeof nativePerm.requestIgnoreBatteryOptimizations === 'function') {
+                    nativePerm.requestIgnoreBatteryOptimizations().then(function() {
+                        setTimeout(refreshPermissionsHubStatus, 500);
+                    }).catch(function() {
+                        var h = document.getElementById('perm-hub-battery-hint');
+                        if (h) h.classList.remove('hidden');
+                    });
+                } else {
+                    var h = document.getElementById('perm-hub-battery-hint');
+                    if (h) h.classList.remove('hidden');
+                    if (typeof showToast === 'function') showToast('הגדרות ← אפליקציות ← רבנות בא"ח כפיר ← סוללה ← לא מוגבל');
+                }
+            } catch (e) {}
+        }
+
+        function closeBatteryUnrestrictedModal(markDoneForVersion) {
+            var m = document.getElementById('battery-unrestricted-prompt-modal');
+            if (m) m.classList.add('hidden');
+            if (markDoneForVersion) {
+                try {
+                    localStorage.setItem('kfir_battery_prompt_ver_v1', '5.4.162');
+                } catch (e) {}
+                if (typeof showToast === 'function') showToast('הגדרות ההתראות נשמרו ✓');
+            }
+        }
+
+        function maybeShowBatteryUnrestrictedPrompt(forceShow) {
+            try {
+                var isNativeAndroid = Boolean(window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform());
+                var savedVer = '';
+                try { savedVer = localStorage.getItem('kfir_battery_prompt_ver_v1') || ''; } catch (e) {}
+                if (!forceShow) {
+                    if (!isNativeAndroid) return;
+                    if (savedVer === '5.4.162') return;
+                }
+                var h = document.getElementById('perm-hub-battery-hint');
+                if (h) h.classList.add('hidden');
+                var m = document.getElementById('battery-unrestricted-prompt-modal');
+                if (m) m.classList.remove('hidden');
+                refreshPermissionsHubStatus();
+            } catch (e) {}
+        }
+
+        function syncScheduledKosherJournalAlarms() {
+            try {
+                var capNotif = (typeof getCapacitorLocalNotificationsPlugin === 'function') ? getCapacitorLocalNotificationsPlugin() : null;
+                if (!capNotif || typeof capNotif.schedule !== 'function') return;
+
+                var now = new Date();
+                var day = now.getDay(); // 0=Sun..6=Sat
+                var cancelIds = [{ id: 9101 }, { id: 9102 }];
+                if (typeof capNotif.cancel === 'function') {
+                    capNotif.cancel({ notifications: cancelIds }).catch(function() {});
+                }
+
+                // Skip Shabbat / Saturday / holiday
+                if (day === 6) return;
+                if (typeof isShabbatOrHolidayNow === 'function' && isShabbatOrHolidayNow(now)) return;
+
+                var isCmd = (typeof hasCommanderAccess === 'function') ? hasCommanderAccess() : false;
+                var target = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0, 0);
+                var alarmId = isCmd ? 9102 : 9101;
+                var title = '';
+                var body = '';
+
+                if (day === 5) {
+                    target.setHours(15, 0, 0, 0);
+                    title = isCmd ? '🚨 בדיקת יומן כשרות (יום שישי 15:00)' : '⏰ תזכורת יומן כשרות (יום שישי 15:00)';
+                    body = isCmd ? 'נא לוודא שמולא יומן הכשרות לפני כניסת שבת.' : 'תזכורת למלא ולסמן "מילאתי" ביומן הכשרות לפני שבת.';
+                } else if (isCmd) {
+                    target.setHours(22, 30, 0, 0);
+                    title = '🚨 יומן כשרות (22:30)';
+                    body = 'תזכורת למפקדים: נא לוודא שמולא ועדכן יומן הכשרות להיום.';
+                } else {
+                    target.setHours(21, 30, 0, 0);
+                    title = '⏰ תזכורת יומן כשרות (21:30)';
+                    body = 'נא למלא ולסמן "מילאתי" ביומן הכשרות להיום.';
+                }
+
+                // Only schedule if target time is still in the future today
+                if (target.getTime() <= now.getTime() + 15000) return;
+
+                var doSched = function() {
+                    capNotif.schedule({
+                        notifications: [{
+                            id: alarmId,
+                            title: title,
+                            body: body,
+                            channelId: 'rabanut_kfir_high',
+                            smallIcon: 'ic_stat_badge',
+                            schedule: { at: target, allowWhileIdle: true },
+                            extra: { tag: 'kosher_journal_alarm_' + alarmId }
+                        }]
+                    }).catch(function() {});
+                };
+                if (!window._kfirHighChannelReady && typeof capNotif.createChannel === 'function') {
+                    window._kfirHighChannelReady = true;
+                    capNotif.createChannel({
+                        id: 'rabanut_kfir_high',
+                        name: 'התראות רבנות בא"ח כפיר',
+                        description: 'תזכורות וביקורות בזמן אמת',
+                        importance: 5,
+                        visibility: 1,
+                        vibration: true
+                    }).then(doSched).catch(doSched);
+                } else {
+                    doSched();
+                }
+            } catch (e) {}
+        }
+
+        // Trigger once shortly after startup (only on native Android when newly installed/updated)
+        setTimeout(function() {
+            syncScheduledKosherJournalAlarms();
+            maybeShowBatteryUnrestrictedPrompt(false);
+        }, 2600);
+
+        if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App && typeof window.Capacitor.Plugins.App.addListener === 'function') {
+            try {
+                window.Capacitor.Plugins.App.addListener('appStateChange', function(state) {
+                    if (state && state.isActive) {
+                        syncScheduledKosherJournalAlarms();
+                        refreshPermissionsHubStatus();
+                    }
+                });
+            } catch (e) {}
         }
 
         function checkDailyChecklistShiftReminder(nowOverride) {
@@ -20624,6 +21501,7 @@
             try { if (typeof renderCommandersCustomLabels === 'function') renderCommandersCustomLabels(); } catch (e) {}
             try { if (typeof renderCommandersBottomCalendarAndReminders === 'function') renderCommandersBottomCalendarAndReminders(); } catch (e) {}
             try { if (typeof updateHomeScores === 'function') updateHomeScores(); } catch (e) {}
+            try { if (typeof updateTashContactsUI === 'function') updateTashContactsUI(); } catch (e) {}
         }
         function waitForCloudAndChartsReady() {
             if (_startupSyncPillTimer) {
@@ -21841,8 +22719,12 @@
         function syncNewAlertsToArchive() {
             try {
                 if (!Array.isArray(pushAlertsLog)) return;
-                if (lastArchivedAlertCount === 0 && systemArchiveLog.length > 0) {
+                if (lastArchivedAlertCount === 0 && (systemArchiveLog.length > 0 || !window._kfirAlertsSyncedOnce)) {
                     lastArchivedAlertCount = pushAlertsLog.length;
+                    if (pushAlertsLog[0]) {
+                        try { localStorage.setItem('rabanut_last_notified_archive_alert_v1', String(pushAlertsLog[0])); } catch (e) {}
+                    }
+                    window._kfirAlertsSyncedOnce = true;
                 }
                 if (pushAlertsLog.length > lastArchivedAlertCount) {
                     var diff = pushAlertsLog.length - lastArchivedAlertCount;
@@ -21871,9 +22753,16 @@
                             timeStr: syncTimeOverride
                         });
                     }
-                    if (diff > 0 && pushAlertsLog[0]) {
-                        triggerSystemNotification('התראה חדשה - רבנות בא"ח כפיר', String(pushAlertsLog[0]), 'kfir_alert_' + Date.now());
+                    var _topMsg = String(pushAlertsLog[0] || '');
+                    var _lastNotifiedArch = '';
+                    try { _lastNotifiedArch = localStorage.getItem('rabanut_last_notified_archive_alert_v1') || ''; } catch (e) {}
+                    if (window._kfirAlertsSyncedOnce && diff > 0 && _topMsg && _topMsg !== _lastNotifiedArch) {
+                        try { localStorage.setItem('rabanut_last_notified_archive_alert_v1', _topMsg); } catch (e) {}
+                        triggerSystemNotification('התראה חדשה - רבנות בא"ח כפיר', _topMsg, 'kfir_alert_' + Date.now());
+                    } else if (_topMsg) {
+                        try { localStorage.setItem('rabanut_last_notified_archive_alert_v1', _topMsg); } catch (e) {}
                     }
+                    window._kfirAlertsSyncedOnce = true;
                     lastArchivedAlertCount = pushAlertsLog.length;
                 }
             } catch (e) {}
@@ -22400,6 +23289,76 @@
         <div class="bg-white/95 rounded-2xl shadow-2xl border border-slate-200/90 px-4 py-3 flex items-center gap-3 max-w-xs">
             <span class="w-5 h-5 rounded-full border-[2.5px] border-blue-900/20 border-t-blue-900 animate-spin shrink-0" aria-hidden="true"></span>
             <span id="startup-sync-pill-text" class="text-xs font-black text-slate-800 whitespace-nowrap">מתחבר לענן ומסנכרן נתונים...</span>
+        </div>
+    </div>
+    <!-- מודאל ניקיון פילטרים למזגנים בבתי הכנסת (אחת לחודשיים) -->
+    <div id="battery-unrestricted-prompt-modal" class="hidden fixed inset-0 z-[75] bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeBatteryUnrestrictedModal(false)">
+        <div class="bg-slate-100 w-full max-w-sm rounded-3xl shadow-2xl border border-slate-200 overflow-hidden" dir="rtl">
+            <div class="bg-white/90 px-5 pt-5 pb-3 text-center relative border-b border-slate-200/80">
+                <button type="button" onclick="closeBatteryUnrestrictedModal(false)" class="absolute left-3.5 top-3.5 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center font-black">✕</button>
+                <h3 class="font-black text-xl text-slate-900 leading-tight">התראות</h3>
+                <div class="text-xs font-bold text-slate-500 mt-0.5">רבנות בא"ח כפיר</div>
+                <p class="text-[11px] font-semibold text-slate-600 mt-2 leading-relaxed">כדי שהתזכורות יגיעו בזמן, אנדרואיד צריך את ההגדרות שלמטה. אפשר לחזור לדף הזה בכל עת דרך הגדרות המערכת.</p>
+            </div>
+            <div class="p-4 space-y-2.5">
+                <!-- 1. אישור התראות -->
+                <div class="bg-white border border-slate-300/90 rounded-2xl p-3 flex items-center justify-between gap-3 shadow-sm">
+                    <div class="flex items-start gap-2.5 min-w-0">
+                        <span class="text-xl shrink-0 mt-0.5">🔔</span>
+                        <div class="min-w-0">
+                            <div class="font-black text-sm text-slate-900 leading-tight">אישור התראות</div>
+                            <div class="text-[11px] font-semibold text-slate-500 mt-0.5 leading-snug">נדרש כדי להציג תזכורות.</div>
+                        </div>
+                    </div>
+                    <button type="button" id="perm-btn-notif" onclick="handlePermHubNotifications()" class="shrink-0 px-4 py-1.5 rounded-full bg-blue-600 hover:bg-blue-700 text-white font-black text-xs shadow active:scale-95 transition">הפעלה</button>
+                </div>
+
+                <!-- 2. התראות ותזכורות (Alarms & Reminders) -->
+                <div class="bg-white border border-slate-300/90 rounded-2xl p-3 flex items-center justify-between gap-3 shadow-sm">
+                    <div class="flex items-start gap-2.5 min-w-0">
+                        <span class="text-xl shrink-0 mt-0.5">⏰</span>
+                        <div class="min-w-0">
+                            <div class="font-black text-sm text-slate-900 leading-tight">התראות ותזכורות</div>
+                            <div class="text-[11px] font-semibold text-slate-500 mt-0.5 leading-snug">מאפשר לתזכורות להגיע בדקה המדויקת.</div>
+                        </div>
+                    </div>
+                    <button type="button" id="perm-btn-exact" onclick="handlePermHubExactAlarm()" class="shrink-0 px-4 py-1.5 rounded-full bg-blue-600 hover:bg-blue-700 text-white font-black text-xs shadow active:scale-95 transition">הפעלה</button>
+                </div>
+
+                <!-- 3. שימוש בסוללה ללא הגבלה -->
+                <div class="bg-white border border-slate-300/90 rounded-2xl p-3 flex items-center justify-between gap-3 shadow-sm">
+                    <div class="flex items-start gap-2.5 min-w-0">
+                        <span class="text-xl shrink-0 mt-0.5">🔋</span>
+                        <div class="min-w-0">
+                            <div class="font-black text-sm text-slate-900 leading-tight">שימוש בסוללה ללא הגבלה</div>
+                            <div class="text-[11px] font-semibold text-slate-500 mt-0.5 leading-snug">מונע מאנדרואיד לעכב את התזכורות כדי לחסוך בסוללה.</div>
+                        </div>
+                    </div>
+                    <button type="button" id="perm-btn-battery" onclick="handlePermHubBattery()" class="shrink-0 px-4 py-1.5 rounded-full bg-blue-600 hover:bg-blue-700 text-white font-black text-xs shadow active:scale-95 transition">הפעלה</button>
+                </div>
+
+                <div id="perm-hub-battery-hint" class="hidden bg-amber-50 border border-amber-200 rounded-2xl p-2.5 text-[11px] font-bold text-amber-950 leading-snug">
+                    פתח: <strong>הגדרות ← אפליקציות ← רבנות בא"ח כפיר ← סוללה ← לא מוגבל</strong>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2 pt-1.5">
+                    <button type="button" onclick="closeBatteryUnrestrictedModal(true)" class="py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs shadow active:scale-95 transition">✓ סיימתי</button>
+                    <button type="button" onclick="closeBatteryUnrestrictedModal(false)" class="py-2.5 rounded-2xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-black text-xs active:scale-95 transition">אחר כך</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="synagogue-ac-modal" class="hidden fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4" onclick="if(event.target===this) closeModal('synagogue-ac-modal')">
+        <div class="bg-white w-full max-w-md max-h-[90vh] rounded-3xl shadow-2xl border border-sky-200 flex flex-col overflow-hidden" dir="rtl">
+            <div class="kfir-gradient text-white px-4 py-3 flex items-center justify-between">
+                <div>
+                    <h3 class="font-black text-sm">❄️ ניקיון פילטרים למזגנים</h3>
+                    <p class="text-[10px] text-amber-200 font-bold">חובה אחת לחודשיים • ימין, אמצע, שמאל ומאחור</p>
+                </div>
+                <button type="button" onclick="closeModal('synagogue-ac-modal')" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center font-black">✕</button>
+            </div>
+            <div id="synagogue-ac-modal-body" class="p-4 overflow-y-auto space-y-3 text-xs"></div>
         </div>
     </div>
 </body>
