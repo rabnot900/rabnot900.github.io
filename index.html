@@ -699,7 +699,7 @@
     <div id="login-gate-overlay" dir="rtl" lang="he" data-i18n-ignore="true" class="fixed inset-0 z-[9999] kfir-gradient flex flex-col items-center justify-center p-5 text-white">
         <div class="w-full max-w-sm bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-6 shadow-2xl">
             <div class="flex flex-col items-center text-center mb-6">
-                <span class="text-[11px] font-black bg-amber-400 text-slate-950 px-3 py-0.5 rounded-full mb-2">בא"ח 900 • v5.4.203</span>
+                <span class="text-[11px] font-black bg-amber-400 text-slate-950 px-3 py-0.5 rounded-full mb-2">בא"ח 900 • v5.4.204</span>
                 <h1 class="text-2xl font-black tracking-tight">רבנות בא"ח כפיר</h1>
                 <p class="text-xs text-blue-200 mt-1">כניסה מאובטחת • מערכת ניהול, בקרה וכשרות</p>
             </div>
@@ -3015,7 +3015,7 @@
                     <div class="w-12 h-12 rounded-2xl kfir-gradient text-amber-300 flex items-center justify-center text-xl">⚙️</div>
                     <div>
                         <h2 class="text-base font-black text-slate-800">הגדרות ופרטי מערכת</h2>
-                        <p class="text-xs text-blue-600 font-bold">גרסת אפליקציה: v5.4.203 • בא"ח כפיר 900</p>
+                        <p class="text-xs text-blue-600 font-bold">גרסת אפליקציה: v5.4.204 • בא"ח כפיר 900</p>
                     </div>
                 </div>
                 <div class="bg-slate-50 rounded-2xl p-3 text-xs space-y-1.5 border border-slate-200">
@@ -3164,11 +3164,11 @@
                     <div class="grid grid-cols-2 gap-2">
                         <div>
                             <label class="block text-[10px] font-black text-indigo-950 mb-1">גרסה מינימלית נדרשת</label>
-                            <input id="force-update-min-version" type="text" dir="ltr" placeholder="5.4.203" class="w-full rounded-xl border border-indigo-200 bg-white p-2 text-xs font-black text-center">
+                            <input id="force-update-min-version" type="text" dir="ltr" placeholder="5.4.204" class="w-full rounded-xl border border-indigo-200 bg-white p-2 text-xs font-black text-center">
                         </div>
                         <div>
                             <label class="block text-[10px] font-black text-indigo-950 mb-1">הגרסה הנוכחית שלך</label>
-                            <div id="force-update-current-ver-label" dir="ltr" class="w-full rounded-xl border border-slate-200 bg-slate-100 p-2 text-xs font-black text-center text-slate-700">5.4.203</div>
+                            <div id="force-update-current-ver-label" dir="ltr" class="w-full rounded-xl border border-slate-200 bg-slate-100 p-2 text-xs font-black text-center text-slate-700">5.4.204</div>
                         </div>
                     </div>
                     <div>
@@ -3201,7 +3201,7 @@
                 <div id="settings-version-history-box" class="bg-blue-50/70 rounded-2xl p-3.5 border border-blue-200 space-y-2 text-xs">
                     <div class="font-black text-blue-950 flex items-center justify-between">
                         <span>🚀 התקדמות ושינויים בגרסאות</span>
-                        <span class="bg-amber-400 text-slate-950 px-2 py-0.5 rounded-full text-[10px]">v5.4.203 עדכני</span>
+                        <span class="bg-amber-400 text-slate-950 px-2 py-0.5 rounded-full text-[10px]">v5.4.204 עדכני</span>
                     </div>
                     <div class="space-y-1.5 text-[11px] text-slate-700">
                         <div class="p-2 rounded-xl bg-white border border-amber-200">
@@ -3250,7 +3250,7 @@
     <div id="updates-ticker-bar" class="fixed bottom-20 left-0 right-0 max-w-[400px] mx-auto ticker-bar-aurora text-amber-300 text-[11px] font-bold py-1 px-4 text-center z-20 border-t border-blue-400/70 overflow-hidden rounded-t-xl">
         <div id="updates-ticker-wrap" class="flex items-center justify-center gap-1.5 whitespace-nowrap min-w-0 max-w-full overflow-hidden">
             <span class="ticker-sparkle-icon shrink-0">✨</span>
-            <span id="updates-ticker-text" dir="rtl" class="inline-block min-w-0 max-w-full overflow-hidden" style="unicode-bidi: isolate; text-overflow: clip;">📢 ברוכים הבאים למערכת רבנות בא"ח כפיר • גרסה <bdi dir="ltr">v5.4.203</bdi></span>
+            <span id="updates-ticker-text" dir="rtl" class="inline-block min-w-0 max-w-full overflow-hidden" style="unicode-bidi: isolate; text-overflow: clip;">📢 ברוכים הבאים למערכת רבנות בא"ח כפיר • גרסה <bdi dir="ltr">v5.4.204</bdi></span>
             <span class="ticker-sparkle-icon shrink-0">✨</span>
         </div>
     </div>
@@ -4369,7 +4369,7 @@
 
         function buildSharedStatePayload() {
             return {
-                version: '5.4.203',
+                version: '5.4.204',
                 updatedAt: Date.now(),
                 users: authorizedUsers,
                 deletedUserIds: deletedUserIdsMap,
@@ -5681,10 +5681,10 @@
         var haganamBriefingItemsUpdatedAt = 0;
         var haganamBriefingLogs = [];
         var deletedActivityIdsMap = {};
-        var CURRENT_APP_VERSION = '5.4.203';
+        var CURRENT_APP_VERSION = '5.4.204';
         var forceAppUpdateConfig = {
             enabled: false,
-            minVersion: '5.4.203',
+            minVersion: '5.4.204',
             message: 'קיימת גרסה חדשה של האפליקציה עם שיפורים ותיקונים חשובים. יש לעדכן כדי להמשיך.',
             updateUrl: 'https://play.google.com/store/apps/details?id=il.co.rabanut.kfir',
             updatedAt: 0
@@ -8648,7 +8648,8 @@
                     }, 30);
                 } catch (e) {}
             }
-            if (screenId === 'screen-reminders') { renderRemindersAndTasks(); checkRecurringHebrewRemindersForToday(); }
+            if (screenId === 'screen-reminders') { renderRemindersAndTasks(); checkRecurringHebrewRemindersForToday();
+            if (!isHebRec) { schedulePersonalReminderLocalNotif(remObj); checkDuePersonalReminders(); } }
             if (screenId === 'screen-settings') { refreshNotificationSettingsUI(); refreshExitModeSettingsUI(); }
             if (screenId === 'screen-camp-dashboard' && typeof updateCampDashboardProgressBadges === 'function') { updateCampDashboardProgressBadges(); }
             if (screenId === 'screen-soldier-info') { renderHopalContactCard(); renderSoldierZmanimCard(); }
@@ -20571,7 +20572,7 @@
             if (m) m.classList.add('hidden');
             if (markDoneForVersion) {
                 try {
-                    localStorage.setItem('kfir_battery_prompt_ver_v1', '5.4.203');
+                    localStorage.setItem('kfir_battery_prompt_ver_v1', '5.4.204');
                 } catch (e) {}
                 if (typeof showToast === 'function') showToast('הגדרות ההתראות נשמרו ✓');
             }
@@ -20584,7 +20585,7 @@
                 try { savedVer = localStorage.getItem('kfir_battery_prompt_ver_v1') || ''; } catch (e) {}
                 if (!forceShow) {
                     if (!isNativeAndroid) return;
-                    if (savedVer === '5.4.203') return;
+                    if (savedVer === '5.4.204') return;
                 }
                 var h = document.getElementById('perm-hub-battery-hint');
                 if (h) h.classList.add('hidden');
@@ -21047,6 +21048,225 @@
             renderRemindersAndTasks();
         }
 
+        
+        // === Exact-Time Personal & Shift Reminder Scheduler + Due-Time Checker (v5.4.204) ===
+        var KFIR_DUE_REM_KEY = 'kfir_due_rem_fired_v1';
+
+        function getPersonalReminderNotifId(rem) {
+            var s = String((rem && (rem.id || rem.title)) || 'rem');
+            var h = 7;
+            for (var i = 0; i < s.length; i++) {
+                h = ((h << 5) - h + s.charCodeAt(i)) | 0;
+            }
+            return 700000 + (Math.abs(h) % 900000);
+        }
+
+        function parsePersonalReminderDate(rem) {
+            if (!rem || rem.isRecurringHebrew) return null;
+            var dStr = String(rem.date || '').trim();
+            var tStr = String(rem.time || '12:00').trim();
+            var tm = tStr.match(/^(\d{1,2}):(\d{2})/);
+            if (!tm) return null;
+            var hh = parseInt(tm[1], 10);
+            var mm = parseInt(tm[2], 10);
+            if (isNaN(hh) || isNaN(mm) || hh < 0 || hh > 23 || mm < 0 || mm > 59) return null;
+
+            var now = new Date();
+            var y = now.getFullYear(), m = now.getMonth(), d = now.getDate();
+            if (dStr === 'היום' || !dStr) {
+                // keep today
+            } else if (dStr === 'מחר') {
+                var tmr = new Date(now.getTime() + 86400000);
+                y = tmr.getFullYear(); m = tmr.getMonth(); d = tmr.getDate();
+            } else {
+                var iso = dStr.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+                var dmy = dStr.match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{4})$/);
+                if (iso) {
+                    y = parseInt(iso[1], 10);
+                    m = parseInt(iso[2], 10) - 1;
+                    d = parseInt(iso[3], 10);
+                } else if (dmy) {
+                    d = parseInt(dmy[1], 10);
+                    m = parseInt(dmy[2], 10) - 1;
+                    y = parseInt(dmy[3], 10);
+                } else {
+                    return null;
+                }
+            }
+            var target = new Date(y, m, d, hh, mm, 0, 0);
+            return isNaN(target.getTime()) ? null : target;
+        }
+
+        function isReminderRelevantToCurrentUser(rem) {
+            if (!rem) return false;
+            var scope = rem.scope || 'personal';
+            if (scope === 'personal') {
+                if (rem.authorId && typeof currentUser !== 'undefined' && currentUser && currentUser.id) {
+                    return String(rem.authorId) === String(currentUser.id);
+                }
+                return true;
+            }
+            if (scope === 'shift' && rem.targetShift) {
+                var uShift = (typeof currentUser !== 'undefined' && currentUser && currentUser.shift) ? String(currentUser.shift).trim() : '';
+                if (!uShift) return true;
+                return uShift === String(rem.targetShift).trim();
+            }
+            return true;
+        }
+
+        function cancelPersonalReminderLocalNotif(rem) {
+            try {
+                var capNotif = (typeof getCapacitorLocalNotificationsPlugin === 'function') ? getCapacitorLocalNotificationsPlugin() : null;
+                if (!capNotif || typeof capNotif.cancel !== 'function' || !rem) return;
+                capNotif.cancel({ notifications: [{ id: getPersonalReminderNotifId(rem) }] }).catch(function() {});
+            } catch (e) {}
+        }
+
+        function schedulePersonalReminderLocalNotif(rem) {
+            try {
+                var capNotif = (typeof getCapacitorLocalNotificationsPlugin === 'function') ? getCapacitorLocalNotificationsPlugin() : null;
+                if (!capNotif || typeof capNotif.schedule !== 'function' || !rem) return;
+                var nid = getPersonalReminderNotifId(rem);
+                if (rem.done || !isReminderRelevantToCurrentUser(rem)) {
+                    cancelPersonalReminderLocalNotif(rem);
+                    return;
+                }
+                var target = parsePersonalReminderDate(rem);
+                if (!target || target.getTime() <= (Date.now() + 2000)) return;
+
+                var doSchedule = function() {
+                    var schedObj = {
+                        id: nid,
+                        title: '⏰ תזכורת' + (rem.camp ? ' (' + rem.camp + ')' : ''),
+                        body: String(rem.title || ''),
+                        channelId: 'rabanut_kfir_high',
+                        smallIcon: 'ic_stat_badge',
+                        schedule: { at: target, allowWhileIdle: true },
+                        extra: { tag: 'rem_' + String(rem.id || nid), screen: 'reminders' }
+                    };
+                    var runSched = function() {
+                        capNotif.schedule({ notifications: [schedObj] }).catch(function() {});
+                    };
+                    if (typeof capNotif.cancel === 'function') {
+                        capNotif.cancel({ notifications: [{ id: nid }] }).then(runSched).catch(runSched);
+                    } else {
+                        runSched();
+                    }
+                };
+
+                var ensureChannelAndGo = function() {
+                    if (!window._kfirHighChannelReady && typeof capNotif.createChannel === 'function') {
+                        window._kfirHighChannelReady = true;
+                        capNotif.createChannel({
+                            id: 'rabanut_kfir_high',
+                            name: 'התראות דחופות — רבנות בא"ח כפיר',
+                            description: 'התראות פוש בעדיפות גבוהה',
+                            importance: 5,
+                            visibility: 1,
+                            vibration: true,
+                            lights: true
+                        }).then(doSchedule).catch(doSchedule);
+                    } else {
+                        doSchedule();
+                    }
+                };
+
+                if (typeof capNotif.checkPermissions === 'function') {
+                    capNotif.checkPermissions().then(function(res) {
+                        if (res && res.display === 'granted') {
+                            ensureChannelAndGo();
+                        } else if (typeof capNotif.requestPermissions === 'function') {
+                            capNotif.requestPermissions().then(function(req) {
+                                if (req && req.display === 'granted') ensureChannelAndGo();
+                            }).catch(function() {});
+                        }
+                    }).catch(function() {});
+                } else {
+                    ensureChannelAndGo();
+                }
+            } catch (e) {}
+        }
+
+        function syncAllPersonalReminderLocalNotifs() {
+            try {
+                var list = Array.isArray(personalReminders) ? personalReminders : [];
+                list.forEach(function(r) {
+                    if (r && !r.isRecurringHebrew) schedulePersonalReminderLocalNotif(r);
+                });
+            } catch (e) {}
+        }
+
+        function getFiredRemindersMap() {
+            try { return JSON.parse(localStorage.getItem(KFIR_DUE_REM_KEY) || '{}') || {}; } catch (e) { return {}; }
+        }
+
+        function saveFiredRemindersMap(mapObj) {
+            try {
+                var keys = Object.keys(mapObj || {});
+                if (keys.length > 200) {
+                    for (var i = 0; i < keys.length - 150; i++) delete mapObj[keys[i]];
+                }
+                localStorage.setItem(KFIR_DUE_REM_KEY, JSON.stringify(mapObj));
+            } catch (e) {}
+        }
+
+        function checkDuePersonalReminders() {
+            try {
+                var list = Array.isArray(personalReminders) ? personalReminders : [];
+                if (!list.length) return;
+                var now = Date.now();
+                var fired = getFiredRemindersMap();
+                var changed = false;
+                list.forEach(function(r) {
+                    if (!r || r.done || r.isRecurringHebrew) return;
+                    if (!isReminderRelevantToCurrentUser(r)) return;
+                    var target = parsePersonalReminderDate(r);
+                    if (!target) return;
+                    var diff = now - target.getTime();
+                    if (diff < 0 || diff > 86400000) return; // only fire when due and within last 24h
+                    var fKey = String(r.id || r.title) + '_' + String(r.date || '') + '_' + String(r.time || '');
+                    if (fired[fKey]) return;
+                    fired[fKey] = now;
+                    changed = true;
+
+                    var msgTitle = '⏰ תזכורת' + (r.camp ? ' (' + r.camp + ')' : '') + ' • ' + String(r.time || '');
+                    var msgBody = String(r.title || '');
+                    if (Array.isArray(pushAlertsLog)) {
+                        pushAlertsLog.unshift(msgTitle + ': ' + msgBody);
+                        if (pushAlertsLog.length > 100) pushAlertsLog = pushAlertsLog.slice(0, 100);
+                    }
+                    if (typeof triggerSystemNotification === 'function') {
+                        triggerSystemNotification(msgTitle, msgBody, 'due_rem_' + fKey);
+                    }
+                    if (typeof showToast === 'function') {
+                        showToast('⏰ תזכורת: ' + msgBody);
+                    }
+                });
+                if (changed) {
+                    saveFiredRemindersMap(fired);
+                    if (typeof saveStateSafely === 'function') saveStateSafely();
+                    if (typeof renderHomeAlertsBadge === 'function') renderHomeAlertsBadge();
+                    if (typeof updateNotificationsUI === 'function') updateNotificationsUI();
+                    if (typeof refreshAlertsBadge === 'function') refreshAlertsBadge();
+                }
+            } catch (e) {}
+        }
+
+        if (!window._kfirDueRemindersLoopStarted) {
+            window._kfirDueRemindersLoopStarted = true;
+            setTimeout(function() {
+                syncAllPersonalReminderLocalNotifs();
+                checkDuePersonalReminders();
+            }, 1800);
+            setInterval(checkDuePersonalReminders, 20000);
+            document.addEventListener('visibilitychange', function() {
+                if (!document.hidden) {
+                    syncAllPersonalReminderLocalNotifs();
+                    checkDuePersonalReminders();
+                }
+            });
+        }
+
         function addPersonalReminder() {
             var title = document.getElementById('rem-title-input').value.trim();
             var priority = document.getElementById('rem-priority-input').value;
@@ -21147,11 +21367,14 @@
             saveStateSafely();
             renderRemindersAndTasks();
             renderCommandersBottomCalendarAndReminders();
+            schedulePersonalReminderLocalNotif(personalReminders[idx]);
+            checkDuePersonalReminders();
             showToast('התזכורת האישית עודכנה!');
         }
 
         function deletePersonalReminder(idx) {
             if (!personalReminders[idx]) return;
+            cancelPersonalReminderLocalNotif(personalReminders[idx]);
             personalReminders.splice(idx, 1);
             if (editingPersonalReminderIdx === idx) editingPersonalReminderIdx = -1;
             saveStateSafely();
@@ -24641,7 +24864,7 @@
 
     <script>
     (function() {
-      var KFIR_APP_VERSION = '5.4.203';
+      var KFIR_APP_VERSION = '5.4.204';
       var OFFLINE_QUEUE_KEY = 'rabanut_kfir_offline_queue_v1';
       var ERROR_REPORT_COUNT = 0;
 
