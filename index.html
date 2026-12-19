@@ -699,7 +699,7 @@
     <div id="login-gate-overlay" dir="rtl" lang="he" data-i18n-ignore="true" class="fixed inset-0 z-[9999] kfir-gradient flex flex-col items-center justify-center p-5 text-white">
         <div class="w-full max-w-sm bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-6 shadow-2xl">
             <div class="flex flex-col items-center text-center mb-6">
-                <span class="text-[11px] font-black bg-amber-400 text-slate-950 px-3 py-0.5 rounded-full mb-2">בא"ח 900 • v5.4.215</span>
+                <span class="text-[11px] font-black bg-amber-400 text-slate-950 px-3 py-0.5 rounded-full mb-2">בא"ח 900 • v5.4.217</span>
                 <h1 class="text-2xl font-black tracking-tight">רבנות בא"ח כפיר</h1>
                 <p class="text-xs text-blue-200 mt-1">כניסה מאובטחת • מערכת ניהול, בקרה וכשרות</p>
             </div>
@@ -3040,7 +3040,7 @@
                     <div class="w-12 h-12 rounded-2xl kfir-gradient text-amber-300 flex items-center justify-center text-xl">⚙️</div>
                     <div>
                         <h2 class="text-base font-black text-slate-800">הגדרות ופרטי מערכת</h2>
-                        <p class="text-xs text-blue-600 font-bold">גרסת אפליקציה: v5.4.215 • בא"ח כפיר 900</p>
+                        <p class="text-xs text-blue-600 font-bold">גרסת אפליקציה: v5.4.217 • בא"ח כפיר 900</p>
                     </div>
                 </div>
                 <div class="bg-slate-50 rounded-2xl p-3 text-xs space-y-1.5 border border-slate-200">
@@ -3229,11 +3229,11 @@
                     <div class="grid grid-cols-2 gap-2">
                         <div>
                             <label class="block text-[10px] font-black text-indigo-950 mb-1">גרסה מינימלית נדרשת</label>
-                            <input id="force-update-min-version" type="text" dir="ltr" placeholder="5.4.215" class="w-full rounded-xl border border-indigo-200 bg-white p-2 text-xs font-black text-center">
+                            <input id="force-update-min-version" type="text" dir="ltr" placeholder="5.4.217" class="w-full rounded-xl border border-indigo-200 bg-white p-2 text-xs font-black text-center">
                         </div>
                         <div>
                             <label class="block text-[10px] font-black text-indigo-950 mb-1">הגרסה הנוכחית שלך</label>
-                            <div id="force-update-current-ver-label" dir="ltr" class="w-full rounded-xl border border-slate-200 bg-slate-100 p-2 text-xs font-black text-center text-slate-700">5.4.215</div>
+                            <div id="force-update-current-ver-label" dir="ltr" class="w-full rounded-xl border border-slate-200 bg-slate-100 p-2 text-xs font-black text-center text-slate-700">5.4.217</div>
                         </div>
                     </div>
                     <div>
@@ -3266,7 +3266,7 @@
                 <div id="settings-version-history-box" class="bg-blue-50/70 rounded-2xl p-3.5 border border-blue-200 space-y-2 text-xs">
                     <div class="font-black text-blue-950 flex items-center justify-between">
                         <span>🚀 התקדמות ושינויים בגרסאות</span>
-                        <span class="bg-amber-400 text-slate-950 px-2 py-0.5 rounded-full text-[10px]">v5.4.215 עדכני</span>
+                        <span class="bg-amber-400 text-slate-950 px-2 py-0.5 rounded-full text-[10px]">v5.4.217 עדכני</span>
                     </div>
                     <div class="space-y-1.5 text-[11px] text-slate-700">
                         <div class="p-2 rounded-xl bg-white border border-amber-200">
@@ -3315,7 +3315,7 @@
     <div id="updates-ticker-bar" class="fixed bottom-20 left-0 right-0 max-w-[400px] mx-auto ticker-bar-aurora text-amber-300 text-[11px] font-bold py-1 px-4 text-center z-20 border-t border-blue-400/70 overflow-hidden rounded-t-xl">
         <div id="updates-ticker-wrap" class="flex items-center justify-center gap-1.5 whitespace-nowrap min-w-0 max-w-full overflow-hidden">
             <span class="ticker-sparkle-icon shrink-0">✨</span>
-            <span id="updates-ticker-text" dir="rtl" class="inline-block min-w-0 max-w-full overflow-hidden" style="unicode-bidi: isolate; text-overflow: clip;">📢 ברוכים הבאים למערכת רבנות בא"ח כפיר • גרסה <bdi dir="ltr">v5.4.215</bdi></span>
+            <span id="updates-ticker-text" dir="rtl" class="inline-block min-w-0 max-w-full overflow-hidden" style="unicode-bidi: isolate; text-overflow: clip;">📢 ברוכים הבאים למערכת רבנות בא"ח כפיר • גרסה <bdi dir="ltr">v5.4.217</bdi></span>
             <span class="ticker-sparkle-icon shrink-0">✨</span>
         </div>
     </div>
@@ -4436,7 +4436,7 @@
 
         function buildSharedStatePayload() {
             return {
-                version: '5.4.215',
+                version: '5.4.217',
                 updatedAt: Date.now(),
                 users: authorizedUsers,
                 deletedUserIds: deletedUserIdsMap,
@@ -5752,10 +5752,10 @@
         var haganamBriefingItemsUpdatedAt = 0;
         var haganamBriefingLogs = [];
         var deletedActivityIdsMap = {};
-        var CURRENT_APP_VERSION = '5.4.215';
+        var CURRENT_APP_VERSION = '5.4.217';
         var forceAppUpdateConfig = {
             enabled: false,
-            minVersion: '5.4.215',
+            minVersion: '5.4.217',
             message: 'קיימת גרסה חדשה של האפליקציה עם שיפורים ותיקונים חשובים. יש לעדכן כדי להמשיך.',
             updateUrl: 'https://play.google.com/store/apps/details?id=il.co.rabanut.kfir',
             updatedAt: 0
@@ -6803,22 +6803,13 @@
                                     channelId: 'rabanut_kfir_high',
                                     smallIcon: 'ic_stat_badge',
                                     schedule: { at: new Date(Date.now() + 120) },
+                                    actionTypeId: 'KFIR_REMINDER_ACTIONS',
                                     extra: { tag: String(tag || '') }
                                 }]
                             }).catch(function() {});
                         };
-                        if (!window._kfirCapNotifClickBound && typeof capNotif.addListener === 'function') {
-                            window._kfirCapNotifClickBound = true;
-                            capNotif.addListener('localNotificationActionPerformed', function(action) {
-                                try {
-                                    var n = action && action.notification ? action.notification : {};
-                                    if (typeof window.routeNotificationDeepLink === 'function') {
-                                        window.routeNotificationDeepLink(n.title || '', n.body || '', n.extra || {}, Number(n.id || 0));
-                                    } else if (typeof navigateByAlertText === 'function') {
-                                        navigateByAlertText(String(n.title || '') + ' ' + String(n.body || ''));
-                                    }
-                                } catch (e) {}
-                            });
+                        if (typeof window.ensureKfirNotifActionsRegistered === 'function') {
+                            window.ensureKfirNotifActionsRegistered(capNotif);
                         }
                         if (!window._kfirHighChannelReady && typeof capNotif.createChannel === 'function') {
                             window._kfirHighChannelReady = true;
@@ -7388,6 +7379,9 @@
                 updateDynamicGreeting();
                 updatePendingBannersForUser();
                 goHome();
+                if (typeof window.consumePendingNotifDeepLink === 'function') {
+                    setTimeout(window.consumePendingNotifDeepLink, 280);
+                }
                 showToast('שלום ' + found.name + ', התחברת בהצלחה!');
                 if (typeof reportCurrentUserDeviceHealth === 'function') reportCurrentUserDeviceHealth(true);
                 if (typeof checkIncomingCommanderMessagesForUser === 'function') checkIncomingCommanderMessagesForUser();
@@ -9646,13 +9640,39 @@
                     if (!arc || arc.camp !== cKey) return false;
                     if (arc.ts && Number(arc.ts) < weekStartTs) return false;
                     if (arc.category && validCats.indexOf(arc.category) === -1) return false;
+                    var _evTxt = String(arc.title || '') + ' ' + String(arc.category || '');
+                    if (_evTxt.indexOf('תזכורת') !== -1 || _evTxt.indexOf('⏰') !== -1) return false;
                     return true;
                 })) return true;
             }
             return false;
         }
 
+        function getCurrentSundayWeekKey() {
+            var d = new Date();
+            d.setHours(0, 0, 0, 0);
+            d.setDate(d.getDate() - d.getDay());
+            return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+        }
+
+        function ensureAutomaticSundayWeeklyReset() {
+            try {
+                var weekKey = getCurrentSundayWeekKey();
+                var lastKey = localStorage.getItem('rabanut_last_auto_weekly_reset_key_v1') || '';
+                if (lastKey !== weekKey) {
+                    localStorage.setItem('rabanut_last_auto_weekly_reset_key_v1', weekKey);
+                    ['peles', 'bekaot', 'saara'].forEach(function(ck) {
+                        if (!hasWeeklyCampEvidence(ck)) {
+                            campScores[ck] = 0;
+                        }
+                    });
+                    if (typeof saveStateSafely === 'function') saveStateSafely();
+                }
+            } catch (e) {}
+        }
+
         function updateHomeScores() {
+            ensureAutomaticSundayWeeklyReset();
             ['peles', 'bekaot', 'saara'].forEach(function(ck) {
                 if (campScores[ck] > 0 && !hasWeeklyCampEvidence(ck)) {
                     campScores[ck] = 0;
@@ -9915,6 +9935,8 @@
                     if (!arc) return;
                     if (arc.ts && Number(arc.ts) < weekStartTs) return;
                     if (arc.category && ['ביקורות', 'כשרות', 'ספרי תורה', 'טפ"ש', "צ'ק ליסט יומי", "צ'ק ליסט יום שישי"].indexOf(arc.category) === -1) return;
+                    var _arcChkTxt = String(arc.title || '') + ' ' + String(arc.category || '');
+                    if (_arcChkTxt.indexOf('תזכורת') !== -1 || _arcChkTxt.indexOf('⏰') !== -1) return;
                     var arcCamp = arc.camp || '';
                     if (targetCamps.indexOf(arcCamp) !== -1) {
                         var rawArcTitle = String(arc.title || arc.category || 'דיווח').replace(/^[🔔✏️\s]+/, '').trim();
@@ -20806,7 +20828,7 @@
             if (m) m.classList.add('hidden');
             if (markDoneForVersion) {
                 try {
-                    localStorage.setItem('kfir_battery_prompt_ver_v1', '5.4.215');
+                    localStorage.setItem('kfir_battery_prompt_ver_v1', '5.4.217');
                 } catch (e) {}
                 if (typeof showToast === 'function') showToast('הגדרות ההתראות נשמרו ✓');
             }
@@ -20819,7 +20841,7 @@
                 try { savedVer = localStorage.getItem('kfir_battery_prompt_ver_v1') || ''; } catch (e) {}
                 if (!forceShow) {
                     if (!isNativeAndroid) return;
-                    if (savedVer === '5.4.215') return;
+                    if (savedVer === '5.4.217') return;
                 }
                 var h = document.getElementById('perm-hub-battery-hint');
                 if (h) h.classList.add('hidden');
@@ -21283,7 +21305,7 @@
         }
 
         
-        // === Exact-Time Personal & Shift Reminder Scheduler + Due-Time Checker (v5.4.215) ===
+        // === Exact-Time Personal & Shift Reminder Scheduler + Due-Time Checker (v5.4.217) ===
         var KFIR_DUE_REM_KEY = 'kfir_due_rem_fired_v1';
 
         function getPersonalReminderNotifId(rem) {
@@ -21376,9 +21398,11 @@
                         channelId: 'rabanut_kfir_high',
                         smallIcon: 'ic_stat_badge',
                         schedule: { at: target, allowWhileIdle: true },
-                        extra: { tag: 'rem_' + String(rem.id || nid), screen: 'reminders' }
+                        actionTypeId: 'KFIR_REMINDER_ACTIONS',
+                        extra: { tag: 'rem_' + String(rem.id || nid), screen: 'reminders', reminderId: String(rem.id || '') }
                     };
                     var runSched = function() {
+                        if (typeof window.ensureKfirNotifActionsRegistered === 'function') window.ensureKfirNotifActionsRegistered(capNotif);
                         capNotif.schedule({ notifications: [schedObj] }).then(function() {
                             if (rem._showSchedConfirm && typeof showToast === 'function') {
                                 rem._showSchedConfirm = false;
@@ -22246,7 +22270,7 @@
         }
 
         
-        // === Relative Hebrew Time Labels & Live Countdown for Bell Alerts (v5.4.215) ===
+        // === Relative Hebrew Time Labels & Live Countdown for Bell Alerts (v5.4.217) ===
         function getStartOfDayMs(dt) {
             return new Date(dt.getFullYear(), dt.getMonth(), dt.getDate()).getTime();
         }
@@ -25256,7 +25280,7 @@
 
     <script>
     (function() {
-      var KFIR_APP_VERSION = '5.4.215';
+      var KFIR_APP_VERSION = '5.4.217';
       var OFFLINE_QUEUE_KEY = 'rabanut_kfir_offline_queue_v1';
       var ERROR_REPORT_COUNT = 0;
 
@@ -26146,14 +26170,113 @@
 
       setTimeout(window.renderHomeActivePolls, 1800);
       setInterval(window.renderHomeActivePolls, 15000);
-      // ===== 9. Unified Notification Deep-Link Router (Local + OneSignal Background) =====
-      window.routeNotificationDeepLink = function(title, body, extra, notifId) {
+      // ===== 9. Unified Notification Deep-Link Router + Auth Queue + 2 Action Buttons =====
+      var KFIR_PENDING_ROUTE_KEY = 'rabanut_pending_notif_route_v1';
+
+      window.ensureKfirNotifActionsRegistered = function(capNotif) {
+        try {
+          if (!capNotif) return;
+          if (!window._kfirActionTypesReady && typeof capNotif.registerActionTypes === 'function') {
+            window._kfirActionTypesReady = true;
+            capNotif.registerActionTypes({
+              types: [{
+                id: 'KFIR_REMINDER_ACTIONS',
+                actions: [
+                  { id: 'open', title: 'פתח את החלון', foreground: true },
+                  { id: 'snooze_1h', title: 'דחה בשעה', foreground: false }
+                ]
+              }]
+            }).catch(function() {});
+          }
+          if (!window._kfirCapNotifClickBound && typeof capNotif.addListener === 'function') {
+            window._kfirCapNotifClickBound = true;
+            capNotif.addListener('localNotificationActionPerformed', function(action) {
+              try {
+                var actId = (action && action.actionId) ? String(action.actionId) : 'tap';
+                var n = (action && action.notification) ? action.notification : {};
+                if (actId === 'snooze_1h') {
+                  var snoozeAt = new Date(Date.now() + 3600000);
+                  var newId = Math.floor((Date.now() + Math.random() * 1000) % 2147483000);
+                  if (typeof capNotif.schedule === 'function') {
+                    capNotif.schedule({
+                      notifications: [{
+                        id: newId,
+                        title: String(n.title || '⏰ תזכורת'),
+                        body: String(n.body || ''),
+                        channelId: 'rabanut_kfir_high',
+                        smallIcon: 'ic_stat_badge',
+                        actionTypeId: 'KFIR_REMINDER_ACTIONS',
+                        schedule: { at: snoozeAt, allowWhileIdle: true },
+                        extra: n.extra || {}
+                      }]
+                    }).then(function() {
+                      if (typeof showToast === 'function') showToast('ההתראה נדחתה בשעה ⏰');
+                    }).catch(function() {});
+                  }
+                  return;
+                }
+                if (typeof window.routeNotificationDeepLink === 'function') {
+                  window.routeNotificationDeepLink(n.title || '', n.body || '', n.extra || {}, Number(n.id || 0));
+                } else if (typeof navigateByAlertText === 'function') {
+                  navigateByAlertText(String(n.title || '') + ' ' + String(n.body || ''));
+                }
+              } catch (e) {}
+            });
+          }
+        } catch (e) {}
+      };
+
+      // Pre-register on app boot so taps & action buttons work immediately
+      setTimeout(function() {
+        try {
+          var p = (typeof getCapacitorLocalNotificationsPlugin === 'function') ? getCapacitorLocalNotificationsPlugin() : null;
+          if (p) window.ensureKfirNotifActionsRegistered(p);
+        } catch (e) {}
+      }, 1200);
+
+      window.consumePendingNotifDeepLink = function() {
+        try {
+          var raw = localStorage.getItem(KFIR_PENDING_ROUTE_KEY);
+          if (!raw) return;
+          localStorage.removeItem(KFIR_PENDING_ROUTE_KEY);
+          var payload = JSON.parse(raw);
+          if (!payload || (Date.now() - Number(payload.ts || 0)) > 600000) return;
+          window.routeNotificationDeepLink(payload.title || '', payload.body || '', payload.extra || {}, Number(payload.notifId || 0), true);
+        } catch (e) {}
+      };
+
+      window.routeNotificationDeepLink = function(title, body, extra, notifId, bypassAuthQueue) {
         var t = String(title || '');
         var b = String(body || '');
         var msg = (t + ' ' + b).trim();
-        var dl = (extra && extra.deepLink) ? String(extra.deepLink) : '';
+        var ex = extra || {};
+        var dl = ex.deepLink ? String(ex.deepLink) : '';
+        var scr = ex.screen ? String(ex.screen) : '';
         var nid = Number(notifId || 0);
 
+        // If user has not yet unlocked with fingerprint / PIN, queue route & open right after auth
+        if (!bypassAuthQueue && typeof isUserAuthenticated !== 'undefined' && !isUserAuthenticated) {
+          try {
+            localStorage.setItem(KFIR_PENDING_ROUTE_KEY, JSON.stringify({
+              title: t, body: b, extra: ex, notifId: nid, ts: Date.now()
+            }));
+          } catch (e) {}
+          return;
+        }
+
+        if (scr === 'reminders' || dl === 'reminders' || msg.indexOf('תזכורת') !== -1 || msg.indexOf('⏰') !== -1) {
+          if (typeof showScreen === 'function') showScreen('screen-reminders');
+          if (typeof switchRemindersTab === 'function') setTimeout(function() { switchRemindersTab('personal'); }, 120);
+          return;
+        }
+        if (msg.indexOf('משימה חדשה') !== -1 || msg.indexOf('הודעה מהמפקדים') !== -1 || (ex.type && String(ex.type) === 'shift_task')) {
+          if (typeof showScreen === 'function') showScreen('screen-reminders');
+          if (typeof switchRemindersTab === 'function') setTimeout(function() { switchRemindersTab('tasks'); }, 120);
+          return;
+        }
+        if (msg.indexOf('מפקדים לפני שבת') !== -1 || msg.indexOf('לפני שבת / חג') !== -1) {
+          if (typeof openThursdayCmdPreShabbatModal === 'function') return openThursdayCmdPreShabbatModal();
+        }
         if (dl === 'birthday' || msg.indexOf('יום הולדת') !== -1) {
           if (typeof window.checkHebrewBirthdaysUI === 'function') return window.checkHebrewBirthdaysUI(true);
         }
@@ -26171,6 +26294,11 @@
         }
         if (msg.indexOf('תקלת בינוי') !== -1 || msg.indexOf('בינוי') !== -1) {
           if (typeof showScreen === 'function') showScreen('screen-building-faults');
+          return;
+        }
+        if (msg.indexOf('קלסר') !== -1 || msg.indexOf('מחסן') !== -1) {
+          if (typeof showScreen === 'function') showScreen('screen-commanders');
+          if (typeof openCommanderSub === 'function') setTimeout(function() { openCommanderSub('cmd-warehouse-binders'); }, 180);
           return;
         }
         if (msg.indexOf('חובת אישור קריאה') !== -1 || msg.indexOf('קראתי ואישרתי') !== -1) {
@@ -27968,7 +28096,7 @@
     </div>
 
     <script id="v209-features-script">
-        // === v5.4.215: Deputy Commander (יהונתן סעיד), Selective Archive Cleanup, Thursday Pre-Shabbat Commanders Checklist ===
+        // === v5.4.217: Deputy Commander (יהונתן סעיד), Selective Archive Cleanup, Thursday Pre-Shabbat Commanders Checklist ===
         function isDeputyCommanderUser() {
             if (typeof currentUser === 'undefined' || !currentUser) return false;
             if (currentUser.isDeputyCommander === true || currentUser.role === 'deputy_commander') return true;
