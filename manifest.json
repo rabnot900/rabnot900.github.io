@@ -35,5 +35,40 @@
       "type": "image/png",
       "purpose": "maskable"
     }
+  ],
+  "shortcuts": [
+    {
+      "name": "יומן כשרות",
+      "short_name": "יומן כשרות",
+      "url": "./index.html?shortcut=journal",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "תקלות בינוי",
+      "short_name": "תקלות",
+      "url": "./index.html?shortcut=faults",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "החוגר שלי",
+      "short_name": "החוגר",
+      "url": "./index.html?shortcut=choger",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
   ]
 }
