@@ -699,7 +699,7 @@
     <div id="login-gate-overlay" dir="rtl" lang="he" data-i18n-ignore="true" class="fixed inset-0 z-[9999] kfir-gradient flex flex-col items-center justify-center p-5 text-white">
         <div class="w-full max-w-sm bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-6 shadow-2xl">
             <div class="flex flex-col items-center text-center mb-6">
-                <span class="text-[11px] font-black bg-amber-400 text-slate-950 px-3 py-0.5 rounded-full mb-2">בא"ח 900 • v5.4.212</span>
+                <span class="text-[11px] font-black bg-amber-400 text-slate-950 px-3 py-0.5 rounded-full mb-2">בא"ח 900 • v5.4.215</span>
                 <h1 class="text-2xl font-black tracking-tight">רבנות בא"ח כפיר</h1>
                 <p class="text-xs text-blue-200 mt-1">כניסה מאובטחת • מערכת ניהול, בקרה וכשרות</p>
             </div>
@@ -874,7 +874,7 @@
             <div id="thursday-cmd-preshabbat-banner" class="hidden bg-gradient-to-l from-amber-50 to-orange-50 border-2 border-amber-400 rounded-2xl p-3.5 shadow-sm space-y-2">
                 <div class="flex items-center justify-between gap-2">
                     <div class="min-w-0">
-                        <div class="font-black text-xs text-amber-950">🛡️ צ'ק ליסט מפקדים לפני שבת (יום חמישי 08:00–14:00)</div>
+                        <div class="font-black text-xs text-amber-950">🛡️ צ'ק ליסט מפקדים לפני שבת / חג</div>
                         <div id="thursday-cmd-preshabbat-sub" class="text-[11px] font-bold text-amber-800 mt-0.5">וידוא מוכנות מלאה למשגיחים לפני כניסת שבת • פלס ובקעות בלבד</div>
                     </div>
                     <button type="button" onclick="openThursdayCmdPreShabbatModal()" class="px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-black text-[11px] shadow shrink-0 active:scale-95 transition">פתח בדיקה</button>
@@ -2224,6 +2224,21 @@
                 <div id="cmd-panel-cmd-daily-checklist" class="commander-inline-panel hidden bg-white p-4 rounded-2xl card-shadow border border-indigo-200 space-y-3"></div>
             </div>
 
+            <!-- צ'ק ליסט מפקדים לפני שבת / חג -->
+            <div data-cmd-group="reports" class="space-y-1.5">
+                <button type="button" onclick="openCommanderSub('cmd-thursday-preshabbat')" class="w-full bg-amber-50/70 p-3.5 rounded-2xl card-shadow border border-amber-300 flex items-center justify-between text-right">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center text-lg">🛡️</div>
+                        <div>
+                            <h4 class="font-extrabold text-sm text-amber-950">צ'ק ליסט מפקדים לפני שבת / חג</h4>
+                            <p class="text-[11px] text-amber-800">יום חמישי, יומיים לפני חג (08:00–14:00) + זמני פתיחה נוספים</p>
+                        </div>
+                    </div>
+                    <span class="text-amber-600 kfir-enter-chevrons"><i aria-hidden="true">›</i><i aria-hidden="true">›</i><i aria-hidden="true">›</i></span>
+                </button>
+                <div id="cmd-panel-cmd-thursday-preshabbat" class="commander-inline-panel hidden bg-white p-4 rounded-2xl card-shadow border border-amber-300 space-y-3"></div>
+            </div>
+
             <!-- היסטוריית מענה למבחן משגיחי כשרות -->
             <div data-cmd-group="briefings" class="space-y-1.5">
                 <button type="button" onclick="openCommanderSub('cmd-quiz-history')" class="w-full bg-white p-3.5 rounded-2xl card-shadow border border-emerald-200 flex items-center justify-between text-right">
@@ -3025,7 +3040,7 @@
                     <div class="w-12 h-12 rounded-2xl kfir-gradient text-amber-300 flex items-center justify-center text-xl">⚙️</div>
                     <div>
                         <h2 class="text-base font-black text-slate-800">הגדרות ופרטי מערכת</h2>
-                        <p class="text-xs text-blue-600 font-bold">גרסת אפליקציה: v5.4.212 • בא"ח כפיר 900</p>
+                        <p class="text-xs text-blue-600 font-bold">גרסת אפליקציה: v5.4.215 • בא"ח כפיר 900</p>
                     </div>
                 </div>
                 <div class="bg-slate-50 rounded-2xl p-3 text-xs space-y-1.5 border border-slate-200">
@@ -3214,11 +3229,11 @@
                     <div class="grid grid-cols-2 gap-2">
                         <div>
                             <label class="block text-[10px] font-black text-indigo-950 mb-1">גרסה מינימלית נדרשת</label>
-                            <input id="force-update-min-version" type="text" dir="ltr" placeholder="5.4.212" class="w-full rounded-xl border border-indigo-200 bg-white p-2 text-xs font-black text-center">
+                            <input id="force-update-min-version" type="text" dir="ltr" placeholder="5.4.215" class="w-full rounded-xl border border-indigo-200 bg-white p-2 text-xs font-black text-center">
                         </div>
                         <div>
                             <label class="block text-[10px] font-black text-indigo-950 mb-1">הגרסה הנוכחית שלך</label>
-                            <div id="force-update-current-ver-label" dir="ltr" class="w-full rounded-xl border border-slate-200 bg-slate-100 p-2 text-xs font-black text-center text-slate-700">5.4.212</div>
+                            <div id="force-update-current-ver-label" dir="ltr" class="w-full rounded-xl border border-slate-200 bg-slate-100 p-2 text-xs font-black text-center text-slate-700">5.4.215</div>
                         </div>
                     </div>
                     <div>
@@ -3251,7 +3266,7 @@
                 <div id="settings-version-history-box" class="bg-blue-50/70 rounded-2xl p-3.5 border border-blue-200 space-y-2 text-xs">
                     <div class="font-black text-blue-950 flex items-center justify-between">
                         <span>🚀 התקדמות ושינויים בגרסאות</span>
-                        <span class="bg-amber-400 text-slate-950 px-2 py-0.5 rounded-full text-[10px]">v5.4.212 עדכני</span>
+                        <span class="bg-amber-400 text-slate-950 px-2 py-0.5 rounded-full text-[10px]">v5.4.215 עדכני</span>
                     </div>
                     <div class="space-y-1.5 text-[11px] text-slate-700">
                         <div class="p-2 rounded-xl bg-white border border-amber-200">
@@ -3300,7 +3315,7 @@
     <div id="updates-ticker-bar" class="fixed bottom-20 left-0 right-0 max-w-[400px] mx-auto ticker-bar-aurora text-amber-300 text-[11px] font-bold py-1 px-4 text-center z-20 border-t border-blue-400/70 overflow-hidden rounded-t-xl">
         <div id="updates-ticker-wrap" class="flex items-center justify-center gap-1.5 whitespace-nowrap min-w-0 max-w-full overflow-hidden">
             <span class="ticker-sparkle-icon shrink-0">✨</span>
-            <span id="updates-ticker-text" dir="rtl" class="inline-block min-w-0 max-w-full overflow-hidden" style="unicode-bidi: isolate; text-overflow: clip;">📢 ברוכים הבאים למערכת רבנות בא"ח כפיר • גרסה <bdi dir="ltr">v5.4.212</bdi></span>
+            <span id="updates-ticker-text" dir="rtl" class="inline-block min-w-0 max-w-full overflow-hidden" style="unicode-bidi: isolate; text-overflow: clip;">📢 ברוכים הבאים למערכת רבנות בא"ח כפיר • גרסה <bdi dir="ltr">v5.4.215</bdi></span>
             <span class="ticker-sparkle-icon shrink-0">✨</span>
         </div>
     </div>
@@ -4219,6 +4234,8 @@
                     if (parsed.userNotificationClearedAt && typeof parsed.userNotificationClearedAt === 'object') userNotificationClearedAt = parsed.userNotificationClearedAt;
                     if (parsed.moduleInfoTexts && typeof parsed.moduleInfoTexts === 'object') moduleInfoTexts = parsed.moduleInfoTexts;
                     if (Array.isArray(parsed.dailyChecklistQuestions) && parsed.dailyChecklistQuestions.length > 0) dailyChecklistQuestions = upgradeLegacyDailyChecklistQuestions(parsed.dailyChecklistQuestions);
+                    if (Array.isArray(parsed.thursdayCmdChecklistItems) && parsed.thursdayCmdChecklistItems.length > 0) thursdayCmdChecklistItems = parsed.thursdayCmdChecklistItems.slice();
+                    if (Array.isArray(parsed.thursdayCmdCustomWindows)) thursdayCmdCustomWindows = parsed.thursdayCmdCustomWindows.slice();
                     if (parsed.dailyChecklistLogs && typeof parsed.dailyChecklistLogs === 'object') dailyChecklistLogs = parsed.dailyChecklistLogs;
                     if (parsed.fridayChecklistOverride && typeof parsed.fridayChecklistOverride === 'object') fridayChecklistOverride = parsed.fridayChecklistOverride;
                     if (Array.isArray(parsed.weeklyQuizHistory)) weeklyQuizHistory = parsed.weeklyQuizHistory;
@@ -4419,7 +4436,7 @@
 
         function buildSharedStatePayload() {
             return {
-                version: '5.4.212',
+                version: '5.4.215',
                 updatedAt: Date.now(),
                 users: authorizedUsers,
                 deletedUserIds: deletedUserIdsMap,
@@ -4476,6 +4493,8 @@
                 userNotificationClearedAt: userNotificationClearedAt,
                 moduleInfoTexts: moduleInfoTexts,
                 dailyChecklistQuestions: dailyChecklistQuestions,
+                thursdayCmdChecklistItems: getThursdayCmdItems(),
+                thursdayCmdCustomWindows: getThursdayCmdCustomWindows(),
                 dailyChecklistLogs: dailyChecklistLogs,
                 fridayChecklistOverride: fridayChecklistOverride,
                 hopalContact: hopalContact,
@@ -4760,6 +4779,8 @@
                     if (parsed.userNotificationClearedAt && typeof parsed.userNotificationClearedAt === 'object') userNotificationClearedAt = parsed.userNotificationClearedAt;
                     if (parsed.moduleInfoTexts && typeof parsed.moduleInfoTexts === 'object') moduleInfoTexts = parsed.moduleInfoTexts;
                     if (Array.isArray(parsed.dailyChecklistQuestions) && parsed.dailyChecklistQuestions.length > 0) dailyChecklistQuestions = upgradeLegacyDailyChecklistQuestions(parsed.dailyChecklistQuestions);
+                    if (Array.isArray(parsed.thursdayCmdChecklistItems) && parsed.thursdayCmdChecklistItems.length > 0) thursdayCmdChecklistItems = parsed.thursdayCmdChecklistItems.slice();
+                    if (Array.isArray(parsed.thursdayCmdCustomWindows)) thursdayCmdCustomWindows = parsed.thursdayCmdCustomWindows.slice();
                     if (parsed.dailyChecklistLogs && typeof parsed.dailyChecklistLogs === 'object') dailyChecklistLogs = parsed.dailyChecklistLogs;
                     if (parsed.fridayChecklistOverride && typeof parsed.fridayChecklistOverride === 'object') fridayChecklistOverride = parsed.fridayChecklistOverride;
                     if (typeof refreshModuleInfoButtons === 'function') refreshModuleInfoButtons();
@@ -5731,10 +5752,10 @@
         var haganamBriefingItemsUpdatedAt = 0;
         var haganamBriefingLogs = [];
         var deletedActivityIdsMap = {};
-        var CURRENT_APP_VERSION = '5.4.212';
+        var CURRENT_APP_VERSION = '5.4.215';
         var forceAppUpdateConfig = {
             enabled: false,
-            minVersion: '5.4.212',
+            minVersion: '5.4.215',
             message: 'קיימת גרסה חדשה של האפליקציה עם שיפורים ותיקונים חשובים. יש לעדכן כדי להמשיך.',
             updateUrl: 'https://play.google.com/store/apps/details?id=il.co.rabanut.kfir',
             updatedAt: 0
@@ -15290,7 +15311,10 @@
                                 '<button type="button" onclick="addDailyChecklistQuestionFromCmd()" class="px-3 py-2 rounded-xl bg-emerald-600 text-white font-black text-xs">+ הוסף</button>' +
                             '</div>' +
                         '</div>' +
+
                     '</div>';
+            } else if (subKey === 'cmd-thursday-preshabbat') {
+                renderThursdayCmdManagerPanel(panel);
             } else if (subKey === 'cmd-module-info') {
                 var activeCount = MODULE_INFO_CATALOG.filter(function(m) { return moduleInfoTexts && moduleInfoTexts[m.key] && moduleInfoTexts[m.key].trim(); }).length;
                 panel.innerHTML =
@@ -17293,11 +17317,30 @@
             if (!panel) return;
             if (!Array.isArray(warehouseBindersList)) warehouseBindersList = [];
             var q = String(warehouseBindersSearchQuery || '').trim().toLowerCase();
+            var nextBinderNum = (function() {
+                var maxN = 0;
+                warehouseBindersList.forEach(function(item) {
+                    var n = parseInt(item && item.number, 10);
+                    if (!isNaN(n) && n > maxN) maxN = n;
+                });
+                return maxN + 1;
+            })();
             var filtered = warehouseBindersList.filter(function(b) {
                 if (!b) return false;
                 if (!q) return true;
-                return String(b.name || '').toLowerCase().indexOf(q) !== -1 ||
+                return String(b.number || '').toLowerCase().indexOf(q) !== -1 ||
+                    String(b.name || '').toLowerCase().indexOf(q) !== -1 ||
+                    String(b.location || '').toLowerCase().indexOf(q) !== -1 ||
                     String(b.content || '').toLowerCase().indexOf(q) !== -1;
+            }).slice().sort(function(a, b) {
+                var na = parseInt(a && a.number, 10);
+                var nb = parseInt(b && b.number, 10);
+                var ha = !isNaN(na);
+                var hb = !isNaN(nb);
+                if (ha && hb) return na - nb;
+                if (ha) return -1;
+                if (hb) return 1;
+                return 0;
             });
             var editingItem = editingWarehouseBinderId
                 ? warehouseBindersList.find(function(b) { return b && b.id === editingWarehouseBinderId; })
@@ -17307,11 +17350,15 @@
                     '<h4 class="font-black text-xs text-indigo-950">🗂️ רשימת קלסרים במחסן (' + warehouseBindersList.length + ')</h4>' +
                     '<span class="text-[10px] font-bold text-slate-500">נשמר ומסונכרן בענן</span>' +
                 '</div>' +
-                '<input type="text" id="binder-search-input" value="' + esc(warehouseBindersSearchQuery || '') + '" oninput="warehouseBindersSearchQuery=this.value; renderWarehouseBindersPanel(document.getElementById(\'cmd-panel-cmd-warehouse-binders\'), canCommanderEdit())" placeholder="🔍 חיפוש לפי שם קלסר או תוכן..." class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-bold">' +
+                '<input type="text" id="binder-search-input" value="' + esc(warehouseBindersSearchQuery || '') + '" oninput="warehouseBindersSearchQuery=this.value; renderWarehouseBindersPanel(document.getElementById(\'cmd-panel-cmd-warehouse-binders\'), canCommanderEdit())" placeholder="🔍 חיפוש לפי מספר, שם, מיקום או תוכן..." class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-bold">' +
                 (allowEdit ?
                     '<div class="p-3 rounded-2xl bg-indigo-50/70 border border-indigo-200 space-y-2">' +
                         '<div class="text-[11px] font-black text-indigo-950">' + (editingItem ? '✏️ עריכת קלסר קיים' : '➕ הוספת קלסר חדש') + '</div>' +
-                        '<input id="binder-name-input" type="text" value="' + esc(editingItem ? (editingItem.name || '') : '') + '" placeholder="שם הקלסר (לדוגמה: תעודות כשרות / דו\"ח שבת)" class="w-full rounded-xl border border-slate-300 bg-white p-2 text-xs font-bold">' +
+                        '<div class="grid grid-cols-3 gap-2">' +
+                            '<input id="binder-number-input" type="text" inputmode="numeric" value="' + esc(editingItem ? (editingItem.number || '') : String(nextBinderNum)) + '" placeholder="מספר" class="col-span-1 rounded-xl border border-slate-300 bg-white p-2 text-xs font-black text-center">' +
+                            '<input id="binder-location-input" type="text" value="' + esc(editingItem ? (editingItem.location || '') : '') + '" placeholder="מיקום (לדוגמה: משרד פלס)" class="col-span-2 rounded-xl border border-slate-300 bg-white p-2 text-xs font-bold">' +
+                        '</div>' +
+                        '<input id="binder-name-input" type="text" value="' + esc(editingItem ? (editingItem.name || '') : '') + '" placeholder="שם הקלסר (לדוגמה: משגיח / תעודות כשרות)" class="w-full rounded-xl border border-slate-300 bg-white p-2 text-xs font-bold">' +
                         '<textarea id="binder-content-input" rows="3" placeholder="תוכן הקלסר / הערות ומסמכים שנמצאים בפנים..." class="w-full rounded-xl border border-slate-300 bg-white p-2 text-xs font-bold resize-y">' + esc(editingItem ? (editingItem.content || '') : '') + '</textarea>' +
                         '<div class="flex gap-2">' +
                             '<button type="button" onclick="saveWarehouseBinder()" class="flex-1 py-2.5 rounded-xl kfir-gradient text-white font-black text-xs shadow">' + (editingItem ? '💾 שמור שינויים בקלסר' : '💾 הוסף קלסר לרשימה') + '</button>' +
@@ -17323,9 +17370,17 @@
                         ? '<div class="text-center text-xs font-bold text-slate-400 py-5 bg-slate-50 rounded-2xl border border-dashed">אין קלסרים רשומים כרגע</div>'
                         : filtered.map(function(b) {
                             var isDelPending = pendingWarehouseBinderDeleteId === b.id;
+                            var bNumTxt = (b.number !== undefined && b.number !== null && String(b.number).trim() !== '') ? String(b.number).trim() : '';
+                            var bLocTxt = String(b.location || '').trim();
                             return '<div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 text-xs space-y-1.5">' +
                                 '<div class="flex items-start justify-between gap-2">' +
-                                    '<div class="font-black text-blue-950 text-sm">📁 ' + esc(b.name || 'קלסר ללא שם') + '</div>' +
+                                    '<div class="space-y-1 min-w-0">' +
+                                        '<div class="flex items-center flex-wrap gap-1.5">' +
+                                            (bNumTxt ? '<span class="px-2 py-0.5 rounded-lg bg-indigo-900 text-white font-black text-[10px] shrink-0">קלסר ' + esc(bNumTxt) + '</span>' : '') +
+                                            '<div class="font-black text-blue-950 text-sm">📁 ' + esc(b.name || 'קלסר ללא שם') + '</div>' +
+                                        '</div>' +
+                                        (bLocTxt ? '<div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-900 font-extrabold text-[10px]">📍 מיקום: ' + esc(bLocTxt) + '</div>' : '') +
+                                    '</div>' +
                                     (allowEdit ?
                                         '<div class="flex items-center gap-1 shrink-0">' +
                                             '<button type="button" onclick="editWarehouseBinder(\'' + esc(b.id) + '\')" class="px-2 py-1 rounded-lg bg-blue-50 text-blue-700 border border-blue-200 font-black text-[10px]">✏️ עריכה</button>' +
@@ -17344,8 +17399,12 @@
 
         function saveWarehouseBinder() {
             if (typeof canCommanderEdit === 'function' && !canCommanderEdit()) return showToast('אין הרשאת עריכה');
+            var numEl = document.getElementById('binder-number-input');
+            var locEl = document.getElementById('binder-location-input');
             var nameEl = document.getElementById('binder-name-input');
             var contentEl = document.getElementById('binder-content-input');
+            var number = numEl ? numEl.value.trim() : '';
+            var location = locEl ? locEl.value.trim() : '';
             var name = nameEl ? nameEl.value.trim() : '';
             var content = contentEl ? contentEl.value.trim() : '';
             if (!name) return showToast('יש להזין שם קלסר');
@@ -17355,6 +17414,8 @@
             if (editingWarehouseBinderId) {
                 var target = warehouseBindersList.find(function(b) { return b && b.id === editingWarehouseBinderId; });
                 if (target) {
+                    target.number = number;
+                    target.location = location;
                     target.name = name;
                     target.content = content;
                     target.updatedAt = nowTs;
@@ -17365,6 +17426,8 @@
             } else {
                 warehouseBindersList.unshift({
                     id: 'binder_' + nowTs + '_' + Math.random().toString(36).slice(2, 6),
+                    number: number,
+                    location: location,
                     name: name,
                     content: content,
                     updatedAt: nowTs,
@@ -20743,7 +20806,7 @@
             if (m) m.classList.add('hidden');
             if (markDoneForVersion) {
                 try {
-                    localStorage.setItem('kfir_battery_prompt_ver_v1', '5.4.212');
+                    localStorage.setItem('kfir_battery_prompt_ver_v1', '5.4.215');
                 } catch (e) {}
                 if (typeof showToast === 'function') showToast('הגדרות ההתראות נשמרו ✓');
             }
@@ -20756,7 +20819,7 @@
                 try { savedVer = localStorage.getItem('kfir_battery_prompt_ver_v1') || ''; } catch (e) {}
                 if (!forceShow) {
                     if (!isNativeAndroid) return;
-                    if (savedVer === '5.4.212') return;
+                    if (savedVer === '5.4.215') return;
                 }
                 var h = document.getElementById('perm-hub-battery-hint');
                 if (h) h.classList.add('hidden');
@@ -21220,7 +21283,7 @@
         }
 
         
-        // === Exact-Time Personal & Shift Reminder Scheduler + Due-Time Checker (v5.4.212) ===
+        // === Exact-Time Personal & Shift Reminder Scheduler + Due-Time Checker (v5.4.215) ===
         var KFIR_DUE_REM_KEY = 'kfir_due_rem_fired_v1';
 
         function getPersonalReminderNotifId(rem) {
@@ -21420,12 +21483,8 @@
                         try { localStorage.setItem('rabanut_last_remote_alert_v1', fullLine); } catch (e) {}
                         if (typeof lastArchivedAlertCount === 'number') lastArchivedAlertCount = pushAlertsLog.length;
                     }
-                    if (typeof triggerSystemNotification === 'function') {
-                        triggerSystemNotification(msgTitle, msgBody, 'due_rem_' + fKey);
-                    }
-                    if (typeof showToast === 'function') {
-                        showToast('⏰ תזכורת: ' + msgBody);
-                    }
+                    // On app open / foreground sync, skip duplicate popup notification & toast
+                    // (native AlarmManager already delivers the reminder at the exact scheduled time).
                 });
                 if (changed) {
                     saveFiredRemindersMap(fired);
@@ -22187,7 +22246,7 @@
         }
 
         
-        // === Relative Hebrew Time Labels & Live Countdown for Bell Alerts (v5.4.212) ===
+        // === Relative Hebrew Time Labels & Live Countdown for Bell Alerts (v5.4.215) ===
         function getStartOfDayMs(dt) {
             return new Date(dt.getFullYear(), dt.getMonth(), dt.getDate()).getTime();
         }
@@ -25197,7 +25256,7 @@
 
     <script>
     (function() {
-      var KFIR_APP_VERSION = '5.4.212';
+      var KFIR_APP_VERSION = '5.4.215';
       var OFFLINE_QUEUE_KEY = 'rabanut_kfir_offline_queue_v1';
       var ERROR_REPORT_COUNT = 0;
 
@@ -27909,7 +27968,7 @@
     </div>
 
     <script id="v209-features-script">
-        // === v5.4.212: Deputy Commander (יהונתן סעיד), Selective Archive Cleanup, Thursday Pre-Shabbat Commanders Checklist ===
+        // === v5.4.215: Deputy Commander (יהונתן סעיד), Selective Archive Cleanup, Thursday Pre-Shabbat Commanders Checklist ===
         function isDeputyCommanderUser() {
             if (typeof currentUser === 'undefined' || !currentUser) return false;
             if (currentUser.isDeputyCommander === true || currentUser.role === 'deputy_commander') return true;
@@ -28038,7 +28097,7 @@
         }
 
         // --- Thursday 08:00-14:00 Commanders Pre-Shabbat Checklist (Peles & Bekaot only) ---
-        var THURSDAY_CMD_ITEMS = [
+        var DEFAULT_THURSDAY_CMD_ITEMS = [
             'בדיקת מפתחות למטבחים, מחסנים ובתי כנסת לשבת',
             'וידוא תקינות מיחמים, פלטות, נרות ושעוני שבת',
             'וידוא חותמות כשרות וסגירות למקפיאים/מחסנים',
@@ -28048,14 +28107,266 @@
             'תדריך קצר ונהלי תקלות חירום לשבת למשגיחים',
             'רשימת טלפונים ותורנות כוננות מעודכנת'
         ];
-        var thursdayCmdState = { camp: 'peles', items: [], note: '' };
-
-        function isThursdayCmdWindowNow(dt) {
-            var now = dt instanceof Date ? dt : new Date();
-            if (now.getDay() !== 4) return false; // 4 = Thursday
-            var mins = now.getHours() * 60 + now.getMinutes();
-            return mins >= (8 * 60) && mins <= (14 * 60);
+        var thursdayCmdChecklistItems = (function() {
+            try {
+                var raw = localStorage.getItem('rabanut_thursday_cmd_items_v1');
+                if (raw) {
+                    var arr = JSON.parse(raw);
+                    if (Array.isArray(arr) && arr.length > 0) return arr;
+                }
+            } catch (e) {}
+            return DEFAULT_THURSDAY_CMD_ITEMS.slice();
+        })();
+        function getThursdayCmdItems() {
+            if (!Array.isArray(thursdayCmdChecklistItems) || thursdayCmdChecklistItems.length === 0) {
+                thursdayCmdChecklistItems = DEFAULT_THURSDAY_CMD_ITEMS.slice();
+            }
+            return thursdayCmdChecklistItems;
         }
+        function persistThursdayCmdItems() {
+            try { localStorage.setItem('rabanut_thursday_cmd_items_v1', JSON.stringify(getThursdayCmdItems())); } catch (e) {}
+            try { if (typeof saveStateSafely === 'function') saveStateSafely(); } catch (e) {}
+        }
+        var thursdayCmdCustomWindows = (function() {
+            try {
+                var raw = localStorage.getItem('rabanut_thursday_cmd_custom_windows_v1');
+                if (raw) {
+                    var arr = JSON.parse(raw);
+                    if (Array.isArray(arr)) return arr;
+                }
+            } catch (e) {}
+            return [];
+        })();
+        function getThursdayCmdCustomWindows() {
+            if (!Array.isArray(thursdayCmdCustomWindows)) thursdayCmdCustomWindows = [];
+            return thursdayCmdCustomWindows;
+        }
+        function persistThursdayCmdCustomWindows() {
+            try { localStorage.setItem('rabanut_thursday_cmd_custom_windows_v1', JSON.stringify(getThursdayCmdCustomWindows())); } catch (e) {}
+            try { if (typeof saveStateSafely === 'function') saveStateSafely(); } catch (e) {}
+        }
+        function addThursdayCmdItemFromCmd() {
+            if (typeof canCommanderEdit === 'function' && !canCommanderEdit()) return showToast('אין הרשאת עריכה');
+            var inp = document.getElementById('cmd-thu-new-q');
+            var val = inp ? inp.value.trim() : '';
+            if (!val) return showToast('כתוב סעיף חדש להוספה');
+            getThursdayCmdItems().push(val);
+            persistThursdayCmdItems();
+            if (inp) inp.value = '';
+            showToast('הסעיף נוסף לצ\'ק ליסט לפני שבת / חג ✓');
+            if (typeof openCommanderSub === 'function') openCommanderSub('cmd-thursday-preshabbat', true);
+        }
+        function saveThursdayCmdItemEdit(idx) {
+            if (typeof canCommanderEdit === 'function' && !canCommanderEdit()) return showToast('אין הרשאת עריכה');
+            var inp = document.getElementById('cmd-thu-q-edit-' + idx);
+            var val = inp ? inp.value.trim() : '';
+            if (!val) return showToast('לא ניתן לשמור סעיף ריק');
+            var list = getThursdayCmdItems();
+            if (idx < 0 || idx >= list.length) return;
+            list[idx] = val;
+            persistThursdayCmdItems();
+            showToast('הסעיף עודכן ונשמר ✓');
+            if (typeof openCommanderSub === 'function') openCommanderSub('cmd-thursday-preshabbat', true);
+        }
+        function deleteThursdayCmdItem(idx) {
+            if (typeof canCommanderEdit === 'function' && !canCommanderEdit()) return showToast('אין הרשאת עריכה');
+            var list = getThursdayCmdItems();
+            if (list.length <= 1) return showToast('חייב להישאר לפחות סעיף אחד');
+            list.splice(idx, 1);
+            persistThursdayCmdItems();
+            showToast('הסעיף נמחק מצ\'ק ליסט לפני שבת / חג');
+            if (typeof openCommanderSub === 'function') openCommanderSub('cmd-thursday-preshabbat', true);
+        }
+        function addThursdayCmdCustomWindow() {
+            if (typeof canCommanderEdit === 'function' && !canCommanderEdit()) return showToast('אין הרשאת עריכה');
+            var modeEl = document.getElementById('thu-win-mode');
+            var dateEl = document.getElementById('thu-win-date');
+            var wdEl = document.getElementById('thu-win-weekday');
+            var startEl = document.getElementById('thu-win-start');
+            var endEl = document.getElementById('thu-win-end');
+            var labelEl = document.getElementById('thu-win-label');
+            var mode = modeEl ? modeEl.value : 'date';
+            var start = (startEl && startEl.value) ? startEl.value : '08:00';
+            var end = (endEl && endEl.value) ? endEl.value : '14:00';
+            var label = labelEl ? labelEl.value.trim() : '';
+            if (start >= end) return showToast('שעת הסיום חייבת להיות אחרי שעת ההתחלה');
+            var entry = {
+                id: 'twin_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+                mode: mode,
+                start: start,
+                end: end,
+                label: label
+            };
+            if (mode === 'date') {
+                var dv = dateEl ? dateEl.value.trim() : '';
+                if (!dv) return showToast('בחר תאריך לפתיחה');
+                entry.date = dv;
+            } else {
+                entry.weekday = parseInt(wdEl ? wdEl.value : '0', 10);
+            }
+            getThursdayCmdCustomWindows().push(entry);
+            persistThursdayCmdCustomWindows();
+            refreshThursdayCmdPreShabbatBanner();
+            showToast('זמן הפתיחה הנוסף נשמר ✓');
+            if (typeof openCommanderSub === 'function') openCommanderSub('cmd-thursday-preshabbat', true);
+        }
+        function deleteThursdayCmdCustomWindow(id) {
+            if (typeof canCommanderEdit === 'function' && !canCommanderEdit()) return showToast('אין הרשאת עריכה');
+            thursdayCmdCustomWindows = getThursdayCmdCustomWindows().filter(function(w) { return w && w.id !== id; });
+            persistThursdayCmdCustomWindows();
+            refreshThursdayCmdPreShabbatBanner();
+            showToast('זמן הפתיחה הוסר');
+            if (typeof openCommanderSub === 'function') openCommanderSub('cmd-thursday-preshabbat', true);
+        }
+        function getIsraeliHebrewMonthDay(dt) {
+            try {
+                var fmt = new Intl.DateTimeFormat('en-US-u-ca-hebrew', { timeZone: 'Asia/Jerusalem', day: 'numeric', month: 'long' });
+                var parts = fmt.formatToParts(dt);
+                var d = 0, m = '';
+                parts.forEach(function(p) {
+                    if (p.type === 'day') d = parseInt(p.value, 10);
+                    if (p.type === 'month') m = String(p.value || '').trim().toLowerCase();
+                });
+                return { day: d, month: m };
+            } catch (e) {
+                return null;
+            }
+        }
+        function getMajorJewishHolidayName(dt) {
+            var hd = getIsraeliHebrewMonthDay(dt);
+            if (!hd || !hd.day || !hd.month) return '';
+            var m = hd.month;
+            var d = hd.day;
+            if ((m.indexOf('tish') !== -1)) {
+                if (d === 1) return 'ראש השנה';
+                if (d === 10) return 'יום כיפור';
+                if (d === 15) return 'חג סוכות';
+                if (d === 22) return 'שמיני עצרת / שמחת תורה';
+            }
+            if (m.indexOf('nisan') !== -1) {
+                if (d === 15) return 'חג פסח';
+                if (d === 21) return 'שביעי של פסח';
+            }
+            if (m.indexOf('sivan') !== -1) {
+                if (d === 6) return 'חג שבועות';
+            }
+            return '';
+        }
+        function parseHHMMToMins(s) {
+            var m = String(s || '').match(/^(\d{1,2}):(\d{2})$/);
+            if (!m) return -1;
+            return parseInt(m[1], 10) * 60 + parseInt(m[2], 10);
+        }
+        function formatLocalYYYYMMDD(dt) {
+            var y = dt.getFullYear();
+            var m = String(dt.getMonth() + 1).padStart(2, '0');
+            var d = String(dt.getDate()).padStart(2, '0');
+            return y + '-' + m + '-' + d;
+        }
+        function getThursdayCmdActiveWindowInfo(dt) {
+            var now = dt instanceof Date ? dt : new Date();
+            var mins = now.getHours() * 60 + now.getMinutes();
+            var inDefaultHours = mins >= (8 * 60) && mins <= (14 * 60);
+            // 1. Every Thursday 08:00-14:00
+            if (now.getDay() === 4 && inDefaultHours) {
+                return { active: true, reason: 'יום חמישי לפני שבת', start: '08:00', end: '14:00' };
+            }
+            // 2. Two days before any major Jewish holiday (e.g. Sukkot on Tue -> Sun 08:00-14:00)
+            if (inDefaultHours) {
+                var twoDaysAhead = new Date(now.getTime() + (2 * 86400000));
+                var holName = getMajorJewishHolidayName(twoDaysAhead);
+                if (holName) {
+                    return { active: true, reason: 'יומיים לפני ' + holName, start: '08:00', end: '14:00' };
+                }
+            }
+            // 3. Custom commander-defined open windows
+            var todayIso = formatLocalYYYYMMDD(now);
+            var wd = now.getDay();
+            var customList = getThursdayCmdCustomWindows();
+            for (var i = 0; i < customList.length; i++) {
+                var w = customList[i];
+                if (!w) continue;
+                var sm = parseHHMMToMins(w.start || '08:00');
+                var em = parseHHMMToMins(w.end || '14:00');
+                if (sm < 0 || em < 0 || mins < sm || mins > em) continue;
+                if (w.mode === 'date' && w.date === todayIso) {
+                    return { active: true, reason: w.label || ('פתיחה ידנית (' + w.date + ')'), start: w.start, end: w.end };
+                }
+                if (w.mode === 'weekday' && Number(w.weekday) === wd) {
+                    var wdNames = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'];
+                    return { active: true, reason: w.label || ('יום ' + (wdNames[wd] || '') + ' קבוע'), start: w.start, end: w.end };
+                }
+            }
+            return { active: false, reason: '', start: '08:00', end: '14:00' };
+        }
+        function isThursdayCmdWindowNow(dt) {
+            return getThursdayCmdActiveWindowInfo(dt).active;
+        }
+        function renderThursdayCmdManagerPanel(panel) {
+            if (!panel) return;
+            var wdNames = ['יום ראשון', 'יום שני', 'יום שלישי', 'יום רביעי', 'יום חמישי', 'יום שישי'];
+            var items = getThursdayCmdItems();
+            var wins = getThursdayCmdCustomWindows();
+            var activeInfo = getThursdayCmdActiveWindowInfo();
+            var todayIso = formatLocalYYYYMMDD(new Date());
+            panel.innerHTML =
+                '<div class="space-y-3">' +
+                    '<div class="p-3 rounded-2xl bg-amber-50 border border-amber-300 space-y-2">' +
+                        '<div class="flex items-center justify-between gap-2">' +
+                            '<div class="text-xs font-black text-amber-950">🛡️ צ\'ק ליסט מפקדים לפני שבת / חג</div>' +
+                            '<span class="px-2 py-0.5 rounded-lg text-[10px] font-black ' + (activeInfo.active ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-700') + '">' + (activeInfo.active ? 'פתוח כעת' : 'סגור כעת') + '</span>' +
+                        '</div>' +
+                        '<div class="text-[11px] font-bold text-amber-900">נפתח אוטומטית כל <b>יום חמישי</b> וגם <b>יומיים לפני כל חג</b> בין <b>08:00–14:00</b> (מחנה פלס ובקעות בלבד). לדוגמה: אם חג סוכות יוצא בשלישי — נפתח בראשון 08:00–14:00.</div>' +
+                        (activeInfo.active ? ('<div class="text-[11px] font-black text-emerald-800">סיבת פתיחה נוכחית: ' + esc(activeInfo.reason) + ' (' + esc(activeInfo.start) + '–' + esc(activeInfo.end) + ')</div>') : '') +
+                        '<button type="button" onclick="openThursdayCmdPreShabbatModal()" class="w-full py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-black text-xs shadow">📝 פתח עכשיו למילוי / בדיקה</button>' +
+                    '</div>' +
+
+                    '<div class="space-y-2 pt-1">' +
+                        '<div class="text-xs font-black text-slate-900">✏️ עריכת סעיפי הצ\'ק ליסט (' + items.length + '):</div>' +
+                        items.map(function(q, qi) {
+                            return '<div class="flex items-center gap-1.5">' +
+                                '<input id="cmd-thu-q-edit-' + qi + '" type="text" value="' + String(q).replace(/"/g, '&quot;') + '" class="flex-1 rounded-xl border border-amber-300 p-2 text-xs font-bold bg-white">' +
+                                '<button type="button" onclick="saveThursdayCmdItemEdit(' + qi + ')" class="px-2.5 py-2 rounded-xl bg-amber-600 text-white font-black text-[11px]">שמור</button>' +
+                                '<button type="button" onclick="deleteThursdayCmdItem(' + qi + ')" class="px-2 py-2 rounded-xl bg-rose-100 text-rose-700 font-black text-[11px]">🗑️</button>' +
+                            '</div>';
+                        }).join('') +
+                        '<div class="flex items-center gap-1.5 pt-1">' +
+                            '<input id="cmd-thu-new-q" type="text" placeholder="הוסף סעיף חדש לצ\'ק ליסט..." class="flex-1 rounded-xl border border-amber-300 p-2 text-xs font-bold bg-white">' +
+                            '<button type="button" onclick="addThursdayCmdItemFromCmd()" class="px-3 py-2 rounded-xl bg-emerald-600 text-white font-black text-xs">+ הוסף</button>' +
+                        '</div>' +
+                    '</div>' +
+
+                    '<div class="pt-3 border-t border-amber-200 space-y-2">' +
+                        '<div class="text-xs font-black text-slate-900">🗓️ פתיחות נוספות ידניות (' + wins.length + '):</div>' +
+                        '<div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">' +
+                            '<select id="thu-win-mode" onchange="var isD=this.value===\'date\'; document.getElementById(\'thu-win-date\').classList.toggle(\'hidden\',!isD); document.getElementById(\'thu-win-weekday\').classList.toggle(\'hidden\',isD);" class="w-full rounded-xl border border-slate-300 bg-white p-2 text-xs font-bold">' +
+                                '<option value="date">תאריך ספציפי</option>' +
+                                '<option value="weekday">יום קבוע בשבוע</option>' +
+                            '</select>' +
+                            '<input id="thu-win-date" type="date" value="' + todayIso + '" class="w-full rounded-xl border border-slate-300 bg-white p-2 text-xs font-bold">' +
+                            '<select id="thu-win-weekday" class="hidden w-full rounded-xl border border-slate-300 bg-white p-2 text-xs font-bold">' +
+                                wdNames.map(function(nm, wi) { return '<option value="' + wi + '">' + nm + '</option>'; }).join('') +
+                            '</select>' +
+                            '<div class="grid grid-cols-2 gap-2">' +
+                                '<div><label class="text-[10px] font-bold text-slate-500">משעה</label><input id="thu-win-start" type="time" value="08:00" class="w-full rounded-xl border border-slate-300 bg-white p-2 text-xs font-bold"></div>' +
+                                '<div><label class="text-[10px] font-bold text-slate-500">עד שעה</label><input id="thu-win-end" type="time" value="14:00" class="w-full rounded-xl border border-slate-300 bg-white p-2 text-xs font-bold"></div>' +
+                            '</div>' +
+                            '<input id="thu-win-label" type="text" placeholder="סיבה / הערה (לדוגמה: ביקורת מפקד בא\"ח)" class="w-full rounded-xl border border-slate-300 bg-white p-2 text-xs font-bold">' +
+                            '<button type="button" onclick="addThursdayCmdCustomWindow()" class="w-full py-2 rounded-xl kfir-gradient text-white font-black text-xs">+ הוסף זמן פתיחה</button>' +
+                        '</div>' +
+                        (wins.length === 0
+                            ? '<div class="text-center text-[11px] font-bold text-slate-400 py-2">אין כרגע פתיחות נוספות מוגדרות</div>'
+                            : wins.map(function(w) {
+                                var desc = w.mode === 'date' ? ('תאריך ' + w.date) : (wdNames[Number(w.weekday)] || 'יום קבוע');
+                                return '<div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-amber-50/50 border border-amber-200 text-xs">' +
+                                    '<div class="min-w-0"><div class="font-black text-slate-900">' + esc(desc) + ' • ' + esc(w.start) + '–' + esc(w.end) + '</div>' + (w.label ? '<div class="text-[10px] font-bold text-slate-600">' + esc(w.label) + '</div>' : '') + '</div>' +
+                                    '<button type="button" onclick="deleteThursdayCmdCustomWindow(\'' + esc(w.id) + '\')" class="px-2 py-1 rounded-lg bg-rose-100 text-rose-700 font-black text-[11px] shrink-0">🗑️</button>' +
+                                '</div>';
+                            }).join('')) +
+                    '</div>' +
+                '</div>';
+        }
+        var thursdayCmdState = { camp: 'peles', items: [], note: '' };
 
         function refreshThursdayCmdPreShabbatBanner() {
             var banner = document.getElementById('thursday-cmd-preshabbat-banner');
@@ -28067,15 +28378,15 @@
                 banner.classList.add('hidden');
                 return;
             }
-            var inWindow = isThursdayCmdWindowNow();
-            if (!inWindow) {
+            var info = getThursdayCmdActiveWindowInfo();
+            if (!info.active) {
                 banner.classList.add('hidden');
                 return;
             }
             var sub = document.getElementById('thursday-cmd-preshabbat-sub');
             if (sub) {
                 var cLbl = cKey === 'bekaot' ? 'מחנה בקעות' : 'מחנה פלס';
-                sub.textContent = 'פתוח כעת עבור ' + cLbl + ' • ודא מוכנות מלאה למשגיחים לפני שבת';
+                sub.textContent = 'פתוח כעת עבור ' + cLbl + ' • ' + info.reason + ' (' + info.start + '–' + info.end + ')';
             }
             banner.classList.remove('hidden');
         }
@@ -28087,10 +28398,11 @@
             }
             var cKey = (typeof currentCamp !== 'undefined' && (currentCamp === 'peles' || currentCamp === 'bekaot')) ? currentCamp : 'peles';
             thursdayCmdState.camp = cKey;
-            thursdayCmdState.items = THURSDAY_CMD_ITEMS.map(function() { return 'ok'; });
+            thursdayCmdState.items = getThursdayCmdItems().map(function() { return 'ok'; });
             thursdayCmdState.note = '';
+            var info = getThursdayCmdActiveWindowInfo();
             var lbl = document.getElementById('thursday-cmd-modal-camp-lbl');
-            if (lbl) lbl.textContent = (cKey === 'bekaot' ? 'מחנה בקעות' : 'מחנה פלס') + ' • יום חמישי 08:00–14:00';
+            if (lbl) lbl.textContent = (cKey === 'bekaot' ? 'מחנה בקעות' : 'מחנה פלס') + ' • ' + (info.active ? (info.reason + ' ' + info.start + '–' + info.end) : 'מילוי ידני לפני שבת / חג');
             renderThursdayCmdPreShabbatBody();
             var m = document.getElementById('thursday-cmd-preshabbat-modal');
             if (m) m.classList.remove('hidden');
@@ -28099,7 +28411,7 @@
         function renderThursdayCmdPreShabbatBody() {
             var body = document.getElementById('thursday-cmd-modal-body');
             if (!body) return;
-            body.innerHTML = THURSDAY_CMD_ITEMS.map(function(txt, i) {
+            body.innerHTML = getThursdayCmdItems().map(function(txt, i) {
                 var st = thursdayCmdState.items[i] || 'ok';
                 return '<div class="p-2.5 rounded-2xl border border-slate-200 bg-slate-50 space-y-1.5">' +
                     '<div class="text-xs font-extrabold text-slate-900">' + (i + 1) + '. ' + txt + '</div>' +
@@ -28109,26 +28421,26 @@
                     '</div>' +
                 '</div>';
             }).join('') +
-            '<textarea id="thursday-cmd-note-input" oninput="thursdayCmdState.note=this.value" rows="2" placeholder="הערות והנחיות למשגיחים לפני שבת (אופציונלי)..." class="w-full rounded-2xl border border-slate-300 p-2.5 text-xs font-bold"></textarea>';
+            '<textarea id="thursday-cmd-note-input" oninput="thursdayCmdState.note=this.value" rows="2" placeholder="הערות והנחיות למשגיחים לפני שבת / חג (אופציונלי)..." class="w-full rounded-2xl border border-slate-300 p-2.5 text-xs font-bold"></textarea>';
         }
 
         function saveThursdayCmdPreShabbatChecklist() {
             var cKey = thursdayCmdState.camp || 'peles';
             var okCnt = thursdayCmdState.items.filter(function(s) { return s === 'ok'; }).length;
-            var pct = Math.round((okCnt / THURSDAY_CMD_ITEMS.length) * 100);
+            var pct = Math.round((okCnt / getThursdayCmdItems().length) * 100);
             var cLbl = cKey === 'bekaot' ? 'מחנה בקעות' : 'מחנה פלס';
-            var snap = THURSDAY_CMD_ITEMS.map(function(txt, i) {
+            var snap = getThursdayCmdItems().map(function(txt, i) {
                 return { q: txt, status: thursdayCmdState.items[i] === 'ok' ? 'מוכן ותקין' : 'דורש טיפול', reason: '' };
             });
             try {
                 if (typeof recordAndNotifyCommanderAction === 'function') {
-                    recordAndNotifyCommanderAction('צ\'ק ליסט מפקדים לפני שבת', cKey, 'צ\'ק ליסט מפקדים לפני שבת (' + pct + '%)', okCnt + '/' + THURSDAY_CMD_ITEMS.length + ' מוכנים' + (thursdayCmdState.note ? ('\nהערה: ' + thursdayCmdState.note) : ''), { itemsSnapshot: snap });
+                    recordAndNotifyCommanderAction('צ\'ק ליסט מפקדים לפני שבת', cKey, 'צ\'ק ליסט מפקדים לפני שבת / חג (' + pct + '%)', okCnt + '/' + getThursdayCmdItems().length + ' מוכנים' + (thursdayCmdState.note ? ('\nהערה: ' + thursdayCmdState.note) : ''), { itemsSnapshot: snap });
                 }
             } catch (e) {}
             var m = document.getElementById('thursday-cmd-preshabbat-modal');
             if (m) m.classList.add('hidden');
             if (typeof triggerCelebration === 'function') triggerCelebration();
-            if (typeof showToast === 'function') showToast('צ\'ק ליסט לפני שבת נשמר עבור ' + cLbl + ' (' + pct + '%)!');
+            if (typeof showToast === 'function') showToast('צ\'ק ליסט לפני שבת / חג נשמר עבור ' + cLbl + ' (' + pct + '%)!');
         }
 
         setInterval(refreshThursdayCmdPreShabbatBanner, 2500);
