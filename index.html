@@ -699,7 +699,7 @@
     <div id="login-gate-overlay" dir="rtl" lang="he" data-i18n-ignore="true" class="fixed inset-0 z-[9999] kfir-gradient flex flex-col items-center justify-center p-5 text-white">
         <div class="w-full max-w-sm bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-6 shadow-2xl">
             <div class="flex flex-col items-center text-center mb-6">
-                <span class="text-[11px] font-black bg-amber-400 text-slate-950 px-3 py-0.5 rounded-full mb-2">בא"ח 900 • v5.4.204</span>
+                <span class="text-[11px] font-black bg-amber-400 text-slate-950 px-3 py-0.5 rounded-full mb-2">בא"ח 900 • v5.4.207</span>
                 <h1 class="text-2xl font-black tracking-tight">רבנות בא"ח כפיר</h1>
                 <p class="text-xs text-blue-200 mt-1">כניסה מאובטחת • מערכת ניהול, בקרה וכשרות</p>
             </div>
@@ -3015,7 +3015,7 @@
                     <div class="w-12 h-12 rounded-2xl kfir-gradient text-amber-300 flex items-center justify-center text-xl">⚙️</div>
                     <div>
                         <h2 class="text-base font-black text-slate-800">הגדרות ופרטי מערכת</h2>
-                        <p class="text-xs text-blue-600 font-bold">גרסת אפליקציה: v5.4.204 • בא"ח כפיר 900</p>
+                        <p class="text-xs text-blue-600 font-bold">גרסת אפליקציה: v5.4.207 • בא"ח כפיר 900</p>
                     </div>
                 </div>
                 <div class="bg-slate-50 rounded-2xl p-3 text-xs space-y-1.5 border border-slate-200">
@@ -3164,11 +3164,11 @@
                     <div class="grid grid-cols-2 gap-2">
                         <div>
                             <label class="block text-[10px] font-black text-indigo-950 mb-1">גרסה מינימלית נדרשת</label>
-                            <input id="force-update-min-version" type="text" dir="ltr" placeholder="5.4.204" class="w-full rounded-xl border border-indigo-200 bg-white p-2 text-xs font-black text-center">
+                            <input id="force-update-min-version" type="text" dir="ltr" placeholder="5.4.207" class="w-full rounded-xl border border-indigo-200 bg-white p-2 text-xs font-black text-center">
                         </div>
                         <div>
                             <label class="block text-[10px] font-black text-indigo-950 mb-1">הגרסה הנוכחית שלך</label>
-                            <div id="force-update-current-ver-label" dir="ltr" class="w-full rounded-xl border border-slate-200 bg-slate-100 p-2 text-xs font-black text-center text-slate-700">5.4.204</div>
+                            <div id="force-update-current-ver-label" dir="ltr" class="w-full rounded-xl border border-slate-200 bg-slate-100 p-2 text-xs font-black text-center text-slate-700">5.4.207</div>
                         </div>
                     </div>
                     <div>
@@ -3201,7 +3201,7 @@
                 <div id="settings-version-history-box" class="bg-blue-50/70 rounded-2xl p-3.5 border border-blue-200 space-y-2 text-xs">
                     <div class="font-black text-blue-950 flex items-center justify-between">
                         <span>🚀 התקדמות ושינויים בגרסאות</span>
-                        <span class="bg-amber-400 text-slate-950 px-2 py-0.5 rounded-full text-[10px]">v5.4.204 עדכני</span>
+                        <span class="bg-amber-400 text-slate-950 px-2 py-0.5 rounded-full text-[10px]">v5.4.207 עדכני</span>
                     </div>
                     <div class="space-y-1.5 text-[11px] text-slate-700">
                         <div class="p-2 rounded-xl bg-white border border-amber-200">
@@ -3250,7 +3250,7 @@
     <div id="updates-ticker-bar" class="fixed bottom-20 left-0 right-0 max-w-[400px] mx-auto ticker-bar-aurora text-amber-300 text-[11px] font-bold py-1 px-4 text-center z-20 border-t border-blue-400/70 overflow-hidden rounded-t-xl">
         <div id="updates-ticker-wrap" class="flex items-center justify-center gap-1.5 whitespace-nowrap min-w-0 max-w-full overflow-hidden">
             <span class="ticker-sparkle-icon shrink-0">✨</span>
-            <span id="updates-ticker-text" dir="rtl" class="inline-block min-w-0 max-w-full overflow-hidden" style="unicode-bidi: isolate; text-overflow: clip;">📢 ברוכים הבאים למערכת רבנות בא"ח כפיר • גרסה <bdi dir="ltr">v5.4.204</bdi></span>
+            <span id="updates-ticker-text" dir="rtl" class="inline-block min-w-0 max-w-full overflow-hidden" style="unicode-bidi: isolate; text-overflow: clip;">📢 ברוכים הבאים למערכת רבנות בא"ח כפיר • גרסה <bdi dir="ltr">v5.4.207</bdi></span>
             <span class="ticker-sparkle-icon shrink-0">✨</span>
         </div>
     </div>
@@ -4369,7 +4369,7 @@
 
         function buildSharedStatePayload() {
             return {
-                version: '5.4.204',
+                version: '5.4.207',
                 updatedAt: Date.now(),
                 users: authorizedUsers,
                 deletedUserIds: deletedUserIdsMap,
@@ -5681,10 +5681,10 @@
         var haganamBriefingItemsUpdatedAt = 0;
         var haganamBriefingLogs = [];
         var deletedActivityIdsMap = {};
-        var CURRENT_APP_VERSION = '5.4.204';
+        var CURRENT_APP_VERSION = '5.4.207';
         var forceAppUpdateConfig = {
             enabled: false,
-            minVersion: '5.4.204',
+            minVersion: '5.4.207',
             message: 'קיימת גרסה חדשה של האפליקציה עם שיפורים ותיקונים חשובים. יש לעדכן כדי להמשיך.',
             updateUrl: 'https://play.google.com/store/apps/details?id=il.co.rabanut.kfir',
             updatedAt: 0
@@ -20567,12 +20567,27 @@
             } catch (e) {}
         }
 
+        function handlePermHubAutoStart() {
+            try {
+                var h = document.getElementById('perm-hub-autostart-hint');
+                if (h) h.classList.remove('hidden');
+                var nativePerm = (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.KfirPermissions) ? window.Capacitor.Plugins.KfirPermissions : null;
+                if (nativePerm && typeof nativePerm.openAppDetailsSettings === 'function') {
+                    nativePerm.openAppDetailsSettings().catch(function() {});
+                } else if (nativePerm && typeof nativePerm.requestIgnoreBatteryOptimizations === 'function') {
+                    nativePerm.requestIgnoreBatteryOptimizations().catch(function() {});
+                } else if (typeof showToast === 'function') {
+                    showToast('הגדרות ← אפליקציות ← רבנות בא"ח כפיר ← סוללה ← ללא הגבלה');
+                }
+            } catch (e) {}
+        }
+
         function closeBatteryUnrestrictedModal(markDoneForVersion) {
             var m = document.getElementById('battery-unrestricted-prompt-modal');
             if (m) m.classList.add('hidden');
             if (markDoneForVersion) {
                 try {
-                    localStorage.setItem('kfir_battery_prompt_ver_v1', '5.4.204');
+                    localStorage.setItem('kfir_battery_prompt_ver_v1', '5.4.207');
                 } catch (e) {}
                 if (typeof showToast === 'function') showToast('הגדרות ההתראות נשמרו ✓');
             }
@@ -20585,7 +20600,7 @@
                 try { savedVer = localStorage.getItem('kfir_battery_prompt_ver_v1') || ''; } catch (e) {}
                 if (!forceShow) {
                     if (!isNativeAndroid) return;
-                    if (savedVer === '5.4.204') return;
+                    if (savedVer === '5.4.207') return;
                 }
                 var h = document.getElementById('perm-hub-battery-hint');
                 if (h) h.classList.add('hidden');
@@ -21049,7 +21064,7 @@
         }
 
         
-        // === Exact-Time Personal & Shift Reminder Scheduler + Due-Time Checker (v5.4.204) ===
+        // === Exact-Time Personal & Shift Reminder Scheduler + Due-Time Checker (v5.4.207) ===
         var KFIR_DUE_REM_KEY = 'kfir_due_rem_fired_v1';
 
         function getPersonalReminderNotifId(rem) {
@@ -21231,9 +21246,12 @@
 
                     var msgTitle = '⏰ תזכורת' + (r.camp ? ' (' + r.camp + ')' : '') + ' • ' + String(r.time || '');
                     var msgBody = String(r.title || '');
+                    var fullLine = msgTitle + ': ' + msgBody;
                     if (Array.isArray(pushAlertsLog)) {
-                        pushAlertsLog.unshift(msgTitle + ': ' + msgBody);
+                        pushAlertsLog.unshift(fullLine);
                         if (pushAlertsLog.length > 100) pushAlertsLog = pushAlertsLog.slice(0, 100);
+                        try { localStorage.setItem('rabanut_last_notified_archive_alert_v1', fullLine); } catch (e) {}
+                        if (typeof lastArchivedAlertCount === 'number') lastArchivedAlertCount = pushAlertsLog.length;
                     }
                     if (typeof triggerSystemNotification === 'function') {
                         triggerSystemNotification(msgTitle, msgBody, 'due_rem_' + fKey);
@@ -21258,7 +21276,7 @@
                 syncAllPersonalReminderLocalNotifs();
                 checkDuePersonalReminders();
             }, 1800);
-            setInterval(checkDuePersonalReminders, 20000);
+            setInterval(checkDuePersonalReminders, 5000);
             document.addEventListener('visibilitychange', function() {
                 if (!document.hidden) {
                     syncAllPersonalReminderLocalNotifs();
@@ -22000,6 +22018,101 @@
             });
         }
 
+        
+        // === Relative Hebrew Time Labels & Live Countdown for Bell Alerts (v5.4.207) ===
+        function getStartOfDayMs(dt) {
+            return new Date(dt.getFullYear(), dt.getMonth(), dt.getDate()).getTime();
+        }
+
+        function getRelativeHebrewBucket(targetDate, nowDate) {
+            var now = nowDate || new Date();
+            if (!targetDate || isNaN(targetDate.getTime())) return '';
+            var diffMs = now.getTime() - targetDate.getTime();
+            var dayDiff = Math.floor((getStartOfDayMs(now) - getStartOfDayMs(targetDate)) / 86400000);
+
+            if (dayDiff < 0) {
+                var fd = Math.abs(dayDiff);
+                if (fd === 1) return 'מחר';
+                if (fd === 2) return 'מחרתיים';
+                if (fd < 7) return 'בעוד ' + fd + ' ימים';
+                if (fd < 14) return 'שבוע הבא';
+                if (fd < 21) return 'בעוד שבועיים';
+                if (fd < 30) return 'בעוד 3 שבועות';
+                if (fd < 90) return 'בעוד חודש';
+                if (fd < 180) return 'בעוד 3 חודשים';
+                if (fd < 365) return 'בעוד חצי שנה';
+                return 'בעוד ' + Math.max(1, Math.round(fd / 365)) + ' שנים';
+            }
+            if (dayDiff === 0) return 'היום';
+            if (dayDiff === 1) return 'אתמול';
+            if (dayDiff === 2) return 'שלשום';
+            if (dayDiff <= 6) {
+                // Israel week starts Sunday (getDay() === 0)
+                var nowSun = getStartOfDayMs(now) - (now.getDay() * 86400000);
+                if (targetDate.getTime() >= nowSun) return 'שבוע זה';
+                return 'שבוע שעבר';
+            }
+            if (dayDiff <= 13) return 'שבוע שעבר';
+            if (dayDiff <= 20) return 'לפני שבועיים';
+            if (dayDiff <= 29) return 'לפני 3 שבועות';
+            if (dayDiff <= 89) return 'לפני חודש';
+            if (dayDiff <= 179) return 'לפני 3 חודשים';
+            if (dayDiff <= 364) return 'לפני חצי שנה';
+            if (dayDiff <= 729) return 'לפני שנה';
+            if (dayDiff <= 1094) return 'לפני שנתיים';
+            var yrs = Math.floor(dayDiff / 365);
+            return yrs === 3 ? 'לפני 3 שנים' : ('לפני ' + yrs + ' שנים');
+        }
+
+        function formatRelativeCountdownTag(targetTs, nowTs) {
+            var diffMs = (nowTs || Date.now()) - Number(targetTs || 0);
+            var isFuture = diffMs < 0;
+            var absMs = Math.abs(diffMs);
+            var totalSec = Math.floor(absMs / 1000);
+            var totalMin = Math.floor(totalSec / 60);
+            var sec = totalSec % 60;
+            var hh = Math.floor(totalMin / 60);
+            var mm = totalMin % 60;
+            var dd = Math.floor(hh / 24);
+            var remH = hh % 24;
+
+            var pad = function(n) { return String(n).padStart(2, '0'); };
+            if (isFuture) {
+                if (dd >= 2) return '⏳ בעוד ' + dd + ' ימים ' + pad(remH) + ':' + pad(mm);
+                if (dd === 1) return '⏳ בעוד יום ' + pad(remH) + ':' + pad(mm);
+                if (hh >= 1) return '⏳ בעוד ' + pad(hh) + ':' + pad(mm) + ':' + pad(sec);
+                return '⏳ בעוד ' + pad(mm) + ':' + pad(sec);
+            }
+            if (dd === 0) {
+                if (hh >= 1) return 'לפני ' + pad(hh) + ':' + pad(mm) + ':' + pad(sec);
+                if (mm >= 1) return 'לפני ' + pad(mm) + ':' + pad(sec);
+                return 'ממש עכשיו';
+            }
+            if (dd === 1) return 'לפני יום ו־' + remH + ' שע׳';
+            if (dd < 30) return 'לפני ' + dd + ' ימים';
+            return '';
+        }
+
+        function refreshOpenAlertCountdowns() {
+            var modal = document.getElementById('alerts-modal');
+            if (!modal || modal.classList.contains('hidden')) return;
+            var now = Date.now();
+            var nowD = new Date(now);
+            modal.querySelectorAll('[data-alert-ts]').forEach(function(el) {
+                var ts = Number(el.getAttribute('data-alert-ts') || 0);
+                if (!ts) return;
+                var bucket = getRelativeHebrewBucket(new Date(ts), nowD);
+                var cd = formatRelativeCountdownTag(ts, now);
+                var bEl = el.querySelector('.alert-rel-bucket');
+                var cEl = el.querySelector('.alert-rel-cd');
+                if (bEl && bucket) bEl.textContent = bucket;
+                if (cEl) cEl.textContent = cd ? ('• ' + cd) : '';
+            });
+        }
+        if (!window._kfirAlertsCountdownTimer) {
+            window._kfirAlertsCountdownTimer = setInterval(refreshOpenAlertCountdowns, 1000);
+        }
+
         function openAlertsModal() {
             processSnoozedAlertsWakeups();
             var listEl = document.getElementById('alerts-modal-list');
@@ -22007,10 +22120,29 @@
                 var items = [];
                 var formatAlertDateTimeLabel = function(txt, calDate) {
                     try {
+                        var now = new Date();
+                        var parseHeDateTime = function(dStr, tStr) {
+                            var dm = String(dStr || '').match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);
+                            if (!dm) return null;
+                            var hh = 9, mm = 0;
+                            if (tStr) {
+                                var tm = String(tStr).match(/^(\d{1,2}):(\d{2})$/);
+                                if (tm) { hh = parseInt(tm[1], 10); mm = parseInt(tm[2], 10); }
+                            }
+                            var obj = new Date(parseInt(dm[3], 10), parseInt(dm[2], 10) - 1, parseInt(dm[1], 10), hh, mm, 0, 0);
+                            return isNaN(obj.getTime()) ? null : obj;
+                        };
+                        var out = { label: '', ts: 0 };
                         if (calDate) {
                             var cp = String(calDate).split('-');
-                            if (cp.length === 3) return '📅 ' + cp[2] + '.' + cp[1] + '.' + cp[0];
-                            return '📅 ' + String(calDate);
+                            if (cp.length === 3) {
+                                out.label = '📅 ' + cp[2] + '.' + cp[1] + '.' + cp[0];
+                                var cdObj = new Date(parseInt(cp[0], 10), parseInt(cp[1], 10) - 1, parseInt(cp[2], 10), 9, 0, 0, 0);
+                                if (!isNaN(cdObj.getTime())) out.ts = cdObj.getTime();
+                                return out;
+                            }
+                            out.label = '📅 ' + String(calDate);
+                            return out;
                         }
                         var norm = String(txt || '').replace(/^[🔔✏️📋🗓️🛠️🚪⏰🌙🚨\s]+/, '').trim();
                         if (Array.isArray(systemArchiveLog)) {
@@ -22020,19 +22152,31 @@
                                 var an = String(ar.title).replace(/^[🔔✏️📋🗓️🛠️🚪⏰🌙🚨\s]+/, '').trim();
                                 if (an === norm || (an.length >= 8 && norm.indexOf(an) === 0) || (norm.length >= 8 && an.indexOf(norm) === 0)) {
                                     var tsRaw = ar.time || ar.timeStr || ar.date || '';
+                                    if (ar.ts) {
+                                        var dtA = new Date(Number(ar.ts));
+                                        if (!isNaN(dtA.getTime())) {
+                                            out.ts = dtA.getTime();
+                                            out.label = '📅 ' + dtA.toLocaleDateString('he-IL') + ' • 🕐 ' + String(dtA.getHours()).padStart(2, '0') + ':' + String(dtA.getMinutes()).padStart(2, '0');
+                                            return out;
+                                        }
+                                    }
                                     if (tsRaw) {
                                         var strTs = String(tsRaw).trim();
                                         var mFull = strTs.match(/(\d{1,2}\.\d{1,2}\.\d{4})[^\d]*(\d{1,2}:\d{2})?/);
                                         if (mFull) {
-                                            return '📅 ' + mFull[1] + (mFull[2] ? (' • 🕐 ' + mFull[2]) : '');
+                                            out.label = '📅 ' + mFull[1] + (mFull[2] ? (' • 🕐 ' + mFull[2]) : '');
+                                            var pObj = parseHeDateTime(mFull[1], mFull[2] || '');
+                                            if (pObj) out.ts = pObj.getTime();
+                                            return out;
                                         }
-                                        return '🕐 ' + strTs;
-                                    }
-                                    if (ar.ts) {
-                                        var dt = new Date(Number(ar.ts));
-                                        if (!isNaN(dt.getTime())) {
-                                            return '📅 ' + dt.toLocaleDateString('he-IL') + ' • 🕐 ' + String(dt.getHours()).padStart(2, '0') + ':' + String(dt.getMinutes()).padStart(2, '0');
+                                        var tmOnly = strTs.match(/(\d{1,2}):(\d{2})/);
+                                        if (tmOnly) {
+                                            out.label = '🕐 ' + strTs;
+                                            out.ts = new Date(now.getFullYear(), now.getMonth(), now.getDate(), parseInt(tmOnly[1], 10), parseInt(tmOnly[2], 10), 0, 0).getTime();
+                                            return out;
                                         }
+                                        out.label = '🕐 ' + strTs;
+                                        return out;
                                     }
                                 }
                             }
@@ -22041,22 +22185,35 @@
                         var dMatchHe = String(txt || '').match(/(\d{1,2}\.\d{1,2}\.\d{4})/);
                         var tMatch = String(txt || '').match(/(\d{1,2}:\d{2})/);
                         var parts = [];
-                        if (dMatchHe) parts.push('📅 ' + dMatchHe[1]);
-                        else if (dMatch) parts.push('📅 ' + dMatch[3] + '.' + dMatch[2] + '.' + dMatch[1]);
+                        var y = now.getFullYear(), mo = now.getMonth(), da = now.getDate();
+                        if (dMatchHe) {
+                            parts.push('📅 ' + dMatchHe[1]);
+                            var ph = dMatchHe[1].split('.');
+                            da = parseInt(ph[0], 10); mo = parseInt(ph[1], 10) - 1; y = parseInt(ph[2], 10);
+                        } else if (dMatch) {
+                            parts.push('📅 ' + dMatch[3] + '.' + dMatch[2] + '.' + dMatch[1]);
+                            y = parseInt(dMatch[1], 10); mo = parseInt(dMatch[2], 10) - 1; da = parseInt(dMatch[3], 10);
+                        }
                         if (tMatch) parts.push('🕐 ' + tMatch[1]);
-                        return parts.join(' • ');
-                    } catch (e) { return ''; }
+                        if (dMatchHe || dMatch || tMatch) {
+                            var hh2 = tMatch ? parseInt(tMatch[1].split(':')[0], 10) : 9;
+                            var mm2 = tMatch ? parseInt(tMatch[1].split(':')[1], 10) : 0;
+                            out.ts = new Date(y, mo, da, hh2, mm2, 0, 0).getTime();
+                        }
+                        out.label = parts.join(' • ');
+                        return out;
+                    } catch (e) { return { label: '', ts: 0 }; }
                 };
                 (combinedCalendarEvents || []).forEach(function(ev) {
                     var key = (ev.id || (ev.date + '_' + ev.text));
                     if (dismissedCalendarAlertsMap[key]) return;
                     var em = getCombinedDateSummary(ev.date);
                     var txt = '🗓️ ' + ev.text + ' (' + ev.camp + ' • ' + em.hebrewDate + ')';
-                    items.push({ kind: 'cal', calKey: key, text: txt, metaTime: formatAlertDateTimeLabel(txt, ev.date), nav: getAlertNavigationTarget(txt) });
+                    var _cm = formatAlertDateTimeLabel(txt, ev.date); items.push({ kind: 'cal', calKey: key, text: txt, metaTime: _cm.label, metaTs: _cm.ts, nav: getAlertNavigationTarget(txt) });
                 });
                 (pushAlertsLog || []).forEach(function(a, pIdx) {
                     var txt = String(a || '');
-                    items.push({ kind: 'push', pushIdx: pIdx, text: txt, metaTime: formatAlertDateTimeLabel(txt, ''), nav: getAlertNavigationTarget(txt) });
+                    var _pm = formatAlertDateTimeLabel(txt, ''); items.push({ kind: 'push', pushIdx: pIdx, text: txt, metaTime: _pm.label, metaTs: _pm.ts, nav: getAlertNavigationTarget(txt) });
                 });
                 window._currentModalAlertsList = items;
 
@@ -22081,7 +22238,7 @@
                                 '<div data-alert-idx="' + idx + '" class="alert-swipe-card relative p-3 rounded-2xl bg-blue-50 border border-blue-100 space-y-2">' +
                                     '<div class="space-y-1">' +
                                         '<div ' + (it.nav ? ('onclick="openAlertTargetByIndex(' + idx + ')" class="font-bold text-blue-950 cursor-pointer hover:underline"') : 'class="font-bold text-blue-950"') + '>🔔 ' + esc(it.text) + '</div>' +
-                                        (it.metaTime ? ('<div class="text-[10px] font-bold text-slate-400 flex items-center gap-1">' + esc(it.metaTime) + '</div>') : '') +
+                                        ((it.metaTime || it.metaTs) ? ('<div data-alert-ts="' + (it.metaTs || 0) + '" class="text-[10px] font-bold text-slate-500 flex flex-wrap items-center gap-1.5">' +(it.metaTs ? ('<span class="alert-rel-bucket px-1.5 py-0.5 rounded-md bg-blue-100 text-blue-900 font-black">' + esc(getRelativeHebrewBucket(new Date(it.metaTs))) + '</span>') : '') +(it.metaTime ? ('<span>' + esc(it.metaTime) + '</span>') : '') +(it.metaTs ? ('<span class="alert-rel-cd font-mono text-[10px] text-amber-700 font-black">' + (formatRelativeCountdownTag(it.metaTs) ? ('• ' + esc(formatRelativeCountdownTag(it.metaTs))) : '') + '</span>') : '') +'</div>') : '') +
                                     '</div>' +
                                     '<div id="alert-snooze-picker-' + idx + '" class="hidden p-1.5 rounded-xl bg-white border border-amber-200 flex flex-wrap items-center gap-1">' +
                                         '<span class="text-[10px] font-black text-amber-900 ml-1">⏰ דחה ל:</span>' +
@@ -23849,7 +24006,7 @@
                     var _topMsg = String(pushAlertsLog[0] || '');
                     var _lastNotifiedArch = '';
                     try { _lastNotifiedArch = localStorage.getItem('rabanut_last_notified_archive_alert_v1') || ''; } catch (e) {}
-                    if (window._kfirAlertsSyncedOnce && diff > 0 && _topMsg && _topMsg !== _lastNotifiedArch) {
+                    if (window._kfirAlertsSyncedOnce && diff > 0 && _topMsg && _topMsg !== _lastNotifiedArch && _topMsg.indexOf('⏰ תזכורת') !== 0) {
                         try { localStorage.setItem('rabanut_last_notified_archive_alert_v1', _topMsg); } catch (e) {}
                         triggerSystemNotification('התראה חדשה - רבנות בא"ח כפיר', _topMsg, 'kfir_alert_' + Date.now());
                     } else if (_topMsg) {
@@ -24778,7 +24935,7 @@
                 <button type="button" onclick="closeBatteryUnrestrictedModal(false)" class="absolute left-3.5 top-3.5 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center font-black">✕</button>
                 <h3 class="font-black text-xl text-slate-900 leading-tight">התראות</h3>
                 <div class="text-xs font-bold text-slate-500 mt-0.5">רבנות בא"ח כפיר</div>
-                <p class="text-[11px] font-semibold text-slate-600 mt-2 leading-relaxed">כדי שהתזכורות יגיעו בזמן, אנדרואיד צריך את ההגדרות שלמטה. אפשר לחזור לדף הזה בכל עת דרך הגדרות המערכת.</p>
+                <p class="text-[11px] font-semibold text-slate-600 mt-2 leading-relaxed">כדי שתקבל התראות ותזכורות גם כשהאפליקציה סגורה לחלוטין ואפילו אחרי הפעלה מחדש של הטלפון, הפעל את ההגדרות שלמטה. אפשר לחזור לדף הזה בכל עת דרך הגדרות המערכת.</p>
             </div>
             <div class="p-4 space-y-2.5">
                 <!-- 1. אישור התראות -->
@@ -24815,6 +24972,22 @@
                         </div>
                     </div>
                     <button type="button" id="perm-btn-battery" onclick="handlePermHubBattery()" class="shrink-0 px-4 py-1.5 rounded-full bg-blue-600 hover:bg-blue-700 text-white font-black text-xs shadow active:scale-95 transition">הפעלה</button>
+                </div>
+
+                <!-- 4. התראות אחרי הפעלה מחדש של הטלפון -->
+                <div class="bg-white border border-slate-300/90 rounded-2xl p-3 flex items-center justify-between gap-3 shadow-sm">
+                    <div class="flex items-start gap-2.5 min-w-0">
+                        <span class="text-xl shrink-0 mt-0.5">🔄</span>
+                        <div class="min-w-0">
+                            <div class="font-black text-sm text-slate-900 leading-tight">פעולה ברקע ואחרי אתחול</div>
+                            <div class="text-[11px] font-semibold text-slate-500 mt-0.5 leading-snug">משאיר התראות פעילות גם כשהאפליקציה סגורה לגמרי ואחרי הפעלה מחדש של הטלפון.</div>
+                        </div>
+                    </div>
+                    <button type="button" id="perm-btn-autostart" onclick="handlePermHubAutoStart()" class="shrink-0 px-3.5 py-1.5 rounded-full bg-slate-800 hover:bg-slate-900 text-white font-black text-xs shadow active:scale-95 transition whitespace-nowrap">פתח הגדרות</button>
+                </div>
+
+                <div id="perm-hub-autostart-hint" class="hidden bg-sky-50 border border-sky-200 rounded-2xl p-2.5 text-[11px] font-bold text-sky-950 leading-snug">
+                    פתח: <strong>הגדרות ← אפליקציות ← רבנות בא"ח כפיר ← סוללה ← ללא הגבלה</strong> (בגלקסי: כבה את ״הכנס אפליקציה למצב שינה״).
                 </div>
 
                 <div id="perm-hub-battery-hint" class="hidden bg-amber-50 border border-amber-200 rounded-2xl p-2.5 text-[11px] font-bold text-amber-950 leading-snug">
@@ -24864,7 +25037,7 @@
 
     <script>
     (function() {
-      var KFIR_APP_VERSION = '5.4.204';
+      var KFIR_APP_VERSION = '5.4.207';
       var OFFLINE_QUEUE_KEY = 'rabanut_kfir_offline_queue_v1';
       var ERROR_REPORT_COUNT = 0;
 
