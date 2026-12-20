@@ -408,6 +408,18 @@
         }
         #updates-ticker-bar {
             bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px)) !important;
+            transition: opacity 0.38s ease, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, transform;
+        }
+        #app-nav {
+            transition: opacity 0.38s ease, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, transform;
+        }
+        body.kfir-bottom-hidden #updates-ticker-bar,
+        body.kfir-bottom-hidden #app-nav {
+            opacity: 0 !important;
+            transform: translateY(115%) !important;
+            pointer-events: none !important;
         }
         body {
             padding-bottom: calc(7.2rem + env(safe-area-inset-bottom, 0px));
@@ -699,7 +711,7 @@
     <div id="login-gate-overlay" dir="rtl" lang="he" data-i18n-ignore="true" class="fixed inset-0 z-[9999] kfir-gradient flex flex-col items-center justify-center p-5 text-white">
         <div class="w-full max-w-sm bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-6 shadow-2xl">
             <div class="flex flex-col items-center text-center mb-6">
-                <span class="text-[11px] font-black bg-amber-400 text-slate-950 px-3 py-0.5 rounded-full mb-2">בא"ח 900 • v5.4.217</span>
+                <span class="text-[11px] font-black bg-amber-400 text-slate-950 px-3 py-0.5 rounded-full mb-2">בא"ח 900 • v5.4.228</span>
                 <h1 class="text-2xl font-black tracking-tight">רבנות בא"ח כפיר</h1>
                 <p class="text-xs text-blue-200 mt-1">כניסה מאובטחת • מערכת ניהול, בקרה וכשרות</p>
             </div>
@@ -1648,6 +1660,16 @@
                 <div>
                     <h3 class="font-extrabold text-base text-slate-800">טפ"ש משגיחי כשרות</h3>
                     <p class="text-[11px] text-slate-500">בחר בוצע (צילום תמונה חיה מהמצלמה ללא גלריה) או לא בוצע (הזנת סיבה)</p>
+                </div>
+                <div id="tapash-filled-status-banner" class="hidden p-3 rounded-2xl bg-emerald-50 border-2 border-emerald-300 space-y-2">
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <div id="tapash-filled-status-title" class="text-xs font-black text-emerald-950">✅ הטפ"ש כבר מולא</div>
+                            <div id="tapash-filled-status-meta" class="text-[11px] font-bold text-emerald-800 mt-0.5"></div>
+                        </div>
+                        <span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-black shrink-0">בוצע / מולא</span>
+                    </div>
+                    <button type="button" onclick="window.focusTapashForEdit()" class="w-full py-2 rounded-xl bg-white hover:bg-emerald-100 border border-emerald-400 text-emerald-950 text-xs font-black transition">✏️ ערוך טפ"ש (עדכון או תיקון)</button>
                 </div>
                 <div id="tapash-draft-banner" class="hidden p-2.5 rounded-xl bg-amber-50 border border-amber-300 flex items-center justify-between gap-2 text-[11px]">
                     <span id="tapash-draft-banner-text" class="font-extrabold text-amber-950">📝 נטענה טיוטה שמורה</span>
@@ -2978,6 +3000,7 @@
                                 <option value="מחנה בקעות">מחנה בקעות</option>
                                 <option value="מחנה סערה">מחנה סערה</option>
                                 <option value="כל המחנות">כל המחנות</option>
+                                <option value="">ללא (ללא מחנה)</option>
                             </select>
                         </div>
                     </div>
@@ -3040,7 +3063,7 @@
                     <div class="w-12 h-12 rounded-2xl kfir-gradient text-amber-300 flex items-center justify-center text-xl">⚙️</div>
                     <div>
                         <h2 class="text-base font-black text-slate-800">הגדרות ופרטי מערכת</h2>
-                        <p class="text-xs text-blue-600 font-bold">גרסת אפליקציה: v5.4.217 • בא"ח כפיר 900</p>
+                        <p class="text-xs text-blue-600 font-bold">גרסת אפליקציה: v5.4.228 • בא"ח כפיר 900</p>
                     </div>
                 </div>
                 <div class="bg-slate-50 rounded-2xl p-3 text-xs space-y-1.5 border border-slate-200">
@@ -3229,11 +3252,11 @@
                     <div class="grid grid-cols-2 gap-2">
                         <div>
                             <label class="block text-[10px] font-black text-indigo-950 mb-1">גרסה מינימלית נדרשת</label>
-                            <input id="force-update-min-version" type="text" dir="ltr" placeholder="5.4.217" class="w-full rounded-xl border border-indigo-200 bg-white p-2 text-xs font-black text-center">
+                            <input id="force-update-min-version" type="text" dir="ltr" placeholder="5.4.228" class="w-full rounded-xl border border-indigo-200 bg-white p-2 text-xs font-black text-center">
                         </div>
                         <div>
                             <label class="block text-[10px] font-black text-indigo-950 mb-1">הגרסה הנוכחית שלך</label>
-                            <div id="force-update-current-ver-label" dir="ltr" class="w-full rounded-xl border border-slate-200 bg-slate-100 p-2 text-xs font-black text-center text-slate-700">5.4.217</div>
+                            <div id="force-update-current-ver-label" dir="ltr" class="w-full rounded-xl border border-slate-200 bg-slate-100 p-2 text-xs font-black text-center text-slate-700">5.4.228</div>
                         </div>
                     </div>
                     <div>
@@ -3266,7 +3289,7 @@
                 <div id="settings-version-history-box" class="bg-blue-50/70 rounded-2xl p-3.5 border border-blue-200 space-y-2 text-xs">
                     <div class="font-black text-blue-950 flex items-center justify-between">
                         <span>🚀 התקדמות ושינויים בגרסאות</span>
-                        <span class="bg-amber-400 text-slate-950 px-2 py-0.5 rounded-full text-[10px]">v5.4.217 עדכני</span>
+                        <span class="bg-amber-400 text-slate-950 px-2 py-0.5 rounded-full text-[10px]">v5.4.228 עדכני</span>
                     </div>
                     <div class="space-y-1.5 text-[11px] text-slate-700">
                         <div class="p-2 rounded-xl bg-white border border-amber-200">
@@ -3284,7 +3307,7 @@
                             </ul>
                         </div>
                         <div class="p-2 rounded-xl bg-white border border-blue-100">
-                            <div class="font-black text-blue-900">v5.1.0 • עדכון מתקדם (היום)</div>
+                            <div class="font-black text-blue-900">v5.4.228 • עדכון מתקדם (היום)</div>
                             <ul class="list-disc pr-4 mt-1 space-y-0.5 font-medium">
                                 <li>עריכת שמות בתי הכנסת במנהלים + הוספת <strong>בית הכנסת נצח נוב</strong> ואיפוס ספרי תורה ל"ללא שיבוץ".</li>
                                 <li>טפ"ש סעיף 1: רשימת קטניות ניתנת לעריכה + צילום תמונה חיה לכל קטניה.</li>
@@ -3315,7 +3338,7 @@
     <div id="updates-ticker-bar" class="fixed bottom-20 left-0 right-0 max-w-[400px] mx-auto ticker-bar-aurora text-amber-300 text-[11px] font-bold py-1 px-4 text-center z-20 border-t border-blue-400/70 overflow-hidden rounded-t-xl">
         <div id="updates-ticker-wrap" class="flex items-center justify-center gap-1.5 whitespace-nowrap min-w-0 max-w-full overflow-hidden">
             <span class="ticker-sparkle-icon shrink-0">✨</span>
-            <span id="updates-ticker-text" dir="rtl" class="inline-block min-w-0 max-w-full overflow-hidden" style="unicode-bidi: isolate; text-overflow: clip;">📢 ברוכים הבאים למערכת רבנות בא"ח כפיר • גרסה <bdi dir="ltr">v5.4.217</bdi></span>
+            <span id="updates-ticker-text" dir="rtl" class="inline-block min-w-0 max-w-full overflow-hidden" style="unicode-bidi: isolate; text-overflow: clip;">📢 ברוכים הבאים למערכת רבנות בא"ח כפיר • גרסה <bdi dir="ltr">v5.4.228</bdi></span>
             <span class="ticker-sparkle-icon shrink-0">✨</span>
         </div>
     </div>
@@ -3775,12 +3798,12 @@
 
     <!-- מודאל חתימת חייל על תדר"ץ (נפתח מהבאנר כאשר המפקד פתח בקשת חתימה) -->
     <div id="tadratz-sign-modal" class="hidden fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl space-y-3 max-h-[88vh] flex flex-col">
+        <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl space-y-3 max-h-[90vh] overflow-y-auto custom-scroll flex flex-col">
             <div class="flex items-center justify-between border-b pb-2">
                 <h3 class="font-black text-sm text-indigo-950">✍️ חתימה על נוהל יציאה לבית ותדר"ץ</h3>
                 <button type="button" onclick="closeModal('tadratz-sign-modal')" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center font-black">✕</button>
             </div>
-            <div class="overflow-y-auto custom-scroll p-3 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-800 space-y-2 leading-relaxed">
+            <div class="overflow-y-auto custom-scroll max-h-36 shrink-0 p-3 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-800 space-y-2 leading-relaxed">
                 <div class="font-black text-blue-950">נוהל יציאה לבית - ותדר"ץ:</div>
                 <p><strong>• מטלות משגיח:</strong> יומן כשרות מלא, תאריכים מתוקפים, חדר משגיח ושינה נקיים, דוח 1 שבוע קדימה.</p>
                 <p><strong>• דיגום:</strong> מדי א' מדוגמים, גלח"צ, הצהרת זקן, חוגר, דסקית, איסור טרמפים, מעבר חצייה.</p>
@@ -3793,7 +3816,7 @@
             </div>
             <label id="modal-tad-doch1-wrap" class="hidden flex items-start gap-2.5 p-3 rounded-2xl bg-amber-50 border-2 border-amber-300 text-xs font-black text-amber-950 cursor-pointer transition">
                 <input id="modal-tad-doch1-confirm" type="checkbox" class="mt-0.5 w-4 h-4 accent-amber-600 rounded shrink-0">
-                <span class="leading-snug">אני מאשר/ת שבדקתי ובוצע <span class="underline">דוח 1 לכל השבוע</span> הקרוב (חובה למשגיח כשרות).</span>
+                <span class="leading-snug">אני מאשר/ת שבדקתי ובוצע <span class="underline">דוח 1 לכל השבוע</span> הקרוב.</span>
             </label>
             <div>
                 <div class="flex justify-between text-[11px] font-bold text-slate-500 mb-1">
@@ -4069,7 +4092,7 @@
             updatedAt: 0
         };
         var customTickerAnnouncements = [
-            '📢 ברוכים הבאים למערכת רבנות בא"ח כפיר • גרסה v5.1.0',
+            '📢 ברוכים הבאים למערכת רבנות בא"ח כפיר • גרסה v5.4.228',
             '🏪 כוורת: בפלס ביקורת בשרייה • בבקעות ביקורת חלבייה (נוהל רבצ"ר 05-03-04)'
         ];
 
@@ -4436,7 +4459,7 @@
 
         function buildSharedStatePayload() {
             return {
-                version: '5.4.217',
+                version: '5.4.228',
                 updatedAt: Date.now(),
                 users: authorizedUsers,
                 deletedUserIds: deletedUserIdsMap,
@@ -5752,10 +5775,10 @@
         var haganamBriefingItemsUpdatedAt = 0;
         var haganamBriefingLogs = [];
         var deletedActivityIdsMap = {};
-        var CURRENT_APP_VERSION = '5.4.217';
+        var CURRENT_APP_VERSION = '5.4.228';
         var forceAppUpdateConfig = {
             enabled: false,
-            minVersion: '5.4.217',
+            minVersion: '5.4.228',
             message: 'קיימת גרסה חדשה של האפליקציה עם שיפורים ותיקונים חשובים. יש לעדכן כדי להמשיך.',
             updateUrl: 'https://play.google.com/store/apps/details?id=il.co.rabanut.kfir',
             updatedAt: 0
@@ -7432,7 +7455,11 @@
                 if (r.targetShift === 'rakaz_all') {
                     return userObj.role === 'rakaz';
                 }
-                return getUserShiftValue(userObj) === r.targetShift;
+                var uSh = getUserShiftValue(userObj);
+                if (!uSh && typeof adminRolePreview !== 'undefined' && adminRolePreview === 'mashgiach' && typeof getActiveShiftForNow === 'function' && r.targetShift === getActiveShiftForNow()) {
+                    return true;
+                }
+                return uSh === r.targetShift;
             }
             return (String(r.soldierId) === String(userObj.id) || r.soldierName === userObj.name) && !r.signed;
         }
@@ -7588,7 +7615,7 @@
             if (mode === 0) {
                 var msgs = [
                     '🤝 כל הכבוד! יד ביד להצלחה!',
-                    '🙌 יישר כוח! הביקורת הושלמה בהצלחה!',
+                    '🙌 יישר כוח! הפעולה הושלמה בהצלחה!',
                     '🏆 מצוינות בשטח — יד ביד קדימה!'
                 ];
                 var bannerText = options.message || msgs[Math.floor(Math.random() * msgs.length)];
@@ -9655,6 +9682,111 @@
             return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
         }
 
+
+        function getJerusalemClockPartsForAuto(nowOverride) {
+            var dt = nowOverride instanceof Date ? nowOverride : new Date();
+            try {
+                var fmt = new Intl.DateTimeFormat('en-US', {
+                    timeZone: 'Asia/Jerusalem', weekday: 'short', year: 'numeric', month: '2-digit', day: '2-digit',
+                    hour: '2-digit', minute: '2-digit', hour12: false
+                });
+                var out = {};
+                fmt.formatToParts(dt).forEach(function(p) { out[p.type] = p.value; });
+                var wdMap = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+                var hr = parseInt(out.hour || '0', 10) % 24;
+                var mn = parseInt(out.minute || '0', 10);
+                var iso = String(out.year || dt.getFullYear()) + '-' + String(out.month || '01') + '-' + String(out.day || '01');
+                return { day: wdMap[out.weekday] ?? dt.getDay(), mins: hr * 60 + mn, iso: iso };
+            } catch (e) {
+                var isoFb = dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0');
+                return { day: dt.getDay(), mins: dt.getHours() * 60 + dt.getMinutes(), iso: isoFb };
+            }
+        }
+
+        function ensureAutomaticSundayTadratz(nowOverride) {
+            try {
+                var now = nowOverride instanceof Date ? nowOverride : new Date();
+                var p = getJerusalemClockPartsForAuto(now);
+                var isSunWindow = (p.day === 0 && p.mins >= (10 * 60 + 30) && p.mins < (14 * 60));
+
+                // Auto-close any previous auto-opened Sunday tadratz once outside the Sunday 10:30-14:00 window
+                if (!isSunWindow) {
+                    if (Array.isArray(pendingTadratzRequests)) {
+                        var kept = pendingTadratzRequests.filter(function(r) {
+                            if (r && r.autoSunday && String(r.autoSundayIso || '') !== (isSunWindow ? p.iso : '')) {
+                                if (r.id && typeof closedTadratzIdsMap === 'object' && closedTadratzIdsMap) {
+                                    closedTadratzIdsMap[String(r.id)] = Date.now();
+                                }
+                                return false;
+                            }
+                            return true;
+                        });
+                        if (kept.length !== pendingTadratzRequests.length) {
+                            pendingTadratzRequests = kept;
+                            if (typeof window.autoDismissCompletedTaskAlerts === 'function') window.autoDismissCompletedTaskAlerts('tadratz_autoclose');
+                            if (!nowOverride) {
+                                saveStateSafely();
+                                if (typeof updatePendingBannersForUser === 'function') updatePendingBannersForUser(false);
+                            }
+                        }
+                    }
+                    return 'closed_or_outside';
+                }
+
+                // Skip completely if Sunday falls on a Jewish holiday / Shabbat
+                if (typeof isShabbatOrHolidayNow === 'function' && isShabbatOrHolidayNow(now)) {
+                    return 'skipped_holiday';
+                }
+
+                var autoKey = 'sun_tadratz_' + p.iso;
+                var lastKey = '';
+                try { lastKey = localStorage.getItem('rabanut_last_auto_sunday_tadratz_key_v1') || ''; } catch (e) {}
+                if (lastKey === autoKey) return 'already_opened';
+
+                var activeShift = (typeof getActiveShiftForNow === 'function') ? getActiveShiftForNow(now) : "משמרת א'";
+                if (!Array.isArray(pendingTadratzRequests)) pendingTadratzRequests = [];
+                var alreadyOpen = pendingTadratzRequests.some(function(r) {
+                    return r && r.targetShift === activeShift;
+                });
+                if (alreadyOpen) {
+                    try { localStorage.setItem('rabanut_last_auto_sunday_tadratz_key_v1', autoKey); } catch (e) {}
+                    return 'already_open';
+                }
+
+                var reqObj = {
+                    id: 'tad_auto_sun_' + p.iso + '_' + Date.now(),
+                    targetShift: activeShift,
+                    targetLabel: activeShift + ' (תדר"ץ אוטומטי)',
+                    createdAt: now.getTime(),
+                    createdBy: 'מערכת אוטומטית',
+                    autoSunday: true,
+                    autoSundayIso: p.iso,
+                    signedUsers: []
+                };
+                pendingTadratzRequests.unshift(reqObj);
+                try { localStorage.setItem('rabanut_last_auto_sunday_tadratz_key_v1', autoKey); } catch (e) {}
+                if (Array.isArray(pushAlertsLog)) {
+                    pushAlertsLog.unshift('✍️ נפתח תדר"ץ שבועי אוטומטי עבור ' + activeShift + ' (עד 14:00)');
+                    if (typeof updateHomeAlertsBadge === 'function') updateHomeAlertsBadge();
+                }
+                if (!nowOverride) {
+                    saveStateSafely();
+                    if (typeof updatePendingBannersForUser === 'function') updatePendingBannersForUser(true);
+                    if (typeof sendCloudPushNotification === 'function') {
+                        sendCloudPushNotification({
+                            targetRole: '',
+                            targetShift: activeShift,
+                            title: '✍️ תדר"ץ שבועי אוטומטי נפתח',
+                            body: 'נפתח תדר"ץ ל' + activeShift + ' (יום ראשון 10:30–14:00) — יש להיכנס ולחתום'
+                        });
+                    }
+                }
+                return 'opened:' + activeShift;
+            } catch (e) {
+                return 'error';
+            }
+        }
+
         function ensureAutomaticSundayWeeklyReset() {
             try {
                 var weekKey = getCurrentSundayWeekKey();
@@ -9673,6 +9805,8 @@
 
         function updateHomeScores() {
             ensureAutomaticSundayWeeklyReset();
+            ensureAutomaticSundayTadratz();
+            if (!window._autoSundayTadratzTimer) { window._autoSundayTadratzTimer = setInterval(function() { if (typeof ensureAutomaticSundayTadratz === 'function') ensureAutomaticSundayTadratz(); }, 60000); }
             ['peles', 'bekaot', 'saara'].forEach(function(ck) {
                 if (campScores[ck] > 0 && !hasWeeklyCampEvidence(ck)) {
                     campScores[ck] = 0;
@@ -10403,6 +10537,7 @@
         }
 
         function isMashgiachUserForTadratz(user) {
+            if (typeof adminRolePreview !== 'undefined' && adminRolePreview === 'mashgiach') return true;
             if (!user) return false;
             var role = String(user.role || '').trim();
             if (role === 'mashgiach') return true;
@@ -10425,12 +10560,113 @@
             var isMashgiach = isMashgiachUserForTadratz(currentUser);
             if (doch1Wrap) {
                 doch1Wrap.classList.toggle('hidden', !isMashgiach);
+                doch1Wrap.style.display = isMashgiach ? 'flex' : 'none';
                 doch1Wrap.classList.remove('ring-2', 'ring-red-500');
             }
             if (doch1Cb) doch1Cb.checked = false;
             document.getElementById('tadratz-sign-modal').classList.remove('hidden');
             setTimeout(function() { initSignatureCanvas('modal-tad-sig-canvas'); }, 50);
         }
+
+        window.isAlertAutoDismissedForCurrentUser = function(alertText) {
+            try {
+                var txt = String(alertText || '');
+                if (!txt) return false;
+                var uid = (typeof currentUser !== 'undefined' && currentUser && currentUser.id) ? String(currentUser.id) : '';
+                if (!uid) return false;
+                var raw = localStorage.getItem('rabanut_user_dismissed_alerts_v1_' + uid) || '';
+                if (!raw) return false;
+                var map = JSON.parse(raw);
+                return Boolean(map && map[txt]);
+            } catch (e) { return false; }
+        };
+
+        window.autoDismissCompletedTaskAlerts = function(kind, campKey, completedTitle) {
+            try {
+                var changed = false;
+                var list = Array.isArray(pushAlertsLog) ? pushAlertsLog : [];
+                var isOpenReminder = function(txt) {
+                    var s = String(txt || '');
+                    // Never delete actual completion/submission notifications
+                    if (/הוזן|הושלמה|הושלם|חתם על|דווחה|בוצעו|מוכנים/.test(s)) return false;
+                    return /תזכורת|נפתח|פתוח|טרם|ממתין|יש למלא|נא למלא|יש להיכנס|חובה|שלא בוצע|לא בוצע|לא הוגש|בקשת חתימה/.test(s);
+                };
+
+                if (kind === 'tadratz') {
+                    // Hide open Tadratz alerts for the current user who just signed (without removing them for teammates who haven't signed)
+                    var uid = (typeof currentUser !== 'undefined' && currentUser && currentUser.id) ? String(currentUser.id) : '';
+                    if (uid) {
+                        var storeKey = 'rabanut_user_dismissed_alerts_v1_' + uid;
+                        var map = {};
+                        try { map = JSON.parse(localStorage.getItem(storeKey) || '{}') || {}; } catch (e) { map = {}; }
+                        list.forEach(function(a) {
+                            var s = String(a || '');
+                            if (s.indexOf('תדר"ץ') !== -1 && /נפתח|שבועי אוטומטי|יש להיכנס|בקשת חתימה|ממתין/.test(s) && s.indexOf('חתם על') === -1) {
+                                if (!map[s]) {
+                                    map[s] = Date.now();
+                                    changed = true;
+                                }
+                            }
+                        });
+                        if (changed) {
+                            try { localStorage.setItem(storeKey, JSON.stringify(map)); } catch (e) {}
+                        }
+                    }
+                    // Also clear OS tray notifications related to opening Tadratz on native Capacitor/OneSignal if possible
+                } else if (kind === 'tadratz_autoclose') {
+                    var beforeLen = list.length;
+                    pushAlertsLog = list.filter(function(a) {
+                        var s = String(a || '');
+                        return !(s.indexOf('תדר"ץ שבועי אוטומטי') !== -1 && s.indexOf('נפתח') !== -1);
+                    });
+                    changed = pushAlertsLog.length !== beforeLen;
+                } else if (kind === 'inspection') {
+                    var campNamesMap = { peles: 'פלס', bekaot: 'בקעות', saara: 'סערה' };
+                    var cHe = campNamesMap[campKey] || '';
+                    var t = String(completedTitle || '');
+                    var topicMatchers = [
+                        { match: /טפ"?ש/, test: function(s) { return /טפ"?ש/.test(s); } },
+                        { match: /סיום יום/, test: function(s) { return /סיום יום/.test(s); } },
+                        { match: /יום שישי|שישי/, test: function(s) { return /יום שישי|צ'ק ליסט שישי/.test(s); } },
+                        { match: /לפני שבת/, test: function(s) { return /לפני שבת/.test(s); } },
+                        { match: /תפריט/, test: function(s) { return /תפריט/.test(s); } },
+                        { match: /כשרות|מטבח|בשרי|חלבי|פרווה/, test: function(s) { return /כשרות|מטבח|בשרי|חלבי|פרווה/.test(s); } },
+                        { match: /הדברה/, test: function(s) { return /הדברה/.test(s); } },
+                        { match: /מזוז/, test: function(s) { return /מזוז/.test(s); } },
+                        { match: /בינוי|תקלה/, test: function(s) { return /בינוי|תקלה/.test(s); } },
+                        { match: /מבחן/, test: function(s) { return /מבחן/.test(s); } },
+                        { match: /תדר"?ץ/, test: function(s) { return /תדר"?ץ/.test(s); } }
+                    ];
+                    var activeTests = topicMatchers.filter(function(m) { return m.match.test(t); }).map(function(m) { return m.test; });
+                    if (activeTests.length > 0) {
+                        var before = list.length;
+                        pushAlertsLog = list.filter(function(a) {
+                            var s = String(a || '');
+                            if (!isOpenReminder(s)) return true;
+                            var topicHit = activeTests.some(function(fn) { return fn(s); });
+                            if (!topicHit) return true;
+                            // If alert mentions a specific camp and we completed a different camp, keep it
+                            var mentionsPeles = s.indexOf('פלס') !== -1;
+                            var mentionsBekaot = s.indexOf('בקעות') !== -1;
+                            var mentionsSaara = s.indexOf('סערה') !== -1;
+                            var mentionsAnyCamp = mentionsPeles || mentionsBekaot || mentionsSaara;
+                            if (cHe && mentionsAnyCamp && s.indexOf(cHe) === -1) return true;
+                            return false;
+                        });
+                        changed = pushAlertsLog.length !== before;
+                    }
+                }
+
+                if (changed) {
+                    if (typeof updateHomeAlertsBadge === 'function') updateHomeAlertsBadge();
+                    var am = document.getElementById('alerts-modal');
+                    if (am && !am.classList.contains('hidden') && typeof openAlertsModal === 'function') {
+                        openAlertsModal();
+                    }
+                }
+                return changed;
+            } catch (e) { return false; }
+        };
 
         function saveSoldierModalTadratzSignature() {
             var name = document.getElementById('modal-tad-name').value.trim();
@@ -10439,14 +10675,7 @@
             var isMashgiach = isMashgiachUserForTadratz(currentUser);
             var doch1Wrap = document.getElementById('modal-tad-doch1-wrap');
             var doch1Cb = document.getElementById('modal-tad-doch1-confirm');
-            if (isMashgiach && (!doch1Cb || !doch1Cb.checked)) {
-                if (doch1Wrap) {
-                    doch1Wrap.classList.remove('hidden');
-                    doch1Wrap.classList.add('ring-2', 'ring-red-500');
-                    setTimeout(function() { doch1Wrap.classList.remove('ring-2', 'ring-red-500'); }, 1800);
-                }
-                return showToast('חובה לאשר שבוצע דוח 1 לכל השבוע לפני החתימה');
-            }
+
             var userShift = (typeof currentUser !== 'undefined' && currentUser) ? getUserShiftValue(currentUser) : '';
             var doch1Confirmed = Boolean(isMashgiach && doch1Cb && doch1Cb.checked);
             tadratzLogs.unshift({ name: name, id: id, shift: userShift, doch1Confirmed: doch1Confirmed, date: 'היום (חתום מבקשה)' + (doch1Confirmed ? ' • אושר דוח 1 שבועי' : '') });
@@ -10468,10 +10697,11 @@
                 addArchiveEntry('תדר"ץ', 'all', 'חתימה על תדר"ץ — ' + name, 'מ.א. ' + id + (userShift ? (' • ' + userShift) : '') + (doch1Confirmed ? ' • אושר דוח 1 לכל השבוע' : ''));
             }
             notifyCommandersPush('✍️ חתימה על תדר"ץ', name + ' (' + id + ') חתם על התדר"ץ' + (doch1Confirmed ? ' (ואישר שבוצע דוח 1 לכל השבוע)' : ''));
+            if (typeof window.autoDismissCompletedTaskAlerts === 'function') window.autoDismissCompletedTaskAlerts('tadratz');
             saveStateSafely();
             updatePendingBannersForUser(false);
             closeModal('tadratz-sign-modal');
-            triggerCelebration();
+            triggerCelebration({ message: '✍️ יישר כוח! חתימת התדר"ץ נשמרה בהצלחה!' });
             showToast('חתימת תדר"ץ נשמרה בהצלחה!');
         }
 
@@ -10528,7 +10758,7 @@
             officeKeysStock = Math.max(0, Number(officeKeysStock || 0) - keys);
             saveStateSafely();
             closeModal('locks-modal');
-            triggerCelebration();
+            triggerCelebration({ message: '🔐 החתימה על המנעולים והמפתחות נשמרה בהצלחה!' });
             showToast('נשמר: ' + locks + ' מנעולים • ' + keys + ' מפתחות! נשארו במחסן: ' + officeLocksStock + ' מנעולים, ' + officeKeysStock + ' מפתחות');
         }
 
@@ -10930,10 +11160,35 @@
             return findings;
         }
 
+        function hasActiveKitchenMenuEntry(entry) {
+            if (!entry || entry.deleted) return false;
+            return Boolean(
+                (entry.photoDataUrl && String(entry.photoDataUrl).trim()) ||
+                (entry.photoName && String(entry.photoName).trim()) ||
+                (entry.breakfast && String(entry.breakfast).trim()) ||
+                (entry.lunch && String(entry.lunch).trim()) ||
+                (entry.dinner && String(entry.dinner).trim())
+            );
+        }
+
+        function confirmReplaceExistingKitchenMenu(key) {
+            var existing = (kitchenMenusByCampDay && kitchenMenusByCampDay[key]) ? kitchenMenusByCampDay[key] : null;
+            if (!hasActiveKitchenMenuEntry(existing)) return true;
+            var dayLabel = String(existing.dayKey || selectedKitchenMenuDay || '');
+            var campLabel = String(existing.camp || selectedKitchenMenuCamp || '');
+            var dateInfo = existing.dateLabel ? (' • תאריך ' + existing.dateLabel) : '';
+            var msg = '⚠️ כבר קיים תפריט במערכת ליום ' + dayLabel + ' (' + campLabel + dateInfo + ').\nהאם אתה בטוח שאתה רוצה להעלות תפריט חדש ולהחליף את הקיים?';
+            return window.confirm(msg);
+        }
+
         function handleKitchenMenuCameraPhoto(input) {
             if (!input || !input.files || !input.files[0]) return;
             var file = input.files[0];
             var key = selectedKitchenMenuCamp + '|' + selectedKitchenMenuDay;
+            if (!confirmReplaceExistingKitchenMenu(key)) {
+                try { input.value = ''; } catch (e) {}
+                return;
+            }
             var commitPhoto = function(dataUrl) {
                 var cur = (kitchenMenusByCampDay && kitchenMenusByCampDay[key]) ? kitchenMenusByCampDay[key] : {
                     camp: selectedKitchenMenuCamp,
@@ -11070,6 +11325,7 @@
             var lVal = (document.getElementById('kmenu-edit-lunch') || {}).value || '';
             var dVal = (document.getElementById('kmenu-edit-dinner') || {}).value || '';
             if (!bVal.trim() && !lVal.trim() && !dVal.trim()) return showToast('יש להזין לפחות ארוחה אחת');
+            if (!confirmReplaceExistingKitchenMenu(key)) return;
             kitchenMenusByCampDay[key] = {
                 camp: selectedKitchenMenuCamp,
                 dayKey: selectedKitchenMenuDay,
@@ -11707,6 +11963,50 @@
             saveTapashDraft(false);
         }
 
+        window.renderTapashFilledStatusBanner = function() {
+            try {
+                var box = document.getElementById('tapash-filled-status-banner');
+                if (!box) return;
+                var campKey = (typeof currentCamp !== 'undefined' && currentCamp) ? currentCamp : '';
+                var list = (typeof systemArchiveLog !== 'undefined' && Array.isArray(systemArchiveLog)) ? systemArchiveLog : [];
+                // Only match Tapash submissions from the current weekly window (last 4 days / active Friday-Sunday cycle)
+                var nowTs = Date.now();
+                var maxAgeMs = 4 * 24 * 60 * 60 * 1000;
+                var found = list.find(function(item) {
+                    if (!item) return false;
+                    var titleStr = String(item.title || '');
+                    var isTap = titleStr.indexOf('טפ"ש') !== -1 || titleStr.indexOf('טפש') !== -1;
+                    if (!isTap) return false;
+                    // Ignore legume-removal audit notes, only real Tapash submission entries
+                    if (titleStr.indexOf('קטנית') !== -1 && titleStr.indexOf('הוזן') === -1) return false;
+                    if (campKey && item.camp && item.camp !== campKey && item.camp !== 'all') return false;
+                    var itemTs = Number(item.ts || 0);
+                    if (itemTs > 0 && (nowTs - itemTs) > maxAgeMs) return false;
+                    return true;
+                });
+                if (!found) {
+                    box.classList.add('hidden');
+                    return;
+                }
+                var tEl = document.getElementById('tapash-filled-status-title');
+                var mEl = document.getElementById('tapash-filled-status-meta');
+                var cleanTitle = String(found.title || '').replace(/^הוזן\s+/, '').trim();
+                if (tEl) tEl.textContent = '✅ הטפ"ש כבר מולא' + (cleanTitle ? (' — ' + cleanTitle) : '');
+                var metaParts = [];
+                if (found.actor) metaParts.push(found.actor);
+                var dtStr = [found.dateStr, found.timeStr].filter(Boolean).join(' • ');
+                if (dtStr) metaParts.push(dtStr);
+                if (found.details) metaParts.push(String(found.details).replace(/\n+/g, ' • '));
+                if (mEl) mEl.textContent = metaParts.join(' • ') || 'הוגש ונשמר במערכת';
+                box.classList.remove('hidden');
+            } catch (e) {}
+        };
+        window.focusTapashForEdit = function() {
+            var cont = document.getElementById('tapash-items-container');
+            if (cont && cont.scrollIntoView) cont.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            if (typeof showToast === 'function') showToast('✏️ אפשר לערוך את סעיפי הטפ"ש וללחוץ שמור/שלח מחדש');
+        };
+
         function openTapashScreen() {
             if (!hasCommanderAccess() && !isTapashWindowOpenNow()) {
                 showToast('הטפ"ש פתוח מיום שישי ב-08:00 עד יום ראשון ב-16:00 (או בפתיחת מפקדים)');
@@ -11726,6 +12026,7 @@
                 if (noFaultsBox) noFaultsBox.className = 'flex items-center gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer select-none transition';
             }
             renderTapashScreenItems();
+            if (typeof window.renderTapashFilledStatusBanner === 'function') window.renderTapashFilledStatusBanner();
             showScreen('screen-tapash');
             if (loaded) {
                 showToast('📝 נטענה טיוטת טפ"ש שמורה — אפשר להמשיך מאותה נקודה');
@@ -15019,11 +15320,11 @@
                                         return fu ? fu.name : eid;
                                     }).join(', ');
                                     return '<div class="text-[11px] font-bold bg-white px-2.5 py-2 rounded-xl border border-indigo-200 space-y-1.5">' +
-                                        '<div class="flex items-center justify-between gap-2">' +
-                                            '<span class="text-indigo-950 font-black">👥 ' + (r.targetLabel || r.targetShift) + '</span>' +
-                                            '<div class="flex items-center gap-2">' +
-                                                '<span class="text-emerald-700">✔️ חתמו: ' + signedArr.length + (activeShiftUsers.length > 0 ? ('/' + activeShiftUsers.length) : '') + '</span>' +
-                                                '<button type="button" onclick="closeTadratzRequest(' + rIdx + ')" class="whitespace-nowrap shrink-0 text-[10px] px-2 py-1 rounded-lg bg-rose-100 text-rose-700 font-black hover:bg-rose-200">❌ בטל למשמרת</button>' +
+                                        '<div class="flex flex-col gap-1.5">' +
+                                            '<div class="text-indigo-950 font-black text-xs leading-snug">👥 ' + (r.targetLabel || r.targetShift) + '</div>' +
+                                            '<div class="flex items-center justify-between gap-2 flex-wrap">' +
+                                                '<span class="text-emerald-700 font-black whitespace-nowrap px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-[10px]">✔️ חתמו: ' + signedArr.length + (activeShiftUsers.length > 0 ? ('/' + activeShiftUsers.length) : '') + '</span>' +
+                                                '<button type="button" onclick="closeTadratzRequest(' + rIdx + ')" class="whitespace-nowrap shrink-0 text-[10px] px-2.5 py-1 rounded-lg bg-rose-100 text-rose-700 font-black hover:bg-rose-200">❌ בטל למשמרת</button>' +
                                             '</div>' +
                                         '</div>' +
                                         (signedNames ? '<div class="text-[10px] text-emerald-700 font-medium">חתמו: ' + signedNames + '</div>' : '<div class="text-[10px] text-amber-700 font-medium">⏳ ממתין לחתימות מהמשמרת...</div>') +
@@ -15223,6 +15524,10 @@
                             var lastLoginCls = (entry.health && entry.health.lastSeen) ? 'text-emerald-700' : 'text-slate-400';
                             var relDateVal = normalizeReleaseDate(u.releaseDate);
                             var releasedNow = Boolean(u.id !== PRIMARY_ADMIN_ID && isUserReleased(u));
+                            var tempCampActive = (typeof window.isTempCampActive === 'function') && window.isTempCampActive(u);
+                            var tempCampBadge = tempCampActive
+                                ? '<span class="whitespace-nowrap shrink-0 px-2 py-0.5 rounded-full text-[10px] font-black bg-purple-100 text-purple-900 border border-purple-300">🔄 זמני: ' + esc((window.KFIR_CAMP_LABELS_HE && window.KFIR_CAMP_LABELS_HE[u.tempCamp]) || u.tempCamp) + ' (עד ' + window.formatShortDateHeb(u.tempCampUntil) + ')</span>'
+                                : '';
                             var relBadge = (u.id === PRIMARY_ADMIN_ID)
                                 ? '<span class="whitespace-nowrap shrink-0 px-2 py-0.5 rounded-full text-[10px] font-black bg-indigo-100 text-indigo-900">🛡️ מנהל קבוע</span>'
                                 : (releasedNow
@@ -15232,7 +15537,7 @@
                                         : '<span class="whitespace-nowrap shrink-0 px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-50 text-emerald-800 border border-emerald-200">♾️ ללא הגבלת זמן</span>'));
                             return '<div class="p-2.5 rounded-xl ' + (releasedNow ? 'bg-rose-50/70 border-rose-300' : (isOnlineNow ? 'bg-emerald-50/50 border-emerald-300' : 'bg-slate-50')) + ' border text-xs space-y-1.5">' +
                                 '<div class="flex items-center justify-between gap-2">' +
-                                    '<div class="min-w-0"><div class="font-black text-slate-800 flex items-center gap-1.5 flex-wrap">' + esc(u.name) + ' ' + onlineNowBadge + ' ' + shiftBadge + ' ' + relBadge + '</div><div class="text-[11px] text-slate-500 font-bold">מ.א. ' + esc(u.id) + ' • ' + roleLabel + '</div><div class="text-[10px] font-black ' + lastLoginCls + ' mt-0.5">' + lastLoginTxt + '</div></div>' +
+                                    '<div class="min-w-0"><div class="font-black text-slate-800 flex items-center gap-1.5 flex-wrap">' + esc(u.name) + ' ' + onlineNowBadge + ' ' + shiftBadge + ' ' + tempCampBadge + ' ' + relBadge + '</div><div class="text-[11px] text-slate-500 font-bold">מ.א. ' + esc(u.id) + ' • ' + roleLabel + '</div><div class="text-[10px] font-black ' + lastLoginCls + ' mt-0.5">' + lastLoginTxt + '</div></div>' +
                                     (allowEdit && u.id !== PRIMARY_ADMIN_ID ? '<button type="button" onclick="removeAuthorizedUser(' + idx + ')" class="text-red-600 font-black px-2 py-0.5 rounded bg-red-50 whitespace-nowrap shrink-0">הסר</button>' : '') +
                                 '</div>' +
                                 (allowEdit ?
@@ -15268,6 +15573,24 @@
                                         '<option value="bekaot"' + (u.camp === 'bekaot' ? ' selected' : '') + '>מחנה בקעות</option>' +
                                         '<option value="saara"' + (u.camp === 'saara' ? ' selected' : '') + '>מחנה סערה</option>' +
                                     '</select>' +
+                                '</div>' +
+                                '<div class="space-y-1 pt-1 border-t border-purple-200/70 bg-purple-50/40 rounded-lg p-1.5 text-[10px]">' +
+                                    '<div class="flex items-center justify-between gap-1">' +
+                                        '<span class="font-black text-purple-900">🔄 שינוי בסיס זמני (משמרת אחת / שבוע):</span>' +
+                                        (tempCampActive ? '<button type="button" onclick="window.setUserTempCamp(' + idx + ', \'\', \'\')" class="px-2 py-0.5 rounded bg-rose-100 hover:bg-rose-200 text-rose-800 font-black whitespace-nowrap shrink-0">החזר לקבוע</button>' : '') +
+                                    '</div>' +
+                                    '<div class="flex items-center gap-1 flex-wrap">' +
+                                        '<select id="usr-temp-camp-' + idx + '" class="rounded-lg border border-purple-300 px-1.5 py-0.5 bg-white font-black">' +
+                                            '<option value=""' + (!u.tempCamp ? ' selected' : '') + '>בחר מחנה זמני...</option>' +
+                                            '<option value="peles"' + (u.tempCamp === 'peles' ? ' selected' : '') + '>מחנה פלס</option>' +
+                                            '<option value="bekaot"' + (u.tempCamp === 'bekaot' ? ' selected' : '') + '>מחנה בקעות</option>' +
+                                            '<option value="saara"' + (u.tempCamp === 'saara' ? ' selected' : '') + '>מחנה סערה</option>' +
+                                        '</select>' +
+                                        '<input type="date" id="usr-temp-until-' + idx + '" value="' + esc(u.tempCampUntil || '') + '" class="rounded-lg border border-purple-300 px-1.5 py-0.5 bg-white font-bold" title="עד תאריך (כולל)">' +
+                                        '<button type="button" onclick="window.quickSetUserTempCampDays(' + idx + ', 1)" class="px-1.5 py-0.5 rounded bg-purple-700 hover:bg-purple-800 text-white font-black whitespace-nowrap">יום</button>' +
+                                        '<button type="button" onclick="window.quickSetUserTempCampDays(' + idx + ', 7)" class="px-1.5 py-0.5 rounded bg-indigo-700 hover:bg-indigo-800 text-white font-black whitespace-nowrap">שבוע</button>' +
+                                        '<button type="button" onclick="window.setUserTempCamp(' + idx + ', (document.querySelector(\'#users-manager-modal #usr-temp-camp-' + idx + '\')||document.getElementById(\'usr-temp-camp-' + idx + '\')).value, (document.querySelector(\'#users-manager-modal #usr-temp-until-' + idx + '\')||document.getElementById(\'usr-temp-until-' + idx + '\')).value)" class="px-2 py-0.5 rounded bg-emerald-700 hover:bg-emerald-800 text-white font-black whitespace-nowrap">שמור</button>' +
+                                    '</div>' +
                                 '</div>' +
                                 '<div class="space-y-1 pt-1 border-t border-slate-200/70 text-[10px]">' +
                                     '<div class="flex items-center gap-1.5">' +
@@ -18648,13 +18971,13 @@
                         (isEditing ? '<button type="button" onclick="cancelDailyActivityEdit()" class="text-[11px] font-black text-rose-600">ביטול עריכה</button>' : '') +
                     '</div>' +
                     '<div class="grid grid-cols-2 gap-2">' +
-                        '<div class="kfir-dt-wrap ' + (dailyActivityDraftDate ? 'has-val' : '') + '">' +
-                            '<input id="da-date" type="date" value="' + escD(dailyActivityDraftDate) + '" onchange="dailyActivityDraftDate=this.value; syncDtHint(this)" class="w-full rounded-xl border border-slate-300 bg-white p-2 text-xs font-bold ' + (dailyActivityDraftDate ? 'has-val' : '') + '">' +
-                            '<span class="kfir-dt-hint">תאריך</span>' +
+                        '<div>' +
+                            '<label for="da-date" class="block text-[10px] font-black text-slate-600 mb-0.5 pr-1">📅 תאריך</label>' +
+                            '<input id="da-date" type="date" value="' + escD(dailyActivityDraftDate) + '" onchange="dailyActivityDraftDate=this.value" class="w-full rounded-xl border border-slate-300 bg-white px-2 py-2 text-xs font-bold text-slate-800">' +
                         '</div>' +
-                        '<div class="kfir-dt-wrap ' + (dailyActivityDraftTime ? 'has-val' : '') + '">' +
-                            '<input id="da-time" type="time" value="' + escD(dailyActivityDraftTime) + '" onchange="dailyActivityDraftTime=this.value; syncDtHint(this)" class="w-full rounded-xl border border-slate-300 bg-white p-2 text-xs font-bold ' + (dailyActivityDraftTime ? 'has-val' : '') + '">' +
-                            '<span class="kfir-dt-hint">שעה</span>' +
+                        '<div>' +
+                            '<label for="da-time" class="block text-[10px] font-black text-slate-600 mb-0.5 pr-1">⏰ שעה</label>' +
+                            '<input id="da-time" type="time" value="' + escD(dailyActivityDraftTime) + '" onchange="dailyActivityDraftTime=this.value" class="w-full rounded-xl border border-slate-300 bg-white px-2 py-2 text-xs font-bold text-slate-800">' +
                         '</div>' +
                     '</div>' +
                     '<textarea id="da-text" rows="3" oninput="dailyActivityDraftText=this.value" placeholder="תאר את העשייה היומיומית, ביקורים, ליווי כשרות או משימות..." class="w-full rounded-xl border border-slate-300 bg-white p-2.5 text-xs font-bold">' + escD(dailyActivityDraftText) + '</textarea>' +
@@ -18989,9 +19312,9 @@
                     '</select>' +
                     '<div class="grid grid-cols-2 gap-2">' +
                         '<input id="yd-participants" type="number" min="0" placeholder="כמות משתתפים (חיילים)" class="w-full rounded-xl border border-slate-300 bg-white p-2 text-xs font-bold">' +
-                        '<div class="kfir-dt-wrap">' +
-                            '<input id="yd-date" type="date" onchange="syncDtHint(this)" class="w-full rounded-xl border border-slate-300 bg-white p-2 text-xs font-bold">' +
-                            '<span class="kfir-dt-hint">תאריך</span>' +
+                        '<div>' +
+                            '<label for="yd-date" class="block text-[10px] font-black text-slate-600 mb-0.5 pr-1">📅 תאריך</label>' +
+                            '<input id="yd-date" type="date" class="w-full rounded-xl border border-slate-300 bg-white px-2 py-1.5 text-xs font-bold text-slate-800">' +
                         '</div>' +
                     '</div>' +
                     '<input id="yd-notes" type="text" placeholder="נושא / הערות (אופציונלי)" class="w-full rounded-xl border border-slate-300 bg-white p-2 text-xs font-bold">' +
@@ -19746,13 +20069,13 @@
             if (typeof deletedUserIdsMap === 'object' && deletedUserIdsMap) delete deletedUserIdsMap[id];
             var existingIdx = authorizedUsers.findIndex(function(u) { return normalizeAuthId(u.id) === id; });
             if (existingIdx !== -1) {
-                authorizedUsers[existingIdx] = {
+                authorizedUsers[existingIdx] = Object.assign({}, authorizedUsers[existingIdx], {
                     name: name,
                     id: id,
                     role: role,
                     shift: shift,
                     releaseDate: releaseDate || normalizeReleaseDate(authorizedUsers[existingIdx].releaseDate)
-                };
+                });
                 showToast('פרטי ומשמרת המשתמש ' + name + ' עודכנו!');
             } else {
                 authorizedUsers.push({ name: name, id: id, role: role, shift: shift, releaseDate: releaseDate });
@@ -19900,7 +20223,8 @@
         }
 
         function getEffectiveAlertsBadgeCount() {
-            var rawTotal = (Array.isArray(pushAlertsLog) ? pushAlertsLog.length : 0) + (Array.isArray(combinedCalendarEvents) ? combinedCalendarEvents.length : 0);
+            var visiblePushCount = Array.isArray(pushAlertsLog) ? pushAlertsLog.filter(function(a) { return !(typeof window.isAlertAutoDismissedForCurrentUser === 'function' && window.isAlertAutoDismissedForCurrentUser(a)); }).length : 0;
+            var rawTotal = visiblePushCount + (Array.isArray(combinedCalendarEvents) ? combinedCalendarEvents.length : 0);
             var uid = (typeof currentUser !== 'undefined' && currentUser && currentUser.id) ? normalizeAuthId(currentUser.id) : '';
             var recUser = (uid && userNotificationClearedAt && userNotificationClearedAt[uid]) ? userNotificationClearedAt[uid] : null;
             var recAll = (userNotificationClearedAt && userNotificationClearedAt['__ALL__']) ? userNotificationClearedAt['__ALL__'] : null;
@@ -20828,7 +21152,7 @@
             if (m) m.classList.add('hidden');
             if (markDoneForVersion) {
                 try {
-                    localStorage.setItem('kfir_battery_prompt_ver_v1', '5.4.217');
+                    localStorage.setItem('kfir_battery_prompt_ver_v1', '5.4.228');
                 } catch (e) {}
                 if (typeof showToast === 'function') showToast('הגדרות ההתראות נשמרו ✓');
             }
@@ -20841,7 +21165,7 @@
                 try { savedVer = localStorage.getItem('kfir_battery_prompt_ver_v1') || ''; } catch (e) {}
                 if (!forceShow) {
                     if (!isNativeAndroid) return;
-                    if (savedVer === '5.4.217') return;
+                    if (savedVer === '5.4.228') return;
                 }
                 var h = document.getElementById('perm-hub-battery-hint');
                 if (h) h.classList.add('hidden');
@@ -21305,7 +21629,7 @@
         }
 
         
-        // === Exact-Time Personal & Shift Reminder Scheduler + Due-Time Checker (v5.4.217) ===
+        // === Exact-Time Personal & Shift Reminder Scheduler + Due-Time Checker (v5.4.228) ===
         var KFIR_DUE_REM_KEY = 'kfir_due_rem_fired_v1';
 
         function getPersonalReminderNotifId(rem) {
@@ -22270,7 +22594,7 @@
         }
 
         
-        // === Relative Hebrew Time Labels & Live Countdown for Bell Alerts (v5.4.217) ===
+        // === Relative Hebrew Time Labels & Live Countdown for Bell Alerts (v5.4.228) ===
         function getStartOfDayMs(dt) {
             return new Date(dt.getFullYear(), dt.getMonth(), dt.getDate()).getTime();
         }
@@ -22464,6 +22788,7 @@
                 });
                 (pushAlertsLog || []).forEach(function(a, pIdx) {
                     var txt = String(a || '');
+                    if (typeof window.isAlertAutoDismissedForCurrentUser === 'function' && window.isAlertAutoDismissedForCurrentUser(txt)) return;
                     var _pm = formatAlertDateTimeLabel(txt, ''); items.push({ kind: 'push', pushIdx: pIdx, text: txt, metaTime: _pm.label, metaTs: _pm.ts, nav: getAlertNavigationTarget(txt) });
                 });
                 window._currentModalAlertsList = items;
@@ -24408,6 +24733,7 @@
                     };
                 }
 
+                if (typeof window.autoDismissCompletedTaskAlerts === 'function') window.autoDismissCompletedTaskAlerts('inspection', campKey, title);
                 if (typeof lastArchivedAlertCount === 'number' && Array.isArray(pushAlertsLog)) {
                     lastArchivedAlertCount = pushAlertsLog.length;
                 }
@@ -25280,7 +25606,7 @@
 
     <script>
     (function() {
-      var KFIR_APP_VERSION = '5.4.217';
+      var KFIR_APP_VERSION = '5.4.228';
       var OFFLINE_QUEUE_KEY = 'rabanut_kfir_offline_queue_v1';
       var ERROR_REPORT_COUNT = 0;
 
@@ -25649,7 +25975,60 @@
                '<input type="number" inputmode="numeric" placeholder="שנה עברית (5765)" value="' + eH(yVal) + '" onchange="window.updateUserDobHebrew(' + idx + ', \'year\', this.value)" class="w-28 rounded-lg border border-slate-300 px-1.5 py-0.5 bg-white font-bold">';
       };
 
-      window.updateUserCamp = function(idx, val) {
+      window.KFIR_CAMP_LABELS_HE = { peles: 'מחנה פלס', bekaot: 'מחנה בקעות', saara: 'מחנה סערה' };
+        window.getTodayIsoLocal = function() {
+            var d = new Date();
+            return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+        };
+        window.isTempCampActive = function(u) {
+            if (!u || !u.tempCamp || !u.tempCampUntil) return false;
+            return String(u.tempCampUntil) >= window.getTodayIsoLocal();
+        };
+        window.getEffectiveUserCamp = function(u) {
+            if (!u) return '';
+            if (window.isTempCampActive(u)) return String(u.tempCamp);
+            return String(u.camp || '');
+        };
+        window.formatShortDateHeb = function(iso) {
+            var m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+            return m ? (m[3] + '.' + m[2]) : String(iso || '');
+        };
+        window.setUserTempCamp = function(idx, tempCampVal, untilDateVal) {
+            if (!authorizedUsers[idx]) return;
+            var u = authorizedUsers[idx];
+            var cleanCamp = String(tempCampVal || '').trim();
+            var cleanUntil = String(untilDateVal || '').trim();
+            if (!cleanCamp) {
+                u.tempCamp = '';
+                u.tempCampUntil = '';
+                saveStateSafely();
+                showToast(u.name + ': הוחזר לבסיס הקבוע (' + (window.KFIR_CAMP_LABELS_HE[u.camp] || 'ללא שיבוץ') + ')');
+                if (typeof refreshUsersViewsAfterChange === 'function') refreshUsersViewsAfterChange();
+                return;
+            }
+            if (!cleanUntil) {
+                // Default to 7 days (1 shift/week) if user didn't pick a date
+                var d = new Date();
+                d.setDate(d.getDate() + 6);
+                cleanUntil = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+            }
+            u.tempCamp = cleanCamp;
+            u.tempCampUntil = cleanUntil;
+            saveStateSafely();
+            showToast('🔄 ' + u.name + ': הועבר זמנית ל' + (window.KFIR_CAMP_LABELS_HE[cleanCamp] || cleanCamp) + ' עד ' + window.formatShortDateHeb(cleanUntil));
+            if (typeof refreshUsersViewsAfterChange === 'function') refreshUsersViewsAfterChange();
+        };
+        window.quickSetUserTempCampDays = function(idx, days) {
+            if (!authorizedUsers[idx]) return;
+            var sel = document.querySelector('#users-manager-modal #usr-temp-camp-' + idx) || document.getElementById('usr-temp-camp-' + idx);
+            var campVal = sel ? sel.value : '';
+            if (!campVal) return showToast('בחר קודם מחנה זמני (פלס / בקעות / סערה)');
+            var d = new Date();
+            d.setDate(d.getDate() + Math.max(0, Number(days || 1) - 1));
+            var iso = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+            window.setUserTempCamp(idx, campVal, iso);
+        };
+        window.updateUserCamp = function(idx, val) {
         if (!authorizedUsers || !authorizedUsers[idx]) return;
         authorizedUsers[idx].camp = String(val || '');
         persistState();
@@ -25747,7 +26126,7 @@
         var shift = (document.getElementById('mm-shift') || {}).value || 'all';
         return (authorizedUsers || []).filter(function(u) {
           if (!u || u.role !== 'mashgiach') return false;
-          if (camp !== 'all' && String(u.camp || '') !== camp) return false;
+          if (camp !== 'all' && (typeof window.getEffectiveUserCamp === 'function' ? window.getEffectiveUserCamp(u) : String(u.camp || '')) !== camp) return false;
           if (shift !== 'all' && String(u.shift || '') !== shift) return false;
           return true;
         });
@@ -28096,7 +28475,7 @@
     </div>
 
     <script id="v209-features-script">
-        // === v5.4.217: Deputy Commander (יהונתן סעיד), Selective Archive Cleanup, Thursday Pre-Shabbat Commanders Checklist ===
+        // === v5.4.228: Deputy Commander (יהונתן סעיד), Selective Archive Cleanup, Thursday Pre-Shabbat Commanders Checklist ===
         function isDeputyCommanderUser() {
             if (typeof currentUser === 'undefined' || !currentUser) return false;
             if (currentUser.isDeputyCommander === true || currentUser.role === 'deputy_commander') return true;
@@ -28573,6 +28952,126 @@
 
         setInterval(refreshThursdayCmdPreShabbatBanner, 2500);
         setTimeout(refreshThursdayCmdPreShabbatBanner, 600);
+    </script>
+
+
+    <script>
+    (function initKfirV54228Enhancements() {
+        // A. Smooth scroll-direction fade/slide for bottom nav & ticker bar
+        var lastScrollY = window.scrollY || 0;
+        var ticking = false;
+        window.addEventListener('scroll', function() {
+            if (ticking) return;
+            ticking = true;
+            window.requestAnimationFrame(function() {
+                var curY = window.scrollY || document.documentElement.scrollTop || 0;
+                if (curY < 40) {
+                    document.body.classList.remove('kfir-bottom-hidden');
+                } else if (curY > lastScrollY + 7) {
+                    document.body.classList.add('kfir-bottom-hidden');
+                } else if (curY < lastScrollY - 7) {
+                    document.body.classList.remove('kfir-bottom-hidden');
+                }
+                lastScrollY = curY;
+                ticking = false;
+            });
+        }, { passive: true });
+
+        // Reset bottom bar visible when clicking any nav button or screen switch
+        var origShowScreen = window.showScreen;
+        if (typeof origShowScreen === 'function' && !window._kfirShowScreenWrapped228) {
+            window._kfirShowScreenWrapped228 = true;
+            window.showScreen = function() {
+                document.body.classList.remove('kfir-bottom-hidden');
+                lastScrollY = 0;
+                return origShowScreen.apply(this, arguments);
+            };
+        }
+
+        // B. Parse menu dateLabel (DD.MM.YYYY / DD/MM/YYYY / YYYY-MM-DD) or fallback to uploadedAt
+        window.parseKitchenMenuDateMs = function(entry) {
+            if (!entry) return NaN;
+            var s = String(entry.dateLabel || '').trim();
+            if (s) {
+                var m1 = s.match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{4})$/);
+                if (m1) {
+                    return new Date(Number(m1[3]), Number(m1[2]) - 1, Number(m1[1]), 0, 0, 0, 0).getTime();
+                }
+                var m2 = s.match(/^(\d{4})[./-](\d{1,2})[./-](\d{1,2})$/);
+                if (m2) {
+                    return new Date(Number(m2[1]), Number(m2[2]) - 1, Number(m2[3]), 0, 0, 0, 0).getTime();
+                }
+            }
+            var ts = Number(entry.uploadedAt || entry.updatedAt || 0);
+            if (ts > 0 && !isNaN(ts)) {
+                var d = new Date(ts);
+                return new Date(d.getFullYear(), d.getMonth(), d.getDate(), 0, 0, 0, 0).getTime();
+            }
+            return NaN;
+        };
+
+        // C. Auto-delete kitchen menus older than 2 full days (at 00:00 and on load)
+        window.cleanupOldKitchenMenus = function(silent) {
+            if (typeof kitchenMenusByCampDay === 'undefined' || !kitchenMenusByCampDay) return 0;
+            var now = new Date();
+            var todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0, 0).getTime();
+            var cutoffMs = todayStart - (2 * 86400000); // 2 days ago 00:00
+            var removed = 0;
+            Object.keys(kitchenMenusByCampDay).forEach(function(k) {
+                var entry = kitchenMenusByCampDay[k];
+                if (!entry || entry.deleted) return;
+                var menuMs = window.parseKitchenMenuDateMs(entry);
+                if (!isNaN(menuMs) && menuMs < cutoffMs) {
+                    kitchenMenusByCampDay[k] = {
+                        camp: entry.camp || '',
+                        dayKey: entry.dayKey || '',
+                        dateLabel: '',
+                        breakfast: '',
+                        lunch: '',
+                        dinner: '',
+                        mashgiachNotes: '',
+                        photoName: '',
+                        photoDataUrl: '',
+                        deleted: true,
+                        updatedAt: Date.now(),
+                        autoCleanedAt: Date.now()
+                    };
+                    removed++;
+                }
+            });
+            if (removed > 0) {
+                try { if (typeof saveStateSafely === 'function') saveStateSafely(); } catch (e) {}
+                try { if (typeof renderKitchenMenuScreen === 'function') renderKitchenMenuScreen(); } catch (e) {}
+                if (!silent && typeof showToast === 'function') {
+                    showToast('🧹 נמחקו אוטומטית ' + removed + ' תפריטים ישנים (מעל יומיים)');
+                }
+            }
+            return removed;
+        };
+
+        function scheduleMidnightMenuCleanup() {
+            if (window._kfirMidnightMenuTimer) clearTimeout(window._kfirMidnightMenuTimer);
+            var now = new Date();
+            var nextMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 5, 0);
+            var delayMs = Math.max(1000, nextMidnight.getTime() - now.getTime());
+            window._kfirMidnightMenuTimer = setTimeout(function() {
+                window.cleanupOldKitchenMenus(false);
+                scheduleMidnightMenuCleanup();
+            }, delayMs);
+        }
+
+        function boot() {
+            setTimeout(function() {
+                window.cleanupOldKitchenMenus(true);
+            }, 1200);
+            scheduleMidnightMenuCleanup();
+        }
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', boot);
+        } else {
+            boot();
+        }
+    })();
     </script>
 
 </body>
