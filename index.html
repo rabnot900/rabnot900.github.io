@@ -424,7 +424,7 @@
         body {
             padding-bottom: calc(7.5rem + env(safe-area-inset-bottom, 0px));
         }
-        /* v5.4.332: Universal safe-area clearance for ALL modals on Android 3-button / gesture nav & notch */
+        /* v5.4.333: Universal safe-area clearance for ALL modals on Android 3-button / gesture nav & notch */
         [id$="-modal"].fixed.inset-0:not(#fullscreen-media-modal),
         #force-update-overlay.fixed.inset-0,
         #exit-confirm-modal.fixed.inset-0,
@@ -750,7 +750,7 @@
             will-change: transform;
         }
     
-    /* ==================== KFIR APPEARANCE STUDIO: 1, 2, 3, 6 (v5.4.332) ==================== */
+    /* ==================== KFIR APPEARANCE STUDIO: 1, 2, 3, 6 (v5.4.333) ==================== */
     html[data-kfir-theme="emerald"] .kfir-gradient,
     html[data-kfir-theme="emerald"] #app-header {
       background: linear-gradient(135deg, #064e3b 0%, #0f172a 55%, #065f46 100%) !important;
@@ -828,7 +828,7 @@
     <div id="login-gate-overlay" dir="rtl" lang="he" data-i18n-ignore="true" class="fixed inset-0 z-[9999] kfir-gradient flex flex-col items-center justify-center p-5 text-white">
         <div class="w-full max-w-sm bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-6 shadow-2xl">
             <div class="flex flex-col items-center text-center mb-6">
-                <span class="text-[11px] font-black bg-amber-400 text-slate-950 px-3 py-0.5 rounded-full mb-2">בא"ח 900 • v5.4.332</span>
+                <span class="text-[11px] font-black bg-amber-400 text-slate-950 px-3 py-0.5 rounded-full mb-2">בא"ח 900 • v5.4.333</span>
                 <h1 class="text-2xl font-black tracking-tight">רבנות בא"ח כפיר</h1>
                 <p class="text-xs text-blue-200 mt-1">כניסה מאובטחת • מערכת ניהול, בקרה וכשרות</p>
             </div>
@@ -3389,7 +3389,7 @@
                     <div class="w-12 h-12 rounded-2xl kfir-gradient text-amber-300 flex items-center justify-center text-xl">⚙️</div>
                     <div>
                         <h2 class="text-base font-black text-slate-800">הגדרות ופרטי מערכת</h2>
-                        <p class="text-xs text-blue-600 font-bold">גרסת אפליקציה: v5.4.332 • בא"ח כפיר 900</p>
+                        <p class="text-xs text-blue-600 font-bold">גרסת אפליקציה: v5.4.333 • בא"ח כפיר 900</p>
                     </div>
                 </div>
                 <div class="bg-slate-50 rounded-2xl p-3 text-xs space-y-1.5 border border-slate-200">
@@ -3411,7 +3411,7 @@
                     </div>
                 </div>
 
-                <!-- 1, 2, 3, 6: עיצוב ותצוגה אישית (v5.4.332) -->
+                <!-- 1, 2, 3, 6: עיצוב ותצוגה אישית (v5.4.333) -->
                 <div id="settings-kfir-appearance-box" data-i18n-ignore="true" class="bg-indigo-50/70 rounded-2xl p-3.5 border border-indigo-200 space-y-2.5 text-xs">
                     <div class="flex items-center justify-between gap-2">
                         <span class="font-black text-indigo-950">🎨 עיצוב ותצוגה אישית</span>
@@ -3670,7 +3670,7 @@
                 <div id="settings-version-history-box" class="bg-blue-50/70 rounded-2xl p-3.5 border border-blue-200 space-y-2 text-xs">
                     <div class="font-black text-blue-950 flex items-center justify-between">
                         <span>🚀 התקדמות ושינויים בגרסאות</span>
-                        <span class="bg-amber-400 text-slate-950 px-2 py-0.5 rounded-full text-[10px]">v5.4.332 עדכני</span>
+                        <span class="bg-amber-400 text-slate-950 px-2 py-0.5 rounded-full text-[10px]">v5.4.333 עדכני</span>
                     </div>
                     <div class="space-y-1.5 text-[11px] text-slate-700">
                         <div class="p-2 rounded-xl bg-white border border-amber-200">
@@ -3688,7 +3688,7 @@
                             </ul>
                         </div>
                         <div class="p-2 rounded-xl bg-white border border-blue-100">
-                            <div class="font-black text-blue-900">v5.4.332 • עדכון מתקדם (היום)</div>
+                            <div class="font-black text-blue-900">v5.4.333 • עדכון מתקדם (היום)</div>
                             <ul class="list-disc pr-4 mt-1 space-y-0.5 font-medium">
                                 <li>עריכת שמות בתי הכנסת במנהלים + הוספת <strong>בית הכנסת נצח נוב</strong> ואיפוס ספרי תורה ל"ללא שיבוץ".</li>
                                 <li>טפ"ש סעיף 1: רשימת קטניות ניתנת לעריכה + צילום תמונה חיה לכל קטניה.</li>
@@ -3719,7 +3719,7 @@
     <div id="updates-ticker-bar" class="fixed bottom-20 left-0 right-0 max-w-[400px] mx-auto ticker-bar-aurora text-amber-300 text-[11px] font-bold py-1 px-4 text-center z-20 border-t border-blue-400/70 overflow-hidden rounded-t-xl">
         <div id="updates-ticker-wrap" class="flex items-center justify-center gap-1.5 whitespace-nowrap min-w-0 max-w-full overflow-hidden">
             <span class="ticker-sparkle-icon shrink-0">✨</span>
-            <span id="updates-ticker-text" dir="rtl" class="inline-block min-w-0 max-w-full overflow-hidden" style="unicode-bidi: isolate; text-overflow: clip;">📢 ברוכים הבאים למערכת רבנות בא"ח כפיר • גרסה <bdi dir="ltr">v5.4.332</bdi></span>
+            <span id="updates-ticker-text" dir="rtl" class="inline-block min-w-0 max-w-full overflow-hidden" style="unicode-bidi: isolate; text-overflow: clip;">📢 ברוכים הבאים למערכת רבנות בא"ח כפיר • גרסה <bdi dir="ltr">v5.4.333</bdi></span>
             <span class="ticker-sparkle-icon shrink-0">✨</span>
         </div>
     </div>
@@ -4479,7 +4479,7 @@
             updatedAt: 0
         };
         var customTickerAnnouncements = [
-            '📢 ברוכים הבאים למערכת רבנות בא"ח כפיר • גרסה v5.4.332',
+            '📢 ברוכים הבאים למערכת רבנות בא"ח כפיר • גרסה v5.4.333',
             '🏪 כוורת: בפלס ביקורת בשרייה • בבקעות ביקורת חלבייה (נוהל רבצ"ר 05-03-04)'
         ];
 
@@ -4660,7 +4660,7 @@
                     if (Array.isArray(parsed.thursdayCmdChecklistItems) && parsed.thursdayCmdChecklistItems.length > 0) thursdayCmdChecklistItems = parsed.thursdayCmdChecklistItems.slice();
                     if (Array.isArray(parsed.thursdayCmdCustomWindows)) thursdayCmdCustomWindows = parsed.thursdayCmdCustomWindows.slice();
                     if (parsed.dailyChecklistLogs && typeof parsed.dailyChecklistLogs === 'object') dailyChecklistLogs = parsed.dailyChecklistLogs;
-                    // v5.4.332: Moved weekly evidence check below so systemArchiveLog is loaded first
+                    // v5.4.333: Moved weekly evidence check below so systemArchiveLog is loaded first
                     if (parsed.fridayChecklistOverride && typeof parsed.fridayChecklistOverride === 'object') fridayChecklistOverride = parsed.fridayChecklistOverride;
                     if (Array.isArray(parsed.weeklyQuizHistory)) weeklyQuizHistory = parsed.weeklyQuizHistory;
                     if (typeof refreshModuleInfoButtons === 'function') refreshModuleInfoButtons();
@@ -4887,7 +4887,7 @@
 
         function buildSharedStatePayload() {
             return {
-                version: '5.4.332',
+                version: '5.4.333',
                 updatedAt: Date.now(),
                 users: authorizedUsers,
                 deletedUserIds: deletedUserIdsMap,
@@ -5060,7 +5060,7 @@
             saveOfflineQueueState();
             updateOfflineSyncPill();
             if (wasPending && typeof showToast === 'function') {
-                /* v5.4.332: silent sync on reconnect/refresh without noisy toast */
+                /* v5.4.333: silent sync on reconnect/refresh without noisy toast */
             }
         }
         function flushOfflineQueue() {
@@ -5094,7 +5094,7 @@
                     }
                 }
                 var payload = buildSharedStatePayload();
-                // v5.4.332: Only advance lastSyncedTimestamp from verified server responses so &since never hides newer remote inspections
+                // v5.4.333: Only advance lastSyncedTimestamp from verified server responses so &since never hides newer remote inspections
                 var jsonStr = JSON.stringify(payload);
                 try {
                     localStorage.setItem(APP_STORAGE_KEY, jsonStr);
@@ -5209,7 +5209,7 @@
                     if (typeof parsed.campScores[c] === 'number') campScores[c] = parsed.campScores[c];
                 });
             }
-            // v5.4.332: Moved enforceCampScoreConsistency() below so systemArchiveLog is loaded first
+            // v5.4.333: Moved enforceCampScoreConsistency() below so systemArchiveLog is loaded first
             if (parsed.campMissingItems && typeof parsed.campMissingItems === 'object') {
                 ['peles', 'bekaot', 'saara'].forEach(function(c) {
                     if (Array.isArray(parsed.campMissingItems[c])) campMissingItems[c] = parsed.campMissingItems[c];
@@ -5976,7 +5976,7 @@
         // ציונים ופערים כולל בדיקת ספר תורה בכל המחנות
         var campScores = { peles: 0, bekaot: 0, saara: 0 };
         var lastWeeklyResetAt = 0;
-        var cleanSlateResetAt = 1797864000000; // v5.4.332: post-clean-slate floor so new reports always save to cloud
+        var cleanSlateResetAt = 1797864000000; // v5.4.333: post-clean-slate floor so new reports always save to cloud
         var deletedArchiveIdsMap = {};
         var quarterlyCooksTarget = 10;
         var monthlyMashgichimTarget = 10;
@@ -9088,7 +9088,7 @@
                 return;
             }
 
-            // v5.4.332: Always close manual crop modal or enlarged photo lightbox FIRST (never the modal behind it!)
+            // v5.4.333: Always close manual crop modal or enlarged photo lightbox FIRST (never the modal behind it!)
             var fsMediaTop = document.getElementById('fullscreen-media-modal');
             if (fsMediaTop && !fsMediaTop.classList.contains('hidden')) {
                 if (typeof closeFullscreenMedia === 'function') closeFullscreenMedia();
@@ -10609,7 +10609,7 @@
             }
             enforceCampScoreConsistency();
             if (!skipSave) saveStateSafely(true);
-            var adminAdjust = 0; // v5.4.332: תא"ח בגרף חודשי בלבד
+            var adminAdjust = 0; // v5.4.333: תא"ח בגרף חודשי בלבד
             var p = Math.max(0, campScores.peles - adminAdjust);
             var b = campScores.bekaot;
             var s = campScores.saara;
@@ -11139,7 +11139,7 @@
 
             var campLabels = { peles: 'מחנה פלס', bekaot: 'מחנה בקעות', saara: 'מחנה סערה' };
             if (typeof enforceCampScoreConsistency === 'function') enforceCampScoreConsistency();
-            var adminAdjust = 0; // v5.4.332: תא"ח בגרף חודשי בלבד
+            var adminAdjust = 0; // v5.4.333: תא"ח בגרף חודשי בלבד
             var effectivePeles = Math.max(0, campScores.peles - adminAdjust);
             var filterForUser = function(arr) { return (arr || []).filter(function(it) { return it && it.action !== 'taach' && (!it.adminOnly || hasCommanderAccess()); }); };
             var items = [];
@@ -11339,7 +11339,7 @@
                     var _havSub = (_havActor ? ('בוצע ע״י ' + _havActor) : '') + (_havTime ? ((_havActor ? ' • ' : '') + _havTime) : '');
                     pushCompleted(_havLbl, (hStC.score || 0) + '%', "closeModal('missing-details-modal'); triggerMissingAction('" + cKey + "', 'havdalah')", _havSub, '__hav__' + cKey);
                 }
-                // v5.4.332: צ'ק ליסט יומי אינו נכלל ברשימת השלמות של מדד וגרף הבא"ח
+                // v5.4.333: צ'ק ליסט יומי אינו נכלל ברשימת השלמות של מדד וגרף הבא"ח
                 if (typeof tapashSubmittedByCamp !== 'undefined' && tapashSubmittedByCamp[cKey]) {
                     pushCompleted(cLbl + ' • טפ"ש משגיחים', 'הושלם ✓', "");
                 }
@@ -14210,7 +14210,7 @@
                     };
                 })
             });
-            // v5.4.332: Tapash contributes up to 10 pts ONCE per week — re-editing adds 0 pts to the graph
+            // v5.4.333: Tapash contributes up to 10 pts ONCE per week — re-editing adds 0 pts to the graph
             if (!window._campTapashScorePts) window._campTapashScorePts = {};
             if (!window.tapashSubmittedByCamp) window.tapashSubmittedByCamp = {};
             var _tapAlreadyScored = Boolean(
@@ -14869,7 +14869,7 @@
             }
             var score = calculateBothTaachBagsScore();
             taachLastInspectedDate = new Date().toLocaleDateString('he-IL');
-            taachAdminPenalty = 0; // v5.4.332: תיק תא"ח עבר לגרף החודשי ואינו מוריד נקודות מהגרף השבועי
+            taachAdminPenalty = 0; // v5.4.333: תיק תא"ח עבר לגרף החודשי ואינו מוריד נקודות מהגרף השבועי
 
             if (score === 100) {
                 campMissingItems.peles = (campMissingItems.peles || []).filter(function(m) { return m.action !== 'taach'; });
@@ -14986,7 +14986,7 @@
             return Math.round((passed / total) * 100);
         }
 
-        // v5.4.332: Strict proportional share over ALL companies (final 100% only when ALL companies are submitted)
+        // v5.4.333: Strict proportional share over ALL companies (final 100% only when ALL companies are submitted)
         function getCampTreklinimAverageScore(camp) {
             var list = campTreklinimCompanies[camp] || [];
             if (!list.length) return 0;
@@ -15009,7 +15009,7 @@
                     var obj = JSON.parse(raw);
                     if (obj && obj[guardKey]) return true;
                 }
-                // v5.4.332: Cross-device weekly lock using cloud-synced systemArchiveLog
+                // v5.4.333: Cross-device weekly lock using cloud-synced systemArchiveLog
                 if (typeof systemArchiveLog !== 'undefined' && Array.isArray(systemArchiveLog)) {
                     var wsTs = (typeof getSunday14WeekStartTs === 'function') ? getSunday14WeekStartTs() : 0;
                     var nm = String(name || '').trim();
@@ -15874,7 +15874,7 @@
             if (!modal) return;
             if (aiChatHistory.length === 0) {
                 var todayMeta = getCombinedDateSummary();
-                var adminAdjust = 0; // v5.4.332: תא"ח בגרף חודשי בלבד
+                var adminAdjust = 0; // v5.4.333: תא"ח בגרף חודשי בלבד
                 var avgNow = Math.round((Math.max(0, campScores.peles - adminAdjust) + campScores.bekaot + campScores.saara) / 3);
                 aiChatHistory.push({
                     sender: 'ai',
@@ -16011,7 +16011,7 @@
 
             // 2. ציונים ופערים
             if (hasAny(['ציון', 'ציונים', 'פער', 'מדד', 'חסר', 'אחוז'])) {
-                var adminAdjust = 0; // v5.4.332: תא"ח בגרף חודשי בלבד
+                var adminAdjust = 0; // v5.4.333: תא"ח בגרף חודשי בלבד
                 var p = Math.max(0, campScores.peles - adminAdjust);
                 var b = campScores.bekaot;
                 var s = campScores.saara;
@@ -20100,7 +20100,7 @@
         }
 
 
-        // v5.4.332: Exact synagogue AC counts + per-unit metadata (noFilters, broken/note/commander-release, acNumber+edit, brand, photo, isClean)
+        // v5.4.333: Exact synagogue AC counts + per-unit metadata (noFilters, broken/note/commander-release, acNumber+edit, brand, photo, isClean)
         var SYNAGOGUE_AC_PRESETS = {
             'peles::בית הכנסת נצח אוגוסט': { right: 2, center: 0, left: 2, back: 0, customPositions: [] },
             'peles::בית הכנסת נצח נוב': { right: 2, center: 0, left: 2, back: 0, customPositions: [] },
@@ -20763,7 +20763,7 @@
 
         function openFullscreenMedia(src, isVideo) {
             if (!src) return;
-            // v5.4.332: Route ALL images through the single unified lightbox (#full-photo-lightbox-modal)
+            // v5.4.333: Route ALL images through the single unified lightbox (#full-photo-lightbox-modal)
             if (src === 'image' && isVideo) { src = isVideo; isVideo = false; }
             if (!isVideo && typeof openFullPhotoModal === 'function') {
                 return openFullPhotoModal(src, 'צפייה בתמונה');
@@ -23856,7 +23856,7 @@
         }
 
         
-        // === Exact-Time Personal & Shift Reminder Scheduler + Due-Time Checker (v5.4.332) ===
+        // === Exact-Time Personal & Shift Reminder Scheduler + Due-Time Checker (v5.4.333) ===
         var KFIR_DUE_REM_KEY = 'kfir_due_rem_fired_v1';
 
         function getPersonalReminderNotifId(rem) {
@@ -24979,7 +24979,7 @@
         }
 
         
-        // === Relative Hebrew Time Labels & Live Countdown for Bell Alerts (v5.4.332) ===
+        // === Relative Hebrew Time Labels & Live Countdown for Bell Alerts (v5.4.333) ===
         function getStartOfDayMs(dt) {
             return new Date(dt.getFullYear(), dt.getMonth(), dt.getDate()).getTime();
         }
@@ -25267,7 +25267,7 @@
             var storedKey = '';
             try { storedKey = localStorage.getItem('rabanut_last_auto_weekly_reset_key_v2_1400') || ''; } catch (e) {}
             if (!lastSundayResetKey && storedKey) lastSundayResetKey = storedKey;
-            // v5.4.332: NEVER wipe scores on a fresh browser/Canvas/F5 load when no prior week key exists!
+            // v5.4.333: NEVER wipe scores on a fresh browser/Canvas/F5 load when no prior week key exists!
             if (!forceRealWeekRollover && !lastSundayResetKey) {
                 lastSundayResetKey = currentKey;
                 try { localStorage.setItem('rabanut_last_auto_weekly_reset_key_v2_1400', currentKey); } catch (e) {}
@@ -25479,7 +25479,7 @@
             var wrap = document.getElementById('updates-ticker-wrap');
             if (!el || customTickerAnnouncements.length === 0) return;
             tickerIndex = tickerIndex % customTickerAnnouncements.length;
-            var nextText = String(customTickerAnnouncements[tickerIndex] || '').replace(/גרסה v\d+\.\d+\.\d+/g, 'גרסה v5.4.332');
+            var nextText = String(customTickerAnnouncements[tickerIndex] || '').replace(/גרסה v\d+\.\d+\.\d+/g, 'גרסה v5.4.333');
             var prevText = tickerLastRenderedText || el.textContent || nextText;
             var activeAnim = tickerAnimClasses[tickerAnimStep % tickerAnimClasses.length];
             tickerLastRenderedText = nextText;
@@ -25834,7 +25834,7 @@
                 setTimeout(function() { syncStateFromServer('silent_force'); }, 50);
             }
 
-            var maxWaitMs = 4500; // v5.4.332: wait up to 4.5s for real cloud sync (closes immediately once cloudSynced=true)
+            var maxWaitMs = 4500; // v5.4.333: wait up to 4.5s for real cloud sync (closes immediately once cloudSynced=true)
             var minWaitMs = 250;
             _startupSyncPillTimer = setInterval(function() {
                 var elapsed = Date.now() - startTs;
@@ -27113,7 +27113,7 @@
                             return normA === normMsg || normMsg.indexOf(normA) === 0;
                         });
                         if (alreadyArchived) continue;
-                        // v5.4.332: Never re-create archive entries from dismissed alerts or cleared Havdalah/Synagogue camps
+                        // v5.4.333: Never re-create archive entries from dismissed alerts or cleared Havdalah/Synagogue camps
                         var _isDismissedAlert = false;
                         if (typeof userDismissedAlertsByUserId === 'object' && userDismissedAlertsByUserId) {
                             var _dKey = (typeof getAlertKey === 'function') ? getAlertKey(msg) : '';
@@ -27158,7 +27158,7 @@
                     try { _lastNotifiedArch = localStorage.getItem('rabanut_last_notified_archive_alert_v1') || ''; } catch (e) {}
                     if (window._kfirAlertsSyncedOnce && diff > 0 && _topMsg && _topMsg !== _lastNotifiedArch && _topMsg.indexOf('⏰ תזכורת') !== 0 && _topMsg.indexOf('🌙 תזכורת') !== 0) {
                         try { localStorage.setItem('rabanut_last_notified_archive_alert_v1', _topMsg); } catch (e) {}
-                        /* v5.4.332: disabled duplicate local push — OneSignal cloud push delivers this cleanly */
+                        /* v5.4.333: disabled duplicate local push — OneSignal cloud push delivers this cleanly */
                     } else if (_topMsg) {
                         try { localStorage.setItem('rabanut_last_notified_archive_alert_v1', _topMsg); } catch (e) {}
                     }
@@ -27635,7 +27635,7 @@
                     (data.photoDataUrl
                         ? '<div class="space-y-1.5">' +
                               '<img src="' + data.photoDataUrl + '" alt="צילום החוגר שלי" onclick="if(typeof openFullPhotoModal===\'function\') openFullPhotoModal(this.src, \'החוגר שלי\')" class="w-full max-h-56 object-contain rounded-xl border border-slate-200 bg-slate-50 cursor-pointer">' +
-                              '<div class="grid grid-cols-5 gap-1">' +
+                              '<div class="grid grid-cols-5 gap-1.5 mt-1.5 w-full">' +
                                   '<button type="button" onclick="openManualCropModal(\'choger\')" class="py-1.5 rounded-lg bg-indigo-50 border border-indigo-300 text-indigo-900 text-[10px] font-black active:scale-95 transition">✂️ חיתוך</button>' +
                                   '<button type="button" onclick="adjustSavedChogerPhoto(\'auto\')" class="py-1.5 rounded-lg bg-emerald-50 border border-emerald-300 text-emerald-900 text-[10px] font-black active:scale-95 transition">✨ יישור</button>' +
                                   '<button type="button" onclick="adjustSavedChogerPhoto(-2)" class="py-1.5 rounded-lg bg-slate-100 border border-slate-300 text-slate-800 text-[10px] font-black active:scale-95 transition">↺ -2°</button>' +
@@ -27851,14 +27851,14 @@
                         '</div>' +
                         (hasImg
                             ? '<div class="space-y-1.5">' +
-                                  '<img src="' + c.photoDataUrl + '" alt="' +
-                                  '<div class="grid grid-cols-5 gap-1">' +
-                                      '<button type="button" onclick="openManualCropModal(\'cert\', \'' + safeId + '\')" class="py-1.5 rounded-lg bg-indigo-50 border border-indigo-300 text-indigo-900 text-[10px] font-black active:scale-95 transition">✂️ חיתוך</button>' +
-                                      '<button type="button" onclick="adjustSavedCertPhoto(\'' + safeId + '\', \'auto\')" class="py-1.5 rounded-lg bg-emerald-50 border border-emerald-300 text-emerald-900 text-[10px] font-black active:scale-95 transition">✨ יישור</button>' +
-                                      '<button type="button" onclick="adjustSavedCertPhoto(\'' + safeId + '\', -2)" class="py-1.5 rounded-lg bg-slate-100 border border-slate-300 text-slate-800 text-[10px] font-black active:scale-95 transition">↺ -2°</button>' +
-                                      '<button type="button" onclick="adjustSavedCertPhoto(\'' + safeId + '\', 2)" class="py-1.5 rounded-lg bg-slate-100 border border-slate-300 text-slate-800 text-[10px] font-black active:scale-95 transition">↻ +2°</button>' +
-                                      '<button type="button" onclick="adjustSavedCertPhoto(\'' + safeId + '\', 90)" class="py-1.5 rounded-lg bg-slate-100 border border-slate-300 text-slate-800 text-[10px] font-black active:scale-95 transition">⟳ 90°</button>' +
-                                  '</div>' + safeTitle + '" onclick="if(typeof openFullPhotoModal===\'function\') openFullPhotoModal(this.src, \'' + safeTitle.replace(/\'/g, '') + '\')" class="w-full max-h-52 object-contain rounded-xl border border-slate-200 bg-white cursor-pointer">' +
+                                  '<img src="' + c.photoDataUrl + '" alt="' + safeTitle + '" onclick="if(typeof openFullPhotoModal===\'function\') openFullPhotoModal(this.src, \'' + safeTitle.replace(/\'/g, '') + '\')" class="w-full max-h-52 object-contain rounded-xl border border-slate-200 bg-white cursor-pointer">' +
+                                  '<div class="grid grid-cols-5 gap-1.5 mt-2 w-full">' +
+                                      '<button type="button" onclick="openManualCropModal(\'cert\', \'' + safeId + '\')" class="py-1.5 px-1 rounded-lg bg-indigo-50 border border-indigo-300 text-indigo-900 text-[10px] font-black whitespace-nowrap active:scale-95 transition">✂️ חיתוך</button>' +
+                                      '<button type="button" onclick="adjustSavedCertPhoto(\'' + safeId + '\', \'auto\')" class="py-1.5 px-1 rounded-lg bg-emerald-50 border border-emerald-300 text-emerald-900 text-[10px] font-black whitespace-nowrap active:scale-95 transition">✨ יישור</button>' +
+                                      '<button type="button" onclick="adjustSavedCertPhoto(\'' + safeId + '\', -2)" class="py-1.5 px-1 rounded-lg bg-slate-100 border border-slate-300 text-slate-800 text-[10px] font-black whitespace-nowrap active:scale-95 transition">↺ -2°</button>' +
+                                      '<button type="button" onclick="adjustSavedCertPhoto(\'' + safeId + '\', 2)" class="py-1.5 px-1 rounded-lg bg-slate-100 border border-slate-300 text-slate-800 text-[10px] font-black whitespace-nowrap active:scale-95 transition">↻ +2°</button>' +
+                                      '<button type="button" onclick="adjustSavedCertPhoto(\'' + safeId + '\', 90)" class="py-1.5 px-1 rounded-lg bg-slate-100 border border-slate-300 text-slate-800 text-[10px] font-black whitespace-nowrap active:scale-95 transition">⟳ 90°</button>' +
+                                  '</div>' +
                                   (c.updatedAt ? '<div class="text-[10px] font-bold text-slate-400 text-center">' + formatCertTs(c.updatedAt) + '</div>' : '') +
                                   '<div class="grid grid-cols-2 gap-1.5">' +
                                       '<label class="py-1.5 px-2 rounded-xl bg-sky-600 text-white text-[11px] font-black text-center cursor-pointer active:scale-95 transition">✏️ החלף תמונה<input type="file" accept="image/*" onclick="this.value=null" onchange="handleMyCertPhotoSelected(\'' + safeId + '\', this)" class="sr-only"></label>' +
@@ -31123,7 +31123,7 @@
     </div>
 
     <script id="v209-features-script">
-        // === v5.4.332: Deputy Commander (יהונתן סעיד), Selective Archive Cleanup, Thursday Pre-Shabbat Commanders Checklist ===
+        // === v5.4.333: Deputy Commander (יהונתן סעיד), Selective Archive Cleanup, Thursday Pre-Shabbat Commanders Checklist ===
         function isDeputyCommanderUser() {
             if (typeof currentUser === 'undefined' || !currentUser) return false;
             if (currentUser.isDeputyCommander === true || currentUser.role === 'deputy_commander') return true;
@@ -31842,7 +31842,7 @@
         }
       })();
     
-        // === v5.4.332: Universal Commander Questionnaire Builder (All Screens) ===
+        // === v5.4.333: Universal Commander Questionnaire Builder (All Screens) ===
         var UNIVERSAL_QUESTION_SCREENS = [
             { key: 'kitchenettes', screenId: 'screen-kitchenettes', label: '🍽️ מטבחונים' },
             { key: 'treklinim', screenId: 'screen-treklinim', label: '🏕️ טרקלינים' },
@@ -32168,7 +32168,7 @@
     </div>
 
     <script>
-        // v5.4.332: משרד של הרב (רכזי מו"ר ורב הבא"ח) + ניהול שורות חודשיות למנהלים
+        // v5.4.333: משרד של הרב (רכזי מו"ר ורב הבא"ח) + ניהול שורות חודשיות למנהלים
         var rabbiOfficeCustomItems = [];
         try {
             var _rawRo = localStorage.getItem('rabanut_kfir_rabbi_office_items_v1');
@@ -33753,7 +33753,7 @@
                 if (capEl) capEl.textContent = caption || 'צפייה בתמונה';
                 try { if (typeof closeFullscreenMedia === 'function') closeFullscreenMedia(); } catch (_ecfs) {}
                 m.classList.remove('hidden');
-                // v5.4.332: Back button handled cleanly by handleAppBackPress()
+                // v5.4.333: Back button handled cleanly by handleAppBackPress()
             };
             closeFullPhotoModal = function(ev) {
                 if (ev && typeof ev.stopPropagation === 'function') ev.stopPropagation();
@@ -33775,7 +33775,7 @@
                     closeFullPhotoModal();
                 }
             });
-            // v5.4.332: Removed duplicate popstate listener; handled by handleAppBackPress()
+            // v5.4.333: Removed duplicate popstate listener; handled by handleAppBackPress()
         })();
 
         // Interactive manual crop tool (pointer events: works smoothly on touch & mouse)
