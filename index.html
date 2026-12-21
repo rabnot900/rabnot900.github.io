@@ -408,17 +408,17 @@
         }
         #updates-ticker-bar {
             bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px)) !important;
-            transition: opacity 0.38s ease, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
-            will-change: opacity, transform;
+            transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), transform 0.46s cubic-bezier(0.22, 1, 0.36, 1), filter 0.42s ease;
+            will-change: opacity, transform, filter;
+            transform-origin: center bottom;
         }
         #app-nav {
-            transition: opacity 0.38s ease, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
-            will-change: opacity, transform;
+            transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1), transform 0.52s cubic-bezier(0.22, 1, 0.36, 1), filter 0.48s ease;
+            will-change: opacity, transform, filter;
+            transform-origin: center bottom;
         }
         body.kfir-bottom-hidden #updates-ticker-bar,
         body.kfir-bottom-hidden #app-nav {
-            opacity: 0 !important;
-            transform: translateY(115%) !important;
             pointer-events: none !important;
         }
         body {
@@ -703,7 +703,7 @@
             will-change: transform;
         }
     
-    /* ==================== KFIR APPEARANCE STUDIO: 1, 2, 3, 6 (v5.4.262) ==================== */
+    /* ==================== KFIR APPEARANCE STUDIO: 1, 2, 3, 6 (v5.4.266) ==================== */
     html[data-kfir-theme="emerald"] .kfir-gradient,
     html[data-kfir-theme="emerald"] #app-header {
       background: linear-gradient(135deg, #064e3b 0%, #0f172a 55%, #065f46 100%) !important;
@@ -781,7 +781,7 @@
     <div id="login-gate-overlay" dir="rtl" lang="he" data-i18n-ignore="true" class="fixed inset-0 z-[9999] kfir-gradient flex flex-col items-center justify-center p-5 text-white">
         <div class="w-full max-w-sm bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-6 shadow-2xl">
             <div class="flex flex-col items-center text-center mb-6">
-                <span class="text-[11px] font-black bg-amber-400 text-slate-950 px-3 py-0.5 rounded-full mb-2">בא"ח 900 • v5.4.262</span>
+                <span class="text-[11px] font-black bg-amber-400 text-slate-950 px-3 py-0.5 rounded-full mb-2">בא"ח 900 • v5.4.266</span>
                 <h1 class="text-2xl font-black tracking-tight">רבנות בא"ח כפיר</h1>
                 <p class="text-xs text-blue-200 mt-1">כניסה מאובטחת • מערכת ניהול, בקרה וכשרות</p>
             </div>
@@ -3260,7 +3260,7 @@
                     <div class="w-12 h-12 rounded-2xl kfir-gradient text-amber-300 flex items-center justify-center text-xl">⚙️</div>
                     <div>
                         <h2 class="text-base font-black text-slate-800">הגדרות ופרטי מערכת</h2>
-                        <p class="text-xs text-blue-600 font-bold">גרסת אפליקציה: v5.4.262 • בא"ח כפיר 900</p>
+                        <p class="text-xs text-blue-600 font-bold">גרסת אפליקציה: v5.4.266 • בא"ח כפיר 900</p>
                     </div>
                 </div>
                 <div class="bg-slate-50 rounded-2xl p-3 text-xs space-y-1.5 border border-slate-200">
@@ -3282,7 +3282,7 @@
                     </div>
                 </div>
 
-                <!-- 1, 2, 3, 6: עיצוב ותצוגה אישית (v5.4.262) -->
+                <!-- 1, 2, 3, 6: עיצוב ותצוגה אישית (v5.4.266) -->
                 <div id="settings-kfir-appearance-box" data-i18n-ignore="true" class="bg-indigo-50/70 rounded-2xl p-3.5 border border-indigo-200 space-y-2.5 text-xs">
                     <div class="flex items-center justify-between gap-2">
                         <span class="font-black text-indigo-950">🎨 עיצוב ותצוגה אישית</span>
@@ -3504,11 +3504,11 @@
                     <div class="grid grid-cols-2 gap-2">
                         <div>
                             <label class="block text-[10px] font-black text-indigo-950 mb-1">גרסה מינימלית נדרשת</label>
-                            <input id="force-update-min-version" type="text" dir="ltr" placeholder="5.4.262" class="w-full rounded-xl border border-indigo-200 bg-white p-2 text-xs font-black text-center">
+                            <input id="force-update-min-version" type="text" dir="ltr" placeholder="5.4.266" class="w-full rounded-xl border border-indigo-200 bg-white p-2 text-xs font-black text-center">
                         </div>
                         <div>
                             <label class="block text-[10px] font-black text-indigo-950 mb-1">הגרסה הנוכחית שלך</label>
-                            <div id="force-update-current-ver-label" dir="ltr" class="w-full rounded-xl border border-slate-200 bg-slate-100 p-2 text-xs font-black text-center text-slate-700">5.4.262</div>
+                            <div id="force-update-current-ver-label" dir="ltr" class="w-full rounded-xl border border-slate-200 bg-slate-100 p-2 text-xs font-black text-center text-slate-700">5.4.266</div>
                         </div>
                     </div>
                     <div>
@@ -3541,7 +3541,7 @@
                 <div id="settings-version-history-box" class="bg-blue-50/70 rounded-2xl p-3.5 border border-blue-200 space-y-2 text-xs">
                     <div class="font-black text-blue-950 flex items-center justify-between">
                         <span>🚀 התקדמות ושינויים בגרסאות</span>
-                        <span class="bg-amber-400 text-slate-950 px-2 py-0.5 rounded-full text-[10px]">v5.4.262 עדכני</span>
+                        <span class="bg-amber-400 text-slate-950 px-2 py-0.5 rounded-full text-[10px]">v5.4.266 עדכני</span>
                     </div>
                     <div class="space-y-1.5 text-[11px] text-slate-700">
                         <div class="p-2 rounded-xl bg-white border border-amber-200">
@@ -3559,7 +3559,7 @@
                             </ul>
                         </div>
                         <div class="p-2 rounded-xl bg-white border border-blue-100">
-                            <div class="font-black text-blue-900">v5.4.262 • עדכון מתקדם (היום)</div>
+                            <div class="font-black text-blue-900">v5.4.266 • עדכון מתקדם (היום)</div>
                             <ul class="list-disc pr-4 mt-1 space-y-0.5 font-medium">
                                 <li>עריכת שמות בתי הכנסת במנהלים + הוספת <strong>בית הכנסת נצח נוב</strong> ואיפוס ספרי תורה ל"ללא שיבוץ".</li>
                                 <li>טפ"ש סעיף 1: רשימת קטניות ניתנת לעריכה + צילום תמונה חיה לכל קטניה.</li>
@@ -3590,7 +3590,7 @@
     <div id="updates-ticker-bar" class="fixed bottom-20 left-0 right-0 max-w-[400px] mx-auto ticker-bar-aurora text-amber-300 text-[11px] font-bold py-1 px-4 text-center z-20 border-t border-blue-400/70 overflow-hidden rounded-t-xl">
         <div id="updates-ticker-wrap" class="flex items-center justify-center gap-1.5 whitespace-nowrap min-w-0 max-w-full overflow-hidden">
             <span class="ticker-sparkle-icon shrink-0">✨</span>
-            <span id="updates-ticker-text" dir="rtl" class="inline-block min-w-0 max-w-full overflow-hidden" style="unicode-bidi: isolate; text-overflow: clip;">📢 ברוכים הבאים למערכת רבנות בא"ח כפיר • גרסה <bdi dir="ltr">v5.4.262</bdi></span>
+            <span id="updates-ticker-text" dir="rtl" class="inline-block min-w-0 max-w-full overflow-hidden" style="unicode-bidi: isolate; text-overflow: clip;">📢 ברוכים הבאים למערכת רבנות בא"ח כפיר • גרסה <bdi dir="ltr">v5.4.266</bdi></span>
             <span class="ticker-sparkle-icon shrink-0">✨</span>
         </div>
     </div>
@@ -4350,7 +4350,7 @@
             updatedAt: 0
         };
         var customTickerAnnouncements = [
-            '📢 ברוכים הבאים למערכת רבנות בא"ח כפיר • גרסה v5.4.262',
+            '📢 ברוכים הבאים למערכת רבנות בא"ח כפיר • גרסה v5.4.266',
             '🏪 כוורת: בפלס ביקורת בשרייה • בבקעות ביקורת חלבייה (נוהל רבצ"ר 05-03-04)'
         ];
 
@@ -4531,7 +4531,7 @@
                     if (Array.isArray(parsed.thursdayCmdChecklistItems) && parsed.thursdayCmdChecklistItems.length > 0) thursdayCmdChecklistItems = parsed.thursdayCmdChecklistItems.slice();
                     if (Array.isArray(parsed.thursdayCmdCustomWindows)) thursdayCmdCustomWindows = parsed.thursdayCmdCustomWindows.slice();
                     if (parsed.dailyChecklistLogs && typeof parsed.dailyChecklistLogs === 'object') dailyChecklistLogs = parsed.dailyChecklistLogs;
-                    // v5.4.262: Moved weekly evidence check below so systemArchiveLog is loaded first
+                    // v5.4.266: Moved weekly evidence check below so systemArchiveLog is loaded first
                     if (parsed.fridayChecklistOverride && typeof parsed.fridayChecklistOverride === 'object') fridayChecklistOverride = parsed.fridayChecklistOverride;
                     if (Array.isArray(parsed.weeklyQuizHistory)) weeklyQuizHistory = parsed.weeklyQuizHistory;
                     if (typeof refreshModuleInfoButtons === 'function') refreshModuleInfoButtons();
@@ -4758,7 +4758,7 @@
 
         function buildSharedStatePayload() {
             return {
-                version: '5.4.262',
+                version: '5.4.266',
                 updatedAt: Date.now(),
                 users: authorizedUsers,
                 deletedUserIds: deletedUserIdsMap,
@@ -5079,7 +5079,7 @@
                     if (typeof parsed.campScores[c] === 'number') campScores[c] = parsed.campScores[c];
                 });
             }
-            // v5.4.262: Moved enforceCampScoreConsistency() below so systemArchiveLog is loaded first
+            // v5.4.266: Moved enforceCampScoreConsistency() below so systemArchiveLog is loaded first
             if (parsed.campMissingItems && typeof parsed.campMissingItems === 'object') {
                 ['peles', 'bekaot', 'saara'].forEach(function(c) {
                     if (Array.isArray(parsed.campMissingItems[c])) campMissingItems[c] = parsed.campMissingItems[c];
@@ -5774,7 +5774,7 @@
         // ציונים ופערים כולל בדיקת ספר תורה בכל המחנות
         var campScores = { peles: 0, bekaot: 0, saara: 0 };
         var lastWeeklyResetAt = 0;
-        var cleanSlateResetAt = 1797864000000; // v5.4.262: post-clean-slate floor so new reports always save to cloud
+        var cleanSlateResetAt = 1797864000000; // v5.4.266: post-clean-slate floor so new reports always save to cloud
         var deletedArchiveIdsMap = {};
         var quarterlyCooksTarget = 10;
         var monthlyMashgichimTarget = 10;
@@ -5782,13 +5782,16 @@
         function getDefaultCampMissingItems() {
             return {
                 peles: [
+                    { area: 'טפ"ש משגיחים', weight: 10, action: 'tapash', text: 'חסר וידוא טפ"ש שבועי במטבח פלס (2 שקיות בכל פח קטניות וניקיון שולחן אור)' },
                     { area: 'מטבחונים משרדיים', weight: 6, action: 'kitchenettes', text: 'חסרה ביקורת שבועית במטבחון מרפאה (פקודת רבצ"ר 05-02-11)' },
+                    { area: 'עירוב מחנה', weight: 6, action: 'eiruv', text: 'נדרשת בדיקת תקינות עירוב ש.ג. שבועי בפלס לפני שבת' },
                     { area: 'בדיקת ספר תורה', weight: 6, action: 'torah', text: 'טרם בוצעה בדיקת ספרי תורה ושיבוץ בבתי הכנסת בפלס (2 נק׳ לכל בית כנסת)' },
                     { area: 'ביקורת כוורת (בשרייה)', weight: 8, action: 'kaveret', text: 'טרם מולא שאלון ביקורת בשרייה - כוורת בפלס' },
                     { area: 'ערכת הבדלה', weight: 10, action: 'havdalah', text: 'טרם אומתה ערכת הבדלה מלאה ב־3 בתי הכנסת בפלס (1. מרכזי, 2. נצח אוגוסט, 3. נצח נוב)' }
                 ],
                 bekaot: [
                     { area: 'טפ"ש משגיחים', weight: 10, action: 'tapash', text: 'חסר וידוא 2 שקיות בכל פח קטניות וניקיון שולחן אור' },
+                    { area: 'מטבחונים משרדיים', weight: 6, action: 'kitchenettes', text: 'חסרה ביקורת שבועית במטבחונים המשרדיים בבקעות' },
                     { area: 'בדיקת ספר תורה', weight: 2, action: 'torah', text: 'טרם בוצעה בדיקת ספרי תורה ושיבוץ בבית הכנסת בבקעות (2 נק׳ לבית כנסת)' },
                     { area: 'ביקורת כוורת (חלבייה)', weight: 8, action: 'kaveret', text: 'טרם מולא שאלון ביקורת חלבייה - כוורת בבקעות' },
                     { area: 'עירוב מחנה', weight: 6, action: 'eiruv', text: 'נדרשת בדיקת תקינות עירוב מעל ש.ג. פרות וש.ג. בקעות לפני שבת' },
@@ -5797,6 +5800,7 @@
                 saara: [
                     { area: 'בדיקת ספר תורה', weight: 2, action: 'torah', text: 'טרם בוצעה בדיקת ספר תורה בבית הכנסת במחנה סערה (2 נק׳ לבית כנסת)' },
                     { area: 'מטבחונים משרדיים', weight: 12, action: 'kitchenettes', text: 'חסרה ביקורת במטבחון חמ"ל ולשכת מג"ד' },
+                    { area: 'עירוב מחנה', weight: 6, action: 'eiruv', text: 'נדרשת בדיקת תקינות עירוב שבועי במחנה סערה לפני שבת' },
                     { area: 'ערכת הבדלה', weight: 12, action: 'synagogue', text: 'חסרה בדיקת ערכת הבדלה וניקיון בית הכנסת סערה' }
                 ]
             };
@@ -6120,10 +6124,10 @@
         var haganamBriefingItemsUpdatedAt = 0;
         var haganamBriefingLogs = [];
         var deletedActivityIdsMap = {};
-        var CURRENT_APP_VERSION = '5.4.262';
+        var CURRENT_APP_VERSION = '5.4.266';
         var forceAppUpdateConfig = {
             enabled: false,
-            minVersion: '5.4.262',
+            minVersion: '5.4.266',
             message: 'קיימת גרסה חדשה של האפליקציה עם שיפורים ותיקונים חשובים. יש לעדכן כדי להמשיך.',
             updateUrl: 'https://play.google.com/store/apps/details?id=il.co.rabanut.kfir',
             updatedAt: 0
@@ -10048,7 +10052,7 @@
         function hasWeeklyCampEvidence(cKey) {
             if (!cKey) return false;
             var weekStartTs = getSunday14WeekStartTs();
-            // v5.4.262: STRICT week-scoped check. Ignore stale un-timestamped flags from last week
+            // v5.4.266: STRICT week-scoped check. Ignore stale un-timestamped flags from last week
             // (campKitchenettes, tapashSubmittedByCamp, havdalahStateByCamp, eiruvByCamp, empty campMissingItems)
             // and ALWAYS ignore daily end-of-day checklists ("צ'ק ליסט יומי" / "סוף יום").
             if (typeof systemArchiveLog !== 'undefined' && Array.isArray(systemArchiveLog)) {
@@ -10281,7 +10285,7 @@
             }
             enforceCampScoreConsistency();
             saveStateSafely();
-            var adminAdjust = 0; // v5.4.262: תא"ח בגרף חודשי בלבד
+            var adminAdjust = 0; // v5.4.266: תא"ח בגרף חודשי בלבד
             var p = Math.max(0, campScores.peles - adminAdjust);
             var b = campScores.bekaot;
             var s = campScores.saara;
@@ -10659,7 +10663,58 @@
             }
         }
 
+        function inferMissingActionFromTitle(title) {
+            var t = String(title || '');
+            if (t.indexOf('טפ"ש') !== -1 || t.indexOf('טפ״ש') !== -1) return 'tapash';
+            if (t.indexOf('מטבחון') !== -1) return 'kitchenettes';
+            if (t.indexOf('עירוב') !== -1) return 'eiruv';
+            if (t.indexOf('ספרי תורה') !== -1 || t.indexOf('ספר תורה') !== -1) return 'torah';
+            if (t.indexOf('כוורת') !== -1) return 'kaveret';
+            if (t.indexOf('הבדלה') !== -1) return 'havdalah';
+            if (t.indexOf('בית הכנסת') !== -1) return 'synagogue';
+            return '';
+        }
+
+        function ensureMissingDefaultsSynced(targetCamp) {
+            try {
+                if (typeof getDefaultCampMissingItems !== 'function' || typeof campMissingItems !== 'object' || !campMissingItems) return;
+                var defs = getDefaultCampMissingItems();
+                var ws = new Date();
+                ws.setHours(0, 0, 0, 0);
+                ws.setDate(ws.getDate() - ws.getDay());
+                var wsTs = ws.getTime();
+                var camps = (targetCamp && targetCamp !== 'all' && defs[targetCamp]) ? [targetCamp] : Object.keys(defs);
+                camps.forEach(function(ck) {
+                    if (!Array.isArray(campMissingItems[ck])) campMissingItems[ck] = [];
+                    var existingActions = {};
+                    campMissingItems[ck].forEach(function(it) { if (it && it.action) existingActions[it.action] = true; });
+                    var doneActions = {};
+                    if (typeof systemArchiveLog !== 'undefined' && Array.isArray(systemArchiveLog)) {
+                        systemArchiveLog.forEach(function(arc) {
+                            if (!arc || arc.camp !== ck) return;
+                            var ts = Number(arc.ts || 0);
+                            if (ts && ts < wsTs) return;
+                            var act = inferMissingActionFromTitle(arc.title || '');
+                            if (act) {
+                                doneActions[act] = true;
+                                if (act === 'havdalah') doneActions['synagogue'] = true;
+                                if (act === 'synagogue') doneActions['havdalah'] = true;
+                            }
+                        });
+                    }
+                    (defs[ck] || []).forEach(function(defIt) {
+                        if (!defIt || !defIt.action) return;
+                        if (!existingActions[defIt.action] && !doneActions[defIt.action]) {
+                            campMissingItems[ck].push(Object.assign({}, defIt));
+                            existingActions[defIt.action] = true;
+                        }
+                    });
+                });
+            } catch (_eDef) {}
+        }
+
         function openMissingDetailsModal(scope) {
+            if (typeof ensureMissingDefaultsSynced === 'function') ensureMissingDefaultsSynced(scope);
             var modal = document.getElementById('missing-details-modal');
             var titleEl = document.getElementById('missing-modal-title');
             var listEl = document.getElementById('missing-modal-list');
@@ -10675,7 +10730,7 @@
 
             var campLabels = { peles: 'מחנה פלס', bekaot: 'מחנה בקעות', saara: 'מחנה סערה' };
             if (typeof enforceCampScoreConsistency === 'function') enforceCampScoreConsistency();
-            var adminAdjust = 0; // v5.4.262: תא"ח בגרף חודשי בלבד
+            var adminAdjust = 0; // v5.4.266: תא"ח בגרף חודשי בלבד
             var effectivePeles = Math.max(0, campScores.peles - adminAdjust);
             var filterForUser = function(arr) { return (arr || []).filter(function(it) { return it && it.action !== 'taach' && (!it.adminOnly || hasCommanderAccess()); }); };
             var items = [];
@@ -10857,7 +10912,7 @@
                 if (hStC && hStC.checked) {
                     pushCompleted(cLbl + ' • ניקיון בית כנסת וערכת הבדלה', (hStC.score || 0) + '%', "closeModal('missing-details-modal'); triggerMissingAction('" + cKey + "', 'havdalah')");
                 }
-                // v5.4.262: צ'ק ליסט יומי אינו נכלל ברשימת השלמות של מדד וגרף הבא"ח
+                // v5.4.266: צ'ק ליסט יומי אינו נכלל ברשימת השלמות של מדד וגרף הבא"ח
                 if (typeof tapashSubmittedByCamp !== 'undefined' && tapashSubmittedByCamp[cKey]) {
                     pushCompleted(cLbl + ' • טפ"ש משגיחים', 'הושלם ✓', "");
                 }
@@ -11425,6 +11480,63 @@
             lastWeeklyResetAt = Date.now();
             var campKey = (removed && removed.camp) ? removed.camp : (scope && scope !== 'all' ? scope : 'peles');
 
+            // Auto-remove matching alert(s) from the Bell (pushAlertsLog) for ALL report types
+            try {
+                if (removed && typeof pushAlertsLog !== 'undefined' && Array.isArray(pushAlertsLog)) {
+                    var _campMap = { peles: 'מחנה פלס', bekaot: 'מחנה בקעות', saara: 'מחנה סערה' };
+                    var _remCampHeb = _campMap[removed.camp] || '';
+                    var _remTitleNorm = String(removed.title || '').replace(/^[🔔✏️📋🗓️🛠️🚪⏰🌙🚨\s]+/, '').replace(/\(\s*\d+%\s*\)/g, '').replace(/\s+/g, ' ').trim();
+                    var _remHm = '';
+                    if (removed.ts) {
+                        var _dtRem = new Date(Number(removed.ts));
+                        if (!isNaN(_dtRem.getTime())) {
+                            _remHm = String(_dtRem.getHours()).padStart(2, '0') + ':' + String(_dtRem.getMinutes()).padStart(2, '0');
+                        }
+                    }
+                    if (!_remHm) {
+                        var _mRemT = String(removed.timeStr || removed.time || '').match(/(\d{1,2}):(\d{2})/);
+                        if (_mRemT) _remHm = String(parseInt(_mRemT[1], 10)).padStart(2, '0') + ':' + _mRemT[2];
+                    }
+                    var _remActor = String(removed.actor || '').trim();
+                    var _removedAnyAlert = false;
+                    var _nextAlerts = pushAlertsLog.filter(function(al) {
+                        var alStr = String(al || '');
+                        var alNorm = alStr.replace(/^[🔔✏️📋🗓️🛠️🚪⏰🌙🚨\s]+/, '').replace(/\(\s*\d+%\s*\)/g, '').replace(/\s+/g, ' ').trim();
+                        if (!_remTitleNorm || _remTitleNorm.length < 4) return true;
+                        var _titleHit = (alNorm.indexOf(_remTitleNorm) !== -1) || (_remTitleNorm.indexOf(alNorm.split('—')[0].trim()) !== -1 && alNorm.split('—')[0].trim().length >= 5);
+                        if (!_titleHit) return true;
+                        if (_remCampHeb && (alStr.indexOf('מחנה פלס') !== -1 || alStr.indexOf('מחנה בקעות') !== -1 || alStr.indexOf('מחנה סערה') !== -1) && alStr.indexOf(_remCampHeb) === -1) {
+                            return true;
+                        }
+                        var _mAlT = alStr.match(/•\s*(\d{1,2}:\d{2})\s*$/);
+                        var _alHm = '';
+                        if (_mAlT && _mAlT[1]) {
+                            var _atp = _mAlT[1].split(':');
+                            _alHm = String(parseInt(_atp[0], 10)).padStart(2, '0') + ':' + _atp[1];
+                        }
+                        if (_remHm && _alHm && _remHm !== _alHm) return true;
+                        if (_remActor && alStr.indexOf(_remActor) === -1 && !_alHm) return true;
+                        _removedAnyAlert = true;
+                        try {
+                            if (userDismissedAlertsByUserId && typeof userDismissedAlertsByUserId === 'object') {
+                                var _dk = (typeof normalizeAlertDismissKey === 'function') ? normalizeAlertDismissKey(alStr) : alStr.trim();
+                                Object.keys(userDismissedAlertsByUserId).forEach(function(_u) {
+                                    if (!userDismissedAlertsByUserId[_u]) userDismissedAlertsByUserId[_u] = {};
+                                    userDismissedAlertsByUserId[_u][alStr] = Date.now();
+                                    if (_dk) userDismissedAlertsByUserId[_u][_dk] = Date.now();
+                                });
+                            }
+                        } catch (_eDis) {}
+                        return false;
+                    });
+                    if (_removedAnyAlert) {
+                        pushAlertsLog = _nextAlerts;
+                        window._lastLocalAlertMutationTs = Date.now();
+                        if (typeof lastArchivedAlertCount === 'number') lastArchivedAlertCount = pushAlertsLog.length;
+                    }
+                }
+            } catch (_eBellSync) {}
+
             clearGraphScoredLocks([campKey]);
 
             var ws = new Date();
@@ -11441,6 +11553,9 @@
             if (!hasOtherWeekly && typeof campScores !== 'undefined' && campScores && campScores[campKey] !== undefined) {
                 campScores[campKey] = 0;
             }
+            if (typeof ensureMissingDefaultsSynced === 'function') {
+                ensureMissingDefaultsSynced(campKey);
+            }
 
             if (typeof updateHomeScores === 'function') updateHomeScores();
             if (typeof updateHomeAlertsBadge === 'function') updateHomeAlertsBadge();
@@ -11452,7 +11567,7 @@
                 openMissingDetailsModal(scope || campKey || 'all');
             }
             if (typeof showToast === 'function') {
-                showToast('🗑️ הדיווח נמחק והנעילה שוחררה לבדיקה חוזרת');
+                showToast('🗑️ הדיווח נמחק מהדוח ומהפעמון והנעילה שוחררה לבדיקה חוזרת');
             }
         }
 
@@ -13462,7 +13577,7 @@
                     };
                 })
             });
-            // v5.4.262: Tapash contributes up to 10 pts ONCE per week — re-editing adds 0 pts to the graph
+            // v5.4.266: Tapash contributes up to 10 pts ONCE per week — re-editing adds 0 pts to the graph
             if (!window._campTapashScorePts) window._campTapashScorePts = {};
             if (!window.tapashSubmittedByCamp) window.tapashSubmittedByCamp = {};
             var _tapAlreadyScored = Boolean(
@@ -14119,7 +14234,7 @@
             }
             var score = calculateBothTaachBagsScore();
             taachLastInspectedDate = new Date().toLocaleDateString('he-IL');
-            taachAdminPenalty = 0; // v5.4.262: תיק תא"ח עבר לגרף החודשי ואינו מוריד נקודות מהגרף השבועי
+            taachAdminPenalty = 0; // v5.4.266: תיק תא"ח עבר לגרף החודשי ואינו מוריד נקודות מהגרף השבועי
 
             if (score === 100) {
                 campMissingItems.peles = (campMissingItems.peles || []).filter(function(m) { return m.action !== 'taach'; });
@@ -14236,7 +14351,7 @@
             return Math.round((passed / total) * 100);
         }
 
-        // v5.4.262: Strict proportional share over ALL companies (final 100% only when ALL companies are submitted)
+        // v5.4.266: Strict proportional share over ALL companies (final 100% only when ALL companies are submitted)
         function getCampTreklinimAverageScore(camp) {
             var list = campTreklinimCompanies[camp] || [];
             if (!list.length) return 0;
@@ -14259,7 +14374,7 @@
                     var obj = JSON.parse(raw);
                     if (obj && obj[guardKey]) return true;
                 }
-                // v5.4.262: Cross-device weekly lock using cloud-synced systemArchiveLog
+                // v5.4.266: Cross-device weekly lock using cloud-synced systemArchiveLog
                 if (typeof systemArchiveLog !== 'undefined' && Array.isArray(systemArchiveLog)) {
                     var wsTs = (typeof getSunday14WeekStartTs === 'function') ? getSunday14WeekStartTs() : 0;
                     var nm = String(name || '').trim();
@@ -15088,7 +15203,7 @@
             if (!modal) return;
             if (aiChatHistory.length === 0) {
                 var todayMeta = getCombinedDateSummary();
-                var adminAdjust = 0; // v5.4.262: תא"ח בגרף חודשי בלבד
+                var adminAdjust = 0; // v5.4.266: תא"ח בגרף חודשי בלבד
                 var avgNow = Math.round((Math.max(0, campScores.peles - adminAdjust) + campScores.bekaot + campScores.saara) / 3);
                 aiChatHistory.push({
                     sender: 'ai',
@@ -15225,7 +15340,7 @@
 
             // 2. ציונים ופערים
             if (hasAny(['ציון', 'ציונים', 'פער', 'מדד', 'חסר', 'אחוז'])) {
-                var adminAdjust = 0; // v5.4.262: תא"ח בגרף חודשי בלבד
+                var adminAdjust = 0; // v5.4.266: תא"ח בגרף חודשי בלבד
                 var p = Math.max(0, campScores.peles - adminAdjust);
                 var b = campScores.bekaot;
                 var s = campScores.saara;
@@ -22387,7 +22502,7 @@
             if (m) m.classList.add('hidden');
             if (markDoneForVersion) {
                 try {
-                    localStorage.setItem('kfir_battery_prompt_ver_v1', '5.4.262');
+                    localStorage.setItem('kfir_battery_prompt_ver_v1', '5.4.266');
                 } catch (e) {}
                 if (typeof showToast === 'function') showToast('הגדרות ההתראות נשמרו ✓');
             }
@@ -22400,7 +22515,7 @@
                 try { savedVer = localStorage.getItem('kfir_battery_prompt_ver_v1') || ''; } catch (e) {}
                 if (!forceShow) {
                     if (!isNativeAndroid) return;
-                    if (savedVer === '5.4.262') return;
+                    if (savedVer === '5.4.266') return;
                 }
                 var h = document.getElementById('perm-hub-battery-hint');
                 if (h) h.classList.add('hidden');
@@ -22870,7 +22985,7 @@
         }
 
         
-        // === Exact-Time Personal & Shift Reminder Scheduler + Due-Time Checker (v5.4.262) ===
+        // === Exact-Time Personal & Shift Reminder Scheduler + Due-Time Checker (v5.4.266) ===
         var KFIR_DUE_REM_KEY = 'kfir_due_rem_fired_v1';
 
         function getPersonalReminderNotifId(rem) {
@@ -23922,7 +24037,7 @@
         }
 
         
-        // === Relative Hebrew Time Labels & Live Countdown for Bell Alerts (v5.4.262) ===
+        // === Relative Hebrew Time Labels & Live Countdown for Bell Alerts (v5.4.266) ===
         function getStartOfDayMs(dt) {
             return new Date(dt.getFullYear(), dt.getMonth(), dt.getDate()).getTime();
         }
@@ -24210,7 +24325,7 @@
             var storedKey = '';
             try { storedKey = localStorage.getItem('rabanut_last_auto_weekly_reset_key_v2_1400') || ''; } catch (e) {}
             if (!lastSundayResetKey && storedKey) lastSundayResetKey = storedKey;
-            // v5.4.262: NEVER wipe scores on a fresh browser/Canvas/F5 load when no prior week key exists!
+            // v5.4.266: NEVER wipe scores on a fresh browser/Canvas/F5 load when no prior week key exists!
             if (!forceRealWeekRollover && !lastSundayResetKey) {
                 lastSundayResetKey = currentKey;
                 try { localStorage.setItem('rabanut_last_auto_weekly_reset_key_v2_1400', currentKey); } catch (e) {}
@@ -24422,7 +24537,7 @@
             var wrap = document.getElementById('updates-ticker-wrap');
             if (!el || customTickerAnnouncements.length === 0) return;
             tickerIndex = tickerIndex % customTickerAnnouncements.length;
-            var nextText = String(customTickerAnnouncements[tickerIndex] || '').replace(/גרסה v\d+\.\d+\.\d+/g, 'גרסה v5.4.262');
+            var nextText = String(customTickerAnnouncements[tickerIndex] || '').replace(/גרסה v\d+\.\d+\.\d+/g, 'גרסה v5.4.266');
             var prevText = tickerLastRenderedText || el.textContent || nextText;
             var activeAnim = tickerAnimClasses[tickerAnimStep % tickerAnimClasses.length];
             tickerLastRenderedText = nextText;
@@ -24759,7 +24874,7 @@
                 setTimeout(function() { syncStateFromServer('silent_force'); }, 50);
             }
 
-            var maxWaitMs = 4500; // v5.4.262: wait up to 4.5s for real cloud sync (closes immediately once cloudSynced=true)
+            var maxWaitMs = 4500; // v5.4.266: wait up to 4.5s for real cloud sync (closes immediately once cloudSynced=true)
             var minWaitMs = 250;
             _startupSyncPillTimer = setInterval(function() {
                 var elapsed = Date.now() - startTs;
@@ -27097,7 +27212,7 @@
 
     <script>
     (function() {
-      var KFIR_APP_VERSION = '5.4.262';
+      var KFIR_APP_VERSION = '5.4.266';
       var OFFLINE_QUEUE_KEY = 'rabanut_kfir_offline_queue_v1';
       var ERROR_REPORT_COUNT = 0;
 
@@ -29966,7 +30081,7 @@
     </div>
 
     <script id="v209-features-script">
-        // === v5.4.262: Deputy Commander (יהונתן סעיד), Selective Archive Cleanup, Thursday Pre-Shabbat Commanders Checklist ===
+        // === v5.4.266: Deputy Commander (יהונתן סעיד), Selective Archive Cleanup, Thursday Pre-Shabbat Commanders Checklist ===
         function isDeputyCommanderUser() {
             if (typeof currentUser === 'undefined' || !currentUser) return false;
             if (currentUser.isDeputyCommander === true || currentUser.role === 'deputy_commander') return true;
@@ -30448,32 +30563,65 @@
 
     <script>
     (function initKfirV54228Enhancements() {
-        // A. Smooth scroll-direction fade/slide for bottom nav & ticker bar
+        // A. Silky progressive scroll-linked fade, soft scale & gentle slide for bottom nav & ticker bar
         var lastScrollY = window.scrollY || 0;
+        var hideProgress = 0; // 0 = fully visible, 1 = fully hidden
+        var scrollRangePx = 150;
         var ticking = false;
+
+        function applyBottomBarProgress(p) {
+            var clamped = Math.max(0, Math.min(1, p));
+            hideProgress = clamped;
+            var navEl = document.getElementById('app-nav');
+            var tickEl = document.getElementById('updates-ticker-bar');
+            // Smooth ease-in-out curve for natural feel
+            var eased = clamped < 0.5
+                ? 2 * clamped * clamped
+                : 1 - Math.pow(-2 * clamped + 2, 2) / 2;
+            var tickerP = Math.max(0, Math.min(1, clamped * 1.15));
+            var tickerEased = tickerP < 0.5
+                ? 2 * tickerP * tickerP
+                : 1 - Math.pow(-2 * tickerP + 2, 2) / 2;
+
+            if (navEl) {
+                navEl.style.opacity = String((1 - eased).toFixed(3));
+                navEl.style.transform = 'translateY(' + (eased * 105).toFixed(1) + '%) scale(' + (1 - eased * 0.06).toFixed(3) + ')';
+                navEl.style.filter = eased > 0.04 ? ('blur(' + (eased * 3).toFixed(2) + 'px)') : 'none';
+            }
+            if (tickEl) {
+                tickEl.style.opacity = String((1 - tickerEased).toFixed(3));
+                tickEl.style.transform = 'translateY(' + (tickerEased * 130).toFixed(1) + '%) scale(' + (1 - tickerEased * 0.05).toFixed(3) + ')';
+                tickEl.style.filter = tickerEased > 0.04 ? ('blur(' + (tickerEased * 3).toFixed(2) + 'px)') : 'none';
+            }
+            if (clamped >= 0.85) {
+                document.body.classList.add('kfir-bottom-hidden');
+            } else {
+                document.body.classList.remove('kfir-bottom-hidden');
+            }
+        }
+
         window.addEventListener('scroll', function() {
             if (ticking) return;
             ticking = true;
             window.requestAnimationFrame(function() {
-                var curY = window.scrollY || document.documentElement.scrollTop || 0;
-                if (curY < 40) {
-                    document.body.classList.remove('kfir-bottom-hidden');
-                } else if (curY > lastScrollY + 7) {
-                    document.body.classList.add('kfir-bottom-hidden');
-                } else if (curY < lastScrollY - 7) {
-                    document.body.classList.remove('kfir-bottom-hidden');
+                var curY = Math.max(0, window.scrollY || document.documentElement.scrollTop || 0);
+                var delta = curY - lastScrollY;
+                if (curY < 24) {
+                    applyBottomBarProgress(0);
+                } else if (Math.abs(delta) > 0.5) {
+                    applyBottomBarProgress(hideProgress + (delta / scrollRangePx));
                 }
                 lastScrollY = curY;
                 ticking = false;
             });
         }, { passive: true });
 
-        // Reset bottom bar visible when clicking any nav button or screen switch
+        // Reset bottom bar smoothly visible when clicking any nav button or screen switch
         var origShowScreen = window.showScreen;
         if (typeof origShowScreen === 'function' && !window._kfirShowScreenWrapped228) {
             window._kfirShowScreenWrapped228 = true;
             window.showScreen = function() {
-                document.body.classList.remove('kfir-bottom-hidden');
+                applyBottomBarProgress(0);
                 lastScrollY = 0;
                 return origShowScreen.apply(this, arguments);
             };
@@ -30639,7 +30787,7 @@
         }
       })();
     
-        // === v5.4.262: Universal Commander Questionnaire Builder (All Screens) ===
+        // === v5.4.266: Universal Commander Questionnaire Builder (All Screens) ===
         var UNIVERSAL_QUESTION_SCREENS = [
             { key: 'kitchenettes', screenId: 'screen-kitchenettes', label: '🍽️ מטבחונים' },
             { key: 'treklinim', screenId: 'screen-treklinim', label: '🏕️ טרקלינים' },
