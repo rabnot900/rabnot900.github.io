@@ -424,7 +424,7 @@
         body {
             padding-bottom: calc(7.5rem + env(safe-area-inset-bottom, 0px));
         }
-        /* v5.4.306: Universal safe-area clearance for ALL modals on Android 3-button / gesture nav & notch */
+        /* v5.4.313: Universal safe-area clearance for ALL modals on Android 3-button / gesture nav & notch */
         [id$="-modal"].fixed.inset-0:not(#fullscreen-media-modal),
         #force-update-overlay.fixed.inset-0,
         #exit-confirm-modal.fixed.inset-0,
@@ -750,7 +750,7 @@
             will-change: transform;
         }
     
-    /* ==================== KFIR APPEARANCE STUDIO: 1, 2, 3, 6 (v5.4.306) ==================== */
+    /* ==================== KFIR APPEARANCE STUDIO: 1, 2, 3, 6 (v5.4.313) ==================== */
     html[data-kfir-theme="emerald"] .kfir-gradient,
     html[data-kfir-theme="emerald"] #app-header {
       background: linear-gradient(135deg, #064e3b 0%, #0f172a 55%, #065f46 100%) !important;
@@ -828,7 +828,7 @@
     <div id="login-gate-overlay" dir="rtl" lang="he" data-i18n-ignore="true" class="fixed inset-0 z-[9999] kfir-gradient flex flex-col items-center justify-center p-5 text-white">
         <div class="w-full max-w-sm bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-6 shadow-2xl">
             <div class="flex flex-col items-center text-center mb-6">
-                <span class="text-[11px] font-black bg-amber-400 text-slate-950 px-3 py-0.5 rounded-full mb-2">בא"ח 900 • v5.4.306</span>
+                <span class="text-[11px] font-black bg-amber-400 text-slate-950 px-3 py-0.5 rounded-full mb-2">בא"ח 900 • v5.4.313</span>
                 <h1 class="text-2xl font-black tracking-tight">רבנות בא"ח כפיר</h1>
                 <p class="text-xs text-blue-200 mt-1">כניסה מאובטחת • מערכת ניהול, בקרה וכשרות</p>
             </div>
@@ -1195,7 +1195,7 @@
 
                 <button type="button" id="home-rakaz-btn" onclick="selectRole('rakaz')" class="w-full bg-white hover:bg-blue-50/50 p-4 rounded-2xl card-shadow border border-blue-100 flex items-center justify-between role-card-fx text-right">
                     <div class="flex items-center gap-3.5">
-                        <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0 text-xl">📖</div>
+                        <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0 text-xl">🧭</div>
                         <div>
                             <h3 class="font-extrabold text-base text-slate-800">רכז מו"ר</h3>
                             <p class="text-xs text-slate-500">ספרי תורה, מטבחונים, טרקלינים, עירוב ובית כנסת</p>
@@ -1912,8 +1912,12 @@
                 <div id="havdalah-items-container" class="space-y-2"></div>
 
                 <div id="custom-qs-slot-synagogue" class="space-y-2.5"></div>
-                <button type="button" onclick="submitSynagogueAndHavdalahInspection()" class="w-full py-3.5 rounded-xl kfir-gradient text-white font-black text-sm shadow-lg active:scale-95 transition">
-                    שמור דוח ניקיון בית הכנסת וערכת הבדלה
+                <label class="flex items-center gap-2.5 p-3 rounded-xl bg-emerald-50/70 border border-emerald-200 cursor-pointer select-none">
+                    <input id="syn-include-cleaning-checkbox" type="checkbox" onchange="updateSynHavSaveBtnLabel()" class="w-4 h-4 accent-emerald-600 rounded">
+                    <span class="text-xs font-black text-emerald-950">כולל ניקיון בית הכנסת (אם לא מסומן — יישלח דיווח על ערכת הבדלה בלבד)</span>
+                </label>
+                <button id="syn-hav-save-btn" type="button" onclick="submitSynagogueAndHavdalahInspection()" class="w-full py-3.5 rounded-xl kfir-gradient text-white font-black text-sm shadow-lg active:scale-95 transition">
+                    שמור דוח ערכת הבדלה בלבד
                 </button>
             </div>
         </section>
@@ -3385,7 +3389,7 @@
                     <div class="w-12 h-12 rounded-2xl kfir-gradient text-amber-300 flex items-center justify-center text-xl">⚙️</div>
                     <div>
                         <h2 class="text-base font-black text-slate-800">הגדרות ופרטי מערכת</h2>
-                        <p class="text-xs text-blue-600 font-bold">גרסת אפליקציה: v5.4.306 • בא"ח כפיר 900</p>
+                        <p class="text-xs text-blue-600 font-bold">גרסת אפליקציה: v5.4.313 • בא"ח כפיר 900</p>
                     </div>
                 </div>
                 <div class="bg-slate-50 rounded-2xl p-3 text-xs space-y-1.5 border border-slate-200">
@@ -3407,7 +3411,7 @@
                     </div>
                 </div>
 
-                <!-- 1, 2, 3, 6: עיצוב ותצוגה אישית (v5.4.306) -->
+                <!-- 1, 2, 3, 6: עיצוב ותצוגה אישית (v5.4.313) -->
                 <div id="settings-kfir-appearance-box" data-i18n-ignore="true" class="bg-indigo-50/70 rounded-2xl p-3.5 border border-indigo-200 space-y-2.5 text-xs">
                     <div class="flex items-center justify-between gap-2">
                         <span class="font-black text-indigo-950">🎨 עיצוב ותצוגה אישית</span>
@@ -3666,7 +3670,7 @@
                 <div id="settings-version-history-box" class="bg-blue-50/70 rounded-2xl p-3.5 border border-blue-200 space-y-2 text-xs">
                     <div class="font-black text-blue-950 flex items-center justify-between">
                         <span>🚀 התקדמות ושינויים בגרסאות</span>
-                        <span class="bg-amber-400 text-slate-950 px-2 py-0.5 rounded-full text-[10px]">v5.4.306 עדכני</span>
+                        <span class="bg-amber-400 text-slate-950 px-2 py-0.5 rounded-full text-[10px]">v5.4.313 עדכני</span>
                     </div>
                     <div class="space-y-1.5 text-[11px] text-slate-700">
                         <div class="p-2 rounded-xl bg-white border border-amber-200">
@@ -3684,7 +3688,7 @@
                             </ul>
                         </div>
                         <div class="p-2 rounded-xl bg-white border border-blue-100">
-                            <div class="font-black text-blue-900">v5.4.306 • עדכון מתקדם (היום)</div>
+                            <div class="font-black text-blue-900">v5.4.313 • עדכון מתקדם (היום)</div>
                             <ul class="list-disc pr-4 mt-1 space-y-0.5 font-medium">
                                 <li>עריכת שמות בתי הכנסת במנהלים + הוספת <strong>בית הכנסת נצח נוב</strong> ואיפוס ספרי תורה ל"ללא שיבוץ".</li>
                                 <li>טפ"ש סעיף 1: רשימת קטניות ניתנת לעריכה + צילום תמונה חיה לכל קטניה.</li>
@@ -3715,7 +3719,7 @@
     <div id="updates-ticker-bar" class="fixed bottom-20 left-0 right-0 max-w-[400px] mx-auto ticker-bar-aurora text-amber-300 text-[11px] font-bold py-1 px-4 text-center z-20 border-t border-blue-400/70 overflow-hidden rounded-t-xl">
         <div id="updates-ticker-wrap" class="flex items-center justify-center gap-1.5 whitespace-nowrap min-w-0 max-w-full overflow-hidden">
             <span class="ticker-sparkle-icon shrink-0">✨</span>
-            <span id="updates-ticker-text" dir="rtl" class="inline-block min-w-0 max-w-full overflow-hidden" style="unicode-bidi: isolate; text-overflow: clip;">📢 ברוכים הבאים למערכת רבנות בא"ח כפיר • גרסה <bdi dir="ltr">v5.4.306</bdi></span>
+            <span id="updates-ticker-text" dir="rtl" class="inline-block min-w-0 max-w-full overflow-hidden" style="unicode-bidi: isolate; text-overflow: clip;">📢 ברוכים הבאים למערכת רבנות בא"ח כפיר • גרסה <bdi dir="ltr">v5.4.313</bdi></span>
             <span class="ticker-sparkle-icon shrink-0">✨</span>
         </div>
     </div>
@@ -4475,7 +4479,7 @@
             updatedAt: 0
         };
         var customTickerAnnouncements = [
-            '📢 ברוכים הבאים למערכת רבנות בא"ח כפיר • גרסה v5.4.306',
+            '📢 ברוכים הבאים למערכת רבנות בא"ח כפיר • גרסה v5.4.313',
             '🏪 כוורת: בפלס ביקורת בשרייה • בבקעות ביקורת חלבייה (נוהל רבצ"ר 05-03-04)'
         ];
 
@@ -4656,7 +4660,7 @@
                     if (Array.isArray(parsed.thursdayCmdChecklistItems) && parsed.thursdayCmdChecklistItems.length > 0) thursdayCmdChecklistItems = parsed.thursdayCmdChecklistItems.slice();
                     if (Array.isArray(parsed.thursdayCmdCustomWindows)) thursdayCmdCustomWindows = parsed.thursdayCmdCustomWindows.slice();
                     if (parsed.dailyChecklistLogs && typeof parsed.dailyChecklistLogs === 'object') dailyChecklistLogs = parsed.dailyChecklistLogs;
-                    // v5.4.306: Moved weekly evidence check below so systemArchiveLog is loaded first
+                    // v5.4.313: Moved weekly evidence check below so systemArchiveLog is loaded first
                     if (parsed.fridayChecklistOverride && typeof parsed.fridayChecklistOverride === 'object') fridayChecklistOverride = parsed.fridayChecklistOverride;
                     if (Array.isArray(parsed.weeklyQuizHistory)) weeklyQuizHistory = parsed.weeklyQuizHistory;
                     if (typeof refreshModuleInfoButtons === 'function') refreshModuleInfoButtons();
@@ -4704,9 +4708,9 @@
                         systemArchiveLog = parsed.systemArchiveLog.filter(function(a) { return a && (!a.id || !deletedArchiveIdsMap[String(a.id)]); });
                     }
                     if (typeof enforceCampScoreConsistency === 'function') enforceCampScoreConsistency();
-                    if (Array.isArray(parsed.commanderTasks)) commanderTasks = parsed.commanderTasks;
+                    if (Array.isArray(parsed.commanderTasks)) commanderTasks = parsed.commanderTasks.filter(function(_ct) { return (typeof isCommanderTaskDeleted === "function") ? !isCommanderTaskDeleted(_ct) : true; });
                     ensureDefaultCommanderTasks();
-                    if (Array.isArray(parsed.personalReminders)) personalReminders = parsed.personalReminders;
+                    if (Array.isArray(parsed.personalReminders)) personalReminders = parsed.personalReminders.filter(function(_pr) { return (typeof isPersonalReminderDeleted === "function") ? !isPersonalReminderDeleted(_pr) : true; });
                     if (Array.isArray(parsed.kitchenMenuAiIgnoreList)) { kitchenMenuAiIgnoreList = parsed.kitchenMenuAiIgnoreList.filter(Boolean); }
                     if (parsed.kitchenMenuOneTimeIgnoresByKey && typeof parsed.kitchenMenuOneTimeIgnoresByKey === 'object') { kitchenMenuOneTimeIgnoresByKey = parsed.kitchenMenuOneTimeIgnoresByKey; }
                     if (parsed.kitchenMenusByCampDay && typeof parsed.kitchenMenusByCampDay === 'object') {
@@ -5056,7 +5060,7 @@
             saveOfflineQueueState();
             updateOfflineSyncPill();
             if (wasPending && typeof showToast === 'function') {
-                /* v5.4.306: silent sync on reconnect/refresh without noisy toast */
+                /* v5.4.313: silent sync on reconnect/refresh without noisy toast */
             }
         }
         function flushOfflineQueue() {
@@ -5205,7 +5209,7 @@
                     if (typeof parsed.campScores[c] === 'number') campScores[c] = parsed.campScores[c];
                 });
             }
-            // v5.4.306: Moved enforceCampScoreConsistency() below so systemArchiveLog is loaded first
+            // v5.4.313: Moved enforceCampScoreConsistency() below so systemArchiveLog is loaded first
             if (parsed.campMissingItems && typeof parsed.campMissingItems === 'object') {
                 ['peles', 'bekaot', 'saara'].forEach(function(c) {
                     if (Array.isArray(parsed.campMissingItems[c])) campMissingItems[c] = parsed.campMissingItems[c];
@@ -5284,9 +5288,9 @@
                         systemArchiveLog = parsed.systemArchiveLog.filter(function(a) { return a && (!a.id || !deletedArchiveIdsMap[String(a.id)]); });
                     }
                     if (typeof enforceCampScoreConsistency === 'function') enforceCampScoreConsistency();
-                    if (Array.isArray(parsed.commanderTasks)) commanderTasks = parsed.commanderTasks;
+                    if (Array.isArray(parsed.commanderTasks)) commanderTasks = parsed.commanderTasks.filter(function(_ct) { return (typeof isCommanderTaskDeleted === "function") ? !isCommanderTaskDeleted(_ct) : true; });
                     ensureDefaultCommanderTasks();
-            if (Array.isArray(parsed.personalReminders)) personalReminders = parsed.personalReminders;
+            if (Array.isArray(parsed.personalReminders)) personalReminders = parsed.personalReminders.filter(function(_pr) { return (typeof isPersonalReminderDeleted === "function") ? !isPersonalReminderDeleted(_pr) : true; });
             if (Array.isArray(parsed.kitchenMenuAiIgnoreList)) { kitchenMenuAiIgnoreList = parsed.kitchenMenuAiIgnoreList.filter(Boolean); }
             if (parsed.kitchenMenuOneTimeIgnoresByKey && typeof parsed.kitchenMenuOneTimeIgnoresByKey === 'object') {
                 if (!kitchenMenuOneTimeIgnoresByKey || typeof kitchenMenuOneTimeIgnoresByKey !== 'object') kitchenMenuOneTimeIgnoresByKey = {};
@@ -5972,7 +5976,7 @@
         // ציונים ופערים כולל בדיקת ספר תורה בכל המחנות
         var campScores = { peles: 0, bekaot: 0, saara: 0 };
         var lastWeeklyResetAt = 0;
-        var cleanSlateResetAt = 1797864000000; // v5.4.306: post-clean-slate floor so new reports always save to cloud
+        var cleanSlateResetAt = 1797864000000; // v5.4.313: post-clean-slate floor so new reports always save to cloud
         var deletedArchiveIdsMap = {};
         var quarterlyCooksTarget = 10;
         var monthlyMashgichimTarget = 10;
@@ -10279,7 +10283,7 @@
         function hasWeeklyCampEvidence(cKey) {
             if (!cKey) return false;
             var weekStartTs = getSunday14WeekStartTs();
-            // v5.4.306: STRICT week-scoped check. Ignore stale un-timestamped flags from last week
+            // v5.4.313: STRICT week-scoped check. Ignore stale un-timestamped flags from last week
             // (campKitchenettes, tapashSubmittedByCamp, havdalahStateByCamp, eiruvByCamp, empty campMissingItems)
             // and ALWAYS ignore daily end-of-day checklists ("צ'ק ליסט יומי" / "סוף יום").
             if (typeof systemArchiveLog !== 'undefined' && Array.isArray(systemArchiveLog)) {
@@ -10512,7 +10516,7 @@
             }
             enforceCampScoreConsistency();
             saveStateSafely();
-            var adminAdjust = 0; // v5.4.306: תא"ח בגרף חודשי בלבד
+            var adminAdjust = 0; // v5.4.313: תא"ח בגרף חודשי בלבד
             var p = Math.max(0, campScores.peles - adminAdjust);
             var b = campScores.bekaot;
             var s = campScores.saara;
@@ -11037,7 +11041,7 @@
 
             var campLabels = { peles: 'מחנה פלס', bekaot: 'מחנה בקעות', saara: 'מחנה סערה' };
             if (typeof enforceCampScoreConsistency === 'function') enforceCampScoreConsistency();
-            var adminAdjust = 0; // v5.4.306: תא"ח בגרף חודשי בלבד
+            var adminAdjust = 0; // v5.4.313: תא"ח בגרף חודשי בלבד
             var effectivePeles = Math.max(0, campScores.peles - adminAdjust);
             var filterForUser = function(arr) { return (arr || []).filter(function(it) { return it && it.action !== 'taach' && (!it.adminOnly || hasCommanderAccess()); }); };
             var items = [];
@@ -11237,7 +11241,7 @@
                     var _havSub = (_havActor ? ('בוצע ע״י ' + _havActor) : '') + (_havTime ? ((_havActor ? ' • ' : '') + _havTime) : '');
                     pushCompleted(_havLbl, (hStC.score || 0) + '%', "closeModal('missing-details-modal'); triggerMissingAction('" + cKey + "', 'havdalah')", _havSub, '__hav__' + cKey);
                 }
-                // v5.4.306: צ'ק ליסט יומי אינו נכלל ברשימת השלמות של מדד וגרף הבא"ח
+                // v5.4.313: צ'ק ליסט יומי אינו נכלל ברשימת השלמות של מדד וגרף הבא"ח
                 if (typeof tapashSubmittedByCamp !== 'undefined' && tapashSubmittedByCamp[cKey]) {
                     pushCompleted(cLbl + ' • טפ"ש משגיחים', 'הושלם ✓', "");
                 }
@@ -14089,7 +14093,7 @@
                     };
                 })
             });
-            // v5.4.306: Tapash contributes up to 10 pts ONCE per week — re-editing adds 0 pts to the graph
+            // v5.4.313: Tapash contributes up to 10 pts ONCE per week — re-editing adds 0 pts to the graph
             if (!window._campTapashScorePts) window._campTapashScorePts = {};
             if (!window.tapashSubmittedByCamp) window.tapashSubmittedByCamp = {};
             var _tapAlreadyScored = Boolean(
@@ -14746,7 +14750,7 @@
             }
             var score = calculateBothTaachBagsScore();
             taachLastInspectedDate = new Date().toLocaleDateString('he-IL');
-            taachAdminPenalty = 0; // v5.4.306: תיק תא"ח עבר לגרף החודשי ואינו מוריד נקודות מהגרף השבועי
+            taachAdminPenalty = 0; // v5.4.313: תיק תא"ח עבר לגרף החודשי ואינו מוריד נקודות מהגרף השבועי
 
             if (score === 100) {
                 campMissingItems.peles = (campMissingItems.peles || []).filter(function(m) { return m.action !== 'taach'; });
@@ -14863,7 +14867,7 @@
             return Math.round((passed / total) * 100);
         }
 
-        // v5.4.306: Strict proportional share over ALL companies (final 100% only when ALL companies are submitted)
+        // v5.4.313: Strict proportional share over ALL companies (final 100% only when ALL companies are submitted)
         function getCampTreklinimAverageScore(camp) {
             var list = campTreklinimCompanies[camp] || [];
             if (!list.length) return 0;
@@ -14886,7 +14890,7 @@
                     var obj = JSON.parse(raw);
                     if (obj && obj[guardKey]) return true;
                 }
-                // v5.4.306: Cross-device weekly lock using cloud-synced systemArchiveLog
+                // v5.4.313: Cross-device weekly lock using cloud-synced systemArchiveLog
                 if (typeof systemArchiveLog !== 'undefined' && Array.isArray(systemArchiveLog)) {
                     var wsTs = (typeof getSunday14WeekStartTs === 'function') ? getSunday14WeekStartTs() : 0;
                     var nm = String(name || '').trim();
@@ -15478,9 +15482,11 @@
                     notifyCommandersPush('🚨 חוסר בערכת הבדלה — ' + campHeb, activeSyn + ': ' + missingDetails.join(' | '));
                 }
             }
+            var _incCleanCb = document.getElementById('syn-include-cleaning-checkbox');
+            var _includeCleaning = Boolean(_incCleanCb && _incCleanCb.checked);
             var havPhotos = [];
             try {
-                if (st && st.mediaData) havPhotos.push({ label: 'ניקיון בית הכנסת • ' + activeSyn, dataUrl: st.mediaData });
+                if (_includeCleaning && st && st.mediaData) havPhotos.push({ label: 'ניקיון בית הכנסת • ' + activeSyn, dataUrl: st.mediaData });
                 if (st && Array.isArray(st.photos)) {
                     st.photos.forEach(function(hp, hpi) {
                         var hUrl = (typeof hp === 'string') ? hp : (hp && (hp.dataUrl || hp.url || ''));
@@ -15493,7 +15499,8 @@
                     });
                 }
             } catch (eHavP) {}
-            recordAndNotifyCommanderAction('ביקורות', currentCamp, 'הוזן ניקיון וערכת הבדלה' + (syns.length > 1 ? (' — ' + activeSyn) : ''), havStatusText, { photos: havPhotos, itemsSnapshot: havSnap });
+            var _havReportTitle = (_includeCleaning ? 'הוזן ניקיון וערכת הבדלה' : 'בדיקת ערכת הבדלה') + (syns.length > 1 ? (' — ' + activeSyn) : '');
+            recordAndNotifyCommanderAction('ביקורות', currentCamp, _havReportTitle, havStatusText, { photos: havPhotos, itemsSnapshot: havSnap });
             if (typeof saveStateSafely === 'function') saveStateSafely();
             if (!allSynsDone && remainingSyns.length > 0) {
                 selectedHavdalahSynagogueByCamp[currentCamp] = remainingSyns[0];
@@ -15504,7 +15511,7 @@
                 return;
             }
             triggerCelebration();
-            showToast('דוח ניקיון בית הכנסת וערכת הבדלה נשמר ושוקלל!');
+            showToast(_includeCleaning ? 'דוח ניקיון בית הכנסת וערכת הבדלה נשמר ושוקלל!' : 'דוח ערכת הבדלה בלבד נשמר ושוקלל!');
             selectCamp(currentCamp);
         }
 
@@ -15743,7 +15750,7 @@
             if (!modal) return;
             if (aiChatHistory.length === 0) {
                 var todayMeta = getCombinedDateSummary();
-                var adminAdjust = 0; // v5.4.306: תא"ח בגרף חודשי בלבד
+                var adminAdjust = 0; // v5.4.313: תא"ח בגרף חודשי בלבד
                 var avgNow = Math.round((Math.max(0, campScores.peles - adminAdjust) + campScores.bekaot + campScores.saara) / 3);
                 aiChatHistory.push({
                     sender: 'ai',
@@ -15880,7 +15887,7 @@
 
             // 2. ציונים ופערים
             if (hasAny(['ציון', 'ציונים', 'פער', 'מדד', 'חסר', 'אחוז'])) {
-                var adminAdjust = 0; // v5.4.306: תא"ח בגרף חודשי בלבד
+                var adminAdjust = 0; // v5.4.313: תא"ח בגרף חודשי בלבד
                 var p = Math.max(0, campScores.peles - adminAdjust);
                 var b = campScores.bekaot;
                 var s = campScores.saara;
@@ -19969,7 +19976,7 @@
         }
 
 
-        // v5.4.306: Exact synagogue AC counts + per-unit metadata (noFilters, broken/note/commander-release, acNumber+edit, brand, photo, isClean)
+        // v5.4.313: Exact synagogue AC counts + per-unit metadata (noFilters, broken/note/commander-release, acNumber+edit, brand, photo, isClean)
         var SYNAGOGUE_AC_PRESETS = {
             'peles::בית הכנסת נצח אוגוסט': { right: 2, center: 0, left: 2, back: 0, customPositions: [] },
             'peles::בית הכנסת נצח נוב': { right: 2, center: 0, left: 2, back: 0, customPositions: [] },
@@ -23691,6 +23698,15 @@
             if (commanderTasks[idx].id && dismissedDefaultTaskIds.indexOf(commanderTasks[idx].id) === -1) {
                 dismissedDefaultTaskIds.push(commanderTasks[idx].id);
             }
+            try {
+                var _dtTarget = commanderTasks[idx];
+                if (_dtTarget) {
+                    var _dtMap = JSON.parse(localStorage.getItem('kfir_deleted_cmd_tasks_v1') || '{}') || {};
+                    if (_dtTarget.id) _dtMap['id:' + String(_dtTarget.id)] = Date.now();
+                    _dtMap['txt:' + String(_dtTarget.title || _dtTarget.text || '').trim()] = Date.now();
+                    localStorage.setItem('kfir_deleted_cmd_tasks_v1', JSON.stringify(_dtMap));
+                }
+            } catch (_eDt) {}
             commanderTasks.splice(idx, 1);
             if (editingCommanderTaskIdx === idx) editingCommanderTaskIdx = -1;
             saveStateSafely();
@@ -23706,7 +23722,7 @@
         }
 
         
-        // === Exact-Time Personal & Shift Reminder Scheduler + Due-Time Checker (v5.4.306) ===
+        // === Exact-Time Personal & Shift Reminder Scheduler + Due-Time Checker (v5.4.313) ===
         var KFIR_DUE_REM_KEY = 'kfir_due_rem_fired_v1';
 
         function getPersonalReminderNotifId(rem) {
@@ -24074,12 +24090,49 @@
             showToast('התזכורת האישית עודכנה!');
         }
 
+        function getPersonalReminderKey(r) {
+            if (!r) return '';
+            if (r.id) return 'id:' + String(r.id);
+            return 'txt:' + String(r.title || r.text || '').trim() + '|' + String(r.date || '') + '|' + String(r.time || '');
+        }
+        function getDeletedPersonalReminderMap() {
+            try {
+                if (!window._deletedPersonalRemindersMap) {
+                    window._deletedPersonalRemindersMap = JSON.parse(localStorage.getItem('kfir_deleted_personal_reminders_v1') || '{}') || {};
+                }
+            } catch (_eDpr) {
+                window._deletedPersonalRemindersMap = {};
+            }
+            return window._deletedPersonalRemindersMap;
+        }
+        function isPersonalReminderDeleted(r) {
+            var map = getDeletedPersonalReminderMap();
+            if (!r) return true;
+            if (r.id && map['id:' + String(r.id)]) return true;
+            var fk = 'txt:' + String(r.title || r.text || '').trim() + '|' + String(r.date || '') + '|' + String(r.time || '');
+            return Boolean(map[fk]);
+        }
         function deletePersonalReminder(idx) {
-            if (!personalReminders[idx]) return;
-            cancelPersonalReminderLocalNotif(personalReminders[idx]);
+            var target = personalReminders[idx];
+            if (!target) return;
+            cancelPersonalReminderLocalNotif(target);
+            try {
+                var dMap = getDeletedPersonalReminderMap();
+                var nowTs = Date.now();
+                if (target.id) dMap['id:' + String(target.id)] = nowTs;
+                dMap['txt:' + String(target.title || target.text || '').trim() + '|' + String(target.date || '') + '|' + String(target.time || '')] = nowTs;
+                localStorage.setItem('kfir_deleted_personal_reminders_v1', JSON.stringify(dMap));
+            } catch (_eDprS) {}
             personalReminders.splice(idx, 1);
             if (editingPersonalReminderIdx === idx) editingPersonalReminderIdx = -1;
+            try {
+                window._lastLocalMutationAt = Date.now();
+                if (typeof lastLocalMutationAt !== 'undefined') lastLocalMutationAt = Date.now();
+            } catch (_eMut) {}
             saveStateSafely();
+            if (typeof pushStateToServer === 'function' && typeof buildStatePayload === 'function') {
+                try { pushStateToServer(buildStatePayload()); } catch (_ePushRem) {}
+            }
             renderRemindersAndTasks();
             renderCommandersBottomCalendarAndReminders();
             showToast('התזכורת האישית הוסרה');
@@ -24758,7 +24811,7 @@
         }
 
         
-        // === Relative Hebrew Time Labels & Live Countdown for Bell Alerts (v5.4.306) ===
+        // === Relative Hebrew Time Labels & Live Countdown for Bell Alerts (v5.4.313) ===
         function getStartOfDayMs(dt) {
             return new Date(dt.getFullYear(), dt.getMonth(), dt.getDate()).getTime();
         }
@@ -25046,7 +25099,7 @@
             var storedKey = '';
             try { storedKey = localStorage.getItem('rabanut_last_auto_weekly_reset_key_v2_1400') || ''; } catch (e) {}
             if (!lastSundayResetKey && storedKey) lastSundayResetKey = storedKey;
-            // v5.4.306: NEVER wipe scores on a fresh browser/Canvas/F5 load when no prior week key exists!
+            // v5.4.313: NEVER wipe scores on a fresh browser/Canvas/F5 load when no prior week key exists!
             if (!forceRealWeekRollover && !lastSundayResetKey) {
                 lastSundayResetKey = currentKey;
                 try { localStorage.setItem('rabanut_last_auto_weekly_reset_key_v2_1400', currentKey); } catch (e) {}
@@ -25258,7 +25311,7 @@
             var wrap = document.getElementById('updates-ticker-wrap');
             if (!el || customTickerAnnouncements.length === 0) return;
             tickerIndex = tickerIndex % customTickerAnnouncements.length;
-            var nextText = String(customTickerAnnouncements[tickerIndex] || '').replace(/גרסה v\d+\.\d+\.\d+/g, 'גרסה v5.4.306');
+            var nextText = String(customTickerAnnouncements[tickerIndex] || '').replace(/גרסה v\d+\.\d+\.\d+/g, 'גרסה v5.4.313');
             var prevText = tickerLastRenderedText || el.textContent || nextText;
             var activeAnim = tickerAnimClasses[tickerAnimStep % tickerAnimClasses.length];
             tickerLastRenderedText = nextText;
@@ -25416,6 +25469,14 @@
             if (!wrap) return;
             var now = new Date();
             var weekKey = now.getFullYear() + '-W' + getISOWeekNumber(now);
+            try {
+                var _wkClk = Number(localStorage.getItem('kfir_wk_sum_clicks_' + weekKey) || 0);
+                var _wkBan = document.getElementById('home-auto-summary-banner');
+                if (_wkClk >= 2 && _wkBan) {
+                    _wkBan.classList.add('hidden');
+                    return;
+                }
+            } catch (_eWkH) {}
             var sentMap = (autoSummaryConfig && autoSummaryConfig.sentRecipientsByWeek && autoSummaryConfig.sentRecipientsByWeek[weekKey]) || {};
             var recs = getAutoSummaryRecipients();
             if (!recs.length) {
@@ -25499,6 +25560,16 @@
         }
 
         function sendWeeklySummaryToWhatsApp(slot) {
+            try {
+                var _nw = new Date();
+                var _wkK = _nw.getFullYear() + '-W' + getISOWeekNumber(_nw);
+                var _cnt = Number(localStorage.getItem('kfir_wk_sum_clicks_' + _wkK) || 0) + 1;
+                localStorage.setItem('kfir_wk_sum_clicks_' + _wkK, String(_cnt));
+                if (_cnt >= 2) {
+                    var _bHide = document.getElementById('home-auto-summary-banner');
+                    if (_bHide) setTimeout(function() { _bHide.classList.add('hidden'); }, 400);
+                }
+            } catch (_eWkC) {}
             if (!hasCommanderAccess()) {
                 return showToast('רק מנהלים יכולים לשלוח סיכום שבועי לוואטסאפ');
             }
@@ -25595,7 +25666,7 @@
                 setTimeout(function() { syncStateFromServer('silent_force'); }, 50);
             }
 
-            var maxWaitMs = 4500; // v5.4.306: wait up to 4.5s for real cloud sync (closes immediately once cloudSynced=true)
+            var maxWaitMs = 4500; // v5.4.313: wait up to 4.5s for real cloud sync (closes immediately once cloudSynced=true)
             var minWaitMs = 250;
             _startupSyncPillTimer = setInterval(function() {
                 var elapsed = Date.now() - startTs;
@@ -26863,7 +26934,7 @@
                             return normA === normMsg || normMsg.indexOf(normA) === 0;
                         });
                         if (alreadyArchived) continue;
-                        // v5.4.306: Never re-create archive entries from dismissed alerts or cleared Havdalah/Synagogue camps
+                        // v5.4.313: Never re-create archive entries from dismissed alerts or cleared Havdalah/Synagogue camps
                         var _isDismissedAlert = false;
                         if (typeof userDismissedAlertsByUserId === 'object' && userDismissedAlertsByUserId) {
                             var _dKey = (typeof getAlertKey === 'function') ? getAlertKey(msg) : '';
@@ -26908,7 +26979,7 @@
                     try { _lastNotifiedArch = localStorage.getItem('rabanut_last_notified_archive_alert_v1') || ''; } catch (e) {}
                     if (window._kfirAlertsSyncedOnce && diff > 0 && _topMsg && _topMsg !== _lastNotifiedArch && _topMsg.indexOf('⏰ תזכורת') !== 0 && _topMsg.indexOf('🌙 תזכורת') !== 0) {
                         try { localStorage.setItem('rabanut_last_notified_archive_alert_v1', _topMsg); } catch (e) {}
-                        /* v5.4.306: disabled duplicate local push — OneSignal cloud push delivers this cleanly */
+                        /* v5.4.313: disabled duplicate local push — OneSignal cloud push delivers this cleanly */
                     } else if (_topMsg) {
                         try { localStorage.setItem('rabanut_last_notified_archive_alert_v1', _topMsg); } catch (e) {}
                     }
@@ -27352,8 +27423,7 @@
                 '<div class="space-y-1.5">' +
                     '<label for="my-choger-code-input" class="block text-xs font-black text-slate-800">🔑 קוד החוגר שלי</label>' +
                     '<div class="flex items-center gap-1.5">' +
-                        '<input id="my-choger-code-input" type="password" inputmode="numeric" autocomplete="off" value="' + (typeof esc === 'function' ? esc(data.code) : data.code) + '" placeholder="הזן קוד חוגר אישי..." class="flex-1 min-w-0 rounded-xl border border-slate-300 px-3 py-2 text-sm font-black tracking-widest bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">' +
-                        '<button type="button" id="my-choger-toggle-eye" onclick="toggleMyChogerCodeVisibility()" class="whitespace-nowrap shrink-0 px-2.5 py-2 rounded-xl bg-slate-100 border border-slate-200 text-slate-700 text-[11px] font-black">👁️ הצג</button>' +
+                        '<input id="my-choger-code-input" type="text" inputmode="numeric" autocomplete="off" value="' + (typeof esc === 'function' ? esc(data.code) : data.code) + '" placeholder="הזן קוד חוגר אישי..." class="flex-1 min-w-0 rounded-xl border border-slate-300 px-3 py-2 text-sm font-black tracking-widest bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">' +
                     '</div>' +
                     '<div class="flex items-center gap-1.5">' +
                         '<button type="button" onclick="saveMyChogerCode()" class="flex-1 py-2 rounded-xl kfir-gradient text-white text-xs font-black shadow-sm active:scale-95 transition">💾 שמור קוד</button>' +
@@ -30827,7 +30897,7 @@
     </div>
 
     <script id="v209-features-script">
-        // === v5.4.306: Deputy Commander (יהונתן סעיד), Selective Archive Cleanup, Thursday Pre-Shabbat Commanders Checklist ===
+        // === v5.4.313: Deputy Commander (יהונתן סעיד), Selective Archive Cleanup, Thursday Pre-Shabbat Commanders Checklist ===
         function isDeputyCommanderUser() {
             if (typeof currentUser === 'undefined' || !currentUser) return false;
             if (currentUser.isDeputyCommander === true || currentUser.role === 'deputy_commander') return true;
@@ -31546,7 +31616,7 @@
         }
       })();
     
-        // === v5.4.306: Universal Commander Questionnaire Builder (All Screens) ===
+        // === v5.4.313: Universal Commander Questionnaire Builder (All Screens) ===
         var UNIVERSAL_QUESTION_SCREENS = [
             { key: 'kitchenettes', screenId: 'screen-kitchenettes', label: '🍽️ מטבחונים' },
             { key: 'treklinim', screenId: 'screen-treklinim', label: '🏕️ טרקלינים' },
@@ -31872,7 +31942,7 @@
     </div>
 
     <script>
-        // v5.4.306: משרד של הרב (רכזי מו"ר ורב הבא"ח) + ניהול שורות חודשיות למנהלים
+        // v5.4.313: משרד של הרב (רכזי מו"ר ורב הבא"ח) + ניהול שורות חודשיות למנהלים
         var rabbiOfficeCustomItems = [];
         try {
             var _rawRo = localStorage.getItem('rabanut_kfir_rabbi_office_items_v1');
@@ -32285,17 +32355,31 @@
                 return;
             }
             var st = getPeriodWhatsappWindowStatus();
+            var todayKey = new Date().toISOString().slice(0, 10);
+            if (typeof window._kfirShowMonthlyWaRoll !== 'boolean') {
+                window._kfirShowMonthlyWaRoll = (Math.random() < 0.3);
+            }
+            if (typeof window._kfirShowQuarterlyWaRoll !== 'boolean') {
+                window._kfirShowQuarterlyWaRoll = (Math.random() < 0.3);
+            }
             var cards = [];
             if (st.showMonthly) {
-                cards.push(
-                    '<div class="p-3 rounded-2xl bg-emerald-50 border-2 border-emerald-300 shadow-xs flex items-center justify-between gap-2">' +
-                        '<div class="text-right">' +
-                            '<div class="text-[11px] font-black text-emerald-950">🗓️ שבוע לסוף החודש (' + st.daysLeft + ' ימים נותרו)</div>' +
-                            '<div class="text-[10px] font-bold text-emerald-800">שלח עדכון חודשי מסודר בוואטסאפ</div>' +
-                        '</div>' +
-                        '<button type="button" onclick="sendPeriodWhatsappReport(\'monthly\')" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-[11px] shrink-0 shadow">📲 וואטסאפ</button>' +
-                    '</div>'
-                );
+                var mDismissed = false;
+                try { mDismissed = Boolean(localStorage.getItem('kfir_wa_dismiss_m_' + todayKey)); } catch (_eMD) {}
+                if (!mDismissed && window._kfirShowMonthlyWaRoll) {
+                    cards.push(
+                        '<div class="p-3 rounded-2xl bg-emerald-50 border-2 border-emerald-300 shadow-xs flex items-center justify-between gap-2">' +
+                            '<div class="text-right">' +
+                                '<div class="text-[11px] font-black text-emerald-950">🗓️ שבוע לסוף החודש (' + st.daysLeft + ' ימים נותרו)</div>' +
+                                '<div class="text-[10px] font-bold text-emerald-800">שלח עדכון חודשי מסודר בוואטסאפ</div>' +
+                            '</div>' +
+                            '<div class="flex items-center gap-1.5 shrink-0">' +
+                                '<button type="button" onclick="sendPeriodWhatsappReport(\'monthly\')" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-[11px] shadow">📲 וואטסאפ</button>' +
+                                '<button type="button" onclick="try{localStorage.setItem(\'kfir_wa_dismiss_m_' + todayKey + '\',\'1\');}catch(e){} window._kfirShowMonthlyWaRoll=false; checkAndRenderPeriodWhatsappReminders();" class="w-6 h-6 rounded-full bg-emerald-200/70 text-emerald-900 font-black text-xs flex items-center justify-center">✕</button>' +
+                            '</div>' +
+                        '</div>'
+                    );
+                }
                 try {
                     var mNotifKey = 'kfir_wa_notif_monthly_' + st.monthKey;
                     if (!localStorage.getItem(mNotifKey)) {
@@ -32307,15 +32391,22 @@
                 } catch (_eMN) {}
             }
             if (st.showQuarterly) {
-                cards.push(
-                    '<div class="p-3 rounded-2xl bg-amber-50 border-2 border-amber-300 shadow-xs flex items-center justify-between gap-2">' +
-                        '<div class="text-right">' +
-                            '<div class="text-[11px] font-black text-amber-950">📊 חצי חודש לסוף הרבעון (' + st.daysLeft + ' ימים נותרו)</div>' +
-                            '<div class="text-[10px] font-bold text-amber-800">שלח עדכון רבעוני מסודר בוואטסאפ</div>' +
-                        '</div>' +
-                        '<button type="button" onclick="sendPeriodWhatsappReport(\'quarterly\')" class="px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-black text-[11px] shrink-0 shadow">📲 וואטסאפ</button>' +
-                    '</div>'
-                );
+                var qDismissed = false;
+                try { qDismissed = Boolean(localStorage.getItem('kfir_wa_dismiss_q_' + todayKey)); } catch (_eQD) {}
+                if (!qDismissed && window._kfirShowQuarterlyWaRoll) {
+                    cards.push(
+                        '<div class="p-3 rounded-2xl bg-amber-50 border-2 border-amber-300 shadow-xs flex items-center justify-between gap-2">' +
+                            '<div class="text-right">' +
+                                '<div class="text-[11px] font-black text-amber-950">📊 חצי חודש לסוף הרבעון (' + st.daysLeft + ' ימים נותרו)</div>' +
+                                '<div class="text-[10px] font-bold text-amber-800">שלח עדכון רבעוני מסודר בוואטסאפ</div>' +
+                            '</div>' +
+                            '<div class="flex items-center gap-1.5 shrink-0">' +
+                                '<button type="button" onclick="sendPeriodWhatsappReport(\'quarterly\')" class="px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-black text-[11px] shadow">📲 וואטסאפ</button>' +
+                                '<button type="button" onclick="try{localStorage.setItem(\'kfir_wa_dismiss_q_' + todayKey + '\',\'1\');}catch(e){} window._kfirShowQuarterlyWaRoll=false; checkAndRenderPeriodWhatsappReminders();" class="w-6 h-6 rounded-full bg-amber-200/70 text-amber-900 font-black text-xs flex items-center justify-center">✕</button>' +
+                            '</div>' +
+                        '</div>'
+                    );
+                }
                 try {
                     var qNotifKey = 'kfir_wa_notif_quarterly_' + st.qKey;
                     if (!localStorage.getItem(qNotifKey)) {
@@ -32701,6 +32792,114 @@
                 };
             }
             setInterval(syncCycleReadinessVisibility, 800);
+        })();
+    </script>
+
+    <script>
+        function updateSynHavSaveBtnLabel() {
+            var cb = document.getElementById('syn-include-cleaning-checkbox');
+            var btn = document.getElementById('syn-hav-save-btn');
+            if (!btn) return;
+            btn.textContent = (cb && cb.checked) ? 'שמור דוח ניקיון בית הכנסת וערכת הבדלה' : 'שמור דוח ערכת הבדלה בלבד';
+        }
+    </script>
+
+    <script>
+        (function() {
+            var _allDeleteFns = [
+                'removeKitchenMenuOneTimeIgnoreTerm', 'removeKitchenMenuAiIgnoreTerm', 'removeKitchenMenuPhoto',
+                'deleteKitchenMenuForDay', 'removePrepItem', 'deleteBuildingFault', 'removeCombinedCalendarEvent',
+                'removeAiKnowledgeItem', 'removeSynagogueFromCamp', 'removeTorahBookFromCommanders',
+                'removeLegumeFromCommanders', 'removeTapashCategoryFromCommanders', 'removeTapashDepartmentFromCommanders',
+                'removeCustomTickerAnnouncement', 'removeWarehouseCategory', 'clearWarehouseItemPhoto',
+                'removeWarehouseInventoryItem', 'removeMikvehKeyPhoto', 'removeSynagogueAcCustomPosition',
+                'removeMonthlyMashgiachTraining', 'removeDailyActivityEntry', 'deleteHaganamBriefingItem',
+                'deleteHaganamBriefingLog', 'removeYeshivaDayEntry', 'removeMashgiachAdminRecord',
+                'removeMashgiachEvent', 'removeFridayChecklistItemByCommander', 'removeAuthorizedUser',
+                'deleteCommanderTask', 'clearAllAlertsFromBell', 'deletePersonalReminder',
+                'deleteWarehouseBinder', 'deleteWeeklyQuizQuestion', 'deleteDailyChecklistQuestion',
+                'deleteThursdayCmdItem', 'deleteThursdayCmdCustomWindow', 'deleteUniversalQuestion',
+                'deleteRabbiOfficeCustomItem', 'removeCookRecord', 'removeLegumeFromTapash'
+            ];
+            _allDeleteFns.forEach(function(fnName) {
+                var orig = window[fnName];
+                if (typeof orig !== 'function' || orig._kfirDeleteWrapped) return;
+                var wrapped = function() {
+                    var res = orig.apply(this, arguments);
+                    try {
+                        var _nowD = Date.now();
+                        window._lastLocalMutationAt = _nowD;
+                        if (typeof lastLocalMutationAt !== 'undefined') lastLocalMutationAt = _nowD;
+                    } catch (_eMut) {}
+                    if (typeof saveStateSafely === 'function') {
+                        try { saveStateSafely(); } catch (_eSv) {}
+                    }
+                    if (typeof pushStateToServer === 'function' && typeof buildStatePayload === 'function') {
+                        try { pushStateToServer(buildStatePayload()); } catch (_ePu) {}
+                    }
+                    return res;
+                };
+                wrapped._kfirDeleteWrapped = true;
+                window[fnName] = wrapped;
+            });
+        })();
+    </script>
+
+    <script>
+        function getDeletedCmdTasksMap() {
+            try {
+                if (!window._deletedCmdTasksMap) {
+                    window._deletedCmdTasksMap = JSON.parse(localStorage.getItem('kfir_deleted_cmd_tasks_v1') || '{}') || {};
+                }
+            } catch (_eDct) {
+                window._deletedCmdTasksMap = {};
+            }
+            return window._deletedCmdTasksMap;
+        }
+        function isCommanderTaskDeleted(t) {
+            if (!t) return true;
+            var map = getDeletedCmdTasksMap();
+            if (t.id && map['id:' + String(t.id)]) return true;
+            var fk = 'txt:' + String(t.title || t.text || '').trim();
+            return Boolean(fk !== 'txt:' && map[fk]);
+        }
+        (function() {
+            var _origBuildT = (typeof buildStatePayload === 'function') ? buildStatePayload : null;
+            if (_origBuildT) {
+                buildStatePayload = function() {
+                    var p = _origBuildT.apply(this, arguments) || {};
+                    try { p.deletedCmdTasksMap = getDeletedCmdTasksMap(); } catch (_e1) {}
+                    try { p.deletedPersonalRemindersMap = (typeof getDeletedPersonalReminderMap === 'function') ? getDeletedPersonalReminderMap() : {}; } catch (_e2) {}
+                    return p;
+                };
+            }
+            var _origApplyT = (typeof applyParsedStateObject === 'function') ? applyParsedStateObject : null;
+            if (_origApplyT) {
+                applyParsedStateObject = function(parsed) {
+                    try {
+                        if (parsed && parsed.deletedCmdTasksMap && typeof parsed.deletedCmdTasksMap === 'object') {
+                            var dm = getDeletedCmdTasksMap();
+                            Object.assign(dm, parsed.deletedCmdTasksMap);
+                            localStorage.setItem('kfir_deleted_cmd_tasks_v1', JSON.stringify(dm));
+                        }
+                        if (parsed && parsed.deletedPersonalRemindersMap && typeof parsed.deletedPersonalRemindersMap === 'object' && typeof getDeletedPersonalReminderMap === 'function') {
+                            var pm = getDeletedPersonalReminderMap();
+                            Object.assign(pm, parsed.deletedPersonalRemindersMap);
+                            localStorage.setItem('kfir_deleted_personal_reminders_v1', JSON.stringify(pm));
+                        }
+                    } catch (_e3) {}
+                    var res = _origApplyT.apply(this, arguments);
+                    try {
+                        if (Array.isArray(commanderTasks)) {
+                            commanderTasks = commanderTasks.filter(function(_ct) { return !isCommanderTaskDeleted(_ct); });
+                        }
+                        if (Array.isArray(personalReminders) && typeof isPersonalReminderDeleted === 'function') {
+                            personalReminders = personalReminders.filter(function(_pr) { return !isPersonalReminderDeleted(_pr); });
+                        }
+                    } catch (_e4) {}
+                    return res;
+                };
+            }
         })();
     </script>
 </body>
