@@ -424,7 +424,7 @@
         body {
             padding-bottom: calc(7.5rem + env(safe-area-inset-bottom, 0px));
         }
-        /* v5.4.320: Universal safe-area clearance for ALL modals on Android 3-button / gesture nav & notch */
+        /* v5.4.322: Universal safe-area clearance for ALL modals on Android 3-button / gesture nav & notch */
         [id$="-modal"].fixed.inset-0:not(#fullscreen-media-modal),
         #force-update-overlay.fixed.inset-0,
         #exit-confirm-modal.fixed.inset-0,
@@ -750,7 +750,7 @@
             will-change: transform;
         }
     
-    /* ==================== KFIR APPEARANCE STUDIO: 1, 2, 3, 6 (v5.4.320) ==================== */
+    /* ==================== KFIR APPEARANCE STUDIO: 1, 2, 3, 6 (v5.4.322) ==================== */
     html[data-kfir-theme="emerald"] .kfir-gradient,
     html[data-kfir-theme="emerald"] #app-header {
       background: linear-gradient(135deg, #064e3b 0%, #0f172a 55%, #065f46 100%) !important;
@@ -828,7 +828,7 @@
     <div id="login-gate-overlay" dir="rtl" lang="he" data-i18n-ignore="true" class="fixed inset-0 z-[9999] kfir-gradient flex flex-col items-center justify-center p-5 text-white">
         <div class="w-full max-w-sm bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-6 shadow-2xl">
             <div class="flex flex-col items-center text-center mb-6">
-                <span class="text-[11px] font-black bg-amber-400 text-slate-950 px-3 py-0.5 rounded-full mb-2">בא"ח 900 • v5.4.320</span>
+                <span class="text-[11px] font-black bg-amber-400 text-slate-950 px-3 py-0.5 rounded-full mb-2">בא"ח 900 • v5.4.322</span>
                 <h1 class="text-2xl font-black tracking-tight">רבנות בא"ח כפיר</h1>
                 <p class="text-xs text-blue-200 mt-1">כניסה מאובטחת • מערכת ניהול, בקרה וכשרות</p>
             </div>
@@ -3389,7 +3389,7 @@
                     <div class="w-12 h-12 rounded-2xl kfir-gradient text-amber-300 flex items-center justify-center text-xl">⚙️</div>
                     <div>
                         <h2 class="text-base font-black text-slate-800">הגדרות ופרטי מערכת</h2>
-                        <p class="text-xs text-blue-600 font-bold">גרסת אפליקציה: v5.4.320 • בא"ח כפיר 900</p>
+                        <p class="text-xs text-blue-600 font-bold">גרסת אפליקציה: v5.4.322 • בא"ח כפיר 900</p>
                     </div>
                 </div>
                 <div class="bg-slate-50 rounded-2xl p-3 text-xs space-y-1.5 border border-slate-200">
@@ -3411,7 +3411,7 @@
                     </div>
                 </div>
 
-                <!-- 1, 2, 3, 6: עיצוב ותצוגה אישית (v5.4.320) -->
+                <!-- 1, 2, 3, 6: עיצוב ותצוגה אישית (v5.4.322) -->
                 <div id="settings-kfir-appearance-box" data-i18n-ignore="true" class="bg-indigo-50/70 rounded-2xl p-3.5 border border-indigo-200 space-y-2.5 text-xs">
                     <div class="flex items-center justify-between gap-2">
                         <span class="font-black text-indigo-950">🎨 עיצוב ותצוגה אישית</span>
@@ -3670,7 +3670,7 @@
                 <div id="settings-version-history-box" class="bg-blue-50/70 rounded-2xl p-3.5 border border-blue-200 space-y-2 text-xs">
                     <div class="font-black text-blue-950 flex items-center justify-between">
                         <span>🚀 התקדמות ושינויים בגרסאות</span>
-                        <span class="bg-amber-400 text-slate-950 px-2 py-0.5 rounded-full text-[10px]">v5.4.320 עדכני</span>
+                        <span class="bg-amber-400 text-slate-950 px-2 py-0.5 rounded-full text-[10px]">v5.4.322 עדכני</span>
                     </div>
                     <div class="space-y-1.5 text-[11px] text-slate-700">
                         <div class="p-2 rounded-xl bg-white border border-amber-200">
@@ -3688,7 +3688,7 @@
                             </ul>
                         </div>
                         <div class="p-2 rounded-xl bg-white border border-blue-100">
-                            <div class="font-black text-blue-900">v5.4.320 • עדכון מתקדם (היום)</div>
+                            <div class="font-black text-blue-900">v5.4.322 • עדכון מתקדם (היום)</div>
                             <ul class="list-disc pr-4 mt-1 space-y-0.5 font-medium">
                                 <li>עריכת שמות בתי הכנסת במנהלים + הוספת <strong>בית הכנסת נצח נוב</strong> ואיפוס ספרי תורה ל"ללא שיבוץ".</li>
                                 <li>טפ"ש סעיף 1: רשימת קטניות ניתנת לעריכה + צילום תמונה חיה לכל קטניה.</li>
@@ -3719,7 +3719,7 @@
     <div id="updates-ticker-bar" class="fixed bottom-20 left-0 right-0 max-w-[400px] mx-auto ticker-bar-aurora text-amber-300 text-[11px] font-bold py-1 px-4 text-center z-20 border-t border-blue-400/70 overflow-hidden rounded-t-xl">
         <div id="updates-ticker-wrap" class="flex items-center justify-center gap-1.5 whitespace-nowrap min-w-0 max-w-full overflow-hidden">
             <span class="ticker-sparkle-icon shrink-0">✨</span>
-            <span id="updates-ticker-text" dir="rtl" class="inline-block min-w-0 max-w-full overflow-hidden" style="unicode-bidi: isolate; text-overflow: clip;">📢 ברוכים הבאים למערכת רבנות בא"ח כפיר • גרסה <bdi dir="ltr">v5.4.320</bdi></span>
+            <span id="updates-ticker-text" dir="rtl" class="inline-block min-w-0 max-w-full overflow-hidden" style="unicode-bidi: isolate; text-overflow: clip;">📢 ברוכים הבאים למערכת רבנות בא"ח כפיר • גרסה <bdi dir="ltr">v5.4.322</bdi></span>
             <span class="ticker-sparkle-icon shrink-0">✨</span>
         </div>
     </div>
@@ -4479,7 +4479,7 @@
             updatedAt: 0
         };
         var customTickerAnnouncements = [
-            '📢 ברוכים הבאים למערכת רבנות בא"ח כפיר • גרסה v5.4.320',
+            '📢 ברוכים הבאים למערכת רבנות בא"ח כפיר • גרסה v5.4.322',
             '🏪 כוורת: בפלס ביקורת בשרייה • בבקעות ביקורת חלבייה (נוהל רבצ"ר 05-03-04)'
         ];
 
@@ -4660,7 +4660,7 @@
                     if (Array.isArray(parsed.thursdayCmdChecklistItems) && parsed.thursdayCmdChecklistItems.length > 0) thursdayCmdChecklistItems = parsed.thursdayCmdChecklistItems.slice();
                     if (Array.isArray(parsed.thursdayCmdCustomWindows)) thursdayCmdCustomWindows = parsed.thursdayCmdCustomWindows.slice();
                     if (parsed.dailyChecklistLogs && typeof parsed.dailyChecklistLogs === 'object') dailyChecklistLogs = parsed.dailyChecklistLogs;
-                    // v5.4.320: Moved weekly evidence check below so systemArchiveLog is loaded first
+                    // v5.4.322: Moved weekly evidence check below so systemArchiveLog is loaded first
                     if (parsed.fridayChecklistOverride && typeof parsed.fridayChecklistOverride === 'object') fridayChecklistOverride = parsed.fridayChecklistOverride;
                     if (Array.isArray(parsed.weeklyQuizHistory)) weeklyQuizHistory = parsed.weeklyQuizHistory;
                     if (typeof refreshModuleInfoButtons === 'function') refreshModuleInfoButtons();
@@ -4887,7 +4887,7 @@
 
         function buildSharedStatePayload() {
             return {
-                version: '5.4.320',
+                version: '5.4.322',
                 updatedAt: Date.now(),
                 users: authorizedUsers,
                 deletedUserIds: deletedUserIdsMap,
@@ -5060,7 +5060,7 @@
             saveOfflineQueueState();
             updateOfflineSyncPill();
             if (wasPending && typeof showToast === 'function') {
-                /* v5.4.320: silent sync on reconnect/refresh without noisy toast */
+                /* v5.4.322: silent sync on reconnect/refresh without noisy toast */
             }
         }
         function flushOfflineQueue() {
@@ -5094,7 +5094,7 @@
                     }
                 }
                 var payload = buildSharedStatePayload();
-                // v5.4.320: Only advance lastSyncedTimestamp from verified server responses so &since never hides newer remote inspections
+                // v5.4.322: Only advance lastSyncedTimestamp from verified server responses so &since never hides newer remote inspections
                 var jsonStr = JSON.stringify(payload);
                 try {
                     localStorage.setItem(APP_STORAGE_KEY, jsonStr);
@@ -5209,7 +5209,7 @@
                     if (typeof parsed.campScores[c] === 'number') campScores[c] = parsed.campScores[c];
                 });
             }
-            // v5.4.320: Moved enforceCampScoreConsistency() below so systemArchiveLog is loaded first
+            // v5.4.322: Moved enforceCampScoreConsistency() below so systemArchiveLog is loaded first
             if (parsed.campMissingItems && typeof parsed.campMissingItems === 'object') {
                 ['peles', 'bekaot', 'saara'].forEach(function(c) {
                     if (Array.isArray(parsed.campMissingItems[c])) campMissingItems[c] = parsed.campMissingItems[c];
@@ -5976,7 +5976,7 @@
         // ציונים ופערים כולל בדיקת ספר תורה בכל המחנות
         var campScores = { peles: 0, bekaot: 0, saara: 0 };
         var lastWeeklyResetAt = 0;
-        var cleanSlateResetAt = 1797864000000; // v5.4.320: post-clean-slate floor so new reports always save to cloud
+        var cleanSlateResetAt = 1797864000000; // v5.4.322: post-clean-slate floor so new reports always save to cloud
         var deletedArchiveIdsMap = {};
         var quarterlyCooksTarget = 10;
         var monthlyMashgichimTarget = 10;
@@ -10561,7 +10561,7 @@
             }
             enforceCampScoreConsistency();
             if (!skipSave) saveStateSafely(true);
-            var adminAdjust = 0; // v5.4.320: תא"ח בגרף חודשי בלבד
+            var adminAdjust = 0; // v5.4.322: תא"ח בגרף חודשי בלבד
             var p = Math.max(0, campScores.peles - adminAdjust);
             var b = campScores.bekaot;
             var s = campScores.saara;
@@ -11086,7 +11086,7 @@
 
             var campLabels = { peles: 'מחנה פלס', bekaot: 'מחנה בקעות', saara: 'מחנה סערה' };
             if (typeof enforceCampScoreConsistency === 'function') enforceCampScoreConsistency();
-            var adminAdjust = 0; // v5.4.320: תא"ח בגרף חודשי בלבד
+            var adminAdjust = 0; // v5.4.322: תא"ח בגרף חודשי בלבד
             var effectivePeles = Math.max(0, campScores.peles - adminAdjust);
             var filterForUser = function(arr) { return (arr || []).filter(function(it) { return it && it.action !== 'taach' && (!it.adminOnly || hasCommanderAccess()); }); };
             var items = [];
@@ -11286,7 +11286,7 @@
                     var _havSub = (_havActor ? ('בוצע ע״י ' + _havActor) : '') + (_havTime ? ((_havActor ? ' • ' : '') + _havTime) : '');
                     pushCompleted(_havLbl, (hStC.score || 0) + '%', "closeModal('missing-details-modal'); triggerMissingAction('" + cKey + "', 'havdalah')", _havSub, '__hav__' + cKey);
                 }
-                // v5.4.320: צ'ק ליסט יומי אינו נכלל ברשימת השלמות של מדד וגרף הבא"ח
+                // v5.4.322: צ'ק ליסט יומי אינו נכלל ברשימת השלמות של מדד וגרף הבא"ח
                 if (typeof tapashSubmittedByCamp !== 'undefined' && tapashSubmittedByCamp[cKey]) {
                     pushCompleted(cLbl + ' • טפ"ש משגיחים', 'הושלם ✓', "");
                 }
@@ -11301,8 +11301,13 @@
                 };
                 Object.keys(defaultAreaNames[cKey] || {}).forEach(function(act) {
                     if (curMissingActions.indexOf(act) === -1) {
+                        if ((act === 'havdalah' || act === 'synagogue') && hStC && hStC.checked) return;
+                        var _areaLbl = defaultAreaNames[cKey][act];
+                        if ((act === 'havdalah' || act === 'synagogue') && !(hStC && (hStC.synagoguePhoto || hStC.cleaned || hStC.cleaningDone))) {
+                            _areaLbl = 'ערכת הבדלה בלבד';
+                        }
                         var _arcPass = (act === 'havdalah' || act === 'synagogue') ? ('__hav__' + cKey) : '';
-                        pushCompleted(cLbl + ' • ' + defaultAreaNames[cKey][act], 'בוצע ✓', "closeModal('missing-details-modal'); triggerMissingAction('" + cKey + "', '" + act + "')", '', _arcPass);
+                        pushCompleted(cLbl + ' • ' + _areaLbl, 'בוצע ✓', "closeModal('missing-details-modal'); triggerMissingAction('" + cKey + "', '" + act + "')", '', _arcPass);
                     }
                 });
             });
@@ -11316,6 +11321,10 @@
                     var _arcChkTxt = String(arc.title || '') + ' ' + String(arc.category || '');
                     if (_arcChkTxt.indexOf('תזכורת') !== -1 || _arcChkTxt.indexOf('⏰') !== -1) return;
                     var arcCamp = arc.camp || '';
+                    if ((_arcChkTxt.indexOf('הבדלה') !== -1 || _arcChkTxt.indexOf('בית הכנסת') !== -1 || _arcChkTxt.indexOf('בית כנסת') !== -1) &&
+                        typeof havdalahStateByCamp === 'object' && havdalahStateByCamp && havdalahStateByCamp[arcCamp] && havdalahStateByCamp[arcCamp].checked) {
+                        return;
+                    }
                     if (targetCamps.indexOf(arcCamp) !== -1) {
                         var rawArcTitle = String(arc.title || arc.category || 'דיווח').replace(/^[🔔✏️\s]+/, '').trim();
                         var mTrailActor = rawArcTitle.match(/\s•\s([^•—\n]+)$/);
@@ -14138,7 +14147,7 @@
                     };
                 })
             });
-            // v5.4.320: Tapash contributes up to 10 pts ONCE per week — re-editing adds 0 pts to the graph
+            // v5.4.322: Tapash contributes up to 10 pts ONCE per week — re-editing adds 0 pts to the graph
             if (!window._campTapashScorePts) window._campTapashScorePts = {};
             if (!window.tapashSubmittedByCamp) window.tapashSubmittedByCamp = {};
             var _tapAlreadyScored = Boolean(
@@ -14797,7 +14806,7 @@
             }
             var score = calculateBothTaachBagsScore();
             taachLastInspectedDate = new Date().toLocaleDateString('he-IL');
-            taachAdminPenalty = 0; // v5.4.320: תיק תא"ח עבר לגרף החודשי ואינו מוריד נקודות מהגרף השבועי
+            taachAdminPenalty = 0; // v5.4.322: תיק תא"ח עבר לגרף החודשי ואינו מוריד נקודות מהגרף השבועי
 
             if (score === 100) {
                 campMissingItems.peles = (campMissingItems.peles || []).filter(function(m) { return m.action !== 'taach'; });
@@ -14914,7 +14923,7 @@
             return Math.round((passed / total) * 100);
         }
 
-        // v5.4.320: Strict proportional share over ALL companies (final 100% only when ALL companies are submitted)
+        // v5.4.322: Strict proportional share over ALL companies (final 100% only when ALL companies are submitted)
         function getCampTreklinimAverageScore(camp) {
             var list = campTreklinimCompanies[camp] || [];
             if (!list.length) return 0;
@@ -14937,7 +14946,7 @@
                     var obj = JSON.parse(raw);
                     if (obj && obj[guardKey]) return true;
                 }
-                // v5.4.320: Cross-device weekly lock using cloud-synced systemArchiveLog
+                // v5.4.322: Cross-device weekly lock using cloud-synced systemArchiveLog
                 if (typeof systemArchiveLog !== 'undefined' && Array.isArray(systemArchiveLog)) {
                     var wsTs = (typeof getSunday14WeekStartTs === 'function') ? getSunday14WeekStartTs() : 0;
                     var nm = String(name || '').trim();
@@ -15802,7 +15811,7 @@
             if (!modal) return;
             if (aiChatHistory.length === 0) {
                 var todayMeta = getCombinedDateSummary();
-                var adminAdjust = 0; // v5.4.320: תא"ח בגרף חודשי בלבד
+                var adminAdjust = 0; // v5.4.322: תא"ח בגרף חודשי בלבד
                 var avgNow = Math.round((Math.max(0, campScores.peles - adminAdjust) + campScores.bekaot + campScores.saara) / 3);
                 aiChatHistory.push({
                     sender: 'ai',
@@ -15939,7 +15948,7 @@
 
             // 2. ציונים ופערים
             if (hasAny(['ציון', 'ציונים', 'פער', 'מדד', 'חסר', 'אחוז'])) {
-                var adminAdjust = 0; // v5.4.320: תא"ח בגרף חודשי בלבד
+                var adminAdjust = 0; // v5.4.322: תא"ח בגרף חודשי בלבד
                 var p = Math.max(0, campScores.peles - adminAdjust);
                 var b = campScores.bekaot;
                 var s = campScores.saara;
@@ -20028,7 +20037,7 @@
         }
 
 
-        // v5.4.320: Exact synagogue AC counts + per-unit metadata (noFilters, broken/note/commander-release, acNumber+edit, brand, photo, isClean)
+        // v5.4.322: Exact synagogue AC counts + per-unit metadata (noFilters, broken/note/commander-release, acNumber+edit, brand, photo, isClean)
         var SYNAGOGUE_AC_PRESETS = {
             'peles::בית הכנסת נצח אוגוסט': { right: 2, center: 0, left: 2, back: 0, customPositions: [] },
             'peles::בית הכנסת נצח נוב': { right: 2, center: 0, left: 2, back: 0, customPositions: [] },
@@ -23774,7 +23783,7 @@
         }
 
         
-        // === Exact-Time Personal & Shift Reminder Scheduler + Due-Time Checker (v5.4.320) ===
+        // === Exact-Time Personal & Shift Reminder Scheduler + Due-Time Checker (v5.4.322) ===
         var KFIR_DUE_REM_KEY = 'kfir_due_rem_fired_v1';
 
         function getPersonalReminderNotifId(rem) {
@@ -24897,7 +24906,7 @@
         }
 
         
-        // === Relative Hebrew Time Labels & Live Countdown for Bell Alerts (v5.4.320) ===
+        // === Relative Hebrew Time Labels & Live Countdown for Bell Alerts (v5.4.322) ===
         function getStartOfDayMs(dt) {
             return new Date(dt.getFullYear(), dt.getMonth(), dt.getDate()).getTime();
         }
@@ -25185,7 +25194,7 @@
             var storedKey = '';
             try { storedKey = localStorage.getItem('rabanut_last_auto_weekly_reset_key_v2_1400') || ''; } catch (e) {}
             if (!lastSundayResetKey && storedKey) lastSundayResetKey = storedKey;
-            // v5.4.320: NEVER wipe scores on a fresh browser/Canvas/F5 load when no prior week key exists!
+            // v5.4.322: NEVER wipe scores on a fresh browser/Canvas/F5 load when no prior week key exists!
             if (!forceRealWeekRollover && !lastSundayResetKey) {
                 lastSundayResetKey = currentKey;
                 try { localStorage.setItem('rabanut_last_auto_weekly_reset_key_v2_1400', currentKey); } catch (e) {}
@@ -25397,7 +25406,7 @@
             var wrap = document.getElementById('updates-ticker-wrap');
             if (!el || customTickerAnnouncements.length === 0) return;
             tickerIndex = tickerIndex % customTickerAnnouncements.length;
-            var nextText = String(customTickerAnnouncements[tickerIndex] || '').replace(/גרסה v\d+\.\d+\.\d+/g, 'גרסה v5.4.320');
+            var nextText = String(customTickerAnnouncements[tickerIndex] || '').replace(/גרסה v\d+\.\d+\.\d+/g, 'גרסה v5.4.322');
             var prevText = tickerLastRenderedText || el.textContent || nextText;
             var activeAnim = tickerAnimClasses[tickerAnimStep % tickerAnimClasses.length];
             tickerLastRenderedText = nextText;
@@ -25752,7 +25761,7 @@
                 setTimeout(function() { syncStateFromServer('silent_force'); }, 50);
             }
 
-            var maxWaitMs = 4500; // v5.4.320: wait up to 4.5s for real cloud sync (closes immediately once cloudSynced=true)
+            var maxWaitMs = 4500; // v5.4.322: wait up to 4.5s for real cloud sync (closes immediately once cloudSynced=true)
             var minWaitMs = 250;
             _startupSyncPillTimer = setInterval(function() {
                 var elapsed = Date.now() - startTs;
@@ -27031,7 +27040,7 @@
                             return normA === normMsg || normMsg.indexOf(normA) === 0;
                         });
                         if (alreadyArchived) continue;
-                        // v5.4.320: Never re-create archive entries from dismissed alerts or cleared Havdalah/Synagogue camps
+                        // v5.4.322: Never re-create archive entries from dismissed alerts or cleared Havdalah/Synagogue camps
                         var _isDismissedAlert = false;
                         if (typeof userDismissedAlertsByUserId === 'object' && userDismissedAlertsByUserId) {
                             var _dKey = (typeof getAlertKey === 'function') ? getAlertKey(msg) : '';
@@ -27076,7 +27085,7 @@
                     try { _lastNotifiedArch = localStorage.getItem('rabanut_last_notified_archive_alert_v1') || ''; } catch (e) {}
                     if (window._kfirAlertsSyncedOnce && diff > 0 && _topMsg && _topMsg !== _lastNotifiedArch && _topMsg.indexOf('⏰ תזכורת') !== 0 && _topMsg.indexOf('🌙 תזכורת') !== 0) {
                         try { localStorage.setItem('rabanut_last_notified_archive_alert_v1', _topMsg); } catch (e) {}
-                        /* v5.4.320: disabled duplicate local push — OneSignal cloud push delivers this cleanly */
+                        /* v5.4.322: disabled duplicate local push — OneSignal cloud push delivers this cleanly */
                     } else if (_topMsg) {
                         try { localStorage.setItem('rabanut_last_notified_archive_alert_v1', _topMsg); } catch (e) {}
                     }
@@ -27460,18 +27469,33 @@
                 var img = new Image();
                 img.onload = function() {
                     try {
-                        var maxW = 960;
-                        var scale = img.width > maxW ? (maxW / img.width) : 1;
-                        var canvas = document.createElement('canvas');
-                        canvas.width = Math.round(img.width * scale);
-                        canvas.height = Math.round(img.height * scale);
-                        var ctx = canvas.getContext('2d');
-                        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-                        var compressed = canvas.toDataURL('image/jpeg', 0.78);
+                        var scanRes = (typeof autoCropAndDeskewDocumentImage === 'function')
+                            ? autoCropAndDeskewDocumentImage(img, 1080)
+                            : null;
+                        var compressed = '';
+                        if (scanRes && scanRes.dataUrl) {
+                            compressed = scanRes.dataUrl;
+                        } else {
+                            var maxW = 960;
+                            var scale = img.width > maxW ? (maxW / img.width) : 1;
+                            var canvas = document.createElement('canvas');
+                            canvas.width = Math.round(img.width * scale);
+                            canvas.height = Math.round(img.height * scale);
+                            var ctx = canvas.getContext('2d');
+                            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                            compressed = canvas.toDataURL('image/jpeg', 0.80);
+                        }
                         var cur = loadMyChogerData();
                         cur.photoDataUrl = compressed;
                         if (saveMyChogerData(cur)) {
-                            showToast('🔒 צילום החוגר נשמר אישית במכשיר שלך בלבד');
+                            window._lastChogerScanNotice = (scanRes && (scanRes.warning || scanRes.statusText)) ? { text: scanRes.warning || scanRes.statusText, isWarn: !!scanRes.warning } : null;
+                            if (scanRes && scanRes.warning) {
+                                showToast(scanRes.warning, 'warning');
+                            } else if (scanRes && scanRes.statusText) {
+                                showToast('✨ ' + scanRes.statusText + ' • נשמר אישית במכשיר שלך');
+                            } else {
+                                showToast('🔒 צילום החוגר נשמר אישית במכשיר שלך בלבד');
+                            }
                             renderMyChogerModalBody();
                         }
                     } catch (e) {
@@ -27614,7 +27638,15 @@
         ];
 
         function isCurrentUserCommanderForCerts() {
-            try { return typeof hasCommanderAccess === 'function' && !!hasCommanderAccess(); } catch (e) { return false; }
+            try {
+                if (typeof isPrimaryAdminEliyahu === 'function' && isPrimaryAdminEliyahu()) return true;
+                if (typeof currentUser !== 'undefined' && currentUser) {
+                    var r = String(currentUser.role || '').toLowerCase();
+                    if (r === 'mashgiach' || r === 'rakaz') return false;
+                    if (r === 'commanders' || r === 'commander' || r === 'admin') return true;
+                }
+                return typeof hasCommanderAccess === 'function' && !!hasCommanderAccess();
+            } catch (e) { return false; }
         }
 
         function normalizeMyCertsList(arr) {
@@ -27639,7 +27671,7 @@
             });
             // Hide commander-only cards from non-commanders
             if (!isCurrentUserCommanderForCerts()) {
-                out = out.filter(function(x) { return x && x.id !== 'points_card' && !x.commanderOnly; });
+                out = out.filter(function(x) { return x && x.id !== 'points_card' && !x.commanderOnly && String(x.title || '').indexOf('נקודות') === -1; });
             }
             // Ensure default order (beard_exemption, military_license, points_card, then custom)
             var order = { beard_exemption: 0, military_license: 1, points_card: 2 };
@@ -27717,7 +27749,7 @@
             body.innerHTML = '<div class="text-center text-xs font-bold text-slate-400 py-6">טוען את התעודות מהמכשיר...</div>';
             loadMyCertsList(function(list) {
                 if (myChogerActiveTab !== 'certs') return;
-                var visibleList = isCurrentUserCommanderForCerts() ? list : list.filter(function(x) { return x && x.id !== 'points_card' && !x.commanderOnly; });
+                var visibleList = isCurrentUserCommanderForCerts() ? list : list.filter(function(x) { return x && x.id !== 'points_card' && !x.commanderOnly && String(x.title || '').indexOf('נקודות') === -1; });
                 var cardsHtml = visibleList.map(function(c) {
                     var safeId = escCert(c.id);
                     var safeTitle = escCert(c.title);
@@ -27788,15 +27820,25 @@
                 var img = new Image();
                 img.onload = function() {
                     try {
-                        var maxDim = 1280;
-                        var w = img.width || maxDim;
-                        var h = img.height || maxDim;
-                        var scale = Math.max(w, h) > maxDim ? (maxDim / Math.max(w, h)) : 1;
-                        var canvas = document.createElement('canvas');
-                        canvas.width = Math.max(1, Math.round(w * scale));
-                        canvas.height = Math.max(1, Math.round(h * scale));
-                        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-                        saveFinal(canvas.toDataURL('image/jpeg', 0.8));
+                        var scanRes = (typeof autoCropAndDeskewDocumentImage === 'function')
+                            ? autoCropAndDeskewDocumentImage(img, 1280)
+                            : null;
+                        if (scanRes && scanRes.dataUrl) {
+                            window._lastCertScanNotice = (scanRes.warning || scanRes.statusText) ? { text: scanRes.warning || scanRes.statusText, isWarn: !!scanRes.warning } : null;
+                            if (scanRes.warning && typeof showToast === 'function') showToast(scanRes.warning, 'warning');
+                            else if (scanRes.statusText && typeof showToast === 'function') showToast('✨ ' + scanRes.statusText);
+                            saveFinal(scanRes.dataUrl);
+                        } else {
+                            var maxDim = 1280;
+                            var w = img.width || maxDim;
+                            var h = img.height || maxDim;
+                            var scale = Math.max(w, h) > maxDim ? (maxDim / Math.max(w, h)) : 1;
+                            var canvas = document.createElement('canvas');
+                            canvas.width = Math.max(1, Math.round(w * scale));
+                            canvas.height = Math.max(1, Math.round(h * scale));
+                            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+                            saveFinal(canvas.toDataURL('image/jpeg', 0.8));
+                        }
                     } catch (e) { saveFinal(rawUrl); }
                 };
                 img.onerror = function() {
@@ -30994,7 +31036,7 @@
     </div>
 
     <script id="v209-features-script">
-        // === v5.4.320: Deputy Commander (יהונתן סעיד), Selective Archive Cleanup, Thursday Pre-Shabbat Commanders Checklist ===
+        // === v5.4.322: Deputy Commander (יהונתן סעיד), Selective Archive Cleanup, Thursday Pre-Shabbat Commanders Checklist ===
         function isDeputyCommanderUser() {
             if (typeof currentUser === 'undefined' || !currentUser) return false;
             if (currentUser.isDeputyCommander === true || currentUser.role === 'deputy_commander') return true;
@@ -31713,7 +31755,7 @@
         }
       })();
     
-        // === v5.4.320: Universal Commander Questionnaire Builder (All Screens) ===
+        // === v5.4.322: Universal Commander Questionnaire Builder (All Screens) ===
         var UNIVERSAL_QUESTION_SCREENS = [
             { key: 'kitchenettes', screenId: 'screen-kitchenettes', label: '🍽️ מטבחונים' },
             { key: 'treklinim', screenId: 'screen-treklinim', label: '🏕️ טרקלינים' },
@@ -32039,7 +32081,7 @@
     </div>
 
     <script>
-        // v5.4.320: משרד של הרב (רכזי מו"ר ורב הבא"ח) + ניהול שורות חודשיות למנהלים
+        // v5.4.322: משרד של הרב (רכזי מו"ר ורב הבא"ח) + ניהול שורות חודשיות למנהלים
         var rabbiOfficeCustomItems = [];
         try {
             var _rawRo = localStorage.getItem('rabanut_kfir_rabbi_office_items_v1');
@@ -33137,6 +33179,295 @@
                 pillEl.addEventListener('click', function() {
                     if (typeof syncStateFromServer === 'function') syncStateFromServer(true);
                 });
+            }
+        })();
+    </script>
+
+    <script>
+        function autoCropAndDeskewDocumentImage(img, maxOutDim) {
+            try {
+                if (!img || !img.width || !img.height) return null;
+                var origW = img.width, origH = img.height;
+                var outMax = maxOutDim || 1100;
+                var warnings = [];
+
+                if (Math.max(origW, origH) < 350) {
+                    warnings.push('התמונה קטנה מדי — מומלץ לצלם קרוב יותר אל הכרטיס/התעודה.');
+                }
+
+                // Step 1: Work on a compact analysis canvas (max 400px)
+                var aScale = Math.min(1, 400 / Math.max(origW, origH));
+                var aw = Math.max(40, Math.round(origW * aScale));
+                var ah = Math.max(40, Math.round(origH * aScale));
+                var aCanvas = document.createElement('canvas');
+                aCanvas.width = aw;
+                aCanvas.height = ah;
+                var aCtx = aCanvas.getContext('2d');
+                aCtx.drawImage(img, 0, 0, aw, ah);
+                var data = aCtx.getImageData(0, 0, aw, ah).data;
+
+                // Estimate border background RGB median/average from outer 4% ring
+                var bgR = 0, bgG = 0, bgB = 0, bgCnt = 0;
+                var lumSum = 0;
+                var marginX = Math.max(2, Math.floor(aw * 0.04));
+                var marginY = Math.max(2, Math.floor(ah * 0.04));
+                var lumArr = new Float32Array(aw * ah);
+                for (var y = 0; y < ah; y++) {
+                    for (var x = 0; x < aw; x++) {
+                        var idx = (y * aw + x) * 4;
+                        var r = data[idx], g = data[idx + 1], b = data[idx + 2];
+                        var lum = 0.299 * r + 0.587 * g + 0.114 * b;
+                        lumArr[y * aw + x] = lum;
+                        lumSum += lum;
+                        if (x < marginX || x >= aw - marginX || y < marginY || y >= ah - marginY) {
+                            bgR += r; bgG += g; bgB += b; bgCnt++;
+                        }
+                    }
+                }
+                if (bgCnt > 0) { bgR /= bgCnt; bgG /= bgCnt; bgB /= bgCnt; }
+                var meanLum = lumSum / (aw * ah);
+
+                // Compute edge energy (sharpness) via simple gradient magnitude
+                var edgeSum = 0, edgeCnt = 0;
+                for (var ey = 1; ey < ah - 1; ey++) {
+                    for (var ex = 1; ex < aw - 1; ex++) {
+                        var li = ey * aw + ex;
+                        var gx = Math.abs(lumArr[li + 1] - lumArr[li - 1]);
+                        var gy = Math.abs(lumArr[li + aw] - lumArr[li - aw]);
+                        var gm = gx + gy;
+                        edgeSum += gm;
+                        edgeCnt++;
+                    }
+                }
+                var sharpness = edgeCnt > 0 ? (edgeSum / edgeCnt) : 20;
+
+                // Foreground mask based on color distance from border background OR strong local edges
+                var rowCounts = new Uint32Array(ah);
+                var colCounts = new Uint32Array(aw);
+                var fgMask = new Uint8Array(aw * ah);
+                var fgTotal = 0;
+                var colorThresh = 34;
+                for (var fy = 0; fy < ah; fy++) {
+                    for (var fx = 0; fx < aw; fx++) {
+                        var fidx = (fy * aw + fx) * 4;
+                        var dr = data[fidx] - bgR;
+                        var dg = data[fidx + 1] - bgG;
+                        var db = data[fidx + 2] - bgB;
+                        var dist = Math.sqrt(dr * dr + dg * dg + db * db);
+                        if (dist > colorThresh) {
+                            fgMask[fy * aw + fx] = 1;
+                            rowCounts[fy]++;
+                            colCounts[fx]++;
+                            fgTotal++;
+                        }
+                    }
+                }
+
+                // Helper to get trimmed bounding box ignoring tiny border noise
+                var getBox = function(rc, cc, w, h) {
+                    var rThresh = Math.max(4, Math.floor(w * 0.06));
+                    var cThresh = Math.max(4, Math.floor(h * 0.06));
+                    var top = 0, bot = h - 1, left = 0, right = w - 1;
+                    while (top < h - 1 && rc[top] < rThresh) top++;
+                    while (bot > top && rc[bot] < rThresh) bot--;
+                    while (left < w - 1 && cc[left] < cThresh) left++;
+                    while (right > left && cc[right] < cThresh) right--;
+                    return { left: left, top: top, right: right, bottom: bot, w: right - left + 1, h: bot - top + 1 };
+                };
+
+                var box = getBox(rowCounts, colCounts, aw, ah);
+                var areaRatio = (box.w * box.h) / (aw * ah);
+                var hasCleanCard = fgTotal > aw * ah * 0.08 && areaRatio >= 0.14 && areaRatio <= 0.96;
+
+                // Step 2: Estimate tilt angle from top & bottom edges of foreground mask
+                var estAngle = 0;
+                if (hasCleanCard) {
+                    var slopeSamples = [];
+                    var xStart = Math.floor(box.left + box.w * 0.15);
+                    var xEnd = Math.floor(box.right - box.w * 0.15);
+                    var step = Math.max(2, Math.floor((xEnd - xStart) / 14));
+                    var topPts = [], botPts = [];
+                    for (var sx = xStart; sx <= xEnd; sx += step) {
+                        for (var sy = box.top; sy < Math.min(ah, box.bottom); sy++) {
+                            if (fgMask[sy * aw + sx]) { topPts.push({ x: sx, y: sy }); break; }
+                        }
+                        for (var sy2 = box.bottom; sy2 >= Math.max(0, box.top); sy2--) {
+                            if (fgMask[sy2 * aw + sx]) { botPts.push({ x: sx, y: sy2 }); break; }
+                        }
+                    }
+                    var fitAngle = function(pts) {
+                        if (!pts || pts.length < 4) return null;
+                        var sxS = 0, syS = 0, sxx = 0, sxy = 0, n = pts.length;
+                        for (var i = 0; i < n; i++) {
+                            sxS += pts[i].x; syS += pts[i].y;
+                            sxx += pts[i].x * pts[i].x;
+                            sxy += pts[i].x * pts[i].y;
+                        }
+                        var denom = n * sxx - sxS * sxS;
+                        if (Math.abs(denom) < 1e-5) return null;
+                        var slope = (n * sxy - sxS * syS) / denom;
+                        return Math.atan(slope) * (180 / Math.PI);
+                    };
+                    var aTop = fitAngle(topPts);
+                    var aBot = fitAngle(botPts);
+                    if (aTop !== null) slopeSamples.push(aTop);
+                    if (aBot !== null) slopeSamples.push(aBot);
+                    if (slopeSamples.length === 2 && Math.abs(slopeSamples[0] - slopeSamples[1]) <= 12) {
+                        estAngle = (slopeSamples[0] + slopeSamples[1]) / 2;
+                    } else if (slopeSamples.length === 1) {
+                        estAngle = slopeSamples[0];
+                    }
+                }
+
+                // Quality warnings
+                if (meanLum < 38) {
+                    warnings.push('התמונה חשוכה מדי — מומלץ לצלם במקום מואר יותר.');
+                } else if (sharpness < 11) {
+                    warnings.push('התמונה מטושטשת מדי — מומלץ לצלם שוב ישר, יציב וקרוב יותר.');
+                }
+                if (hasCleanCard && areaRatio < 0.22) {
+                    warnings.push('הכרטיס/התעודה רחוק מדי — מומלץ לצלם קרוב יותר כדי שיהיה ברור.');
+                }
+
+                var straightened = false;
+                var cropped = false;
+                var workCanvas = document.createElement('canvas');
+                var wScale = Math.min(1, outMax / Math.max(origW, origH));
+                var ww = Math.max(1, Math.round(origW * wScale));
+                var wh = Math.max(1, Math.round(origH * wScale));
+
+                if (Math.abs(estAngle) > 22) {
+                    warnings.push('התמונה עקומה מדי ליישור אוטומטי — מומלץ לצלם ישר יותר מלמעלה.');
+                    workCanvas.width = ww;
+                    workCanvas.height = wh;
+                    var wc0 = workCanvas.getContext('2d');
+                    wc0.drawImage(img, 0, 0, ww, wh);
+                } else if (Math.abs(estAngle) >= 1.5 && hasCleanCard) {
+                    // Rotate to straighten
+                    var rad = -estAngle * Math.PI / 180;
+                    var cosA = Math.abs(Math.cos(rad)), sinA = Math.abs(Math.sin(rad));
+                    var rw = Math.ceil(ww * cosA + wh * sinA);
+                    var rh = Math.ceil(ww * sinA + wh * cosA);
+                    workCanvas.width = rw;
+                    workCanvas.height = rh;
+                    var wc = workCanvas.getContext('2d');
+                    wc.fillStyle = 'rgb(' + Math.round(bgR) + ',' + Math.round(bgG) + ',' + Math.round(bgB) + ')';
+                    wc.fillRect(0, 0, rw, rh);
+                    wc.translate(rw / 2, rh / 2);
+                    wc.rotate(rad);
+                    wc.drawImage(img, -ww / 2, -wh / 2, ww, wh);
+                    straightened = true;
+                } else {
+                    workCanvas.width = ww;
+                    workCanvas.height = wh;
+                    var wc1 = workCanvas.getContext('2d');
+                    wc1.drawImage(img, 0, 0, ww, wh);
+                }
+
+                // Step 3: Tight auto-crop on workCanvas (using bounding box re-scan if rotated)
+                var finalCanvas = workCanvas;
+                if (hasCleanCard && areaRatio < 0.90 && Math.abs(estAngle) <= 22) {
+                    var cScale = Math.min(1, 320 / Math.max(workCanvas.width, workCanvas.height));
+                    var cw = Math.max(30, Math.round(workCanvas.width * cScale));
+                    var ch = Math.max(30, Math.round(workCanvas.height * cScale));
+                    var cCan = document.createElement('canvas');
+                    cCan.width = cw; cCan.height = ch;
+                    var cCtx = cCan.getContext('2d');
+                    cCtx.drawImage(workCanvas, 0, 0, cw, ch);
+                    var cData = cCtx.getImageData(0, 0, cw, ch).data;
+                    var rc2 = new Uint32Array(ch), cc2 = new Uint32Array(cw);
+                    for (var y2 = 0; y2 < ch; y2++) {
+                        for (var x2 = 0; x2 < cw; x2++) {
+                            var i2 = (y2 * cw + x2) * 4;
+                            var d2 = Math.sqrt(Math.pow(cData[i2] - bgR, 2) + Math.pow(cData[i2 + 1] - bgG, 2) + Math.pow(cData[i2 + 2] - bgB, 2));
+                            if (d2 > colorThresh) { rc2[y2]++; cc2[x2]++; }
+                        }
+                    }
+                    var b2 = getBox(rc2, cc2, cw, ch);
+                    var padX = Math.round(b2.w * 0.02);
+                    var padY = Math.round(b2.h * 0.02);
+                    var sxC = Math.max(0, Math.floor((b2.left - padX) / cScale));
+                    var syC = Math.max(0, Math.floor((b2.top - padY) / cScale));
+                    var swC = Math.min(workCanvas.width - sxC, Math.ceil((b2.w + padX * 2) / cScale));
+                    var shC = Math.min(workCanvas.height - syC, Math.ceil((b2.h + padY * 2) / cScale));
+                    if (swC >= 120 && shC >= 80 && (swC * shC) / (workCanvas.width * workCanvas.height) < 0.94) {
+                        finalCanvas = document.createElement('canvas');
+                        finalCanvas.width = swC;
+                        finalCanvas.height = shC;
+                        var fCtx = finalCanvas.getContext('2d');
+                        try { fCtx.filter = 'contrast(1.06) brightness(1.02)'; } catch (_ef) {}
+                        fCtx.drawImage(workCanvas, sxC, syC, swC, shC, 0, 0, swC, shC);
+                        cropped = true;
+                    }
+                }
+
+                // Build Hebrew status message
+                var statusParts = [];
+                if (straightened) statusParts.push('יושרה אוטומטית (' + Math.abs(Math.round(estAngle * 10) / 10) + '°)');
+                if (cropped) statusParts.push('נחתכה בדיוק לכרטיס');
+                var statusText = statusParts.join(' • ');
+                var warningText = warnings.length > 0 ? ('⚠️ ' + warnings[0] + ' אפשר גם לנסות להעלות תמונה ברורה יותר.') : '';
+
+                return {
+                    dataUrl: finalCanvas.toDataURL('image/jpeg', 0.82),
+                    straightened: straightened,
+                    cropped: cropped,
+                    angle: Math.round(estAngle * 10) / 10,
+                    statusText: statusText,
+                    warning: warningText
+                };
+            } catch (_eScan) {
+                return null;
+            }
+        }
+        (function() {
+            var _origChogerRender = (typeof renderMyChogerModalBody === 'function') ? renderMyChogerModalBody : null;
+            if (_origChogerRender && !_origChogerRender._kfirScanBanner) {
+                renderMyChogerModalBody = function() {
+                    var r = _origChogerRender.apply(this, arguments);
+                    try {
+                        var body = document.getElementById('my-choger-modal-body');
+                        var n = window._lastChogerScanNotice;
+                        if (body && n && n.text) {
+                            var oldB = document.getElementById('my-choger-scan-notice');
+                            if (oldB) oldB.remove();
+                            var div = document.createElement('div');
+                            div.id = 'my-choger-scan-notice';
+                            div.className = n.isWarn
+                                ? 'mb-2 rounded-xl border border-amber-300 bg-amber-50 text-amber-900 px-3 py-2 text-[11px] font-bold leading-snug'
+                                : 'mb-2 rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-900 px-3 py-2 text-[11px] font-bold leading-snug';
+                            div.textContent = n.isWarn ? n.text : ('✨ ' + n.text);
+                            body.insertBefore(div, body.firstChild);
+                        }
+                    } catch (_eb) {}
+                    return r;
+                };
+                renderMyChogerModalBody._kfirScanBanner = true;
+            }
+            var _origCertsRender = (typeof renderMyCertsTabBody === 'function') ? renderMyCertsTabBody : null;
+            if (_origCertsRender && !_origCertsRender._kfirScanBanner) {
+                renderMyCertsTabBody = function() {
+                    var r = _origCertsRender.apply(this, arguments);
+                    setTimeout(function() {
+                        try {
+                            var body = document.getElementById('my-choger-modal-body');
+                            var n = window._lastCertScanNotice;
+                            if (body && n && n.text && typeof myChogerActiveTab !== 'undefined' && myChogerActiveTab === 'certs') {
+                                var oldB = document.getElementById('my-certs-scan-notice');
+                                if (oldB) oldB.remove();
+                                var div = document.createElement('div');
+                                div.id = 'my-certs-scan-notice';
+                                div.className = n.isWarn
+                                    ? 'mb-2 rounded-xl border border-amber-300 bg-amber-50 text-amber-900 px-3 py-2 text-[11px] font-bold leading-snug'
+                                    : 'mb-2 rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-900 px-3 py-2 text-[11px] font-bold leading-snug';
+                                div.textContent = n.isWarn ? n.text : ('✨ ' + n.text);
+                                body.insertBefore(div, body.firstChild);
+                            }
+                        } catch (_ebc) {}
+                    }, 180);
+                    return r;
+                };
+                renderMyCertsTabBody._kfirScanBanner = true;
             }
         })();
     </script>
