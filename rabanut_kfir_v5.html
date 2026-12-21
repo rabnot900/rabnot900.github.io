@@ -424,7 +424,7 @@
         body {
             padding-bottom: calc(7.5rem + env(safe-area-inset-bottom, 0px));
         }
-        /* v5.4.301: Universal safe-area clearance for ALL modals on Android 3-button / gesture nav & notch */
+        /* v5.4.306: Universal safe-area clearance for ALL modals on Android 3-button / gesture nav & notch */
         [id$="-modal"].fixed.inset-0:not(#fullscreen-media-modal),
         #force-update-overlay.fixed.inset-0,
         #exit-confirm-modal.fixed.inset-0,
@@ -750,7 +750,7 @@
             will-change: transform;
         }
     
-    /* ==================== KFIR APPEARANCE STUDIO: 1, 2, 3, 6 (v5.4.301) ==================== */
+    /* ==================== KFIR APPEARANCE STUDIO: 1, 2, 3, 6 (v5.4.306) ==================== */
     html[data-kfir-theme="emerald"] .kfir-gradient,
     html[data-kfir-theme="emerald"] #app-header {
       background: linear-gradient(135deg, #064e3b 0%, #0f172a 55%, #065f46 100%) !important;
@@ -828,7 +828,7 @@
     <div id="login-gate-overlay" dir="rtl" lang="he" data-i18n-ignore="true" class="fixed inset-0 z-[9999] kfir-gradient flex flex-col items-center justify-center p-5 text-white">
         <div class="w-full max-w-sm bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-6 shadow-2xl">
             <div class="flex flex-col items-center text-center mb-6">
-                <span class="text-[11px] font-black bg-amber-400 text-slate-950 px-3 py-0.5 rounded-full mb-2">בא"ח 900 • v5.4.301</span>
+                <span class="text-[11px] font-black bg-amber-400 text-slate-950 px-3 py-0.5 rounded-full mb-2">בא"ח 900 • v5.4.306</span>
                 <h1 class="text-2xl font-black tracking-tight">רבנות בא"ח כפיר</h1>
                 <p class="text-xs text-blue-200 mt-1">כניסה מאובטחת • מערכת ניהול, בקרה וכשרות</p>
             </div>
@@ -1018,6 +1018,9 @@
                 </div>
                 <button type="button" id="yehonatan-focus-toggle-btn" onclick="toggleYehonatanPelesMode()" class="px-2.5 py-1 rounded-xl bg-blue-900 hover:bg-blue-800 text-amber-300 text-[11px] font-black shrink-0 shadow-sm active:scale-95 transition">החלף לפלס 🔄</button>
             </div>
+
+            <!-- תזכורת אוטומטית לשליחת עדכון חודשי/רבעוני בוואטסאפ -->
+            <div id="period-whatsapp-reminder-banner" class="hidden space-y-2"></div>
 
             <!-- מעבר מהיר בין 3 גרפים: שבועי (ברירת מחדל), חודשי, רבעוני -->
             <div id="home-graph-period-switcher" class="flex items-center justify-between gap-1 bg-slate-100/90 p-1 rounded-xl border border-slate-200/80 shadow-2xs">
@@ -1256,6 +1259,17 @@
                         </div>
                     </div>
                     <span class="text-sky-500 font-black kfir-enter-chevrons"><i aria-hidden="true">›</i><i aria-hidden="true">›</i><i aria-hidden="true">›</i></span>
+                </button>
+
+                <button type="button" id="home-cycle-readiness-btn" onclick="openCycleReadinessModal()" class="hidden w-full bg-white hover:bg-violet-50/50 p-3 rounded-2xl card-shadow border border-violet-200/80 flex items-center justify-between role-card-fx text-right">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-12 h-12 rounded-2xl bg-violet-100 text-violet-800 flex items-center justify-center shrink-0 text-xl">🎯</div>
+                        <div>
+                            <h3 class="font-extrabold text-base text-slate-800">מוכנות המחזור לפי פלוגות</h3>
+                            <p class="text-xs text-slate-500">פלס ובקעות בנפרד • שמירה כטיוטה והמשך מאיפה שעצרת</p>
+                        </div>
+                    </div>
+                    <span class="text-violet-500 font-black kfir-enter-chevrons"><i aria-hidden="true">›</i><i aria-hidden="true">›</i><i aria-hidden="true">›</i></span>
                 </button>
 
             </div>
@@ -1538,6 +1552,20 @@
                     <div class="flex items-center gap-1.5 shrink-0">
                         <span id="dash-prog-syn-ac" class="whitespace-nowrap shrink-0 px-2 py-0.5 rounded-full bg-sky-50 text-sky-800 border border-sky-200 text-[10px] font-black">מעקב</span>
                         <span class="text-sky-500 font-black kfir-enter-chevrons"><i aria-hidden="true">›</i><i aria-hidden="true">›</i><i aria-hidden="true">›</i></span>
+                    </div>
+                </button>
+
+                <button type="button" id="rakaz-cycle-readiness-btn" onclick="openCycleReadinessModal()" class="hidden w-full bg-white p-4 rounded-2xl card-shadow border border-violet-200 flex items-center justify-between active:scale-[0.98] transition text-right">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-violet-100 text-violet-800 flex items-center justify-center text-lg">🎯</div>
+                        <div>
+                            <h4 class="font-extrabold text-sm text-slate-800">מוכנות המחזור לפי פלוגות</h4>
+                            <p class="text-[11px] text-violet-700 font-bold">פלס ובקעות בנפרד • כולל שמירת טיוטה והמשך</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <span id="dash-prog-cycle-readiness" class="whitespace-nowrap shrink-0 px-2 py-0.5 rounded-full bg-violet-50 text-violet-800 border border-violet-200 text-[10px] font-black">מעקב</span>
+                        <span class="text-violet-500 font-black kfir-enter-chevrons"><i aria-hidden="true">›</i><i aria-hidden="true">›</i><i aria-hidden="true">›</i></span>
                     </div>
                 </button>
 
@@ -2496,6 +2524,20 @@
                 <div id="cmd-panel-cmd-module-info" class="commander-inline-panel hidden bg-white p-4 rounded-2xl card-shadow border border-sky-200 space-y-3"></div>
             </div>
 
+            <div class="bg-white rounded-2xl card-shadow border border-violet-200 overflow-hidden">
+                <button type="button" onclick="toggleCycleReadinessCmdPanel()" class="w-full p-3.5 flex items-center justify-between text-right hover:bg-violet-50/40 transition">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-violet-100 text-violet-800 flex items-center justify-center text-lg shrink-0">🎯</div>
+                        <div>
+                            <h4 class="font-extrabold text-sm text-slate-800">מוכנות המחזור לפי פלוגות</h4>
+                            <p class="text-[11px] text-slate-500">פתיחה / סגירה לרכז מו"ר ומפקדים • פלס ובקעות בנפרד • עריכת סעיפים</p>
+                        </div>
+                    </div>
+                    <span id="cmd-cr-status-pill" class="whitespace-nowrap shrink-0 px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200 text-[10px] font-black">מוסתר</span>
+                </button>
+                <div id="cmd-panel-cycle-readiness" class="hidden px-4 pb-4 pt-1 border-t border-violet-100 space-y-3 text-xs"></div>
+            </div>
+
             <!-- צ'ק ליסט יומי למשגיח כשרות -->
             <div data-cmd-group="reports" class="space-y-1.5">
                 <button type="button" onclick="openCommanderSub('cmd-daily-checklist')" class="w-full bg-white p-3.5 rounded-2xl card-shadow border border-indigo-200 flex items-center justify-between text-right">
@@ -3343,7 +3385,7 @@
                     <div class="w-12 h-12 rounded-2xl kfir-gradient text-amber-300 flex items-center justify-center text-xl">⚙️</div>
                     <div>
                         <h2 class="text-base font-black text-slate-800">הגדרות ופרטי מערכת</h2>
-                        <p class="text-xs text-blue-600 font-bold">גרסת אפליקציה: v5.4.301 • בא"ח כפיר 900</p>
+                        <p class="text-xs text-blue-600 font-bold">גרסת אפליקציה: v5.4.306 • בא"ח כפיר 900</p>
                     </div>
                 </div>
                 <div class="bg-slate-50 rounded-2xl p-3 text-xs space-y-1.5 border border-slate-200">
@@ -3365,7 +3407,7 @@
                     </div>
                 </div>
 
-                <!-- 1, 2, 3, 6: עיצוב ותצוגה אישית (v5.4.301) -->
+                <!-- 1, 2, 3, 6: עיצוב ותצוגה אישית (v5.4.306) -->
                 <div id="settings-kfir-appearance-box" data-i18n-ignore="true" class="bg-indigo-50/70 rounded-2xl p-3.5 border border-indigo-200 space-y-2.5 text-xs">
                     <div class="flex items-center justify-between gap-2">
                         <span class="font-black text-indigo-950">🎨 עיצוב ותצוגה אישית</span>
@@ -3624,7 +3666,7 @@
                 <div id="settings-version-history-box" class="bg-blue-50/70 rounded-2xl p-3.5 border border-blue-200 space-y-2 text-xs">
                     <div class="font-black text-blue-950 flex items-center justify-between">
                         <span>🚀 התקדמות ושינויים בגרסאות</span>
-                        <span class="bg-amber-400 text-slate-950 px-2 py-0.5 rounded-full text-[10px]">v5.4.301 עדכני</span>
+                        <span class="bg-amber-400 text-slate-950 px-2 py-0.5 rounded-full text-[10px]">v5.4.306 עדכני</span>
                     </div>
                     <div class="space-y-1.5 text-[11px] text-slate-700">
                         <div class="p-2 rounded-xl bg-white border border-amber-200">
@@ -3642,7 +3684,7 @@
                             </ul>
                         </div>
                         <div class="p-2 rounded-xl bg-white border border-blue-100">
-                            <div class="font-black text-blue-900">v5.4.301 • עדכון מתקדם (היום)</div>
+                            <div class="font-black text-blue-900">v5.4.306 • עדכון מתקדם (היום)</div>
                             <ul class="list-disc pr-4 mt-1 space-y-0.5 font-medium">
                                 <li>עריכת שמות בתי הכנסת במנהלים + הוספת <strong>בית הכנסת נצח נוב</strong> ואיפוס ספרי תורה ל"ללא שיבוץ".</li>
                                 <li>טפ"ש סעיף 1: רשימת קטניות ניתנת לעריכה + צילום תמונה חיה לכל קטניה.</li>
@@ -3673,7 +3715,7 @@
     <div id="updates-ticker-bar" class="fixed bottom-20 left-0 right-0 max-w-[400px] mx-auto ticker-bar-aurora text-amber-300 text-[11px] font-bold py-1 px-4 text-center z-20 border-t border-blue-400/70 overflow-hidden rounded-t-xl">
         <div id="updates-ticker-wrap" class="flex items-center justify-center gap-1.5 whitespace-nowrap min-w-0 max-w-full overflow-hidden">
             <span class="ticker-sparkle-icon shrink-0">✨</span>
-            <span id="updates-ticker-text" dir="rtl" class="inline-block min-w-0 max-w-full overflow-hidden" style="unicode-bidi: isolate; text-overflow: clip;">📢 ברוכים הבאים למערכת רבנות בא"ח כפיר • גרסה <bdi dir="ltr">v5.4.301</bdi></span>
+            <span id="updates-ticker-text" dir="rtl" class="inline-block min-w-0 max-w-full overflow-hidden" style="unicode-bidi: isolate; text-overflow: clip;">📢 ברוכים הבאים למערכת רבנות בא"ח כפיר • גרסה <bdi dir="ltr">v5.4.306</bdi></span>
             <span class="ticker-sparkle-icon shrink-0">✨</span>
         </div>
     </div>
@@ -4433,7 +4475,7 @@
             updatedAt: 0
         };
         var customTickerAnnouncements = [
-            '📢 ברוכים הבאים למערכת רבנות בא"ח כפיר • גרסה v5.4.301',
+            '📢 ברוכים הבאים למערכת רבנות בא"ח כפיר • גרסה v5.4.306',
             '🏪 כוורת: בפלס ביקורת בשרייה • בבקעות ביקורת חלבייה (נוהל רבצ"ר 05-03-04)'
         ];
 
@@ -4614,7 +4656,7 @@
                     if (Array.isArray(parsed.thursdayCmdChecklistItems) && parsed.thursdayCmdChecklistItems.length > 0) thursdayCmdChecklistItems = parsed.thursdayCmdChecklistItems.slice();
                     if (Array.isArray(parsed.thursdayCmdCustomWindows)) thursdayCmdCustomWindows = parsed.thursdayCmdCustomWindows.slice();
                     if (parsed.dailyChecklistLogs && typeof parsed.dailyChecklistLogs === 'object') dailyChecklistLogs = parsed.dailyChecklistLogs;
-                    // v5.4.301: Moved weekly evidence check below so systemArchiveLog is loaded first
+                    // v5.4.306: Moved weekly evidence check below so systemArchiveLog is loaded first
                     if (parsed.fridayChecklistOverride && typeof parsed.fridayChecklistOverride === 'object') fridayChecklistOverride = parsed.fridayChecklistOverride;
                     if (Array.isArray(parsed.weeklyQuizHistory)) weeklyQuizHistory = parsed.weeklyQuizHistory;
                     if (typeof refreshModuleInfoButtons === 'function') refreshModuleInfoButtons();
@@ -5014,7 +5056,7 @@
             saveOfflineQueueState();
             updateOfflineSyncPill();
             if (wasPending && typeof showToast === 'function') {
-                /* v5.4.301: silent sync on reconnect/refresh without noisy toast */
+                /* v5.4.306: silent sync on reconnect/refresh without noisy toast */
             }
         }
         function flushOfflineQueue() {
@@ -5163,7 +5205,7 @@
                     if (typeof parsed.campScores[c] === 'number') campScores[c] = parsed.campScores[c];
                 });
             }
-            // v5.4.301: Moved enforceCampScoreConsistency() below so systemArchiveLog is loaded first
+            // v5.4.306: Moved enforceCampScoreConsistency() below so systemArchiveLog is loaded first
             if (parsed.campMissingItems && typeof parsed.campMissingItems === 'object') {
                 ['peles', 'bekaot', 'saara'].forEach(function(c) {
                     if (Array.isArray(parsed.campMissingItems[c])) campMissingItems[c] = parsed.campMissingItems[c];
@@ -5616,7 +5658,7 @@
                 if (typeof updateRabbiOfficeDashBadge === 'function') updateRabbiOfficeDashBadge();
                 try {
                     var _roMod = document.getElementById('rabbi-office-modal');
-                    if (_roMod && !_roMod.classList.contains('hidden') && typeof renderRabbiOfficeModalBody === 'function') renderRabbiOfficeModalBody();
+                    if (_roMod && !_roMod.classList.contains('hidden') && typeof renderRabbiOfficeModalBody === 'function') if (typeof renderRabbiOfficeModalBody === 'function') renderRabbiOfficeModalBody(); if (typeof renderPelesExtraAcModalBody === 'function') renderPelesExtraAcModalBody();
                 } catch (_eRo) {}
             }
             if (parsed.deletedActivityIds && typeof parsed.deletedActivityIds === 'object') {
@@ -5930,7 +5972,7 @@
         // ציונים ופערים כולל בדיקת ספר תורה בכל המחנות
         var campScores = { peles: 0, bekaot: 0, saara: 0 };
         var lastWeeklyResetAt = 0;
-        var cleanSlateResetAt = 1797864000000; // v5.4.301: post-clean-slate floor so new reports always save to cloud
+        var cleanSlateResetAt = 1797864000000; // v5.4.306: post-clean-slate floor so new reports always save to cloud
         var deletedArchiveIdsMap = {};
         var quarterlyCooksTarget = 10;
         var monthlyMashgichimTarget = 10;
@@ -10237,7 +10279,7 @@
         function hasWeeklyCampEvidence(cKey) {
             if (!cKey) return false;
             var weekStartTs = getSunday14WeekStartTs();
-            // v5.4.301: STRICT week-scoped check. Ignore stale un-timestamped flags from last week
+            // v5.4.306: STRICT week-scoped check. Ignore stale un-timestamped flags from last week
             // (campKitchenettes, tapashSubmittedByCamp, havdalahStateByCamp, eiruvByCamp, empty campMissingItems)
             // and ALWAYS ignore daily end-of-day checklists ("צ'ק ליסט יומי" / "סוף יום").
             if (typeof systemArchiveLog !== 'undefined' && Array.isArray(systemArchiveLog)) {
@@ -10470,7 +10512,7 @@
             }
             enforceCampScoreConsistency();
             saveStateSafely();
-            var adminAdjust = 0; // v5.4.301: תא"ח בגרף חודשי בלבד
+            var adminAdjust = 0; // v5.4.306: תא"ח בגרף חודשי בלבד
             var p = Math.max(0, campScores.peles - adminAdjust);
             var b = campScores.bekaot;
             var s = campScores.saara;
@@ -10753,6 +10795,7 @@
                 if (qRing) qRing.style.strokeDashoffset = 201 - (201 * q.overall) / 100;
                 setBar('quarterly-cooks-score', 'quarterly-cooks-bar', q.cooksPct);
                 setBar('quarterly-eiruv-score', 'quarterly-eiruv-bar', q.eiruvPct);
+                if (typeof checkAndRenderPeriodWhatsappReminders === 'function') checkAndRenderPeriodWhatsappReminders();
             } catch (e) {}
         }
 
@@ -10787,7 +10830,7 @@
                                 '</div>';
                             }
                             return '<div class="flex items-center justify-between text-[11px] bg-slate-50 px-2.5 py-1.5 rounded-xl">' +
-                                '<span class="font-bold text-slate-700' + ((it.camp === 'saara_rabbi' || it.camp === 'eliyahu_bedroom' || it.camp === 'peles_wh_1' || it.camp === 'peles_wh_2' || it.camp === 'peles_office') ? ' cursor-pointer underline decoration-indigo-300' : '') + '"' + ((it.camp === 'saara_rabbi' || it.camp === 'eliyahu_bedroom' || it.camp === 'peles_wh_1' || it.camp === 'peles_wh_2' || it.camp === 'peles_office') ? ' onclick="closeModal(\'missing-details-modal\'); ' + (it.camp.indexOf('peles_') === 0 ? 'openPelesExtraAcModal()' : 'openRabbiOfficeModal()') + '"' : '') + '>' + (campNames[it.camp] || it.camp) + (it.acNumber ? (' • מס\' ' + esc(it.acNumber)) : '') + '</span>' +
+                                '<span class="font-bold text-slate-700' + ((it.camp === 'saara_rabbi' || it.camp === 'eliyahu_bedroom' || it.camp === 'peles_wh_1' || it.camp === 'peles_wh_2' || it.camp === 'peles_office') ? ' cursor-pointer underline decoration-indigo-300' : '') + '"' + ((it.camp === 'saara_rabbi' || it.camp === 'eliyahu_bedroom' || it.camp === 'peles_wh_1' || it.camp === 'peles_wh_2' || it.camp === 'peles_office') ? ' onclick="closeModal(\'missing-details-modal\'); ' + ((it.camp.indexOf('peles_') === 0 || it.camp === 'eliyahu_bedroom') ? 'openPelesExtraAcModal()' : 'openRabbiOfficeModal()') + '"' : '') + '>' + (campNames[it.camp] || it.camp) + (it.acNumber ? (' • מס\' ' + esc(it.acNumber)) : '') + '</span>' +
                                 '<span class="font-black ' + (it.done ? 'text-emerald-700' : 'text-amber-700') + '">' + (it.done ? ('✔️ בוצע' + (it.at ? ' • ' + esc(it.at) : '')) : '⏳ טרם בוצע החודש') + '</span>' +
                             '</div>';
                         }).join('') +
@@ -10810,6 +10853,7 @@
                                     '</div>';
                                 }).join('')) +
                         '</div>')
+                        + '<button type="button" onclick="sendPeriodWhatsappReport(\'monthly\')" class="w-full mt-2 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-[11px] shadow">📲 שלח עדכון חודשי בוואטסאפ</button>'
                         : '');
             } else {
                 var q = computeQuarterlyGraphStats();
@@ -10841,6 +10885,7 @@
                                     '</div>';
                                 }).join('')) +
                             '<button type="button" onclick="openCooksFromPeriodModal()" class="w-full mt-2 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-black text-[11px]">👨‍🍳 פתח ניהול תדריכי טבחים</button>' +
+                            '<button type="button" onclick="sendPeriodWhatsappReport(\'quarterly\')" class="w-full mt-2 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-[11px] shadow">📲 שלח עדכון רבעוני בוואטסאפ</button>' +
                         '</div>')
                         : '');
             }
@@ -10992,7 +11037,7 @@
 
             var campLabels = { peles: 'מחנה פלס', bekaot: 'מחנה בקעות', saara: 'מחנה סערה' };
             if (typeof enforceCampScoreConsistency === 'function') enforceCampScoreConsistency();
-            var adminAdjust = 0; // v5.4.301: תא"ח בגרף חודשי בלבד
+            var adminAdjust = 0; // v5.4.306: תא"ח בגרף חודשי בלבד
             var effectivePeles = Math.max(0, campScores.peles - adminAdjust);
             var filterForUser = function(arr) { return (arr || []).filter(function(it) { return it && it.action !== 'taach' && (!it.adminOnly || hasCommanderAccess()); }); };
             var items = [];
@@ -11192,7 +11237,7 @@
                     var _havSub = (_havActor ? ('בוצע ע״י ' + _havActor) : '') + (_havTime ? ((_havActor ? ' • ' : '') + _havTime) : '');
                     pushCompleted(_havLbl, (hStC.score || 0) + '%', "closeModal('missing-details-modal'); triggerMissingAction('" + cKey + "', 'havdalah')", _havSub, '__hav__' + cKey);
                 }
-                // v5.4.301: צ'ק ליסט יומי אינו נכלל ברשימת השלמות של מדד וגרף הבא"ח
+                // v5.4.306: צ'ק ליסט יומי אינו נכלל ברשימת השלמות של מדד וגרף הבא"ח
                 if (typeof tapashSubmittedByCamp !== 'undefined' && tapashSubmittedByCamp[cKey]) {
                     pushCompleted(cLbl + ' • טפ"ש משגיחים', 'הושלם ✓', "");
                 }
@@ -11931,33 +11976,41 @@
                         return a && a.camp === campKey && (typeof inferMissingActionFromTitle === 'function' ? inferMissingActionFromTitle(a.title || '') : '') === actKey;
                     });
                 };
-                if (_delAct === 'eiruv' && typeof eiruvByCamp === 'object' && eiruvByCamp && Array.isArray(eiruvByCamp[campKey]) && !_hasOtherSame('eiruv')) {
+                var _hasOtherSameThisWeek = function(actKey) {
+                    return systemArchiveLog.some(function(a) {
+                        if (!a || a.camp !== campKey) return false;
+                        var _aTs = Number(a.ts || 0);
+                        if (!_aTs || _aTs < wsTs) return false;
+                        return (typeof inferMissingActionFromTitle === 'function' ? inferMissingActionFromTitle(a.title || '') : '') === actKey;
+                    });
+                };
+                if (_delAct === 'eiruv' && typeof eiruvByCamp === 'object' && eiruvByCamp && Array.isArray(eiruvByCamp[campKey]) && !_hasOtherSameThisWeek('eiruv')) {
                     eiruvByCamp[campKey].forEach(function(it) {
                         if (it) { it.status = ''; it.reason = ''; it.mediaName = ''; }
                     });
-                } else if (_delAct === 'kaveret' && typeof kaveretQuestionsByCamp === 'object' && kaveretQuestionsByCamp && Array.isArray(kaveretQuestionsByCamp[campKey]) && !_hasOtherSame('kaveret')) {
+                } else if (_delAct === 'kaveret' && typeof kaveretQuestionsByCamp === 'object' && kaveretQuestionsByCamp && Array.isArray(kaveretQuestionsByCamp[campKey]) && !_hasOtherSameThisWeek('kaveret')) {
                     kaveretQuestionsByCamp[campKey].forEach(function(it) {
                         if (it) { it.status = ''; it.reason = ''; it.mediaName = ''; }
                     });
-                } else if (_delAct === 'tapash' && !_hasOtherSame('tapash')) {
+                } else if (_delAct === 'tapash' && !_hasOtherSameThisWeek('tapash')) {
                     if (Array.isArray(tapashCheckItems)) {
                         tapashCheckItems.forEach(function(it) {
                             if (it) { it.done = false; it.status = ''; it.reason = ''; it.mediaName = ''; }
                         });
                     }
                     if (window.tapashSubmittedByCamp && window.tapashSubmittedByCamp[campKey]) delete window.tapashSubmittedByCamp[campKey];
-                } else if (_delAct === 'friday' && !_hasOtherSame('friday')) {
+                } else if (_delAct === 'friday' && !_hasOtherSameThisWeek('friday')) {
                     if (Array.isArray(fridayChecklistItems)) {
                         fridayChecklistItems.forEach(function(it) {
                             if (it) { it.done = false; it.status = ''; it.reason = ''; it.mediaName = ''; }
                         });
                     }
                     if (window.fridaySubmittedByCamp && window.fridaySubmittedByCamp[campKey]) delete window.fridaySubmittedByCamp[campKey];
-                } else if (_delAct === 'kitchenettes' && !_hasOtherSame('kitchenettes')) {
+                } else if (_delAct === 'kitchenettes' && !_hasOtherSameThisWeek('kitchenettes')) {
                     if (typeof kitchenetteScoresByCamp === 'object' && kitchenetteScoresByCamp) kitchenetteScoresByCamp[campKey] = {};
-                } else if (_delAct === 'treklinim' && !_hasOtherSame('treklinim')) {
+                } else if (_delAct === 'treklinim' && !_hasOtherSameThisWeek('treklinim')) {
                     if (typeof treklinimSubmittedByCompany === 'object' && treklinimSubmittedByCompany) treklinimSubmittedByCompany[campKey] = {};
-                } else if ((_delAct === 'havdalah' || _delAct === 'synagogue') && !_hasOtherSame('havdalah') && !_hasOtherSame('synagogue')) {
+                } else if ((_delAct === 'havdalah' || _delAct === 'synagogue') && !_hasOtherSameThisWeek('havdalah') && !_hasOtherSameThisWeek('synagogue')) {
                     if (typeof havdalahStateByCamp === 'object' && havdalahStateByCamp && havdalahStateByCamp[campKey]) {
                         var _hs = havdalahStateByCamp[campKey];
                         if (_hs.bySynagogue && typeof _hs.bySynagogue === 'object') {
@@ -11990,7 +12043,7 @@
                         _hs.savedAtTs = 0;
                         _hs.clearedAt = Date.now();
                     }
-                } else if (_delAct === 'torah' && !_hasOtherSame('torah')) {
+                } else if (_delAct === 'torah' && !_hasOtherSameThisWeek('torah')) {
                     if (typeof torahDraftSelections === 'object' && torahDraftSelections) torahDraftSelections = {};
                     if (typeof torahDraftReasons === 'object' && torahDraftReasons) torahDraftReasons = {};
                     if (typeof torahDraftMedia === 'object' && torahDraftMedia) torahDraftMedia = {};
@@ -12002,9 +12055,10 @@
 
             if (typeof updateHomeScores === 'function') updateHomeScores();
             if (typeof updateHomeAlertsBadge === 'function') updateHomeAlertsBadge();
+            try { window._lastLocalMutationAt = Date.now(); if (typeof lastLocalMutationAt !== 'undefined') lastLocalMutationAt = Date.now(); } catch (_eLm) {}
             if (typeof saveStateSafely === 'function') saveStateSafely();
-            if (typeof saveSharedStateToCloud === 'function') {
-                try { saveSharedStateToCloud(); } catch (e) {}
+            if (typeof pushStateToServer === 'function' && typeof buildStatePayload === 'function') {
+                try { pushStateToServer(buildStatePayload()); } catch (_ePushDel) {}
             }
             if (typeof openMissingDetailsModal === 'function') {
                 openMissingDetailsModal(scope || campKey || 'all');
@@ -14035,7 +14089,7 @@
                     };
                 })
             });
-            // v5.4.301: Tapash contributes up to 10 pts ONCE per week — re-editing adds 0 pts to the graph
+            // v5.4.306: Tapash contributes up to 10 pts ONCE per week — re-editing adds 0 pts to the graph
             if (!window._campTapashScorePts) window._campTapashScorePts = {};
             if (!window.tapashSubmittedByCamp) window.tapashSubmittedByCamp = {};
             var _tapAlreadyScored = Boolean(
@@ -14692,7 +14746,7 @@
             }
             var score = calculateBothTaachBagsScore();
             taachLastInspectedDate = new Date().toLocaleDateString('he-IL');
-            taachAdminPenalty = 0; // v5.4.301: תיק תא"ח עבר לגרף החודשי ואינו מוריד נקודות מהגרף השבועי
+            taachAdminPenalty = 0; // v5.4.306: תיק תא"ח עבר לגרף החודשי ואינו מוריד נקודות מהגרף השבועי
 
             if (score === 100) {
                 campMissingItems.peles = (campMissingItems.peles || []).filter(function(m) { return m.action !== 'taach'; });
@@ -14809,7 +14863,7 @@
             return Math.round((passed / total) * 100);
         }
 
-        // v5.4.301: Strict proportional share over ALL companies (final 100% only when ALL companies are submitted)
+        // v5.4.306: Strict proportional share over ALL companies (final 100% only when ALL companies are submitted)
         function getCampTreklinimAverageScore(camp) {
             var list = campTreklinimCompanies[camp] || [];
             if (!list.length) return 0;
@@ -14832,7 +14886,7 @@
                     var obj = JSON.parse(raw);
                     if (obj && obj[guardKey]) return true;
                 }
-                // v5.4.301: Cross-device weekly lock using cloud-synced systemArchiveLog
+                // v5.4.306: Cross-device weekly lock using cloud-synced systemArchiveLog
                 if (typeof systemArchiveLog !== 'undefined' && Array.isArray(systemArchiveLog)) {
                     var wsTs = (typeof getSunday14WeekStartTs === 'function') ? getSunday14WeekStartTs() : 0;
                     var nm = String(name || '').trim();
@@ -15689,7 +15743,7 @@
             if (!modal) return;
             if (aiChatHistory.length === 0) {
                 var todayMeta = getCombinedDateSummary();
-                var adminAdjust = 0; // v5.4.301: תא"ח בגרף חודשי בלבד
+                var adminAdjust = 0; // v5.4.306: תא"ח בגרף חודשי בלבד
                 var avgNow = Math.round((Math.max(0, campScores.peles - adminAdjust) + campScores.bekaot + campScores.saara) / 3);
                 aiChatHistory.push({
                     sender: 'ai',
@@ -15826,7 +15880,7 @@
 
             // 2. ציונים ופערים
             if (hasAny(['ציון', 'ציונים', 'פער', 'מדד', 'חסר', 'אחוז'])) {
-                var adminAdjust = 0; // v5.4.301: תא"ח בגרף חודשי בלבד
+                var adminAdjust = 0; // v5.4.306: תא"ח בגרף חודשי בלבד
                 var p = Math.max(0, campScores.peles - adminAdjust);
                 var b = campScores.bekaot;
                 var s = campScores.saara;
@@ -19915,7 +19969,7 @@
         }
 
 
-        // v5.4.301: Exact synagogue AC counts + per-unit metadata (noFilters, broken/note/commander-release, acNumber+edit, brand, photo, isClean)
+        // v5.4.306: Exact synagogue AC counts + per-unit metadata (noFilters, broken/note/commander-release, acNumber+edit, brand, photo, isClean)
         var SYNAGOGUE_AC_PRESETS = {
             'peles::בית הכנסת נצח אוגוסט': { right: 2, center: 0, left: 2, back: 0, customPositions: [] },
             'peles::בית הכנסת נצח נוב': { right: 2, center: 0, left: 2, back: 0, customPositions: [] },
@@ -23652,7 +23706,7 @@
         }
 
         
-        // === Exact-Time Personal & Shift Reminder Scheduler + Due-Time Checker (v5.4.301) ===
+        // === Exact-Time Personal & Shift Reminder Scheduler + Due-Time Checker (v5.4.306) ===
         var KFIR_DUE_REM_KEY = 'kfir_due_rem_fired_v1';
 
         function getPersonalReminderNotifId(rem) {
@@ -24704,7 +24758,7 @@
         }
 
         
-        // === Relative Hebrew Time Labels & Live Countdown for Bell Alerts (v5.4.301) ===
+        // === Relative Hebrew Time Labels & Live Countdown for Bell Alerts (v5.4.306) ===
         function getStartOfDayMs(dt) {
             return new Date(dt.getFullYear(), dt.getMonth(), dt.getDate()).getTime();
         }
@@ -24992,7 +25046,7 @@
             var storedKey = '';
             try { storedKey = localStorage.getItem('rabanut_last_auto_weekly_reset_key_v2_1400') || ''; } catch (e) {}
             if (!lastSundayResetKey && storedKey) lastSundayResetKey = storedKey;
-            // v5.4.301: NEVER wipe scores on a fresh browser/Canvas/F5 load when no prior week key exists!
+            // v5.4.306: NEVER wipe scores on a fresh browser/Canvas/F5 load when no prior week key exists!
             if (!forceRealWeekRollover && !lastSundayResetKey) {
                 lastSundayResetKey = currentKey;
                 try { localStorage.setItem('rabanut_last_auto_weekly_reset_key_v2_1400', currentKey); } catch (e) {}
@@ -25204,7 +25258,7 @@
             var wrap = document.getElementById('updates-ticker-wrap');
             if (!el || customTickerAnnouncements.length === 0) return;
             tickerIndex = tickerIndex % customTickerAnnouncements.length;
-            var nextText = String(customTickerAnnouncements[tickerIndex] || '').replace(/גרסה v\d+\.\d+\.\d+/g, 'גרסה v5.4.301');
+            var nextText = String(customTickerAnnouncements[tickerIndex] || '').replace(/גרסה v\d+\.\d+\.\d+/g, 'גרסה v5.4.306');
             var prevText = tickerLastRenderedText || el.textContent || nextText;
             var activeAnim = tickerAnimClasses[tickerAnimStep % tickerAnimClasses.length];
             tickerLastRenderedText = nextText;
@@ -25541,7 +25595,7 @@
                 setTimeout(function() { syncStateFromServer('silent_force'); }, 50);
             }
 
-            var maxWaitMs = 4500; // v5.4.301: wait up to 4.5s for real cloud sync (closes immediately once cloudSynced=true)
+            var maxWaitMs = 4500; // v5.4.306: wait up to 4.5s for real cloud sync (closes immediately once cloudSynced=true)
             var minWaitMs = 250;
             _startupSyncPillTimer = setInterval(function() {
                 var elapsed = Date.now() - startTs;
@@ -26809,7 +26863,7 @@
                             return normA === normMsg || normMsg.indexOf(normA) === 0;
                         });
                         if (alreadyArchived) continue;
-                        // v5.4.301: Never re-create archive entries from dismissed alerts or cleared Havdalah/Synagogue camps
+                        // v5.4.306: Never re-create archive entries from dismissed alerts or cleared Havdalah/Synagogue camps
                         var _isDismissedAlert = false;
                         if (typeof userDismissedAlertsByUserId === 'object' && userDismissedAlertsByUserId) {
                             var _dKey = (typeof getAlertKey === 'function') ? getAlertKey(msg) : '';
@@ -26854,7 +26908,7 @@
                     try { _lastNotifiedArch = localStorage.getItem('rabanut_last_notified_archive_alert_v1') || ''; } catch (e) {}
                     if (window._kfirAlertsSyncedOnce && diff > 0 && _topMsg && _topMsg !== _lastNotifiedArch && _topMsg.indexOf('⏰ תזכורת') !== 0 && _topMsg.indexOf('🌙 תזכורת') !== 0) {
                         try { localStorage.setItem('rabanut_last_notified_archive_alert_v1', _topMsg); } catch (e) {}
-                        /* v5.4.301: disabled duplicate local push — OneSignal cloud push delivers this cleanly */
+                        /* v5.4.306: disabled duplicate local push — OneSignal cloud push delivers this cleanly */
                     } else if (_topMsg) {
                         try { localStorage.setItem('rabanut_last_notified_archive_alert_v1', _topMsg); } catch (e) {}
                     }
@@ -30773,7 +30827,7 @@
     </div>
 
     <script id="v209-features-script">
-        // === v5.4.301: Deputy Commander (יהונתן סעיד), Selective Archive Cleanup, Thursday Pre-Shabbat Commanders Checklist ===
+        // === v5.4.306: Deputy Commander (יהונתן סעיד), Selective Archive Cleanup, Thursday Pre-Shabbat Commanders Checklist ===
         function isDeputyCommanderUser() {
             if (typeof currentUser === 'undefined' || !currentUser) return false;
             if (currentUser.isDeputyCommander === true || currentUser.role === 'deputy_commander') return true;
@@ -31492,7 +31546,7 @@
         }
       })();
     
-        // === v5.4.301: Universal Commander Questionnaire Builder (All Screens) ===
+        // === v5.4.306: Universal Commander Questionnaire Builder (All Screens) ===
         var UNIVERSAL_QUESTION_SCREENS = [
             { key: 'kitchenettes', screenId: 'screen-kitchenettes', label: '🍽️ מטבחונים' },
             { key: 'treklinim', screenId: 'screen-treklinim', label: '🏕️ טרקלינים' },
@@ -31818,7 +31872,7 @@
     </div>
 
     <script>
-        // v5.4.301: משרד של הרב (רכזי מו"ר ורב הבא"ח) + ניהול שורות חודשיות למנהלים
+        // v5.4.306: משרד של הרב (רכזי מו"ר ורב הבא"ח) + ניהול שורות חודשיות למנהלים
         var rabbiOfficeCustomItems = [];
         try {
             var _rawRo = localStorage.getItem('rabanut_kfir_rabbi_office_items_v1');
@@ -31863,7 +31917,7 @@
             }
             var m = document.getElementById('rabbi-office-modal');
             if (!m) return;
-            renderRabbiOfficeModalBody();
+            if (typeof renderRabbiOfficeModalBody === 'function') renderRabbiOfficeModalBody(); if (typeof renderPelesExtraAcModalBody === 'function') renderPelesExtraAcModalBody();
             m.classList.remove('hidden');
         }
 
@@ -31885,7 +31939,7 @@
             if (typeof saveStateSafely === 'function') saveStateSafely();
             updateRabbiOfficeDashBadge();
             if (typeof updateHomeScores === 'function') updateHomeScores();
-            renderRabbiOfficeModalBody();
+            if (typeof renderRabbiOfficeModalBody === 'function') renderRabbiOfficeModalBody(); if (typeof renderPelesExtraAcModalBody === 'function') renderPelesExtraAcModalBody();
             if (typeof showToast === 'function') showToast(cur.done ? 'ניקיון פילטר מזגן חדר שינה אליהו הושלם ✓' : 'סימון ניקיון מזגן חדר שינה אליהו בוטל');
         }
 
@@ -31900,7 +31954,7 @@
             tapashMonthlyAcCleaning[key].mediaName = file.name || ('eliyahu_ac_' + Date.now() + '.jpg');
             tapashMonthlyAcCleaning[key].at = new Date().toLocaleDateString('he-IL');
             if (typeof saveStateSafely === 'function') saveStateSafely();
-            renderRabbiOfficeModalBody();
+            if (typeof renderRabbiOfficeModalBody === 'function') renderRabbiOfficeModalBody(); if (typeof renderPelesExtraAcModalBody === 'function') renderPelesExtraAcModalBody();
             if (typeof showToast === 'function') showToast('צילום פילטר מזגן חדר שינה אליהו נשמר ✓');
         }
 
@@ -31916,7 +31970,7 @@
             if (typeof saveStateSafely === 'function') saveStateSafely();
             updateRabbiOfficeDashBadge();
             if (typeof updateHomeScores === 'function') updateHomeScores();
-            renderRabbiOfficeModalBody();
+            if (typeof renderRabbiOfficeModalBody === 'function') renderRabbiOfficeModalBody(); if (typeof renderPelesExtraAcModalBody === 'function') renderPelesExtraAcModalBody();
             if (cur.done && typeof recordAndNotifyCommanderAction === 'function') {
                 recordAndNotifyCommanderAction('ביקורות', 'saara', 'הושלם ניקיון מזגן — משרד רב הבא"ח', (cur.by ? ('בוצע ע״י ' + cur.by) : 'הושלם') + (cur.acNumber ? (' • מס\' ' + cur.acNumber) : ''));
             }
@@ -31933,7 +31987,7 @@
             tapashMonthlyAcCleaning[key].mediaName = file.name || ('rabbi_ac_' + Date.now() + '.jpg');
             tapashMonthlyAcCleaning[key].at = new Date().toLocaleDateString('he-IL');
             if (typeof saveStateSafely === 'function') saveStateSafely();
-            renderRabbiOfficeModalBody();
+            if (typeof renderRabbiOfficeModalBody === 'function') renderRabbiOfficeModalBody(); if (typeof renderPelesExtraAcModalBody === 'function') renderPelesExtraAcModalBody();
             if (typeof showToast === 'function') showToast('צילום פילטר מזגן משרד רב הבא"ח נשמר ✓');
         }
 
@@ -31954,7 +32008,7 @@
             if (typeof saveStateSafely === 'function') saveStateSafely();
             updateRabbiOfficeDashBadge();
             if (typeof updateHomeScores === 'function') updateHomeScores();
-            renderRabbiOfficeModalBody();
+            if (typeof renderRabbiOfficeModalBody === 'function') renderRabbiOfficeModalBody(); if (typeof renderPelesExtraAcModalBody === 'function') renderPelesExtraAcModalBody();
         }
 
         function addRabbiOfficeCustomItem() {
@@ -31984,7 +32038,7 @@
             }
             updateRabbiOfficeDashBadge();
             if (typeof updateHomeScores === 'function') updateHomeScores();
-            renderRabbiOfficeModalBody();
+            if (typeof renderRabbiOfficeModalBody === 'function') renderRabbiOfficeModalBody(); if (typeof renderPelesExtraAcModalBody === 'function') renderPelesExtraAcModalBody();
             if (typeof showToast === 'function') showToast('השורה נוספה למשרד של הרב ✓');
         }
 
@@ -32001,7 +32055,7 @@
             }
             updateRabbiOfficeDashBadge();
             if (typeof updateHomeScores === 'function') updateHomeScores();
-            renderRabbiOfficeModalBody();
+            if (typeof renderRabbiOfficeModalBody === 'function') renderRabbiOfficeModalBody(); if (typeof renderPelesExtraAcModalBody === 'function') renderPelesExtraAcModalBody();
             if (typeof showToast === 'function') showToast('השורה הוסרה ממשרד של הרב');
         }
 
@@ -32046,25 +32100,6 @@
                     (isDone && it.doneAt ? '<div class="text-[10px] font-bold text-slate-600">עודכן: ' + escFn(it.doneAt) + (it.doneBy ? (' • ' + escFn(it.doneBy)) : '') + '</div>' : '') +
                 '</div>';
             });
-
-            if (isPrimaryAdminEliyahu()) {
-                var ebRec = (typeof tapashMonthlyAcCleaning === 'object' && tapashMonthlyAcCleaning) ? (tapashMonthlyAcCleaning['eliyahu_bedroom::' + mk] || { done: false, mediaName: '', at: '', by: '' }) : { done: false, mediaName: '', at: '', by: '' };
-                html += '<div class="p-3 rounded-2xl ' + (ebRec.done ? 'bg-emerald-50/70 border border-emerald-300' : 'bg-amber-50/80 border-2 border-amber-300') + ' space-y-2 mt-1">' +
-                    '<div class="flex items-center justify-between gap-2">' +
-                        '<div class="font-black text-amber-950">❄️ ניקיון פילטר למזגן — חדר שינה אליהו</div>' +
-                        '<span class="px-2 py-0.5 rounded-full text-[10px] font-black ' + (ebRec.done ? 'bg-emerald-600 text-white' : 'bg-amber-700 text-white') + '">' + (ebRec.done ? '✔️ בוצע' : 'אישי • חודשי') + '</span>' +
-                    '</div>' +
-                    '<input type="text" value="' + escFn(ebRec.acNumber || '') + '" placeholder="מספר מזגן / הערה (אופציונלי)" onchange="saveMonthlyAcNumber(\'eliyahu_bedroom\', this.value)" class="w-full rounded-xl border border-amber-200 bg-white px-3 py-1.5 text-[11px] font-bold text-slate-800">' +
-                    '<label class="block w-full py-2 px-3 rounded-xl bg-white border-2 border-dashed border-amber-400 text-amber-900 font-black text-[11px] text-center cursor-pointer active:scale-95 transition">' +
-                        (ebRec.mediaName ? ('✔️ צולם: ' + escFn(ebRec.mediaName)) : '📷 צלם פילטר מזגן לאחר ניקיון') +
-                        '<input type="file" accept="image/*" capture="environment" onclick="this.value=null" onchange="handleEliyahuBedroomAcPhoto(this)" class="sr-only">' +
-                    '</label>' +
-                    '<button type="button" onclick="toggleEliyahuBedroomAcDone()" class="w-full py-2 rounded-xl font-black text-xs transition ' + (ebRec.done ? 'bg-emerald-600 text-white shadow' : 'bg-amber-600 hover:bg-amber-700 text-white shadow') + '">' +
-                        (ebRec.done ? '✔️ הושלם החודש' : 'סמן כבוצע החודש ✓') +
-                    '</button>' +
-                    (ebRec.at ? '<div class="text-[10px] font-bold text-slate-600">עודכן: ' + escFn(ebRec.at) + (ebRec.by ? (' • ' + escFn(ebRec.by)) : '') + '</div>' : '') +
-                '</div>';
-            }
 
             if (isCmd) {
                 html += '<div class="p-3 rounded-2xl bg-indigo-50/70 border border-indigo-200 space-y-2 mt-2">' +
@@ -32179,8 +32214,494 @@
                     (rec.at ? '<div class="text-[10px] font-bold text-slate-600">עודכן: ' + escFn(rec.at) + (rec.by ? (' • ' + escFn(rec.by)) : '') + '</div>' : '') +
                 '</div>';
             }).join('');
+            if (typeof isPrimaryAdminEliyahu === 'function' && isPrimaryAdminEliyahu()) {
+                var ebRec = (typeof tapashMonthlyAcCleaning === 'object' && tapashMonthlyAcCleaning) ? (tapashMonthlyAcCleaning['eliyahu_bedroom::' + mk] || { done: false, mediaName: '', at: '', by: '' }) : { done: false, mediaName: '', at: '', by: '' };
+                body.innerHTML += '<div class="p-3 rounded-2xl ' + (ebRec.done ? 'bg-emerald-50/70 border border-emerald-300' : 'bg-amber-50/80 border-2 border-amber-300') + ' space-y-2 mt-2">' +
+                    '<div class="flex items-center justify-between gap-2">' +
+                        '<div class="font-black text-amber-950">❄️ ניקיון פילטר למזגן — חדר שינה אליהו</div>' +
+                        '<span class="px-2 py-0.5 rounded-full text-[10px] font-black ' + (ebRec.done ? 'bg-emerald-600 text-white' : 'bg-amber-700 text-white') + '">' + (ebRec.done ? '✔️ בוצע' : 'אישי • חודשי') + '</span>' +
+                    '</div>' +
+                    '<input type="text" value="' + escFn(ebRec.acNumber || '') + '" placeholder="מספר מזגן / הערה (אופציונלי)" onchange="saveMonthlyAcNumber(\'eliyahu_bedroom\', this.value)" class="w-full rounded-xl border border-amber-200 bg-white px-3 py-1.5 text-[11px] font-bold text-slate-800">' +
+                    '<label class="block w-full py-2 px-3 rounded-xl bg-white border-2 border-dashed border-amber-400 text-amber-900 font-black text-[11px] text-center cursor-pointer active:scale-95 transition">' +
+                        (ebRec.mediaName ? ('✔️ צולם: ' + escFn(ebRec.mediaName)) : '📷 צלם פילטר מזגן לאחר ניקיון') +
+                        '<input type="file" accept="image/*" capture="environment" onclick="this.value=null" onchange="handleEliyahuBedroomAcPhoto(this)" class="sr-only">' +
+                    '</label>' +
+                    '<button type="button" onclick="toggleEliyahuBedroomAcDone()" class="w-full py-2 rounded-xl font-black text-xs transition ' + (ebRec.done ? 'bg-emerald-600 text-white shadow' : 'bg-amber-600 hover:bg-amber-700 text-white shadow') + '">' +
+                        (ebRec.done ? '✔️ הושלם החודש' : 'סמן כבוצע החודש ✓') +
+                    '</button>' +
+                    (ebRec.at ? '<div class="text-[10px] font-bold text-slate-600">עודכן: ' + escFn(ebRec.at) + (ebRec.by ? (' • ' + escFn(ebRec.by)) : '') + '</div>' : '') +
+                '</div>';
+            }
         }
     </script>
 
+
+    <script>
+        function getPeriodWhatsappWindowStatus() {
+            var now = new Date();
+            var y = now.getFullYear();
+            var m = now.getMonth(); // 0-11
+            var lastDay = new Date(y, m + 1, 0).getDate();
+            var daysLeft = lastDay - now.getDate();
+            var monthKey = y + '-' + String(m + 1).padStart(2, '0');
+            var qNum = Math.floor(m / 3) + 1;
+            var qKey = y + '-Q' + qNum;
+            var isQuarterEndMonth = (m === 2 || m === 5 || m === 8 || m === 11);
+            return {
+                monthKey: monthKey,
+                qKey: qKey,
+                daysLeft: daysLeft,
+                showMonthly: daysLeft <= 7,
+                showQuarterly: isQuarterEndMonth && daysLeft <= 15
+            };
+        }
+
+        function sendPeriodWhatsappReport(period) {
+            var lines = [];
+            if (period === 'quarterly' && typeof computeQuarterlyGraphStats === 'function') {
+                var q = computeQuarterlyGraphStats();
+                lines.push('📊 *עדכון רבעוני — רבנות בא"ח כפיר* (' + q.qLabel + ')');
+                lines.push('ציון רבעוני משוקלל: *' + q.overall + '%*');
+                lines.push('🪢 בדיקת עירוב רבעונית: ' + q.eiruvDone + '/' + q.eiruvTotal + ' (' + q.eiruvPct + '%)');
+                lines.push('👨‍🍳 תדריכי טבחים רבעוניים: ' + q.totalValid + '/' + q.totalCooks + ' (' + q.cooksPct + '%)');
+            } else if (typeof computeMonthlyGraphStats === 'function') {
+                var m = computeMonthlyGraphStats();
+                lines.push('🗓️ *עדכון חודשי — רבנות בא"ח כפיר* (' + m.monthKey + ')');
+                lines.push('ציון חודשי משוקלל: *' + m.overall + '%*');
+                lines.push('❄️ ניקוי פילטרי מזגנים: ' + m.acDone + '/' + m.acTotal + ' (' + m.acPct + '%)');
+                lines.push('🧰 ביקורת תיק תא"ח: ' + (m.taachDoneThisMonth ? ('בוצע (' + m.taachPct + '%)') : 'טרם בוצע החודש'));
+                lines.push('🎓 הדרכות משגיחי כשרות: ' + m.mashValid + '/' + m.mashTotal + ' (' + m.mashPct + '%)');
+            }
+            if (!lines.length) return;
+            var url = 'https://wa.me/?text=' + encodeURIComponent(lines.join('\n'));
+            try { window.open(url, '_blank'); } catch (_eWa) { location.href = url; }
+        }
+
+        function checkAndRenderPeriodWhatsappReminders() {
+            var box = document.getElementById('period-whatsapp-reminder-banner');
+            var isCmd = (typeof hasCommanderAccess === 'function' && hasCommanderAccess());
+            if (!isCmd) {
+                if (box) { box.classList.add('hidden'); box.innerHTML = ''; }
+                return;
+            }
+            var st = getPeriodWhatsappWindowStatus();
+            var cards = [];
+            if (st.showMonthly) {
+                cards.push(
+                    '<div class="p-3 rounded-2xl bg-emerald-50 border-2 border-emerald-300 shadow-xs flex items-center justify-between gap-2">' +
+                        '<div class="text-right">' +
+                            '<div class="text-[11px] font-black text-emerald-950">🗓️ שבוע לסוף החודש (' + st.daysLeft + ' ימים נותרו)</div>' +
+                            '<div class="text-[10px] font-bold text-emerald-800">שלח עדכון חודשי מסודר בוואטסאפ</div>' +
+                        '</div>' +
+                        '<button type="button" onclick="sendPeriodWhatsappReport(\'monthly\')" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-[11px] shrink-0 shadow">📲 וואטסאפ</button>' +
+                    '</div>'
+                );
+                try {
+                    var mNotifKey = 'kfir_wa_notif_monthly_' + st.monthKey;
+                    if (!localStorage.getItem(mNotifKey)) {
+                        localStorage.setItem(mNotifKey, '1');
+                        if (typeof recordAndNotifyCommanderAction === 'function') {
+                            recordAndNotifyCommanderAction('all', '📅 תזכורת חודשית: שבוע לסוף החודש', 'מומלץ לשלוח עדכון חודשי בוואטסאפ (נותרו ' + st.daysLeft + ' ימים לסוף החודש)', 'monthly_reminder');
+                        }
+                    }
+                } catch (_eMN) {}
+            }
+            if (st.showQuarterly) {
+                cards.push(
+                    '<div class="p-3 rounded-2xl bg-amber-50 border-2 border-amber-300 shadow-xs flex items-center justify-between gap-2">' +
+                        '<div class="text-right">' +
+                            '<div class="text-[11px] font-black text-amber-950">📊 חצי חודש לסוף הרבעון (' + st.daysLeft + ' ימים נותרו)</div>' +
+                            '<div class="text-[10px] font-bold text-amber-800">שלח עדכון רבעוני מסודר בוואטסאפ</div>' +
+                        '</div>' +
+                        '<button type="button" onclick="sendPeriodWhatsappReport(\'quarterly\')" class="px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-black text-[11px] shrink-0 shadow">📲 וואטסאפ</button>' +
+                    '</div>'
+                );
+                try {
+                    var qNotifKey = 'kfir_wa_notif_quarterly_' + st.qKey;
+                    if (!localStorage.getItem(qNotifKey)) {
+                        localStorage.setItem(qNotifKey, '1');
+                        if (typeof recordAndNotifyCommanderAction === 'function') {
+                            recordAndNotifyCommanderAction('all', '📊 תזכורת רבעונית: חצי חודש לסוף הרבעון', 'מומלץ לשלוח עדכון רבעוני בוואטסאפ (נותרו ' + st.daysLeft + ' ימים לסוף הרבעון)', 'quarterly_reminder');
+                        }
+                    }
+                } catch (_eQN) {}
+            }
+            if (box) {
+                if (cards.length) {
+                    box.innerHTML = cards.join('');
+                    box.classList.remove('hidden');
+                } else {
+                    box.innerHTML = '';
+                    box.classList.add('hidden');
+                }
+            }
+        }
+        setTimeout(function() { try { checkAndRenderPeriodWhatsappReminders(); } catch (_e) {} }, 1200);
+    </script>
+
+    <script>
+        if (typeof window.saveSharedStateToCloud !== 'function') {
+            window.saveSharedStateToCloud = function() {
+                try {
+                    window._lastLocalMutationAt = Date.now();
+                    if (typeof lastLocalMutationAt !== 'undefined') lastLocalMutationAt = Date.now();
+                } catch (_eMut) {}
+                if (typeof saveStateSafely === 'function') {
+                    try { saveStateSafely(); } catch (_eSave) {}
+                }
+                if (typeof pushStateToServer === 'function' && typeof buildStatePayload === 'function') {
+                    try { pushStateToServer(buildStatePayload()); } catch (_ePush) {}
+                }
+            };
+        }
+    </script>
+
+    <!-- מודאל מוכנות המחזור לפי פלוגות (פלס ובקעות בנפרד, שמירה כטיוטה) -->
+    <div id="cycle-readiness-modal" class="hidden fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4" onclick="if(event.target===this) closeModal('cycle-readiness-modal')">
+        <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl border border-violet-200 overflow-hidden flex flex-col max-h-[88vh]" dir="rtl">
+            <div class="bg-gradient-to-l from-violet-800 to-indigo-800 text-white px-4 py-3.5 flex items-center justify-between shrink-0">
+                <div>
+                    <div class="text-[10px] font-black text-violet-200">מוכנות המחזור • טיוטות נשמרות בענן</div>
+                    <h3 class="font-extrabold text-base">🎯 מוכנות המחזור לפי פלוגות</h3>
+                </div>
+                <button type="button" onclick="closeModal('cycle-readiness-modal')" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 font-black flex items-center justify-center">✕</button>
+            </div>
+            <div id="cycle-readiness-modal-body" class="p-4 overflow-y-auto space-y-3 text-xs flex-1"></div>
+        </div>
+    </div>
+
+    <script>
+        var CYCLE_READINESS_LS_KEY = 'kfir_cycle_readiness_v1';
+        var defaultCycleReadinessItems = [
+            'קיים נטלת ידיים בכיורי שירותים',
+            'קיים "אשר יצר" בכל דלת כניסה לשירותים',
+            'החתמת רס"פ על כלל המזוזות',
+            'לוח רבנות קיים בטרקלין'
+        ];
+        var cycleReadinessState = {
+            enabled: false,
+            items: defaultCycleReadinessItems.slice(),
+            data: {} // key: "peles::companyName" -> { status: 'draft'|'submitted', updatedAt, updatedBy, items: { idx: { status, note, photo } } }
+        };
+        var activeCycleReadinessCamp = 'peles';
+        var activeCycleReadinessCompany = '';
+
+        function loadCycleReadinessState() {
+            try {
+                var raw = localStorage.getItem(CYCLE_READINESS_LS_KEY);
+                if (raw) {
+                    var parsed = JSON.parse(raw);
+                    if (parsed && typeof parsed === 'object') {
+                        cycleReadinessState.enabled = Boolean(parsed.enabled);
+                        if (Array.isArray(parsed.items) && parsed.items.length > 0) cycleReadinessState.items = parsed.items;
+                        if (parsed.data && typeof parsed.data === 'object') cycleReadinessState.data = parsed.data;
+                    }
+                }
+            } catch (_eCr) {}
+        }
+
+        function saveCycleReadinessState() {
+            try { localStorage.setItem(CYCLE_READINESS_LS_KEY, JSON.stringify(cycleReadinessState)); } catch (_eCrS) {}
+            try { window._lastLocalMutationAt = Date.now(); if (typeof lastLocalMutationAt !== 'undefined') lastLocalMutationAt = Date.now(); } catch (_eMut) {}
+            if (typeof saveStateSafely === 'function') { try { saveStateSafely(); } catch (_eSS) {} }
+            if (typeof pushStateToServer === 'function' && typeof buildStatePayload === 'function') {
+                try { pushStateToServer(buildStatePayload()); } catch (_ePS) {}
+            }
+            syncCycleReadinessVisibility();
+        }
+
+        function syncCycleReadinessVisibility() {
+            var isCmd = (typeof hasCommanderAccess === 'function' && hasCommanderAccess());
+            var role = (typeof currentRole !== 'undefined') ? currentRole : '';
+            var enabled = Boolean(cycleReadinessState.enabled);
+
+            var pill = document.getElementById('cmd-cr-status-pill');
+            if (pill) {
+                pill.textContent = enabled ? 'פתוח' : 'מוסתר';
+                pill.className = 'whitespace-nowrap shrink-0 px-2 py-0.5 rounded-full border text-[10px] font-black ' + (enabled ? 'bg-emerald-100 text-emerald-800 border-emerald-200' : 'bg-slate-100 text-slate-700 border-slate-200');
+            }
+            var homeBtn = document.getElementById('home-cycle-readiness-btn');
+            if (homeBtn) homeBtn.classList.toggle('hidden', !(enabled && isCmd));
+
+            var rakazBtn = document.getElementById('rakaz-cycle-readiness-btn');
+            if (rakazBtn) {
+                var showRakaz = enabled && (role === 'rakaz' || isCmd) && (typeof currentCamp !== 'undefined' && (currentCamp === 'peles' || currentCamp === 'bekaot'));
+                rakazBtn.classList.toggle('hidden', !showRakaz);
+            }
+            var badge = document.getElementById('dash-prog-cycle-readiness');
+            if (badge) {
+                var c = (typeof currentCamp !== 'undefined' && (currentCamp === 'bekaot' || currentCamp === 'peles')) ? currentCamp : 'peles';
+                var comps = (typeof campTreklinimCompanies === 'object' && campTreklinimCompanies && Array.isArray(campTreklinimCompanies[c])) ? campTreklinimCompanies[c] : [];
+                var doneCnt = 0;
+                comps.forEach(function(cn) {
+                    var rec = cycleReadinessState.data[c + '::' + cn];
+                    if (rec && rec.status === 'submitted') doneCnt++;
+                });
+                badge.textContent = comps.length > 0 ? (doneCnt + '/' + comps.length) : 'מעקב';
+            }
+        }
+
+        function toggleCycleReadinessCmdPanel() {
+            var panel = document.getElementById('cmd-panel-cycle-readiness');
+            if (!panel) return;
+            var willOpen = panel.classList.contains('hidden');
+            panel.classList.toggle('hidden', !willOpen);
+            if (willOpen) renderCycleReadinessCmdPanel();
+        }
+
+        function renderCycleReadinessCmdPanel() {
+            var panel = document.getElementById('cmd-panel-cycle-readiness');
+            if (!panel) return;
+            var escFn = function(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
+            var en = Boolean(cycleReadinessState.enabled);
+            panel.innerHTML =
+                '<div class="flex items-center justify-between gap-2 p-2.5 rounded-xl ' + (en ? 'bg-emerald-50 border border-emerald-200' : 'bg-slate-50 border border-slate-200') + '">' +
+                    '<div class="font-black text-slate-800">' + (en ? '✅ מוצג עכשיו לרכז מו"ר ולמפקדים' : '🔒 מוסתר כרגע (לא מופיע כשורה)') + '</div>' +
+                    '<button type="button" onclick="toggleCycleReadinessEnabled()" class="px-3 py-1 rounded-xl font-black text-[11px] ' + (en ? 'bg-rose-600 text-white' : 'bg-emerald-600 text-white') + '">' + (en ? 'סגור והסתר' : 'פתח לרכז מו"ר ומפקדים') + '</button>' +
+                '</div>' +
+                '<button type="button" onclick="openCycleReadinessModal()" class="w-full py-2.5 rounded-xl bg-violet-700 hover:bg-violet-800 text-white font-black text-xs shadow">🎯 פתח את טופס מוכנות המחזור (פלס / בקעות)</button>' +
+                '<div class="space-y-1.5">' +
+                    '<div class="font-black text-violet-950 text-[11px]">סעיפי הבדיקה (' + cycleReadinessState.items.length + '):</div>' +
+                    cycleReadinessState.items.map(function(txt, i) {
+                        return '<div class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5">' +
+                            '<span class="font-bold text-slate-800">' + (i + 1) + '. ' + escFn(txt) + '</span>' +
+                            '<button type="button" onclick="removeCycleReadinessItem(' + i + ')" class="text-rose-600 font-black text-[10px] shrink-0">מחק</button>' +
+                        '</div>';
+                    }).join('') +
+                    '<div class="flex gap-1.5 pt-1">' +
+                        '<input id="cmd-cr-new-item-input" type="text" placeholder="הוסף סעיף בדיקה חדש..." class="flex-1 rounded-xl border border-violet-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-800">' +
+                        '<button type="button" onclick="addCycleReadinessItem()" class="px-3 py-1.5 rounded-xl bg-violet-700 text-white font-black text-xs shrink-0">הוסף</button>' +
+                    '</div>' +
+                '</div>';
+        }
+
+        function toggleCycleReadinessEnabled() {
+            if (typeof hasCommanderAccess === 'function' && !hasCommanderAccess()) return;
+            cycleReadinessState.enabled = !cycleReadinessState.enabled;
+            saveCycleReadinessState();
+            renderCycleReadinessCmdPanel();
+            if (typeof showToast === 'function') showToast(cycleReadinessState.enabled ? '✅ מוכנות המחזור נפתחה לרכז מו"ר ומפקדים' : '🔒 מוכנות המחזור הוסתרה מהתפריט');
+        }
+
+        function addCycleReadinessItem() {
+            var inp = document.getElementById('cmd-cr-new-item-input');
+            var val = inp ? String(inp.value || '').trim() : '';
+            if (!val) return;
+            cycleReadinessState.items.push(val);
+            saveCycleReadinessState();
+            renderCycleReadinessCmdPanel();
+        }
+
+        function removeCycleReadinessItem(idx) {
+            if (cycleReadinessState.items.length <= 1) {
+                if (typeof showToast === 'function') showToast('חייב להישאר לפחות סעיף אחד');
+                return;
+            }
+            cycleReadinessState.items.splice(idx, 1);
+            saveCycleReadinessState();
+            renderCycleReadinessCmdPanel();
+        }
+
+        function openCycleReadinessModal(campOpt) {
+            var isCmd = (typeof hasCommanderAccess === 'function' && hasCommanderAccess());
+            var role = (typeof currentRole !== 'undefined') ? currentRole : '';
+            if (role === 'mashgiach') {
+                if (typeof showToast === 'function') showToast('גישה זמינה למפקדים ולרכז מו"ר בלבד');
+                return;
+            }
+            if (!isCmd && !cycleReadinessState.enabled) {
+                if (typeof showToast === 'function') showToast('מוכנות המחזור אינה פתוחה כרגע');
+                return;
+            }
+            if (campOpt === 'peles' || campOpt === 'bekaot') activeCycleReadinessCamp = campOpt;
+            else if (typeof currentCamp !== 'undefined' && (currentCamp === 'peles' || currentCamp === 'bekaot')) activeCycleReadinessCamp = currentCamp;
+            else activeCycleReadinessCamp = 'peles';
+            activeCycleReadinessCompany = '';
+            renderCycleReadinessModalBody();
+            var m = document.getElementById('cycle-readiness-modal');
+            if (m) m.classList.remove('hidden');
+        }
+
+        function switchCycleReadinessCamp(camp) {
+            activeCycleReadinessCamp = (camp === 'bekaot') ? 'bekaot' : 'peles';
+            activeCycleReadinessCompany = '';
+            renderCycleReadinessModalBody();
+        }
+
+        function selectCycleReadinessCompany(comp) {
+            activeCycleReadinessCompany = comp;
+            renderCycleReadinessModalBody();
+        }
+
+        function ensureCycleReadinessRec(camp, comp) {
+            var k = camp + '::' + comp;
+            if (!cycleReadinessState.data[k]) {
+                cycleReadinessState.data[k] = { status: 'draft', updatedAt: '', updatedBy: '', items: {} };
+            }
+            if (!cycleReadinessState.data[k].items || typeof cycleReadinessState.data[k].items !== 'object') {
+                cycleReadinessState.data[k].items = {};
+            }
+            return cycleReadinessState.data[k];
+        }
+
+        function updateCycleReadinessItemField(idx, field, value) {
+            if (!activeCycleReadinessCompany) return;
+            var rec = ensureCycleReadinessRec(activeCycleReadinessCamp, activeCycleReadinessCompany);
+            if (!rec.items[idx]) rec.items[idx] = { status: '', note: '', photo: '' };
+            rec.items[idx][field] = value;
+            rec.updatedAt = new Date().toLocaleString('he-IL', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+            rec.updatedBy = (typeof currentUser === 'object' && currentUser && currentUser.name) ? currentUser.name : '';
+            if (rec.status !== 'submitted') rec.status = 'draft';
+            try { localStorage.setItem(CYCLE_READINESS_LS_KEY, JSON.stringify(cycleReadinessState)); } catch (_eCr) {}
+            if (field === 'status') renderCycleReadinessModalBody();
+        }
+
+        function handleCycleReadinessPhoto(input, idx) {
+            var file = input && input.files && input.files[0];
+            if (!file) return;
+            var reader = new FileReader();
+            reader.onload = function(ev) {
+                var dataUrl = (ev && ev.target && ev.target.result) ? String(ev.target.result) : '';
+                if (dataUrl.length > 260000) dataUrl = '';
+                updateCycleReadinessItemField(idx, 'photo', dataUrl || 'saved');
+                renderCycleReadinessModalBody();
+                if (typeof showToast === 'function') showToast('📷 התמונה צורפה לסעיף');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function saveCycleReadinessDraft() {
+            if (!activeCycleReadinessCompany) return;
+            var rec = ensureCycleReadinessRec(activeCycleReadinessCamp, activeCycleReadinessCompany);
+            rec.status = 'draft';
+            rec.updatedAt = new Date().toLocaleString('he-IL', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+            rec.updatedBy = (typeof currentUser === 'object' && currentUser && currentUser.name) ? currentUser.name : '';
+            saveCycleReadinessState();
+            renderCycleReadinessModalBody();
+            if (typeof showToast === 'function') showToast('💾 טיוטה נשמרה בענן — אפשר להמשיך מאיפה שעצרת');
+        }
+
+        function submitCycleReadinessCompany() {
+            if (!activeCycleReadinessCompany) return;
+            var rec = ensureCycleReadinessRec(activeCycleReadinessCamp, activeCycleReadinessCompany);
+            rec.status = 'submitted';
+            rec.updatedAt = new Date().toLocaleString('he-IL', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+            rec.updatedBy = (typeof currentUser === 'object' && currentUser && currentUser.name) ? currentUser.name : '';
+            saveCycleReadinessState();
+            if (typeof recordAndNotifyCommanderAction === 'function') {
+                var cHeb = activeCycleReadinessCamp === 'bekaot' ? 'מחנה בקעות' : 'מחנה פלס';
+                recordAndNotifyCommanderAction(activeCycleReadinessCamp, '🎯 מוכנות המחזור הושלמה — ' + activeCycleReadinessCompany, cHeb + ' • דוח מוכנות פלוגה הושלם', 'cycle_readiness');
+            }
+            renderCycleReadinessModalBody();
+            if (typeof showToast === 'function') showToast('✅ דוח מוכנות המחזור לפלוגה נשמר ונשלח');
+        }
+
+        function reopenCycleReadinessCompany() {
+            if (!activeCycleReadinessCompany) return;
+            var rec = ensureCycleReadinessRec(activeCycleReadinessCamp, activeCycleReadinessCompany);
+            rec.status = 'draft';
+            saveCycleReadinessState();
+            renderCycleReadinessModalBody();
+        }
+
+        function renderCycleReadinessModalBody() {
+            var body = document.getElementById('cycle-readiness-modal-body');
+            if (!body) return;
+            var escFn = function(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
+            var camp = activeCycleReadinessCamp;
+            var companies = (typeof campTreklinimCompanies === 'object' && campTreklinimCompanies && Array.isArray(campTreklinimCompanies[camp])) ? campTreklinimCompanies[camp] : [];
+            if (!activeCycleReadinessCompany && companies.length > 0) activeCycleReadinessCompany = companies[0];
+
+            var html = '<div class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200 font-black text-[11px]">' +
+                '<button type="button" onclick="switchCycleReadinessCamp(\'peles\')" class="py-1.5 rounded-lg transition ' + (camp === 'peles' ? 'bg-violet-800 text-white shadow' : 'text-slate-700') + '">מחנה פלס</button>' +
+                '<button type="button" onclick="switchCycleReadinessCamp(\'bekaot\')" class="py-1.5 rounded-lg transition ' + (camp === 'bekaot' ? 'bg-violet-800 text-white shadow' : 'text-slate-700') + '">מחנה בקעות</button>' +
+            '</div>';
+
+            if (!companies.length) {
+                html += '<div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-center font-bold text-slate-600">לא מוגדרות פלוגות במחנה זה עדיין</div>';
+                body.innerHTML = html;
+                return;
+            }
+
+            html += '<div class="space-y-1.5"><div class="text-[11px] font-black text-violet-950">בחר פלוגה:</div><div class="flex flex-wrap gap-1.5">' +
+                companies.map(function(cn) {
+                    var rec = cycleReadinessState.data[camp + '::' + cn];
+                    var isSel = (cn === activeCycleReadinessCompany);
+                    var stTag = (rec && rec.status === 'submitted') ? ' ✓' : ((rec && rec.status === 'draft' && rec.updatedAt) ? ' • טיוטה' : '');
+                    var cls = isSel ? 'bg-violet-700 text-white border-violet-700 shadow' :
+                        ((rec && rec.status === 'submitted') ? 'bg-emerald-50 text-emerald-800 border-emerald-300' :
+                        ((rec && rec.status === 'draft' && rec.updatedAt) ? 'bg-amber-50 text-amber-800 border-amber-300' : 'bg-white text-slate-700 border-slate-200'));
+                    return '<button type="button" onclick="selectCycleReadinessCompany(\'' + escFn(cn).replace(/'/g, "\\'") + '\')" class="px-2.5 py-1.5 rounded-xl border text-[11px] font-black transition ' + cls + '">' + escFn(cn) + stTag + '</button>';
+                }).join('') +
+            '</div></div>';
+
+            var curRec = ensureCycleReadinessRec(camp, activeCycleReadinessCompany);
+            var isDone = (curRec.status === 'submitted');
+            html += '<div class="p-2.5 rounded-xl ' + (isDone ? 'bg-emerald-50 border border-emerald-200' : (curRec.updatedAt ? 'bg-amber-50 border border-amber-200' : 'bg-slate-50 border border-slate-200')) + ' flex items-center justify-between gap-2 text-[11px]">' +
+                '<span class="font-black ' + (isDone ? 'text-emerald-900' : (curRec.updatedAt ? 'text-amber-900' : 'text-slate-700')) + '">' + escFn(activeCycleReadinessCompany) + ' • ' + (isDone ? 'הושלם ✓' : (curRec.updatedAt ? 'טיוטה שמורה — המשך מאיפה שעצרת' : 'טרם החל')) + '</span>' +
+                (curRec.updatedAt ? ('<span class="text-[9px] font-bold text-slate-600">' + escFn(curRec.updatedAt) + '</span>') : '') +
+            '</div>';
+
+            html += '<div class="space-y-2">' + cycleReadinessState.items.map(function(txt, i) {
+                var it = curRec.items[i] || { status: '', note: '', photo: '' };
+                var cardCls = it.status === 'ok' ? 'bg-emerald-50 border-emerald-300' : (it.status === 'bad' ? 'bg-rose-50 border-rose-300' : 'bg-white border-slate-200');
+                return '<div class="p-2.5 rounded-xl border ' + cardCls + ' space-y-1.5">' +
+                    '<div class="font-black text-slate-900 text-[11px]">' + (i + 1) + '. ' + escFn(txt) + '</div>' +
+                    '<div class="flex flex-wrap gap-1.5 text-[10px] font-black">' +
+                        '<button type="button" onclick="updateCycleReadinessItemField(' + i + ', \'status\', \'ok\')" class="px-2.5 py-1 rounded-lg ' + (it.status === 'ok' ? 'bg-emerald-600 text-white shadow-sm' : 'bg-slate-100 text-slate-700') + '">✔️ תקין</button>' +
+                        '<button type="button" onclick="updateCycleReadinessItemField(' + i + ', \'status\', \'bad\')" class="px-2.5 py-1 rounded-lg ' + (it.status === 'bad' ? 'bg-rose-600 text-white shadow-sm' : 'bg-slate-100 text-slate-700') + '">❌ לא תקין / חסר</button>' +
+                        '<label class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-slate-700 cursor-pointer">' +
+                            (it.photo ? '🖼️ צולם' : '📷 תמונה') +
+                            '<input type="file" accept="image/*" capture="environment" onclick="this.value=null" onchange="handleCycleReadinessPhoto(this, ' + i + ')" class="sr-only">' +
+                        '</label>' +
+                    '</div>' +
+                    '<input type="text" value="' + escFn(it.note || '') + '" placeholder="הערה / פירוט (אופציונלי)" onchange="updateCycleReadinessItemField(' + i + ', \'note\', this.value)" class="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[10px] font-bold text-slate-800">' +
+                '</div>';
+            }).join('') + '</div>';
+
+            if (isDone) {
+                html += '<button type="button" onclick="reopenCycleReadinessCompany()" class="w-full py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 font-black text-[11px]">↩️ פתח מחדש לעריכה (כטיוטה)</button>';
+            } else {
+                html += '<div class="grid grid-cols-2 gap-2 pt-1">' +
+                    '<button type="button" onclick="saveCycleReadinessDraft()" class="py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-black text-[11px] shadow">💾 שמור טיוטה</button>' +
+                    '<button type="button" onclick="submitCycleReadinessCompany()" class="py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-[11px] shadow">✅ סיום ושמירת דוח</button>' +
+                '</div>';
+            }
+            body.innerHTML = html;
+        }
+
+        // Hook into cloud payload & remote apply cleanly if defined
+        (function() {
+            loadCycleReadinessState();
+            var _origBuild = (typeof buildStatePayload === 'function') ? buildStatePayload : null;
+            if (_origBuild) {
+                buildStatePayload = function() {
+                    var p = _origBuild.apply(this, arguments) || {};
+                    p.cycleReadinessState = cycleReadinessState;
+                    return p;
+                };
+            }
+            var _origApply = (typeof applyParsedStateObject === 'function') ? applyParsedStateObject : null;
+            if (_origApply) {
+                applyParsedStateObject = function(parsed) {
+                    var r = _origApply.apply(this, arguments);
+                    try {
+                        if (parsed && parsed.cycleReadinessState && typeof parsed.cycleReadinessState === 'object') {
+                            var remote = parsed.cycleReadinessState;
+                            if (typeof remote.enabled === 'boolean') cycleReadinessState.enabled = remote.enabled;
+                            if (Array.isArray(remote.items) && remote.items.length > 0) cycleReadinessState.items = remote.items;
+                            if (remote.data && typeof remote.data === 'object') {
+                                cycleReadinessState.data = Object.assign({}, cycleReadinessState.data, remote.data);
+                            }
+                            try { localStorage.setItem(CYCLE_READINESS_LS_KEY, JSON.stringify(cycleReadinessState)); } catch (_e) {}
+                            syncCycleReadinessVisibility();
+                        }
+                    } catch (_eCrA) {}
+                    return r;
+                };
+            }
+            setInterval(syncCycleReadinessVisibility, 800);
+        })();
+    </script>
 </body>
 </html>
