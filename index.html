@@ -703,7 +703,7 @@
             will-change: transform;
         }
     
-    /* ==================== KFIR APPEARANCE STUDIO: 1, 2, 3, 6 (v5.4.241) ==================== */
+    /* ==================== KFIR APPEARANCE STUDIO: 1, 2, 3, 6 (v5.4.244) ==================== */
     html[data-kfir-theme="emerald"] .kfir-gradient,
     html[data-kfir-theme="emerald"] #app-header {
       background: linear-gradient(135deg, #064e3b 0%, #0f172a 55%, #065f46 100%) !important;
@@ -781,7 +781,7 @@
     <div id="login-gate-overlay" dir="rtl" lang="he" data-i18n-ignore="true" class="fixed inset-0 z-[9999] kfir-gradient flex flex-col items-center justify-center p-5 text-white">
         <div class="w-full max-w-sm bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-6 shadow-2xl">
             <div class="flex flex-col items-center text-center mb-6">
-                <span class="text-[11px] font-black bg-amber-400 text-slate-950 px-3 py-0.5 rounded-full mb-2">בא"ח 900 • v5.4.241</span>
+                <span class="text-[11px] font-black bg-amber-400 text-slate-950 px-3 py-0.5 rounded-full mb-2">בא"ח 900 • v5.4.244</span>
                 <h1 class="text-2xl font-black tracking-tight">רבנות בא"ח כפיר</h1>
                 <p class="text-xs text-blue-200 mt-1">כניסה מאובטחת • מערכת ניהול, בקרה וכשרות</p>
             </div>
@@ -930,12 +930,14 @@
             <!-- כרטיס חגים, צומות וספירת העומר -->
             <div id="home-holiday-omer-card" class="hidden bg-gradient-to-l from-amber-50 to-orange-50 p-3.5 rounded-2xl card-shadow border border-amber-300 space-y-1.5"></div>
 
-            <!-- באנר סיכום שבועי אוטומטי מוכן לשליחה -->
-            <div id="home-auto-summary-banner" class="hidden bg-emerald-50 border border-emerald-300 px-3 py-2.5 rounded-2xl flex items-center justify-between gap-2 shadow-sm">
-                <div class="text-xs font-black text-emerald-950">📊 הסיכום השבועי האוטומטי מוכן לשליחה!</div>
-                <div class="flex items-center gap-1.5 shrink-0">
-                    <button type="button" onclick="sendWeeklySummaryToWhatsApp()" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-black text-[11px] shadow">📲 שלח בוואטסאפ</button>
-                    <button type="button" onclick="document.getElementById('home-auto-summary-banner').classList.add('hidden')" class="w-6 h-6 rounded-full bg-emerald-200/70 text-emerald-900 font-black text-xs">✕</button>
+            <!-- באנר סיכום שבועי אוטומטי מוכן לשליחה (עד 3 נמענים קבועים) -->
+            <div id="home-auto-summary-banner" class="hidden bg-emerald-50 border border-emerald-300 px-3 py-2.5 rounded-2xl space-y-2 shadow-sm">
+                <div class="flex items-center justify-between gap-2">
+                    <div class="text-xs font-black text-emerald-950">📊 הסיכום השבועי מוכן לשליחה לוואטסאפ!</div>
+                    <button type="button" onclick="document.getElementById('home-auto-summary-banner').classList.add('hidden')" class="w-6 h-6 rounded-full bg-emerald-200/70 text-emerald-900 font-black text-xs shrink-0">✕</button>
+                </div>
+                <div id="home-auto-summary-buttons" class="flex flex-wrap items-center gap-1.5">
+                    <button type="button" onclick="sendWeeklySummaryToWhatsApp(1)" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-black text-[11px] shadow">📲 שלח בוואטסאפ</button>
                 </div>
             </div>
 
@@ -3133,7 +3135,7 @@
                     <div class="w-12 h-12 rounded-2xl kfir-gradient text-amber-300 flex items-center justify-center text-xl">⚙️</div>
                     <div>
                         <h2 class="text-base font-black text-slate-800">הגדרות ופרטי מערכת</h2>
-                        <p class="text-xs text-blue-600 font-bold">גרסת אפליקציה: v5.4.241 • בא"ח כפיר 900</p>
+                        <p class="text-xs text-blue-600 font-bold">גרסת אפליקציה: v5.4.244 • בא"ח כפיר 900</p>
                     </div>
                 </div>
                 <div class="bg-slate-50 rounded-2xl p-3 text-xs space-y-1.5 border border-slate-200">
@@ -3155,7 +3157,7 @@
                     </div>
                 </div>
 
-                <!-- 1, 2, 3, 6: עיצוב ותצוגה אישית (v5.4.241) -->
+                <!-- 1, 2, 3, 6: עיצוב ותצוגה אישית (v5.4.244) -->
                 <div id="settings-kfir-appearance-box" data-i18n-ignore="true" class="bg-indigo-50/70 rounded-2xl p-3.5 border border-indigo-200 space-y-2.5 text-xs">
                     <div class="flex items-center justify-between gap-2">
                         <span class="font-black text-indigo-950">🎨 עיצוב ותצוגה אישית</span>
@@ -3286,6 +3288,17 @@
                         <button type="button" onclick="triggerRestoreBackupPicker()" class="py-1.5 rounded-xl bg-white hover:bg-emerald-100 border border-emerald-400 text-emerald-950 font-black text-[11px] shadow-sm active:scale-95 transition">♻️ שחזר מגיבוי</button>
                         <input id="backup-restore-file-input" type="file" accept=".json,application/json" class="hidden" onchange="handleRestoreBackupFile(this)">
                     </div>
+                    <div id="commander-test-reset-box" class="pt-2 mt-2 border-t border-amber-300/80 bg-amber-50/90 rounded-xl p-2.5 border border-amber-200 space-y-2">
+                        <div class="font-black text-amber-950 text-[11px] flex items-center justify-between gap-2">
+                            <span>🧪 איפוס בדיקות וניסויים (למפקדים בלבד)</span>
+                            <span class="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-amber-200/80 text-amber-950">מסונכרן לענן</span>
+                        </div>
+                        <p class="text-[10px] font-bold text-amber-900/90 leading-snug">מנקה דיווחי בדיקה, התראות ונעילת כפל גרף ומאפס את המדד ל-0% גם בענן כדי שתוכל לבדוק מחדש נקי.</p>
+                        <div class="grid grid-cols-2 gap-1.5">
+                            <button type="button" onclick="resetTestReportsForScope('all', 'today', false)" class="py-1.5 px-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-black text-[11px] shadow-sm active:scale-95 transition">🧪 נקה בדיקות מהיום (0%)</button>
+                            <button type="button" onclick="resetTestReportsForScope('all', 'week', false)" class="py-1.5 px-2 rounded-xl bg-white hover:bg-rose-50 border border-rose-300 text-rose-800 font-black text-[11px] shadow-sm active:scale-95 transition">🔄 איפוס שבועי מלא (0%)</button>
+                        </div>
+                    </div>
                     <div id="backup-selective-cleanup-box" class="pt-2 mt-2 border-t border-emerald-200/80 space-y-2">
                         <div class="font-black text-rose-900 text-[11px] flex items-center justify-between gap-2">
                             <span>🧹 ניקוי ומחיקת תיעוד ישן (שחרור מקום והאצת האפליקציה)</span>
@@ -3366,11 +3379,11 @@
                     <div class="grid grid-cols-2 gap-2">
                         <div>
                             <label class="block text-[10px] font-black text-indigo-950 mb-1">גרסה מינימלית נדרשת</label>
-                            <input id="force-update-min-version" type="text" dir="ltr" placeholder="5.4.241" class="w-full rounded-xl border border-indigo-200 bg-white p-2 text-xs font-black text-center">
+                            <input id="force-update-min-version" type="text" dir="ltr" placeholder="5.4.244" class="w-full rounded-xl border border-indigo-200 bg-white p-2 text-xs font-black text-center">
                         </div>
                         <div>
                             <label class="block text-[10px] font-black text-indigo-950 mb-1">הגרסה הנוכחית שלך</label>
-                            <div id="force-update-current-ver-label" dir="ltr" class="w-full rounded-xl border border-slate-200 bg-slate-100 p-2 text-xs font-black text-center text-slate-700">5.4.241</div>
+                            <div id="force-update-current-ver-label" dir="ltr" class="w-full rounded-xl border border-slate-200 bg-slate-100 p-2 text-xs font-black text-center text-slate-700">5.4.244</div>
                         </div>
                     </div>
                     <div>
@@ -3403,7 +3416,7 @@
                 <div id="settings-version-history-box" class="bg-blue-50/70 rounded-2xl p-3.5 border border-blue-200 space-y-2 text-xs">
                     <div class="font-black text-blue-950 flex items-center justify-between">
                         <span>🚀 התקדמות ושינויים בגרסאות</span>
-                        <span class="bg-amber-400 text-slate-950 px-2 py-0.5 rounded-full text-[10px]">v5.4.241 עדכני</span>
+                        <span class="bg-amber-400 text-slate-950 px-2 py-0.5 rounded-full text-[10px]">v5.4.244 עדכני</span>
                     </div>
                     <div class="space-y-1.5 text-[11px] text-slate-700">
                         <div class="p-2 rounded-xl bg-white border border-amber-200">
@@ -3421,7 +3434,7 @@
                             </ul>
                         </div>
                         <div class="p-2 rounded-xl bg-white border border-blue-100">
-                            <div class="font-black text-blue-900">v5.4.241 • עדכון מתקדם (היום)</div>
+                            <div class="font-black text-blue-900">v5.4.244 • עדכון מתקדם (היום)</div>
                             <ul class="list-disc pr-4 mt-1 space-y-0.5 font-medium">
                                 <li>עריכת שמות בתי הכנסת במנהלים + הוספת <strong>בית הכנסת נצח נוב</strong> ואיפוס ספרי תורה ל"ללא שיבוץ".</li>
                                 <li>טפ"ש סעיף 1: רשימת קטניות ניתנת לעריכה + צילום תמונה חיה לכל קטניה.</li>
@@ -3452,7 +3465,7 @@
     <div id="updates-ticker-bar" class="fixed bottom-20 left-0 right-0 max-w-[400px] mx-auto ticker-bar-aurora text-amber-300 text-[11px] font-bold py-1 px-4 text-center z-20 border-t border-blue-400/70 overflow-hidden rounded-t-xl">
         <div id="updates-ticker-wrap" class="flex items-center justify-center gap-1.5 whitespace-nowrap min-w-0 max-w-full overflow-hidden">
             <span class="ticker-sparkle-icon shrink-0">✨</span>
-            <span id="updates-ticker-text" dir="rtl" class="inline-block min-w-0 max-w-full overflow-hidden" style="unicode-bidi: isolate; text-overflow: clip;">📢 ברוכים הבאים למערכת רבנות בא"ח כפיר • גרסה <bdi dir="ltr">v5.4.241</bdi></span>
+            <span id="updates-ticker-text" dir="rtl" class="inline-block min-w-0 max-w-full overflow-hidden" style="unicode-bidi: isolate; text-overflow: clip;">📢 ברוכים הבאים למערכת רבנות בא"ח כפיר • גרסה <bdi dir="ltr">v5.4.244</bdi></span>
             <span class="ticker-sparkle-icon shrink-0">✨</span>
         </div>
     </div>
@@ -4206,7 +4219,7 @@
             updatedAt: 0
         };
         var customTickerAnnouncements = [
-            '📢 ברוכים הבאים למערכת רבנות בא"ח כפיר • גרסה v5.4.241',
+            '📢 ברוכים הבאים למערכת רבנות בא"ח כפיר • גרסה v5.4.244',
             '🏪 כוורת: בפלס ביקורת בשרייה • בבקעות ביקורת חלבייה (נוהל רבצ"ר 05-03-04)'
         ];
 
@@ -4268,9 +4281,16 @@
         var autoSummaryConfig = {
             enabled: true,
             day: 4,
-            time: '14:00',
+            time: '08:00',
             phone: '0547000897',
-            lastGeneratedWeek: ''
+            phoneLabel: 'נמען 1 (ראשי)',
+            phone2: '0556618186',
+            phone2Label: 'נמען 2',
+            phone3: '0524556172',
+            phone3Label: 'נמען 3',
+            lastGeneratedWeek: '',
+            sentRecipientsByWeek: {},
+            _v244Migrated: true
         };
 
         // עריכת זמני שבת ידנית מול שליפה אוטומטית מהאינטרנט
@@ -4556,6 +4576,12 @@
                 }
                 if (parsed && parsed.autoSummaryConfig && typeof parsed.autoSummaryConfig === 'object') {
                     autoSummaryConfig = Object.assign({}, autoSummaryConfig, parsed.autoSummaryConfig);
+                    if (!autoSummaryConfig._v244Migrated) {
+                        if (autoSummaryConfig.time === '14:00') autoSummaryConfig.time = '08:00';
+                        if (!autoSummaryConfig.phone2) autoSummaryConfig.phone2 = '0556618186';
+                        if (!autoSummaryConfig.phone3) autoSummaryConfig.phone3 = '0524556172';
+                        autoSummaryConfig._v244Migrated = true;
+                    }
                 }
                 if (parsed && parsed.shiftScheduleConfig && typeof parsed.shiftScheduleConfig === 'object') {
                     shiftScheduleConfig = Object.assign({}, shiftScheduleConfig, parsed.shiftScheduleConfig);
@@ -4585,7 +4611,7 @@
 
         function buildSharedStatePayload() {
             return {
-                version: '5.4.241',
+                version: '5.4.244',
                 updatedAt: Date.now(),
                 users: authorizedUsers,
                 deletedUserIds: deletedUserIdsMap,
@@ -5214,7 +5240,17 @@
                 isErevChagToday = parsed.isErevChagToday;
             }
             if (parsed.autoSummaryConfig && typeof parsed.autoSummaryConfig === 'object') {
-                autoSummaryConfig = parsed.autoSummaryConfig;
+                autoSummaryConfig = Object.assign({
+                    enabled: true, day: 4, time: '08:00', phone: '0547000897',
+                    phoneLabel: 'נמען 1 (ראשי)', phone2: '0556618186', phone2Label: 'נמען 2',
+                    phone3: '0524556172', phone3Label: 'נמען 3', lastGeneratedWeek: '', sentRecipientsByWeek: {}
+                }, parsed.autoSummaryConfig);
+                if (!autoSummaryConfig._v244Migrated) {
+                    if (autoSummaryConfig.time === '14:00') autoSummaryConfig.time = '08:00';
+                    if (!autoSummaryConfig.phone2) autoSummaryConfig.phone2 = '0556618186';
+                    if (!autoSummaryConfig.phone3) autoSummaryConfig.phone3 = '0524556172';
+                    autoSummaryConfig._v244Migrated = true;
+                }
             }
             if (parsed.shiftScheduleConfig && typeof parsed.shiftScheduleConfig === 'object') {
                 shiftScheduleConfig = parsed.shiftScheduleConfig;
@@ -5904,10 +5940,10 @@
         var haganamBriefingItemsUpdatedAt = 0;
         var haganamBriefingLogs = [];
         var deletedActivityIdsMap = {};
-        var CURRENT_APP_VERSION = '5.4.241';
+        var CURRENT_APP_VERSION = '5.4.244';
         var forceAppUpdateConfig = {
             enabled: false,
-            minVersion: '5.4.241',
+            minVersion: '5.4.244',
             message: 'קיימת גרסה חדשה של האפליקציה עם שיפורים ותיקונים חשובים. יש לעדכן כדי להמשיך.',
             updateUrl: 'https://play.google.com/store/apps/details?id=il.co.rabanut.kfir',
             updatedAt: 0
@@ -9822,7 +9858,7 @@
             weekStartD.setHours(0, 0, 0, 0);
             weekStartD.setDate(weekStartD.getDate() - weekStartD.getDay());
             var weekStartTs = weekStartD.getTime();
-            // v5.4.241: STRICT week-scoped check. Ignore stale un-timestamped flags from last week
+            // v5.4.244: STRICT week-scoped check. Ignore stale un-timestamped flags from last week
             // (campKitchenettes, tapashSubmittedByCamp, havdalahStateByCamp, eiruvByCamp, empty campMissingItems)
             // and ALWAYS ignore daily end-of-day checklists ("צ'ק ליסט יומי" / "סוף יום").
             if (typeof systemArchiveLog !== 'undefined' && Array.isArray(systemArchiveLog)) {
@@ -10220,11 +10256,11 @@
 
             var completedItems = [];
             var completedSeen = {};
-            var pushCompleted = function(label, meta, actionFn, subMeta) {
+            var pushCompleted = function(label, meta, actionFn, subMeta, arcId) {
                 var k = label + '|' + (meta || '');
                 if (completedSeen[k]) return;
                 completedSeen[k] = true;
-                completedItems.push({ label: label, meta: meta || '', actionFn: actionFn || '', subMeta: subMeta || '' });
+                completedItems.push({ label: label, meta: meta || '', actionFn: actionFn || '', subMeta: subMeta || '', arcId: arcId || '' });
             };
             targetCamps.forEach(function(cKey) {
                 var cLbl = campLabels[cKey] || cKey;
@@ -10245,7 +10281,7 @@
                 if (hStC && hStC.checked) {
                     pushCompleted(cLbl + ' • ניקיון בית כנסת וערכת הבדלה', (hStC.score || 0) + '%', "closeModal('missing-details-modal'); triggerMissingAction('" + cKey + "', 'havdalah')");
                 }
-                // v5.4.241: צ'ק ליסט יומי אינו נכלל ברשימת השלמות של מדד וגרף הבא"ח
+                // v5.4.244: צ'ק ליסט יומי אינו נכלל ברשימת השלמות של מדד וגרף הבא"ח
                 if (typeof tapashSubmittedByCamp !== 'undefined' && tapashSubmittedByCamp[cKey]) {
                     pushCompleted(cLbl + ' • טפ"ש משגיחים', 'הושלם ✓', "");
                 }
@@ -10322,7 +10358,7 @@
                             }
                         }
                         subLine = (resolvedActor ? ('בוצע ע״י ' + resolvedActor) : '') + (arc.dateStr ? ((resolvedActor ? ' • ' : '') + arc.dateStr) : '');
-                        pushCompleted((campLabels[arcCamp] || arcCamp) + ' • ' + rawArcTitle, displayBadgeTime, "openCompletedSubmissionModal('" + safeIdArg + "', '" + safeCampArg + "', '" + safeTitleArg + "')", subLine);
+                        pushCompleted((campLabels[arcCamp] || arcCamp) + ' • ' + rawArcTitle, displayBadgeTime, "openCompletedSubmissionModal('" + safeIdArg + "', '" + safeCampArg + "', '" + safeTitleArg + "')", subLine, String(arc.id || ''));
                     }
                 });
             }
@@ -10334,18 +10370,25 @@
                 (completedItems.length === 0
                     ? '<div class="text-[11px] font-bold text-emerald-800/80 bg-white/80 rounded-xl p-2 text-center">עדיין לא הושלמו משימות/ביקורות במחנה זה השבוע</div>'
                     : '<div class="space-y-2 max-h-52 overflow-y-auto custom-scroll">' + completedItems.map(function(ci) {
-                        var tagOpen = ci.actionFn ? '<button type="button" onclick="' + ci.actionFn + '" class="w-full text-right p-2.5 rounded-2xl bg-white hover:bg-emerald-50 border border-emerald-200/90 shadow-xs flex items-center justify-between gap-2.5 text-[11px] transition active:scale-[0.99]">' : '<div class="p-2.5 rounded-2xl bg-white border border-emerald-200/90 flex items-center justify-between gap-2.5 text-[11px]">';
+                        var isCmdDel = (typeof hasCommanderAccess === 'function' && hasCommanderAccess() && ci.arcId);
+                        var safeDelId = String(ci.arcId || '').replace(/'/g, "\\'");
+                        var safeScopeArg = String(scope || 'all').replace(/'/g, "\\'");
+                        var delBtnHtml = isCmdDel ? ('<button type="button" title="מחק דיווח בדיקה" onclick="event.stopPropagation(); deleteSingleArchiveReport(\'' + safeDelId + '\', \'' + safeScopeArg + '\')" class="shrink-0 px-2 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 font-black text-[11px] active:scale-95 transition">🗑️</button>') : '';
+                        var tagOpen = ci.actionFn ? '<button type="button" onclick="' + ci.actionFn + '" class="flex-1 min-w-0 text-right p-2.5 rounded-2xl bg-white hover:bg-emerald-50 border border-emerald-200/90 shadow-xs flex items-center justify-between gap-2.5 text-[11px] transition active:scale-[0.99]">' : '<div class="flex-1 min-w-0 p-2.5 rounded-2xl bg-white border border-emerald-200/90 flex items-center justify-between gap-2.5 text-[11px]">';
                         var tagClose = ci.actionFn ? '</button>' : '</div>';
-                        return tagOpen +
-                            '<div class="min-w-0 flex-1 space-y-0.5 text-right">' +
-                                '<div class="font-black text-slate-800 leading-snug">✔️ ' + esc(ci.label) + '</div>' +
-                                (ci.subMeta ? ('<div class="text-[10px] font-bold text-emerald-700/90">' + esc(ci.subMeta) + '</div>') : '') +
-                            '</div>' +
-                            '<div class="flex items-center gap-1.5 shrink-0">' +
-                                '<span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-black text-[10px]">' + esc(ci.meta) + '</span>' +
-                                (ci.actionFn ? '<span class="text-emerald-600 font-black text-sm leading-none kfir-enter-chevrons"><i aria-hidden="true">›</i><i aria-hidden="true">›</i><i aria-hidden="true">›</i></span>' : '') +
-                            '</div>' +
-                        tagClose;
+                        return '<div class="flex items-center gap-1.5">' +
+                            tagOpen +
+                                '<div class="min-w-0 flex-1 space-y-0.5 text-right">' +
+                                    '<div class="font-black text-slate-800 leading-snug">✔️ ' + esc(ci.label) + '</div>' +
+                                    (ci.subMeta ? ('<div class="text-[10px] font-bold text-emerald-700/90">' + esc(ci.subMeta) + '</div>') : '') +
+                                '</div>' +
+                                '<div class="flex items-center gap-1.5 shrink-0">' +
+                                    '<span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-black text-[10px]">' + esc(ci.meta) + '</span>' +
+                                    (ci.actionFn ? '<span class="text-emerald-600 font-black text-sm leading-none kfir-enter-chevrons"><i aria-hidden="true">›</i><i aria-hidden="true">›</i><i aria-hidden="true">›</i></span>' : '') +
+                                '</div>' +
+                            tagClose +
+                            delBtnHtml +
+                        '</div>';
                     }).join('') + '</div>') +
             '</div>';
 
@@ -10361,6 +10404,10 @@
                     '<div class="text-[11px] font-bold text-slate-600">' +
                         ((missingPct === 0 && items.length === 0) ? '🎉 הושלמו 100% מכלל הביקורות והבדיקות!' : (items.length > 0 && missingPct === 0 ? ('נותרו ' + items.length + ' פריטים פתוחים להשלמה כמפורט להלן:') : ('חסרים ' + missingPct + '% להשלמת 100% כמפורט להלן:'))) +
                     '</div>' +
+                    ((typeof hasCommanderAccess === 'function' && hasCommanderAccess()) ? ('<div class="pt-1.5 mt-1 border-t border-blue-200/80 flex items-center gap-1.5">' +
+                        '<button type="button" onclick="resetTestReportsForScope(\'' + String(scope || 'all').replace(/'/g, "\\'") + '\', \'today\', true)" class="flex-1 py-1.5 px-2 rounded-xl bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-950 font-black text-[10px] active:scale-95 transition">🧪 נקה בדיקות היום (0%)</button>' +
+                        '<button type="button" onclick="resetTestReportsForScope(\'' + String(scope || 'all').replace(/'/g, "\\'") + '\', \'week\', true)" class="py-1.5 px-2.5 rounded-xl bg-white hover:bg-rose-50 border border-rose-200 text-rose-700 font-black text-[10px] active:scale-95 transition">🔄 איפוס שבועי</button>' +
+                    '</div>') : '') +
                 '</div>' +
                 completedSummaryHtml +
                 breakdownHtml +
@@ -10690,6 +10737,145 @@
             if (typeof saveStateSafely === 'function') saveStateSafely();
             openMissingDetailsModal(scope);
             showToast('הציון אופס לפי הביצועים בפועל');
+        }
+
+        function clearGraphScoredLocks(camps) {
+            try {
+                var targetSet = Array.isArray(camps) && camps.length ? camps : ['peles', 'bekaot', 'saara'];
+                Object.keys(localStorage).forEach(function(k) {
+                    if (k.indexOf('rabanut_graph_scored_guard_v1_') !== 0) return;
+                    if (targetSet.length >= 3) {
+                        localStorage.removeItem(k);
+                        return;
+                    }
+                    try {
+                        var obj = JSON.parse(localStorage.getItem(k) || '{}');
+                        Object.keys(obj).forEach(function(gk) {
+                            var parts = gk.split('|');
+                            if (parts.length >= 2 && targetSet.indexOf(parts[1]) !== -1) delete obj[gk];
+                        });
+                        localStorage.setItem(k, JSON.stringify(obj));
+                    } catch (e2) {
+                        localStorage.removeItem(k);
+                    }
+                });
+            } catch (e) {}
+        }
+
+        function resetTestReportsForScope(scope, period, reopenModal) {
+            if (typeof hasCommanderAccess === 'function' && !hasCommanderAccess()) {
+                if (typeof showToast === 'function') showToast('פעולה זו זמינה למפקדים בלבד');
+                return;
+            }
+            var safeScope = scope || 'all';
+            var isWeek = (period === 'week');
+            var confirmKey = 'cmd_reset_tests_' + safeScope + '_' + (isWeek ? 'week' : 'today');
+            var scopeLbl = safeScope === 'all' ? 'כל הבא"ח' : (safeScope === 'peles' ? 'מחנה פלס' : (safeScope === 'bekaot' ? 'מחנה בקעות' : 'מחנה סערה'));
+            var confirmMsg = isWeek
+                ? ('לחץ שוב לאיפוס שבועי מלא ל-0% (' + scopeLbl + ') כולל ניקוי דיווחי השבוע מהענן')
+                : ('לחץ שוב לניקוי כל דיווחי הבדיקה של היום (' + scopeLbl + ') ואיפוס המדד ל-0%');
+            if (typeof requireTwoTapConfirm === 'function' && !requireTwoTapConfirm(confirmKey, confirmMsg)) return;
+
+            var targets = safeScope === 'all' ? ['peles', 'bekaot', 'saara'] : [safeScope];
+            var cutoff = new Date();
+            cutoff.setHours(0, 0, 0, 0);
+            if (isWeek) cutoff.setDate(cutoff.getDate() - cutoff.getDay());
+            var cutoffTs = cutoff.getTime();
+
+            targets.forEach(function(c) {
+                if (typeof campScores !== 'undefined' && campScores) campScores[c] = 0;
+                if (isWeek) {
+                    if (typeof kitchenetteScoresByCamp !== 'undefined' && kitchenetteScoresByCamp) kitchenetteScoresByCamp[c] = {};
+                    if (typeof kitchenettePointsAwardedByCamp !== 'undefined' && kitchenettePointsAwardedByCamp) kitchenettePointsAwardedByCamp[c] = {};
+                    if (typeof treklinimSubmittedByCompany !== 'undefined' && treklinimSubmittedByCompany) treklinimSubmittedByCompany[c] = {};
+                    if (typeof treklinimLockedByCompany !== 'undefined' && treklinimLockedByCompany) treklinimLockedByCompany[c] = {};
+                    if (typeof havdalahStateByCamp !== 'undefined' && havdalahStateByCamp && havdalahStateByCamp[c]) {
+                        havdalahStateByCamp[c] = { checks: {}, score: 0, savedAt: '', savedBy: '' };
+                    }
+                }
+            });
+
+            var removedArchive = 0;
+            if (typeof systemArchiveLog !== 'undefined' && Array.isArray(systemArchiveLog)) {
+                systemArchiveLog = systemArchiveLog.filter(function(arc) {
+                    if (!arc) return false;
+                    var ts = Number(arc.ts || 0);
+                    if (!ts || ts < cutoffTs) return true;
+                    if (safeScope !== 'all' && arc.camp && targets.indexOf(arc.camp) === -1) return true;
+                    removedArchive++;
+                    return false;
+                });
+            }
+            if (typeof pushAlertsLog !== 'undefined' && Array.isArray(pushAlertsLog)) {
+                pushAlertsLog = pushAlertsLog.filter(function(al) {
+                    if (!al) return false;
+                    var ts = Number(al.ts || al.createdAt || 0);
+                    if (!ts || ts < cutoffTs) return true;
+                    if (safeScope !== 'all' && al.camp && targets.indexOf(al.camp) === -1) return true;
+                    return false;
+                });
+            }
+
+            clearGraphScoredLocks(targets);
+            if (typeof updateHomeScores === 'function') updateHomeScores();
+            if (typeof updateHomeAlertsBadge === 'function') updateHomeAlertsBadge();
+            if (typeof saveStateSafely === 'function') saveStateSafely();
+            if (typeof saveSharedStateToCloud === 'function') {
+                try { saveSharedStateToCloud(); } catch (e) {}
+            }
+            if (reopenModal && typeof openMissingDetailsModal === 'function') {
+                openMissingDetailsModal(safeScope);
+            }
+            if (typeof showToast === 'function') {
+                showToast('✅ נוקו ' + removedArchive + ' דיווחים • ' + scopeLbl + ' אופס ל-0% גם בענן');
+            }
+        }
+
+        function deleteSingleArchiveReport(arcId, scope) {
+            if (typeof hasCommanderAccess === 'function' && !hasCommanderAccess()) {
+                if (typeof showToast === 'function') showToast('פעולה זו זמינה למפקדים בלבד');
+                return;
+            }
+            if (!arcId || typeof systemArchiveLog === 'undefined' || !Array.isArray(systemArchiveLog)) return;
+            if (typeof requireTwoTapConfirm === 'function' && !requireTwoTapConfirm('del_arc_' + arcId, 'לחץ שוב על 🗑️ לאישור מחיקת הדיווח מהענן')) return;
+
+            var idx = systemArchiveLog.findIndex(function(a) { return a && String(a.id || '') === String(arcId); });
+            if (idx === -1) {
+                if (typeof showToast === 'function') showToast('הדיווח כבר נמחק');
+                return;
+            }
+            var removed = systemArchiveLog.splice(idx, 1)[0];
+            var campKey = (removed && removed.camp) ? removed.camp : (scope && scope !== 'all' ? scope : 'peles');
+
+            clearGraphScoredLocks([campKey]);
+
+            var ws = new Date();
+            ws.setHours(0, 0, 0, 0);
+            ws.setDate(ws.getDate() - ws.getDay());
+            var wsTs = ws.getTime();
+            var hasOtherWeekly = systemArchiveLog.some(function(arc) {
+                if (!arc || arc.camp !== campKey) return false;
+                var ts = Number(arc.ts || 0);
+                if (!ts || ts < wsTs) return false;
+                if (typeof isDailyChecklistArchiveItem === 'function' && isDailyChecklistArchiveItem(arc)) return false;
+                return true;
+            });
+            if (!hasOtherWeekly && typeof campScores !== 'undefined' && campScores && campScores[campKey] !== undefined) {
+                campScores[campKey] = 0;
+            }
+
+            if (typeof updateHomeScores === 'function') updateHomeScores();
+            if (typeof updateHomeAlertsBadge === 'function') updateHomeAlertsBadge();
+            if (typeof saveStateSafely === 'function') saveStateSafely();
+            if (typeof saveSharedStateToCloud === 'function') {
+                try { saveSharedStateToCloud(); } catch (e) {}
+            }
+            if (typeof openMissingDetailsModal === 'function') {
+                openMissingDetailsModal(scope || campKey || 'all');
+            }
+            if (typeof showToast === 'function') {
+                showToast('🗑️ הדיווח נמחק והנעילה שוחררה לבדיקה חוזרת');
+            }
         }
 
         function openSpecificKitchenetteFromModal(camp, kName) {
@@ -12698,7 +12884,7 @@
                     };
                 })
             });
-            // v5.4.241: Tapash contributes up to 10 pts ONCE per week — re-editing adds 0 pts to the graph
+            // v5.4.244: Tapash contributes up to 10 pts ONCE per week — re-editing adds 0 pts to the graph
             if (!window._campTapashScorePts) window._campTapashScorePts = {};
             if (!window.tapashSubmittedByCamp) window.tapashSubmittedByCamp = {};
             var _tapAlreadyScored = Boolean(
@@ -13472,7 +13658,7 @@
             return Math.round((passed / total) * 100);
         }
 
-        // v5.4.241: Strict proportional share over ALL companies (final 100% only when ALL companies are submitted)
+        // v5.4.244: Strict proportional share over ALL companies (final 100% only when ALL companies are submitted)
         function getCampTreklinimAverageScore(camp) {
             var list = campTreklinimCompanies[camp] || [];
             if (!list.length) return 0;
@@ -13489,10 +13675,40 @@
         }
         function isItemAlreadyScoredForGraph(kind, camp, name) {
             try {
+                var guardKey = String(kind || '') + '|' + String(camp || '') + '|' + String(name || '');
                 var raw = localStorage.getItem(_getGraphGuardKey());
-                if (!raw) return false;
-                var obj = JSON.parse(raw);
-                return Boolean(obj && obj[kind + '|' + camp + '|' + String(name || '')]);
+                if (raw) {
+                    var obj = JSON.parse(raw);
+                    if (obj && obj[guardKey]) return true;
+                }
+                // v5.4.244: Cross-device weekly lock using cloud-synced systemArchiveLog
+                if (typeof systemArchiveLog !== 'undefined' && Array.isArray(systemArchiveLog)) {
+                    var ws = new Date();
+                    ws.setHours(0, 0, 0, 0);
+                    ws.setDate(ws.getDate() - ws.getDay());
+                    var wsTs = ws.getTime();
+                    var nm = String(name || '').trim();
+                    var hit = systemArchiveLog.some(function(arc) {
+                        if (!arc || arc.camp !== camp) return false;
+                        var ts = Number(arc.ts || 0);
+                        if (!ts || ts < wsTs) return false;
+                        var t = String(arc.title || '');
+                        if (kind === 'eiruv') return t.indexOf('בדיקת עירוב') !== -1;
+                        if (kind === 'kaveret') return t.indexOf('כוורת') !== -1;
+                        if (kind === 'tapash') return t.indexOf('טפ"ש') !== -1 || t.indexOf('טפש') !== -1;
+                        if (kind === 'havdalah') return t.indexOf('הבדלה') !== -1 || t.indexOf('ניקיון בית הכנסת') !== -1;
+                        if (kind === 'torah') return t.indexOf('ספרי תורה') !== -1 && (!nm || nm === 'default' || t.indexOf(nm) !== -1);
+                        if (kind === 'kitchenette') return t.indexOf('מטבחון') !== -1 && (!nm || t.indexOf(nm) !== -1);
+                        if (kind === 'treklin') return t.indexOf('טרקלין') !== -1 && (!nm || t.indexOf(nm) !== -1);
+                        if (kind === 'simple') return Boolean(nm && t.indexOf(nm) !== -1);
+                        return false;
+                    });
+                    if (hit) {
+                        try { markItemScoredForGraph(kind, camp, name); } catch (e2) {}
+                        return true;
+                    }
+                }
+                return false;
             } catch (e) { return false; }
         }
         function markItemScoredForGraph(kind, camp, name) {
@@ -14179,7 +14395,14 @@
             }
             var passed = items.filter(function(it) { return it.status === 'תקין'; }).length;
             var score = Math.round((passed / items.length) * 100);
-            campScores[currentCamp] = Math.min(100, campScores[currentCamp] + Math.round((score / 100) * 6));
+            var _eiruvPts = Math.round((score / 100) * 6);
+            var _eiruvAlreadyScored = (typeof isItemAlreadyScoredForGraph === 'function' && isItemAlreadyScoredForGraph('eiruv', currentCamp, 'weekly'));
+            if (!_eiruvAlreadyScored) {
+                campScores[currentCamp] = Math.min(100, campScores[currentCamp] + _eiruvPts);
+                if (typeof markItemScoredForGraph === 'function') markItemScoredForGraph('eiruv', currentCamp, 'weekly');
+            } else if (typeof showToast === 'function') {
+                showToast('בדיקת עירוב עודכנה (כבר שוקללה בגרף השבוע — לא נוספו נקודות)');
+            }
             campMissingItems[currentCamp] = (campMissingItems[currentCamp] || []).filter(function(m) { return m.action !== 'eiruv'; });
             var eiruvSnap = items.map(function(it) {
                 return { q: it.label || '', status: it.status || '', reason: it.reason || '' };
@@ -14259,7 +14482,13 @@
                     showToast('ספרי תורה ב־' + _torSynKey + ' עודכנו (כבר נוספו 2 נק׳ השבוע)');
                 }
             } else {
-                campScores[currentCamp] = Math.min(100, campScores[currentCamp] + 6);
+                var _simpAlreadyScored = (typeof isItemAlreadyScoredForGraph === 'function' && isItemAlreadyScoredForGraph('simple', currentCamp, String(area || 'default')));
+                if (!_simpAlreadyScored) {
+                    campScores[currentCamp] = Math.min(100, campScores[currentCamp] + 6);
+                    if (typeof markItemScoredForGraph === 'function') markItemScoredForGraph('simple', currentCamp, String(area || 'default'));
+                } else if (typeof showToast === 'function') {
+                    showToast('דוח ' + area + ' עודכן (כבר שוקלל בגרף השבוע — לא נוספו נקודות)');
+                }
             }
             updateHomeScores();
             triggerCelebration();
@@ -15556,24 +15785,40 @@
                     '</div>' +
                     '<div class="p-3 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-2">' +
                         '<div class="flex items-center justify-between">' +
-                            '<h4 class="font-black text-xs text-emerald-950">📲 סיכום שבועי אוטומטי לוואטסאפ</h4>' +
+                            '<h4 class="font-black text-xs text-emerald-950">📲 סיכום שבועי לוואטסאפ (עד 3 נמענים קבועים)</h4>' +
                             '<label class="flex items-center gap-1.5 text-[11px] font-black text-emerald-900 cursor-pointer">' +
                                 '<input id="auto-sum-enabled" type="checkbox"' + (autoSummaryConfig.enabled ? ' checked' : '') + ' class="w-4 h-4 accent-emerald-600">' +
                                 '<span>פעיל</span>' +
                             '</label>' +
                         '</div>' +
-                        '<div class="grid grid-cols-3 gap-1.5">' +
+                        '<div class="grid grid-cols-2 gap-1.5">' +
                             '<select id="auto-sum-day" class="rounded-xl border border-emerald-200 bg-white p-1.5 text-xs font-bold">' +
-                                '<option value="4"' + (Number(autoSummaryConfig.day) === 4 ? ' selected' : '') + '>יום חמישי</option>' +
+                                '<option value="4"' + (Number(autoSummaryConfig.day) === 4 ? ' selected' : '') + '>יום חמישי (קבוע)</option>' +
                                 '<option value="5"' + (Number(autoSummaryConfig.day) === 5 ? ' selected' : '') + '>יום שישי</option>' +
                                 '<option value="6"' + (Number(autoSummaryConfig.day) === 6 ? ' selected' : '') + '>מוצ"ש</option>' +
                             '</select>' +
-                            '<input id="auto-sum-time" type="time" value="' + (autoSummaryConfig.time || '14:00') + '" class="rounded-xl border border-emerald-200 bg-white p-1.5 text-xs font-bold">' +
-                            '<input id="auto-sum-phone" type="text" value="' + (autoSummaryConfig.phone || '0547000897') + '" placeholder="טלפון" class="rounded-xl border border-emerald-200 bg-white p-1.5 text-xs font-bold">' +
+                            '<input id="auto-sum-time" type="time" value="' + (autoSummaryConfig.time || '08:00') + '" class="rounded-xl border border-emerald-200 bg-white p-1.5 text-xs font-bold">' +
+                        '</div>' +
+                        '<div class="space-y-1.5">' +
+                            '<div class="flex items-center gap-1.5">' +
+                                '<input id="auto-sum-phone-label" type="text" value="' + String(autoSummaryConfig.phoneLabel || 'נמען 1 (ראשי)').replace(/"/g, '&quot;') + '" placeholder="שם/תפקיד 1" class="w-24 rounded-xl border border-emerald-200 bg-white p-1.5 text-[11px] font-bold">' +
+                                '<input id="auto-sum-phone" type="tel" dir="ltr" value="' + String(autoSummaryConfig.phone || '0547000897').replace(/"/g, '&quot;') + '" placeholder="מספר 1 (05X...)" class="flex-1 min-w-0 rounded-xl border border-emerald-200 bg-white p-1.5 text-xs font-bold text-left">' +
+                                '<button type="button" onclick="sendWeeklySummaryToWhatsApp(1)" class="px-2.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-[11px] shrink-0 active:scale-95 transition">📲 שלח</button>' +
+                            '</div>' +
+                            '<div class="flex items-center gap-1.5">' +
+                                '<input id="auto-sum-phone2-label" type="text" value="' + String(autoSummaryConfig.phone2Label || 'נמען 2').replace(/"/g, '&quot;') + '" placeholder="שם/תפקיד 2" class="w-24 rounded-xl border border-emerald-200 bg-white p-1.5 text-[11px] font-bold">' +
+                                '<input id="auto-sum-phone2" type="tel" dir="ltr" value="' + String(autoSummaryConfig.phone2 || '').replace(/"/g, '&quot;') + '" placeholder="מספר 2 (05X...)" class="flex-1 min-w-0 rounded-xl border border-emerald-200 bg-white p-1.5 text-xs font-bold text-left">' +
+                                '<button type="button" onclick="sendWeeklySummaryToWhatsApp(2)" class="px-2.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-[11px] shrink-0 active:scale-95 transition">📲 שלח</button>' +
+                            '</div>' +
+                            '<div class="flex items-center gap-1.5">' +
+                                '<input id="auto-sum-phone3-label" type="text" value="' + String(autoSummaryConfig.phone3Label || 'נמען 3').replace(/"/g, '&quot;') + '" placeholder="שם/תפקיד 3" class="w-24 rounded-xl border border-emerald-200 bg-white p-1.5 text-[11px] font-bold">' +
+                                '<input id="auto-sum-phone3" type="tel" dir="ltr" value="' + String(autoSummaryConfig.phone3 || '').replace(/"/g, '&quot;') + '" placeholder="מספר 3 (05X...)" class="flex-1 min-w-0 rounded-xl border border-emerald-200 bg-white p-1.5 text-xs font-bold text-left">' +
+                                '<button type="button" onclick="sendWeeklySummaryToWhatsApp(3)" class="px-2.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-[11px] shrink-0 active:scale-95 transition">📲 שלח</button>' +
+                            '</div>' +
                         '</div>' +
                         '<div class="grid grid-cols-2 gap-1.5">' +
-                            '<button type="button" onclick="saveAutoSummarySettings()" class="py-2 rounded-xl bg-emerald-700 text-white font-black text-[11px]">שמור תזמון אוטומטי</button>' +
-                            '<button type="button" onclick="sendWeeklySummaryToWhatsApp()" class="py-2 rounded-xl bg-white border border-emerald-400 text-emerald-900 font-black text-[11px]">שלח סיכום כעת</button>' +
+                            '<button type="button" onclick="saveAutoSummarySettings()" class="py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-black text-[11px] shadow-sm active:scale-95 transition">💾 שמור תזמון ו-3 נמענים</button>' +
+                            '<button type="button" onclick="openHomeAutoSummaryBannerNow()" class="py-2 rounded-xl bg-white border border-emerald-400 text-emerald-900 font-black text-[11px] active:scale-95 transition">📊 הצג כפתורי שליחה</button>' +
                         '</div>' +
                     '</div>' : '');
             } else if (subKey === 'cmd-locks-request') {
@@ -21505,7 +21750,7 @@
             if (m) m.classList.add('hidden');
             if (markDoneForVersion) {
                 try {
-                    localStorage.setItem('kfir_battery_prompt_ver_v1', '5.4.241');
+                    localStorage.setItem('kfir_battery_prompt_ver_v1', '5.4.244');
                 } catch (e) {}
                 if (typeof showToast === 'function') showToast('הגדרות ההתראות נשמרו ✓');
             }
@@ -21518,7 +21763,7 @@
                 try { savedVer = localStorage.getItem('kfir_battery_prompt_ver_v1') || ''; } catch (e) {}
                 if (!forceShow) {
                     if (!isNativeAndroid) return;
-                    if (savedVer === '5.4.241') return;
+                    if (savedVer === '5.4.244') return;
                 }
                 var h = document.getElementById('perm-hub-battery-hint');
                 if (h) h.classList.add('hidden');
@@ -21982,7 +22227,7 @@
         }
 
         
-        // === Exact-Time Personal & Shift Reminder Scheduler + Due-Time Checker (v5.4.241) ===
+        // === Exact-Time Personal & Shift Reminder Scheduler + Due-Time Checker (v5.4.244) ===
         var KFIR_DUE_REM_KEY = 'kfir_due_rem_fired_v1';
 
         function getPersonalReminderNotifId(rem) {
@@ -22977,7 +23222,7 @@
         }
 
         
-        // === Relative Hebrew Time Labels & Live Countdown for Bell Alerts (v5.4.241) ===
+        // === Relative Hebrew Time Labels & Live Countdown for Bell Alerts (v5.4.244) ===
         function getStartOfDayMs(dt) {
             return new Date(dt.getFullYear(), dt.getMonth(), dt.getDate()).getTime();
         }
@@ -23575,17 +23820,75 @@
             return lines.join('\n');
         }
 
+        function getAutoSummaryRecipients() {
+            var list = [];
+            var p1 = (autoSummaryConfig && autoSummaryConfig.phone) ? String(autoSummaryConfig.phone).trim() : '0547000897';
+            if (p1) list.push({ slot: 1, label: (autoSummaryConfig && autoSummaryConfig.phoneLabel) ? String(autoSummaryConfig.phoneLabel).trim() : 'נמען 1', phone: p1 });
+            var p2 = (autoSummaryConfig && autoSummaryConfig.phone2) ? String(autoSummaryConfig.phone2).trim() : '';
+            if (p2) list.push({ slot: 2, label: (autoSummaryConfig && autoSummaryConfig.phone2Label) ? String(autoSummaryConfig.phone2Label).trim() : 'נמען 2', phone: p2 });
+            var p3 = (autoSummaryConfig && autoSummaryConfig.phone3) ? String(autoSummaryConfig.phone3).trim() : '';
+            if (p3) list.push({ slot: 3, label: (autoSummaryConfig && autoSummaryConfig.phone3Label) ? String(autoSummaryConfig.phone3Label).trim() : 'נמען 3', phone: p3 });
+            return list;
+        }
+
+        function renderHomeAutoSummaryBannerButtons() {
+            var wrap = document.getElementById('home-auto-summary-buttons');
+            if (!wrap) return;
+            var now = new Date();
+            var weekKey = now.getFullYear() + '-W' + getISOWeekNumber(now);
+            var sentMap = (autoSummaryConfig && autoSummaryConfig.sentRecipientsByWeek && autoSummaryConfig.sentRecipientsByWeek[weekKey]) || {};
+            var recs = getAutoSummaryRecipients();
+            if (!recs.length) {
+                wrap.innerHTML = '<span class="text-[11px] font-bold text-emerald-800">לא הוגדרו מספרי וואטסאפ</span>';
+                return;
+            }
+            wrap.innerHTML = recs.map(function(r) {
+                var isSent = Boolean(sentMap['slot_' + r.slot]);
+                var safeLbl = String(r.label || r.phone).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+                var cls = isSent
+                    ? 'px-2.5 py-1.5 rounded-xl bg-emerald-100 border border-emerald-400 text-emerald-900 font-black text-[11px] active:scale-95 transition'
+                    : 'px-2.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-[11px] shadow active:scale-95 transition';
+                return '<button type="button" onclick="sendWeeklySummaryToWhatsApp(' + r.slot + ')" class="' + cls + '">' +
+                    (isSent ? '✅ ' : '📲 ') + safeLbl + ' (' + r.phone + ')' +
+                '</button>';
+            }).join('');
+        }
+
+        function openHomeAutoSummaryBannerNow() {
+            if (typeof hasCommanderAccess === 'function' && !hasCommanderAccess()) return;
+            renderHomeAutoSummaryBannerButtons();
+            var banner = document.getElementById('home-auto-summary-banner');
+            if (banner) banner.classList.remove('hidden');
+            if (typeof showHomeScreen === 'function') showHomeScreen();
+            showToast('כפתורי השליחה לוואטסאפ מוצגים בראש המסך');
+        }
+
         function saveAutoSummarySettings() {
             var en = document.getElementById('auto-sum-enabled');
             var dy = document.getElementById('auto-sum-day');
             var tm = document.getElementById('auto-sum-time');
             var ph = document.getElementById('auto-sum-phone');
+            var phLbl = document.getElementById('auto-sum-phone-label');
+            var ph2 = document.getElementById('auto-sum-phone2');
+            var ph2Lbl = document.getElementById('auto-sum-phone2-label');
+            var ph3 = document.getElementById('auto-sum-phone3');
+            var ph3Lbl = document.getElementById('auto-sum-phone3-label');
             autoSummaryConfig.enabled = en ? en.checked : true;
             autoSummaryConfig.day = dy ? Number(dy.value) : 4;
-            autoSummaryConfig.time = tm && tm.value ? tm.value : '14:00';
+            autoSummaryConfig.time = tm && tm.value ? tm.value : '08:00';
             autoSummaryConfig.phone = ph && ph.value.trim() ? ph.value.trim() : '0547000897';
+            autoSummaryConfig.phoneLabel = phLbl && phLbl.value.trim() ? phLbl.value.trim() : 'נמען 1 (ראשי)';
+            autoSummaryConfig.phone2 = ph2 ? ph2.value.trim() : '';
+            autoSummaryConfig.phone2Label = ph2Lbl && ph2Lbl.value.trim() ? ph2Lbl.value.trim() : 'נמען 2';
+            autoSummaryConfig.phone3 = ph3 ? ph3.value.trim() : '';
+            autoSummaryConfig.phone3Label = ph3Lbl && ph3Lbl.value.trim() ? ph3Lbl.value.trim() : 'נמען 3';
+            autoSummaryConfig._v244Migrated = true;
             saveStateSafely();
-            showToast('הגדרות סיכום שבועי אוטומטי נשמרו!');
+            if (typeof saveSharedStateToCloud === 'function') {
+                try { saveSharedStateToCloud(); } catch (e) {}
+            }
+            renderHomeAutoSummaryBannerButtons();
+            showToast('✅ נשמרו תזמון הסיכום השבועי ו-3 הנמענים בענן!');
         }
 
         function checkAutoWeeklySummaryTrigger() {
@@ -23593,26 +23896,66 @@
             if (!autoSummaryConfig.enabled || !hasCommanderAccess()) return;
             var now = new Date();
             var weekKey = now.getFullYear() + '-W' + getISOWeekNumber(now);
-            var targetTime = (autoSummaryConfig.time || '14:00').split(':');
-            var targetMins = (parseInt(targetTime[0], 10) || 14) * 60 + (parseInt(targetTime[1], 10) || 0);
+            var targetTime = (autoSummaryConfig.time || '08:00').split(':');
+            var targetMins = (parseInt(targetTime[0], 10) || 8) * 60 + (parseInt(targetTime[1], 10) || 0);
             var nowMins = now.getHours() * 60 + now.getMinutes();
             var isDueDay = now.getDay() === Number(autoSummaryConfig.day);
-            if (isDueDay && nowMins >= targetMins && autoSummaryConfig.lastGeneratedWeek !== weekKey) {
-                autoSummaryConfig.lastGeneratedWeek = weekKey;
-                saveStateSafely();
+            if (isDueDay && nowMins >= targetMins) {
+                renderHomeAutoSummaryBannerButtons();
                 var banner = document.getElementById('home-auto-summary-banner');
                 if (banner && hasCommanderAccess()) banner.classList.remove('hidden');
+                if (autoSummaryConfig.lastGeneratedWeek !== weekKey) {
+                    autoSummaryConfig.lastGeneratedWeek = weekKey;
+                    saveStateSafely();
+                    try {
+                        if (typeof triggerLocalNotification === 'function') {
+                            triggerLocalNotification('📊 הסיכום השבועי מוכן לשליחה לוואטסאפ', 'לחץ לשליחה ישירה ל-3 הנמענים הקבועים');
+                        } else if (typeof sendCloudPushNotification === 'function') {
+                            sendCloudPushNotification('📊 סיכום שבועי מוכן לשליחה', 'יום חמישי ' + (autoSummaryConfig.time || '08:00') + ' — פתח את האפליקציה לשליחה ישירה לוואטסאפ', 'commanders');
+                        }
+                    } catch (e) {}
+                }
             }
         }
 
-        function sendWeeklySummaryToWhatsApp() {
+        function sendWeeklySummaryToWhatsApp(slot) {
             if (!hasCommanderAccess()) {
                 return showToast('רק מנהלים יכולים לשלוח סיכום שבועי לוואטסאפ');
             }
-            var intl = getNormalizedPhoneForWhatsApp(autoSummaryConfig.phone || '0547000897');
+            var targetSlot = Number(slot) || 1;
+            var phone = '';
+            var label = '';
+            if (targetSlot === 1) {
+                var el1 = document.getElementById('auto-sum-phone');
+                phone = (el1 && el1.value.trim()) ? el1.value.trim() : (autoSummaryConfig.phone || '0547000897');
+                label = autoSummaryConfig.phoneLabel || 'נמען 1';
+            } else if (targetSlot === 2) {
+                var el2 = document.getElementById('auto-sum-phone2');
+                phone = (el2 && el2.value.trim()) ? el2.value.trim() : (autoSummaryConfig.phone2 || '');
+                label = autoSummaryConfig.phone2Label || 'נמען 2';
+            } else if (targetSlot === 3) {
+                var el3 = document.getElementById('auto-sum-phone3');
+                phone = (el3 && el3.value.trim()) ? el3.value.trim() : (autoSummaryConfig.phone3 || '');
+                label = autoSummaryConfig.phone3Label || 'נמען 3';
+            }
+            if (!phone) {
+                return showToast('נא להזין קודם מספר טלפון עבור ' + label);
+            }
+            var intl = getNormalizedPhoneForWhatsApp(phone);
             var text = encodeURIComponent(buildWeeklyWhatsAppSummaryText());
             window.open('https://wa.me/' + intl + '?text=' + text, '_blank', 'noopener,noreferrer');
-            showToast('נפתח סיכום שבועי לוואטסאפ (' + (autoSummaryConfig.phone || '0547000897') + ')');
+            try {
+                var now = new Date();
+                var weekKey = now.getFullYear() + '-W' + getISOWeekNumber(now);
+                if (!autoSummaryConfig.sentRecipientsByWeek || typeof autoSummaryConfig.sentRecipientsByWeek !== 'object') {
+                    autoSummaryConfig.sentRecipientsByWeek = {};
+                }
+                if (!autoSummaryConfig.sentRecipientsByWeek[weekKey]) autoSummaryConfig.sentRecipientsByWeek[weekKey] = {};
+                autoSummaryConfig.sentRecipientsByWeek[weekKey]['slot_' + targetSlot] = true;
+                saveStateSafely();
+                renderHomeAutoSummaryBannerButtons();
+            } catch (e) {}
+            showToast('נפתח סיכום שבועי לוואטסאפ — ' + label + ' (' + phone + ')');
         }
 
         var _startupSyncPillTimer = null;
@@ -25992,7 +26335,7 @@
 
     <script>
     (function() {
-      var KFIR_APP_VERSION = '5.4.241';
+      var KFIR_APP_VERSION = '5.4.244';
       var OFFLINE_QUEUE_KEY = 'rabanut_kfir_offline_queue_v1';
       var ERROR_REPORT_COUNT = 0;
 
@@ -28861,7 +29204,7 @@
     </div>
 
     <script id="v209-features-script">
-        // === v5.4.241: Deputy Commander (יהונתן סעיד), Selective Archive Cleanup, Thursday Pre-Shabbat Commanders Checklist ===
+        // === v5.4.244: Deputy Commander (יהונתן סעיד), Selective Archive Cleanup, Thursday Pre-Shabbat Commanders Checklist ===
         function isDeputyCommanderUser() {
             if (typeof currentUser === 'undefined' || !currentUser) return false;
             if (currentUser.isDeputyCommander === true || currentUser.role === 'deputy_commander') return true;
