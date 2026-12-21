@@ -702,7 +702,77 @@
             animation: tickerMarqueeRTL 7.3s linear both;
             will-change: transform;
         }
-    </style>
+    
+    /* ==================== KFIR APPEARANCE STUDIO: 1, 2, 3, 6 (v5.4.231) ==================== */
+    html[data-kfir-theme="emerald"] .kfir-gradient,
+    html[data-kfir-theme="emerald"] #app-header {
+      background: linear-gradient(135deg, #064e3b 0%, #0f172a 55%, #065f46 100%) !important;
+    }
+    html[data-kfir-theme="gold"] .kfir-gradient,
+    html[data-kfir-theme="gold"] #app-header {
+      background: linear-gradient(135deg, #78350f 0%, #1c1917 55%, #92400e 100%) !important;
+    }
+    html[data-kfir-theme="teal"] .kfir-gradient,
+    html[data-kfir-theme="teal"] #app-header {
+      background: linear-gradient(135deg, #134e4a 0%, #0f172a 55%, #155e75 100%) !important;
+    }
+    html[data-kfir-theme="rose"] .kfir-gradient,
+    html[data-kfir-theme="rose"] #app-header {
+      background: linear-gradient(135deg, #881337 0%, #1e1b2e 55%, #9f1239 100%) !important;
+    }
+    html[data-kfir-theme="obsidian"] .kfir-gradient,
+    html[data-kfir-theme="obsidian"] #app-header {
+      background: linear-gradient(135deg, #09090b 0%, #18181b 55%, #27272a 100%) !important;
+    }
+
+    /* 2. Dark Mode */
+    html[data-kfir-mode="dark"] body {
+      background-color: #0b1120 !important;
+      color: #e2e8f0 !important;
+    }
+    html[data-kfir-mode="dark"] .screen .bg-white,
+    html[data-kfir-mode="dark"] nav.fixed {
+      background-color: #111827 !important;
+      border-color: #1f2937 !important;
+      color: #f1f5f9 !important;
+    }
+    html[data-kfir-mode="dark"] .screen .bg-slate-50,
+    html[data-kfir-mode="dark"] .screen .bg-slate-100 {
+      background-color: #1e293b !important;
+      border-color: #334155 !important;
+    }
+    html[data-kfir-mode="dark"] .screen .text-slate-900,
+    html[data-kfir-mode="dark"] .screen .text-slate-800 {
+      color: #f8fafc !important;
+    }
+    html[data-kfir-mode="dark"] .screen .text-slate-600,
+    html[data-kfir-mode="dark"] .screen .text-slate-500 {
+      color: #94a3b8 !important;
+    }
+    html[data-kfir-mode="dark"] .screen input,
+    html[data-kfir-mode="dark"] .screen select,
+    html[data-kfir-mode="dark"] .screen textarea {
+      background-color: #0f172a !important;
+      color: #f1f5f9 !important;
+      border-color: #334155 !important;
+    }
+
+    /* 3. Font Size */
+    html[data-kfir-font="sm"] { font-size: 14.5px; }
+    html[data-kfir-font="md"] { font-size: 16px; }
+    html[data-kfir-font="lg"] { font-size: 17.5px; }
+
+    /* 6. Corner Radius */
+    html[data-kfir-radius="sharp"] .rounded-3xl,
+    html[data-kfir-radius="sharp"] .rounded-2xl {
+      border-radius: 0.5rem !important;
+    }
+    html[data-kfir-radius="pill"] .rounded-3xl,
+    html[data-kfir-radius="pill"] .rounded-2xl {
+      border-radius: 1.75rem !important;
+    }
+
+</style>
 </head>
 <body class="min-h-screen flex flex-col max-w-[400px] mx-auto bg-slate-50 shadow-2xl relative overflow-x-hidden">
 
@@ -711,7 +781,7 @@
     <div id="login-gate-overlay" dir="rtl" lang="he" data-i18n-ignore="true" class="fixed inset-0 z-[9999] kfir-gradient flex flex-col items-center justify-center p-5 text-white">
         <div class="w-full max-w-sm bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-6 shadow-2xl">
             <div class="flex flex-col items-center text-center mb-6">
-                <span class="text-[11px] font-black bg-amber-400 text-slate-950 px-3 py-0.5 rounded-full mb-2">בא"ח 900 • v5.4.228</span>
+                <span class="text-[11px] font-black bg-amber-400 text-slate-950 px-3 py-0.5 rounded-full mb-2">בא"ח 900 • v5.4.231</span>
                 <h1 class="text-2xl font-black tracking-tight">רבנות בא"ח כפיר</h1>
                 <p class="text-xs text-blue-200 mt-1">כניסה מאובטחת • מערכת ניהול, בקרה וכשרות</p>
             </div>
@@ -3063,7 +3133,7 @@
                     <div class="w-12 h-12 rounded-2xl kfir-gradient text-amber-300 flex items-center justify-center text-xl">⚙️</div>
                     <div>
                         <h2 class="text-base font-black text-slate-800">הגדרות ופרטי מערכת</h2>
-                        <p class="text-xs text-blue-600 font-bold">גרסת אפליקציה: v5.4.228 • בא"ח כפיר 900</p>
+                        <p class="text-xs text-blue-600 font-bold">גרסת אפליקציה: v5.4.231 • בא"ח כפיר 900</p>
                     </div>
                 </div>
                 <div class="bg-slate-50 rounded-2xl p-3 text-xs space-y-1.5 border border-slate-200">
@@ -3082,6 +3152,50 @@
                         <button type="button" data-set-lang="he" onclick="window.setAppLanguage('he')" class="py-2 rounded-xl border text-[11px] font-black transition bg-blue-900 text-amber-300 border-blue-900 shadow-sm">🇮🇱 עברית</button>
                         <button type="button" data-set-lang="en" onclick="window.setAppLanguage('en')" class="py-2 rounded-xl border text-[11px] font-black transition bg-white text-slate-800 border-slate-300">🇺🇸 English</button>
                         <button type="button" data-set-lang="fr" onclick="window.setAppLanguage('fr')" class="py-2 rounded-xl border text-[11px] font-black transition bg-white text-slate-800 border-slate-300">🇫🇷 Français</button>
+                    </div>
+                </div>
+
+                <!-- 1, 2, 3, 6: עיצוב ותצוגה אישית (v5.4.231) -->
+                <div id="settings-kfir-appearance-box" data-i18n-ignore="true" class="bg-indigo-50/70 rounded-2xl p-3.5 border border-indigo-200 space-y-2.5 text-xs">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="font-black text-indigo-950">🎨 עיצוב ותצוגה אישית</span>
+                        <button type="button" id="btn-kfir-appearance-reset" class="px-2.5 py-0.5 rounded-lg bg-white border border-indigo-200 text-[10px] font-black text-indigo-800 hover:bg-indigo-100 transition">איפוס</button>
+                    </div>
+                    <div class="space-y-1">
+                        <div class="text-[11px] font-extrabold text-slate-700">1. ערכת צבעים לכותרת</div>
+                        <div class="flex flex-wrap gap-1.5">
+                            <button type="button" data-kfir-set-theme="default" class="kfir-app-opt px-2.5 py-1 rounded-xl border text-[11px] font-black transition">כפיר (כחול)</button>
+                            <button type="button" data-kfir-set-theme="emerald" class="kfir-app-opt px-2.5 py-1 rounded-xl border text-[11px] font-black transition">אמרלד</button>
+                            <button type="button" data-kfir-set-theme="gold" class="kfir-app-opt px-2.5 py-1 rounded-xl border text-[11px] font-black transition">זהב</button>
+                            <button type="button" data-kfir-set-theme="teal" class="kfir-app-opt px-2.5 py-1 rounded-xl border text-[11px] font-black transition">טורקיז</button>
+                            <button type="button" data-kfir-set-theme="rose" class="kfir-app-opt px-2.5 py-1 rounded-xl border text-[11px] font-black transition">בורדו</button>
+                            <button type="button" data-kfir-set-theme="obsidian" class="kfir-app-opt px-2.5 py-1 rounded-xl border text-[11px] font-black transition">פחם</button>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                        <div class="space-y-1">
+                            <div class="text-[11px] font-extrabold text-slate-700">2. מצב תצוגה</div>
+                            <div class="flex gap-1">
+                                <button type="button" data-kfir-set-mode="light" class="kfir-app-opt flex-1 py-1 rounded-xl border text-[11px] font-black transition">☀️ בהיר</button>
+                                <button type="button" data-kfir-set-mode="dark" class="kfir-app-opt flex-1 py-1 rounded-xl border text-[11px] font-black transition">🌙 כהה</button>
+                            </div>
+                        </div>
+                        <div class="space-y-1">
+                            <div class="text-[11px] font-extrabold text-slate-700">3. גודל טקסט</div>
+                            <div class="flex gap-1">
+                                <button type="button" data-kfir-set-font="sm" class="kfir-app-opt flex-1 py-1 rounded-xl border text-[11px] font-black transition">קטן</button>
+                                <button type="button" data-kfir-set-font="md" class="kfir-app-opt flex-1 py-1 rounded-xl border text-[11px] font-black transition">רגיל</button>
+                                <button type="button" data-kfir-set-font="lg" class="kfir-app-opt flex-1 py-1 rounded-xl border text-[11px] font-black transition">גדול</button>
+                            </div>
+                        </div>
+                        <div class="space-y-1">
+                            <div class="text-[11px] font-extrabold text-slate-700">6. עיגול פינות</div>
+                            <div class="flex gap-1">
+                                <button type="button" data-kfir-set-radius="sharp" class="kfir-app-opt flex-1 py-1 rounded-xl border text-[11px] font-black transition">חד</button>
+                                <button type="button" data-kfir-set-radius="round" class="kfir-app-opt flex-1 py-1 rounded-xl border text-[11px] font-black transition">מעוגל</button>
+                                <button type="button" data-kfir-set-radius="pill" class="kfir-app-opt flex-1 py-1 rounded-xl border text-[11px] font-black transition">עגול</button>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
@@ -3252,11 +3366,11 @@
                     <div class="grid grid-cols-2 gap-2">
                         <div>
                             <label class="block text-[10px] font-black text-indigo-950 mb-1">גרסה מינימלית נדרשת</label>
-                            <input id="force-update-min-version" type="text" dir="ltr" placeholder="5.4.228" class="w-full rounded-xl border border-indigo-200 bg-white p-2 text-xs font-black text-center">
+                            <input id="force-update-min-version" type="text" dir="ltr" placeholder="5.4.231" class="w-full rounded-xl border border-indigo-200 bg-white p-2 text-xs font-black text-center">
                         </div>
                         <div>
                             <label class="block text-[10px] font-black text-indigo-950 mb-1">הגרסה הנוכחית שלך</label>
-                            <div id="force-update-current-ver-label" dir="ltr" class="w-full rounded-xl border border-slate-200 bg-slate-100 p-2 text-xs font-black text-center text-slate-700">5.4.228</div>
+                            <div id="force-update-current-ver-label" dir="ltr" class="w-full rounded-xl border border-slate-200 bg-slate-100 p-2 text-xs font-black text-center text-slate-700">5.4.231</div>
                         </div>
                     </div>
                     <div>
@@ -3289,7 +3403,7 @@
                 <div id="settings-version-history-box" class="bg-blue-50/70 rounded-2xl p-3.5 border border-blue-200 space-y-2 text-xs">
                     <div class="font-black text-blue-950 flex items-center justify-between">
                         <span>🚀 התקדמות ושינויים בגרסאות</span>
-                        <span class="bg-amber-400 text-slate-950 px-2 py-0.5 rounded-full text-[10px]">v5.4.228 עדכני</span>
+                        <span class="bg-amber-400 text-slate-950 px-2 py-0.5 rounded-full text-[10px]">v5.4.231 עדכני</span>
                     </div>
                     <div class="space-y-1.5 text-[11px] text-slate-700">
                         <div class="p-2 rounded-xl bg-white border border-amber-200">
@@ -3307,7 +3421,7 @@
                             </ul>
                         </div>
                         <div class="p-2 rounded-xl bg-white border border-blue-100">
-                            <div class="font-black text-blue-900">v5.4.228 • עדכון מתקדם (היום)</div>
+                            <div class="font-black text-blue-900">v5.4.231 • עדכון מתקדם (היום)</div>
                             <ul class="list-disc pr-4 mt-1 space-y-0.5 font-medium">
                                 <li>עריכת שמות בתי הכנסת במנהלים + הוספת <strong>בית הכנסת נצח נוב</strong> ואיפוס ספרי תורה ל"ללא שיבוץ".</li>
                                 <li>טפ"ש סעיף 1: רשימת קטניות ניתנת לעריכה + צילום תמונה חיה לכל קטניה.</li>
@@ -3338,7 +3452,7 @@
     <div id="updates-ticker-bar" class="fixed bottom-20 left-0 right-0 max-w-[400px] mx-auto ticker-bar-aurora text-amber-300 text-[11px] font-bold py-1 px-4 text-center z-20 border-t border-blue-400/70 overflow-hidden rounded-t-xl">
         <div id="updates-ticker-wrap" class="flex items-center justify-center gap-1.5 whitespace-nowrap min-w-0 max-w-full overflow-hidden">
             <span class="ticker-sparkle-icon shrink-0">✨</span>
-            <span id="updates-ticker-text" dir="rtl" class="inline-block min-w-0 max-w-full overflow-hidden" style="unicode-bidi: isolate; text-overflow: clip;">📢 ברוכים הבאים למערכת רבנות בא"ח כפיר • גרסה <bdi dir="ltr">v5.4.228</bdi></span>
+            <span id="updates-ticker-text" dir="rtl" class="inline-block min-w-0 max-w-full overflow-hidden" style="unicode-bidi: isolate; text-overflow: clip;">📢 ברוכים הבאים למערכת רבנות בא"ח כפיר • גרסה <bdi dir="ltr">v5.4.231</bdi></span>
             <span class="ticker-sparkle-icon shrink-0">✨</span>
         </div>
     </div>
@@ -4092,7 +4206,7 @@
             updatedAt: 0
         };
         var customTickerAnnouncements = [
-            '📢 ברוכים הבאים למערכת רבנות בא"ח כפיר • גרסה v5.4.228',
+            '📢 ברוכים הבאים למערכת רבנות בא"ח כפיר • גרסה v5.4.231',
             '🏪 כוורת: בפלס ביקורת בשרייה • בבקעות ביקורת חלבייה (נוהל רבצ"ר 05-03-04)'
         ];
 
@@ -4255,6 +4369,7 @@
                     if (parsed.weeklyInspectionsLog && typeof parsed.weeklyInspectionsLog === 'object') weeklyInspectionsLog = parsed.weeklyInspectionsLog;
                     if (Array.isArray(parsed.pushAlertsLog)) pushAlertsLog = parsed.pushAlertsLog;
                     if (parsed.userNotificationClearedAt && typeof parsed.userNotificationClearedAt === 'object') userNotificationClearedAt = parsed.userNotificationClearedAt;
+                    if (parsed.userDismissedAlertsByUserId && typeof parsed.userDismissedAlertsByUserId === 'object') { if (!userDismissedAlertsByUserId || typeof userDismissedAlertsByUserId !== 'object') userDismissedAlertsByUserId = {}; Object.keys(parsed.userDismissedAlertsByUserId).forEach(function(_u) { var _src = parsed.userDismissedAlertsByUserId[_u]; if (!_src || typeof _src !== 'object') return; if (!userDismissedAlertsByUserId[_u] || typeof userDismissedAlertsByUserId[_u] !== 'object') userDismissedAlertsByUserId[_u] = {}; Object.keys(_src).forEach(function(_k) { var _ts = Number(_src[_k] || 0); if (_ts && (!userDismissedAlertsByUserId[_u][_k] || _ts > Number(userDismissedAlertsByUserId[_u][_k] || 0))) userDismissedAlertsByUserId[_u][_k] = _ts; }); }); }
                     if (parsed.moduleInfoTexts && typeof parsed.moduleInfoTexts === 'object') moduleInfoTexts = parsed.moduleInfoTexts;
                     if (Array.isArray(parsed.dailyChecklistQuestions) && parsed.dailyChecklistQuestions.length > 0) dailyChecklistQuestions = upgradeLegacyDailyChecklistQuestions(parsed.dailyChecklistQuestions);
                     if (Array.isArray(parsed.thursdayCmdChecklistItems) && parsed.thursdayCmdChecklistItems.length > 0) thursdayCmdChecklistItems = parsed.thursdayCmdChecklistItems.slice();
@@ -4459,7 +4574,7 @@
 
         function buildSharedStatePayload() {
             return {
-                version: '5.4.228',
+                version: '5.4.231',
                 updatedAt: Date.now(),
                 users: authorizedUsers,
                 deletedUserIds: deletedUserIdsMap,
@@ -4514,6 +4629,7 @@
                 weeklyInspectionsLog: weeklyInspectionsLog,
                 pushAlertsLog: pushAlertsLog,
                 userNotificationClearedAt: userNotificationClearedAt,
+                userDismissedAlertsByUserId: userDismissedAlertsByUserId,
                 moduleInfoTexts: moduleInfoTexts,
                 dailyChecklistQuestions: dailyChecklistQuestions,
                 thursdayCmdChecklistItems: getThursdayCmdItems(),
@@ -4800,6 +4916,7 @@
             }
             if (Array.isArray(parsed.pushAlertsLog)) pushAlertsLog = parsed.pushAlertsLog;
                     if (parsed.userNotificationClearedAt && typeof parsed.userNotificationClearedAt === 'object') userNotificationClearedAt = parsed.userNotificationClearedAt;
+                    if (parsed.userDismissedAlertsByUserId && typeof parsed.userDismissedAlertsByUserId === 'object') { if (!userDismissedAlertsByUserId || typeof userDismissedAlertsByUserId !== 'object') userDismissedAlertsByUserId = {}; Object.keys(parsed.userDismissedAlertsByUserId).forEach(function(_u) { var _src = parsed.userDismissedAlertsByUserId[_u]; if (!_src || typeof _src !== 'object') return; if (!userDismissedAlertsByUserId[_u] || typeof userDismissedAlertsByUserId[_u] !== 'object') userDismissedAlertsByUserId[_u] = {}; Object.keys(_src).forEach(function(_k) { var _ts = Number(_src[_k] || 0); if (_ts && (!userDismissedAlertsByUserId[_u][_k] || _ts > Number(userDismissedAlertsByUserId[_u][_k] || 0))) userDismissedAlertsByUserId[_u][_k] = _ts; }); }); }
                     if (parsed.moduleInfoTexts && typeof parsed.moduleInfoTexts === 'object') moduleInfoTexts = parsed.moduleInfoTexts;
                     if (Array.isArray(parsed.dailyChecklistQuestions) && parsed.dailyChecklistQuestions.length > 0) dailyChecklistQuestions = upgradeLegacyDailyChecklistQuestions(parsed.dailyChecklistQuestions);
                     if (Array.isArray(parsed.thursdayCmdChecklistItems) && parsed.thursdayCmdChecklistItems.length > 0) thursdayCmdChecklistItems = parsed.thursdayCmdChecklistItems.slice();
@@ -5775,10 +5892,10 @@
         var haganamBriefingItemsUpdatedAt = 0;
         var haganamBriefingLogs = [];
         var deletedActivityIdsMap = {};
-        var CURRENT_APP_VERSION = '5.4.228';
+        var CURRENT_APP_VERSION = '5.4.231';
         var forceAppUpdateConfig = {
             enabled: false,
-            minVersion: '5.4.228',
+            minVersion: '5.4.231',
             message: 'קיימת גרסה חדשה של האפליקציה עם שיפורים ותיקונים חשובים. יש לעדכן כדי להמשיך.',
             updateUrl: 'https://play.google.com/store/apps/details?id=il.co.rabanut.kfir',
             updatedAt: 0
@@ -5876,6 +5993,7 @@
         var editingWarehouseItem = null;
         var pushAlertsLog = [];
         var userNotificationClearedAt = {};
+        var userDismissedAlertsByUserId = {}; // Cloud-synced per-user dismissed alerts { [uid]: { [key]: ts } }
         var moduleInfoTexts = {};
         var DEFAULT_DAILY_CHECKLIST_QUESTIONS = [
             'האם תבלינים ועשבי תיבול הוכנסו למקרר?',
@@ -10568,16 +10686,77 @@
             setTimeout(function() { initSignatureCanvas('modal-tad-sig-canvas'); }, 50);
         }
 
+        window.markAlertsDismissedForCurrentUser = function(alertTexts, skipCloudSave) {
+            try {
+                var arr = Array.isArray(alertTexts) ? alertTexts : [alertTexts];
+                var rawUid = (typeof currentUser !== 'undefined' && currentUser && currentUser.id) ? String(currentUser.id) : '';
+                var uid = rawUid ? ((typeof normalizeAuthId === 'function') ? normalizeAuthId(rawUid) : rawUid.trim()) : 'device';
+                var storeKey = 'rabanut_user_dismissed_alerts_v1_' + uid;
+                var map = {};
+                try { map = JSON.parse(localStorage.getItem(storeKey) || '{}') || {}; } catch (e) { map = {}; }
+                if (!userDismissedAlertsByUserId || typeof userDismissedAlertsByUserId !== 'object') userDismissedAlertsByUserId = {};
+                if (uid !== 'device') {
+                    if (!userDismissedAlertsByUserId[uid] || typeof userDismissedAlertsByUserId[uid] !== 'object') userDismissedAlertsByUserId[uid] = {};
+                    Object.keys(userDismissedAlertsByUserId[uid]).forEach(function(ek) {
+                        if (!map[ek]) map[ek] = userDismissedAlertsByUserId[uid][ek];
+                    });
+                }
+                var now = Date.now();
+                var added = false;
+                arr.forEach(function(item) {
+                    var txt = (typeof item === 'object' && item !== null) ? String(item.text || item.title || item.message || JSON.stringify(item)) : String(item || '');
+                    if (!txt) return;
+                    if (!map[txt]) { map[txt] = now; added = true; }
+                    if (uid !== 'device' && !userDismissedAlertsByUserId[uid][txt]) {
+                        userDismissedAlertsByUserId[uid][txt] = now;
+                        added = true;
+                    }
+                });
+                // Cap stored keys (500 local, 250 cloud per user) to keep payloads lightweight
+                var keys = Object.keys(map);
+                if (keys.length > 500) {
+                    keys.sort(function(a, b) { return Number(map[a] || 0) - Number(map[b] || 0); });
+                    keys.slice(0, keys.length - 500).forEach(function(k) { delete map[k]; });
+                }
+                if (added || keys.length > 0) {
+                    localStorage.setItem(storeKey, JSON.stringify(map));
+                }
+                if (uid !== 'device') {
+                    var cKeys = Object.keys(userDismissedAlertsByUserId[uid]);
+                    if (cKeys.length > 250) {
+                        cKeys.sort(function(a, b) { return Number(userDismissedAlertsByUserId[uid][a] || 0) - Number(userDismissedAlertsByUserId[uid][b] || 0); });
+                        cKeys.slice(0, cKeys.length - 250).forEach(function(k) { delete userDismissedAlertsByUserId[uid][k]; });
+                    }
+                }
+                if (added && !skipCloudSave && uid !== 'device' && typeof saveStateSafely === 'function') {
+                    saveStateSafely();
+                }
+            } catch (e) {}
+        };
+
         window.isAlertAutoDismissedForCurrentUser = function(alertText) {
             try {
-                var txt = String(alertText || '');
+                var txt = (typeof alertText === 'object' && alertText !== null) ? String(alertText.text || alertText.title || alertText.message || JSON.stringify(alertText)) : String(alertText || '');
                 if (!txt) return false;
-                var uid = (typeof currentUser !== 'undefined' && currentUser && currentUser.id) ? String(currentUser.id) : '';
-                if (!uid) return false;
-                var raw = localStorage.getItem('rabanut_user_dismissed_alerts_v1_' + uid) || '';
-                if (!raw) return false;
-                var map = JSON.parse(raw);
-                return Boolean(map && map[txt]);
+                var rawUid = (typeof currentUser !== 'undefined' && currentUser && currentUser.id) ? String(currentUser.id) : '';
+                var uid = rawUid ? ((typeof normalizeAuthId === 'function') ? normalizeAuthId(rawUid) : rawUid.trim()) : '';
+                // 1. Check cloud-synced map first (normalized AND raw uid for full backwards compatibility)
+                if (userDismissedAlertsByUserId && typeof userDismissedAlertsByUserId === 'object') {
+                    if (uid && userDismissedAlertsByUserId[uid] && userDismissedAlertsByUserId[uid][txt]) return true;
+                    if (rawUid && rawUid !== uid && userDismissedAlertsByUserId[rawUid] && userDismissedAlertsByUserId[rawUid][txt]) return true;
+                }
+                // 2. Fallback to device localStorage cache
+                var keysToCheck = [];
+                if (uid) keysToCheck.push('rabanut_user_dismissed_alerts_v1_' + uid);
+                if (rawUid && rawUid !== uid) keysToCheck.push('rabanut_user_dismissed_alerts_v1_' + rawUid);
+                keysToCheck.push('rabanut_user_dismissed_alerts_v1_device');
+                for (var i = 0; i < keysToCheck.length; i++) {
+                    var raw = localStorage.getItem(keysToCheck[i]) || '';
+                    if (!raw) continue;
+                    var map = JSON.parse(raw);
+                    if (map && map[txt]) return true;
+                }
+                return false;
             } catch (e) { return false; }
         };
 
@@ -10593,24 +10772,17 @@
                 };
 
                 if (kind === 'tadratz') {
-                    // Hide open Tadratz alerts for the current user who just signed (without removing them for teammates who haven't signed)
-                    var uid = (typeof currentUser !== 'undefined' && currentUser && currentUser.id) ? String(currentUser.id) : '';
-                    if (uid) {
-                        var storeKey = 'rabanut_user_dismissed_alerts_v1_' + uid;
-                        var map = {};
-                        try { map = JSON.parse(localStorage.getItem(storeKey) || '{}') || {}; } catch (e) { map = {}; }
-                        list.forEach(function(a) {
-                            var s = String(a || '');
-                            if (s.indexOf('תדר"ץ') !== -1 && /נפתח|שבועי אוטומטי|יש להיכנס|בקשת חתימה|ממתין/.test(s) && s.indexOf('חתם על') === -1) {
-                                if (!map[s]) {
-                                    map[s] = Date.now();
-                                    changed = true;
-                                }
-                            }
-                        });
-                        if (changed) {
-                            try { localStorage.setItem(storeKey, JSON.stringify(map)); } catch (e) {}
+                    // Hide open Tadratz alerts for the current user who just signed (synced to cloud across ALL devices!)
+                    var toHide = [];
+                    list.forEach(function(a) {
+                        var s = String(a || '');
+                        if (s.indexOf('תדר"ץ') !== -1 && /נפתח|שבועי אוטומטי|יש להיכנס|בקשת חתימה|ממתין/.test(s) && s.indexOf('חתם על') === -1) {
+                            toHide.push(s);
                         }
+                    });
+                    if (toHide.length && typeof window.markAlertsDismissedForCurrentUser === 'function') {
+                        window.markAlertsDismissedForCurrentUser(toHide);
+                        changed = true;
                     }
                     // Also clear OS tray notifications related to opening Tadratz on native Capacitor/OneSignal if possible
                 } else if (kind === 'tadratz_autoclose') {
@@ -20223,17 +20395,18 @@
         }
 
         function getEffectiveAlertsBadgeCount() {
-            var visiblePushCount = Array.isArray(pushAlertsLog) ? pushAlertsLog.filter(function(a) { return !(typeof window.isAlertAutoDismissedForCurrentUser === 'function' && window.isAlertAutoDismissedForCurrentUser(a)); }).length : 0;
-            var rawTotal = visiblePushCount + (Array.isArray(combinedCalendarEvents) ? combinedCalendarEvents.length : 0);
-            var uid = (typeof currentUser !== 'undefined' && currentUser && currentUser.id) ? normalizeAuthId(currentUser.id) : '';
-            var recUser = (uid && userNotificationClearedAt && userNotificationClearedAt[uid]) ? userNotificationClearedAt[uid] : null;
-            var recAll = (userNotificationClearedAt && userNotificationClearedAt['__ALL__']) ? userNotificationClearedAt['__ALL__'] : null;
-            var rec = null;
-            if (recUser && recAll) rec = (recUser.at >= recAll.at) ? recUser : recAll;
-            else rec = recUser || recAll;
-            if (!rec) return rawTotal;
-            var base = Number(rec.baselineCount || 0);
-            return Math.max(0, rawTotal - base);
+            var visiblePushCount = Array.isArray(pushAlertsLog) ? pushAlertsLog.filter(function(a) {
+                return !(typeof window.isAlertAutoDismissedForCurrentUser === 'function' && window.isAlertAutoDismissedForCurrentUser(a));
+            }).length : 0;
+            var visibleCalCount = Array.isArray(combinedCalendarEvents) ? combinedCalendarEvents.filter(function(ev) {
+                if (!ev) return false;
+                var key = (ev.id || (ev.date + '_' + ev.text));
+                if (typeof dismissedCalendarAlertsMap === 'object' && dismissedCalendarAlertsMap && dismissedCalendarAlertsMap[key]) return false;
+                if (typeof window.isAlertAutoDismissedForCurrentUser === 'function' && window.isAlertAutoDismissedForCurrentUser('__cal__' + key)) return false;
+                return true;
+            }).length : 0;
+            // Badge always mirrors the exact visible items inside openAlertsModal() — zero ghost/phantom count mismatches!
+            return Math.max(0, visiblePushCount + visibleCalCount);
         }
 
         function updateHomeAlertsBadge() {
@@ -21152,7 +21325,7 @@
             if (m) m.classList.add('hidden');
             if (markDoneForVersion) {
                 try {
-                    localStorage.setItem('kfir_battery_prompt_ver_v1', '5.4.228');
+                    localStorage.setItem('kfir_battery_prompt_ver_v1', '5.4.231');
                 } catch (e) {}
                 if (typeof showToast === 'function') showToast('הגדרות ההתראות נשמרו ✓');
             }
@@ -21165,7 +21338,7 @@
                 try { savedVer = localStorage.getItem('kfir_battery_prompt_ver_v1') || ''; } catch (e) {}
                 if (!forceShow) {
                     if (!isNativeAndroid) return;
-                    if (savedVer === '5.4.228') return;
+                    if (savedVer === '5.4.231') return;
                 }
                 var h = document.getElementById('perm-hub-battery-hint');
                 if (h) h.classList.add('hidden');
@@ -21629,7 +21802,7 @@
         }
 
         
-        // === Exact-Time Personal & Shift Reminder Scheduler + Due-Time Checker (v5.4.228) ===
+        // === Exact-Time Personal & Shift Reminder Scheduler + Due-Time Checker (v5.4.231) ===
         var KFIR_DUE_REM_KEY = 'kfir_due_rem_fired_v1';
 
         function getPersonalReminderNotifId(rem) {
@@ -22408,28 +22581,50 @@
         function dismissAlertByModalIndex(idx) {
             var item = window._currentModalAlertsList && window._currentModalAlertsList[idx];
             if (!item) return;
+            var hasUser = (typeof currentUser !== 'undefined' && currentUser && currentUser.id);
             if (item.kind === 'push' && typeof item.pushIdx === 'number' && item.pushIdx >= 0 && item.pushIdx < pushAlertsLog.length) {
-                pushAlertsLog.splice(item.pushIdx, 1);
+                var removedAlert = pushAlertsLog[item.pushIdx];
+                if (typeof window.markAlertsDismissedForCurrentUser === 'function') {
+                    window.markAlertsDismissedForCurrentUser(removedAlert, true);
+                }
+                // Per-user cloud dismissal: do NOT delete from global pushAlertsLog when logged in, so teammates still see their alerts
+                if (!hasUser) {
+                    pushAlertsLog.splice(item.pushIdx, 1);
+                }
                 if (typeof updateHomeAlertsBadge === 'function') updateHomeAlertsBadge();
                 if (typeof saveStateSafely === 'function') saveStateSafely();
             } else if (item.kind === 'cal' && item.calKey) {
                 dismissedCalendarAlertsMap[item.calKey] = true;
                 try { localStorage.setItem('kfir_dismissed_cal_alerts_v1', JSON.stringify(dismissedCalendarAlertsMap)); } catch (e) {}
+                if (typeof window.markAlertsDismissedForCurrentUser === 'function') {
+                    window.markAlertsDismissedForCurrentUser('__cal__' + item.calKey);
+                }
             }
             openAlertsModal();
         }
 
         function clearAllAlertsFromBell() {
-            pushAlertsLog = [];
+            var hasUser = (typeof currentUser !== 'undefined' && currentUser && currentUser.id);
+            var keysToDismiss = [];
+            if (Array.isArray(pushAlertsLog) && pushAlertsLog.length > 0) {
+                pushAlertsLog.forEach(function(a) { keysToDismiss.push(a); });
+            }
             (combinedCalendarEvents || []).forEach(function(ev) {
                 var key = (ev.id || (ev.date + '_' + ev.text));
                 dismissedCalendarAlertsMap[key] = true;
+                keysToDismiss.push('__cal__' + key);
             });
             try { localStorage.setItem('kfir_dismissed_cal_alerts_v1', JSON.stringify(dismissedCalendarAlertsMap)); } catch (e) {}
+            if (keysToDismiss.length > 0 && typeof window.markAlertsDismissedForCurrentUser === 'function') {
+                window.markAlertsDismissedForCurrentUser(keysToDismiss);
+            }
+            if (!hasUser) {
+                pushAlertsLog = [];
+            }
             if (typeof updateHomeAlertsBadge === 'function') updateHomeAlertsBadge();
             if (typeof saveStateSafely === 'function') saveStateSafely();
             openAlertsModal();
-            if (typeof showToast === 'function') showToast('כל ההתראות סומנו כנקראו ונמחקו');
+            if (typeof showToast === 'function') showToast('כל ההתראות שלך הוסתרו בכל המכשירים ✓');
         }
 
         var SNOOZED_ALERTS_KEY = 'rabanut_snoozed_alerts_v1';
@@ -22594,7 +22789,7 @@
         }
 
         
-        // === Relative Hebrew Time Labels & Live Countdown for Bell Alerts (v5.4.228) ===
+        // === Relative Hebrew Time Labels & Live Countdown for Bell Alerts (v5.4.231) ===
         function getStartOfDayMs(dt) {
             return new Date(dt.getFullYear(), dt.getMonth(), dt.getDate()).getTime();
         }
@@ -22782,6 +22977,7 @@
                 (combinedCalendarEvents || []).forEach(function(ev) {
                     var key = (ev.id || (ev.date + '_' + ev.text));
                     if (dismissedCalendarAlertsMap[key]) return;
+                    if (typeof window.isAlertAutoDismissedForCurrentUser === 'function' && window.isAlertAutoDismissedForCurrentUser('__cal__' + key)) return;
                     var em = getCombinedDateSummary(ev.date);
                     var txt = '🗓️ ' + ev.text + ' (' + ev.camp + ' • ' + em.hebrewDate + ')';
                     var _cm = formatAlertDateTimeLabel(txt, ev.date); items.push({ kind: 'cal', calKey: key, text: txt, metaTime: _cm.label, metaTs: _cm.ts, nav: getAlertNavigationTarget(txt) });
@@ -25606,7 +25802,7 @@
 
     <script>
     (function() {
-      var KFIR_APP_VERSION = '5.4.228';
+      var KFIR_APP_VERSION = '5.4.231';
       var OFFLINE_QUEUE_KEY = 'rabanut_kfir_offline_queue_v1';
       var ERROR_REPORT_COUNT = 0;
 
@@ -28475,7 +28671,7 @@
     </div>
 
     <script id="v209-features-script">
-        // === v5.4.228: Deputy Commander (יהונתן סעיד), Selective Archive Cleanup, Thursday Pre-Shabbat Commanders Checklist ===
+        // === v5.4.231: Deputy Commander (יהונתן סעיד), Selective Archive Cleanup, Thursday Pre-Shabbat Commanders Checklist ===
         function isDeputyCommanderUser() {
             if (typeof currentUser === 'undefined' || !currentUser) return false;
             if (currentUser.isDeputyCommander === true || currentUser.role === 'deputy_commander') return true;
@@ -29072,6 +29268,81 @@
             boot();
         }
     })();
+    </script>
+
+
+    <script>
+      (function initKfirAppearanceStudio() {
+        var KEY = 'rabanut_kfir_appearance_v1';
+        var DEFAULTS = { theme: 'default', mode: 'light', font: 'md', radius: 'round' };
+        var prefs = Object.assign({}, DEFAULTS);
+
+        function load() {
+          try {
+            var raw = localStorage.getItem(KEY);
+            if (raw) prefs = Object.assign({}, DEFAULTS, JSON.parse(raw));
+          } catch (e) {}
+        }
+        function save() {
+          try { localStorage.setItem(KEY, JSON.stringify(prefs)); } catch (e) {}
+        }
+        function paint() {
+          var map = [
+            ['data-kfir-set-theme', 'theme'],
+            ['data-kfir-set-mode', 'mode'],
+            ['data-kfir-set-font', 'font'],
+            ['data-kfir-set-radius', 'radius']
+          ];
+          map.forEach(function(pair) {
+            var attr = pair[0], key = pair[1];
+            document.querySelectorAll('[' + attr + ']').forEach(function(btn) {
+              var on = btn.getAttribute(attr) === prefs[key];
+              btn.className = 'kfir-app-opt ' + (key === 'theme' ? 'px-2.5 ' : 'flex-1 ') + 'py-1 rounded-xl border text-[11px] font-black transition ' +
+                (on ? 'bg-blue-900 text-amber-300 border-blue-900 shadow-sm' : 'bg-white text-slate-800 border-slate-300 hover:bg-slate-50');
+            });
+          });
+        }
+        function apply() {
+          var root = document.documentElement;
+          root.setAttribute('data-kfir-theme', prefs.theme);
+          root.setAttribute('data-kfir-mode', prefs.mode);
+          root.setAttribute('data-kfir-font', prefs.font);
+          root.setAttribute('data-kfir-radius', prefs.radius);
+          paint();
+        }
+        function wire() {
+          load();
+          apply();
+          [
+            ['data-kfir-set-theme', 'theme'],
+            ['data-kfir-set-mode', 'mode'],
+            ['data-kfir-set-font', 'font'],
+            ['data-kfir-set-radius', 'radius']
+          ].forEach(function(pair) {
+            var attr = pair[0], key = pair[1];
+            document.querySelectorAll('[' + attr + ']').forEach(function(btn) {
+              btn.addEventListener('click', function() {
+                prefs[key] = btn.getAttribute(attr);
+                save();
+                apply();
+              });
+            });
+          });
+          var resetBtn = document.getElementById('btn-kfir-appearance-reset');
+          if (resetBtn) {
+            resetBtn.addEventListener('click', function() {
+              prefs = Object.assign({}, DEFAULTS);
+              save();
+              apply();
+            });
+          }
+        }
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', wire);
+        } else {
+          wire();
+        }
+      })();
     </script>
 
 </body>
