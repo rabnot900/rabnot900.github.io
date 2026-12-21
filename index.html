@@ -703,7 +703,7 @@
             will-change: transform;
         }
     
-    /* ==================== KFIR APPEARANCE STUDIO: 1, 2, 3, 6 (v5.4.244) ==================== */
+    /* ==================== KFIR APPEARANCE STUDIO: 1, 2, 3, 6 (v5.4.255) ==================== */
     html[data-kfir-theme="emerald"] .kfir-gradient,
     html[data-kfir-theme="emerald"] #app-header {
       background: linear-gradient(135deg, #064e3b 0%, #0f172a 55%, #065f46 100%) !important;
@@ -781,7 +781,7 @@
     <div id="login-gate-overlay" dir="rtl" lang="he" data-i18n-ignore="true" class="fixed inset-0 z-[9999] kfir-gradient flex flex-col items-center justify-center p-5 text-white">
         <div class="w-full max-w-sm bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-6 shadow-2xl">
             <div class="flex flex-col items-center text-center mb-6">
-                <span class="text-[11px] font-black bg-amber-400 text-slate-950 px-3 py-0.5 rounded-full mb-2">בא"ח 900 • v5.4.244</span>
+                <span class="text-[11px] font-black bg-amber-400 text-slate-950 px-3 py-0.5 rounded-full mb-2">בא"ח 900 • v5.4.255</span>
                 <h1 class="text-2xl font-black tracking-tight">רבנות בא"ח כפיר</h1>
                 <p class="text-xs text-blue-200 mt-1">כניסה מאובטחת • מערכת ניהול, בקרה וכשרות</p>
             </div>
@@ -972,6 +972,13 @@
                 <button type="button" id="yehonatan-focus-toggle-btn" onclick="toggleYehonatanPelesMode()" class="px-2.5 py-1 rounded-xl bg-blue-900 hover:bg-blue-800 text-amber-300 text-[11px] font-black shrink-0 shadow-sm active:scale-95 transition">החלף לפלס 🔄</button>
             </div>
 
+            <!-- מעבר מהיר בין 3 גרפים: שבועי (ברירת מחדל), חודשי, רבעוני -->
+            <div id="home-graph-period-switcher" class="flex items-center justify-between gap-1 bg-slate-100/90 p-1 rounded-xl border border-slate-200/80 shadow-2xs">
+                <button type="button" id="home-graph-tab-weekly" onclick="switchHomeGraphPeriod('weekly')" class="flex-1 py-1 px-2 rounded-lg text-[11px] font-black transition bg-blue-900 text-white shadow-xs">📅 שבועי</button>
+                <button type="button" id="home-graph-tab-monthly" onclick="switchHomeGraphPeriod('monthly')" class="flex-1 py-1 px-2 rounded-lg text-[11px] font-black transition text-slate-600 hover:bg-white/80">🗓️ חודשי</button>
+                <button type="button" id="home-graph-tab-quarterly" onclick="switchHomeGraphPeriod('quarterly')" class="hidden flex-1 py-1 px-2 rounded-lg text-[11px] font-black transition text-slate-600 hover:bg-white/80">📊 רבעוני</button>
+            </div>
+
             <div id="home-status-card" onclick="openMissingDetailsModal('all')" role="button" tabindex="0"
                  class="status-card-aura bg-gradient-to-br from-white via-blue-50/40 to-indigo-50/60 rounded-2xl p-3 card-shadow border border-blue-200/80 cursor-pointer active:scale-[0.985] transition-all duration-300 group">
                 <div class="flex items-center justify-between mb-2">
@@ -1022,6 +1029,101 @@
                             <div id="home-saara-bar" class="h-full bg-gradient-to-l from-indigo-700 to-blue-400 rounded-full transition-all duration-700" style="width: 0%"></div>
                         </div>
                     </button>
+                </div>
+            </div>
+
+            <!-- גרף חודשי: מזגנים, הדרכות משגיחים חודשיות, תיעוד חודשי -->
+            <div id="home-status-card-monthly" onclick="openPeriodGraphDetailsModal('monthly')" role="button" tabindex="0"
+                 class="hidden status-card-aura bg-gradient-to-br from-white via-emerald-50/40 to-teal-50/60 rounded-2xl p-3 card-shadow border border-emerald-200/80 cursor-pointer active:scale-[0.985] transition-all duration-300">
+                <div class="flex items-center justify-between mb-2">
+                    <div>
+                        <span class="text-[10px] font-bold text-emerald-700 bg-emerald-100/90 px-2 py-0.5 rounded-full inline-flex items-center gap-1">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+                            <span id="monthly-graph-period-badge">תמונת מצב חודשית</span>
+                        </span>
+                        <h2 class="text-sm font-extrabold text-slate-800 mt-1">מדד חודשי • מזגנים, הדרכות ותא"ח</h2>
+                    </div>
+                    <div class="relative w-12 h-12 flex items-center justify-center shrink-0">
+                        <svg class="w-12 h-12 drop-shadow-sm" viewBox="0 0 80 80">
+                            <defs>
+                                <linearGradient id="monthlyRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#065f46"/>
+                                    <stop offset="50%" stop-color="#059669"/>
+                                    <stop offset="100%" stop-color="#34d399"/>
+                                </linearGradient>
+                            </defs>
+                            <circle cx="40" cy="40" r="32" fill="none" stroke="#d1fae5" stroke-width="7"/>
+                            <circle id="monthly-overall-ring" class="progress-circle" cx="40" cy="40" r="32" fill="none" stroke="url(#monthlyRingGrad)" stroke-width="7" stroke-dasharray="201" stroke-dashoffset="201" stroke-linecap="round"/>
+                        </svg>
+                        <span id="monthly-overall-percent-text" class="absolute text-sm font-black text-emerald-900">0%</span>
+                    </div>
+                </div>
+                <div class="grid grid-cols-3 gap-1.5 pt-2 border-t border-emerald-100/80 text-center">
+                    <div class="bg-white/90 rounded-xl p-2 border border-emerald-100 shadow-sm">
+                        <div class="text-[10px] font-bold text-slate-500 truncate">❄️ מזגנים</div>
+                        <div id="monthly-ac-score" class="text-sm font-black text-emerald-800">0%</div>
+                        <div class="w-full h-1.5 bg-slate-100 rounded-full mt-1 overflow-hidden">
+                            <div id="monthly-ac-bar" class="h-full bg-gradient-to-l from-emerald-600 to-teal-400 rounded-full transition-all duration-700" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div class="bg-white/90 rounded-xl p-2 border border-emerald-100 shadow-sm">
+                        <div class="text-[10px] font-bold text-slate-500 truncate">🎓 משגיחים</div>
+                        <div id="monthly-mash-score" class="text-sm font-black text-emerald-800">0%</div>
+                        <div class="w-full h-1.5 bg-slate-100 rounded-full mt-1 overflow-hidden">
+                            <div id="monthly-mash-bar" class="h-full bg-gradient-to-l from-teal-600 to-emerald-400 rounded-full transition-all duration-700" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div class="bg-white/90 rounded-xl p-2 border border-emerald-100 shadow-sm">
+                        <div class="text-[10px] font-bold text-slate-500 truncate">🧰 תיק תא"ח</div>
+                        <div id="monthly-extra-score" class="text-sm font-black text-emerald-800">0%</div>
+                        <div class="w-full h-1.5 bg-slate-100 rounded-full mt-1 overflow-hidden">
+                            <div id="monthly-extra-bar" class="h-full bg-gradient-to-l from-emerald-700 to-cyan-400 rounded-full transition-all duration-700" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- גרף רבעוני: תדריכי טבחים רבעוניים -->
+            <div id="home-status-card-quarterly" onclick="openPeriodGraphDetailsModal('quarterly')" role="button" tabindex="0"
+                 class="hidden status-card-aura bg-gradient-to-br from-white via-amber-50/40 to-orange-50/60 rounded-2xl p-3 card-shadow border border-amber-200/80 cursor-pointer active:scale-[0.985] transition-all duration-300">
+                <div class="flex items-center justify-between mb-2">
+                    <div>
+                        <span class="text-[10px] font-bold text-amber-800 bg-amber-100/90 px-2 py-0.5 rounded-full inline-flex items-center gap-1">
+                            <span class="w-1.5 h-1.5 rounded-full bg-amber-600"></span>
+                            <span id="quarterly-graph-period-badge">תמונת מצב רבעונית</span>
+                        </span>
+                        <h2 class="text-sm font-extrabold text-slate-800 mt-1">מדד רבעוני • טבחים ועירוב</h2>
+                    </div>
+                    <div class="relative w-12 h-12 flex items-center justify-center shrink-0">
+                        <svg class="w-12 h-12 drop-shadow-sm" viewBox="0 0 80 80">
+                            <defs>
+                                <linearGradient id="quarterlyRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#92400e"/>
+                                    <stop offset="50%" stop-color="#d97706"/>
+                                    <stop offset="100%" stop-color="#fbbf24"/>
+                                </linearGradient>
+                            </defs>
+                            <circle cx="40" cy="40" r="32" fill="none" stroke="#fef3c7" stroke-width="7"/>
+                            <circle id="quarterly-overall-ring" class="progress-circle" cx="40" cy="40" r="32" fill="none" stroke="url(#quarterlyRingGrad)" stroke-width="7" stroke-dasharray="201" stroke-dashoffset="201" stroke-linecap="round"/>
+                        </svg>
+                        <span id="quarterly-overall-percent-text" class="absolute text-sm font-black text-amber-900">0%</span>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-2 pt-2 border-t border-amber-100/80 text-center">
+                    <div class="bg-white/90 rounded-xl p-2 border border-amber-100 shadow-sm">
+                        <div class="text-[11px] font-bold text-slate-500 truncate">👨‍🍳 תדריכי טבחים</div>
+                        <div id="quarterly-cooks-score" class="text-sm font-black text-amber-800">0%</div>
+                        <div class="w-full h-1.5 bg-slate-100 rounded-full mt-1 overflow-hidden">
+                            <div id="quarterly-cooks-bar" class="h-full bg-gradient-to-l from-amber-600 to-yellow-400 rounded-full transition-all duration-700" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div class="bg-white/90 rounded-xl p-2 border border-amber-100 shadow-sm">
+                        <div class="text-[11px] font-bold text-slate-500 truncate">🪢 עירוב רבעוני (הקפה)</div>
+                        <div id="quarterly-eiruv-score" class="text-sm font-black text-amber-800">0%</div>
+                        <div class="w-full h-1.5 bg-slate-100 rounded-full mt-1 overflow-hidden">
+                            <div id="quarterly-eiruv-bar" class="h-full bg-gradient-to-l from-orange-600 to-amber-400 rounded-full transition-all duration-700" style="width: 0%"></div>
+                        </div>
+                    </div>
                 </div>
             </div>
 
@@ -1458,6 +1560,7 @@
 
                 <div id="kaveret-questions-container" class="space-y-2.5"></div>
 
+                <div id="custom-qs-slot-kaveret" class="space-y-2.5"></div>
                 <button type="button" onclick="submitKaveretInspection()" class="w-full py-3.5 rounded-xl kfir-gradient text-white font-black text-sm shadow-lg active:scale-95 transition">
                     שמור ביקורת כוורת ושקלל בציון הכללי
                 </button>
@@ -1582,6 +1685,7 @@
                     </div>
                 </div>
 
+                <div id="custom-qs-slot-torah" class="space-y-2.5"></div>
                 <button type="button" onclick="submitSimpleInspection('ספרי תורה והפטרה')" class="w-full py-3.5 rounded-xl kfir-gradient text-white font-black text-sm shadow-lg active:scale-95 transition">
                     שמור דוח ספרי תורה והפטרה לבית הכנסת
                 </button>
@@ -1612,6 +1716,7 @@
                     <select id="kitchenette-select" onchange="resetAndRenderKitchenetteChecklist()" class="w-full rounded-xl border border-slate-200 p-2.5 text-xs font-extrabold bg-slate-50"></select>
                 </div>
                 <div id="kitchenette-items-container" class="space-y-2.5"></div>
+                <div id="custom-qs-slot-kitchenettes" class="space-y-2.5"></div>
                 <button type="button" onclick="submitKitchenetteInspection()" class="w-full py-3.5 rounded-xl kfir-gradient text-white font-black text-sm shadow-lg active:scale-95 transition">
                     שמור ביקורת מטבחון ושקלל ציון
                 </button>
@@ -1640,7 +1745,8 @@
                 <div id="treklinim-editor-panel" class="space-y-3 pt-1 border-t border-slate-100">
                     <div id="treklinim-active-company-info" class="p-2.5 rounded-xl bg-blue-50/70 border border-blue-200 flex items-center justify-between text-xs font-black text-blue-950"></div>
                     <div id="treklinim-items-container" class="space-y-2.5"></div>
-                    <button type="button" id="treklinim-save-btn" onclick="submitTreklinimInspection()" class="w-full py-3.5 rounded-xl kfir-gradient text-white font-black text-sm shadow-lg active:scale-95 transition">
+                    <div id="custom-qs-slot-treklinim" class="space-y-2.5"></div>
+                <button type="button" id="treklinim-save-btn" onclick="submitTreklinimInspection()" class="w-full py-3.5 rounded-xl kfir-gradient text-white font-black text-sm shadow-lg active:scale-95 transition">
                         שמור ביקורת פלוגה ושקלל
                     </button>
                 </div>
@@ -1694,6 +1800,7 @@
 
                 <div id="havdalah-items-container" class="space-y-2"></div>
 
+                <div id="custom-qs-slot-synagogue" class="space-y-2.5"></div>
                 <button type="button" onclick="submitSynagogueAndHavdalahInspection()" class="w-full py-3.5 rounded-xl kfir-gradient text-white font-black text-sm shadow-lg active:scale-95 transition">
                     שמור דוח ניקיון בית הכנסת וערכת הבדלה
                 </button>
@@ -1714,6 +1821,7 @@
                     <p class="text-[11px] text-slate-500">הבדיקה השבועית מתאפסת כל יום ראשון • הביקורת הרבעונית נכנסת לאחוז אך אינה חובה שבועית</p>
                 </div>
                 <div id="checklist-items-list" class="space-y-2.5"></div>
+                <div id="custom-qs-slot-eiruv" class="space-y-2.5"></div>
                 <button type="button" onclick="submitScoredChecklist()" class="w-full py-3.5 rounded-xl kfir-gradient text-white font-black text-sm shadow-lg">
                     סיים ושמור בדיקת עירוב (שקלול ציון)
                 </button>
@@ -1760,7 +1868,8 @@
                     <button type="button" onclick="saveTapashDraft(true)" class="w-full py-3 rounded-xl bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-950 font-black text-xs shadow-sm active:scale-95 transition">
                         💾 שמור טיוטה (המשך אחר כך)
                     </button>
-                    <button type="button" onclick="submitTapashInspection()" class="w-full py-3 rounded-xl kfir-gradient text-white font-black text-xs shadow-lg active:scale-95 transition">
+                    <div id="custom-qs-slot-tapash" class="space-y-2.5"></div>
+                <button type="button" onclick="submitTapashInspection()" class="w-full py-3 rounded-xl kfir-gradient text-white font-black text-xs shadow-lg active:scale-95 transition">
                         ✅ סיים ושמור טפ"ש סופי
                     </button>
                 </div>
@@ -1782,6 +1891,7 @@
                     <p class="text-[11px] text-slate-500 mt-0.5">ניתן לצרף תמונה בסעיף "בוצע" (רשות), וחובה לצרף הסבר מפורט בסעיף "לא בוצע" כתנאי לסגירה</p>
                 </div>
                 <div id="friday-checklist-mashgiach-container" class="space-y-2.5"></div>
+                <div id="custom-qs-slot-friday" class="space-y-2.5"></div>
                 <button type="button" onclick="submitFridayChecklistMashgiach()" class="w-full py-3.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-black text-sm shadow-lg active:scale-95 transition">
                     שמור צ'ק ליסט יום שישי
                 </button>
@@ -2316,6 +2426,21 @@
                     <span class="text-indigo-500 kfir-enter-chevrons"><i aria-hidden="true">›</i><i aria-hidden="true">›</i><i aria-hidden="true">›</i></span>
                 </button>
                 <div id="cmd-panel-cmd-daily-checklist" class="commander-inline-panel hidden bg-white p-4 rounded-2xl card-shadow border border-indigo-200 space-y-3"></div>
+            </div>
+
+            <!-- עורך שאלונים כללי לכל המסכים (מטבחונים, טרקלינים, ספרי תורה, טפ"ש, עירוב, כוורת ועוד) -->
+            <div data-cmd-group="reports" class="space-y-1.5">
+                <button type="button" onclick="openCommanderSub('cmd-custom-questions')" class="w-full bg-white p-3.5 rounded-2xl card-shadow border border-emerald-200 flex items-center justify-between text-right">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center text-lg">📝</div>
+                        <div>
+                            <h4 class="font-extrabold text-sm text-slate-800">עורך שאלונים כללי (כל המסכים)</h4>
+                            <p class="text-[11px] text-slate-500">הוספת שורות, שאלות המשך, הסבר ותמונה/סרטון למטבחונים, טרקלינים, ס״ת, טפ״ש, עירוב וכוורת</p>
+                        </div>
+                    </div>
+                    <span class="text-emerald-600 kfir-enter-chevrons"><i aria-hidden="true">›</i><i aria-hidden="true">›</i><i aria-hidden="true">›</i></span>
+                </button>
+                <div id="cmd-panel-cmd-custom-questions" class="commander-inline-panel hidden bg-white p-4 rounded-2xl card-shadow border border-emerald-200 space-y-3"></div>
             </div>
 
             <!-- צ'ק ליסט מפקדים לפני שבת / חג -->
@@ -3135,7 +3260,7 @@
                     <div class="w-12 h-12 rounded-2xl kfir-gradient text-amber-300 flex items-center justify-center text-xl">⚙️</div>
                     <div>
                         <h2 class="text-base font-black text-slate-800">הגדרות ופרטי מערכת</h2>
-                        <p class="text-xs text-blue-600 font-bold">גרסת אפליקציה: v5.4.244 • בא"ח כפיר 900</p>
+                        <p class="text-xs text-blue-600 font-bold">גרסת אפליקציה: v5.4.255 • בא"ח כפיר 900</p>
                     </div>
                 </div>
                 <div class="bg-slate-50 rounded-2xl p-3 text-xs space-y-1.5 border border-slate-200">
@@ -3157,7 +3282,7 @@
                     </div>
                 </div>
 
-                <!-- 1, 2, 3, 6: עיצוב ותצוגה אישית (v5.4.244) -->
+                <!-- 1, 2, 3, 6: עיצוב ותצוגה אישית (v5.4.255) -->
                 <div id="settings-kfir-appearance-box" data-i18n-ignore="true" class="bg-indigo-50/70 rounded-2xl p-3.5 border border-indigo-200 space-y-2.5 text-xs">
                     <div class="flex items-center justify-between gap-2">
                         <span class="font-black text-indigo-950">🎨 עיצוב ותצוגה אישית</span>
@@ -3379,11 +3504,11 @@
                     <div class="grid grid-cols-2 gap-2">
                         <div>
                             <label class="block text-[10px] font-black text-indigo-950 mb-1">גרסה מינימלית נדרשת</label>
-                            <input id="force-update-min-version" type="text" dir="ltr" placeholder="5.4.244" class="w-full rounded-xl border border-indigo-200 bg-white p-2 text-xs font-black text-center">
+                            <input id="force-update-min-version" type="text" dir="ltr" placeholder="5.4.255" class="w-full rounded-xl border border-indigo-200 bg-white p-2 text-xs font-black text-center">
                         </div>
                         <div>
                             <label class="block text-[10px] font-black text-indigo-950 mb-1">הגרסה הנוכחית שלך</label>
-                            <div id="force-update-current-ver-label" dir="ltr" class="w-full rounded-xl border border-slate-200 bg-slate-100 p-2 text-xs font-black text-center text-slate-700">5.4.244</div>
+                            <div id="force-update-current-ver-label" dir="ltr" class="w-full rounded-xl border border-slate-200 bg-slate-100 p-2 text-xs font-black text-center text-slate-700">5.4.255</div>
                         </div>
                     </div>
                     <div>
@@ -3416,7 +3541,7 @@
                 <div id="settings-version-history-box" class="bg-blue-50/70 rounded-2xl p-3.5 border border-blue-200 space-y-2 text-xs">
                     <div class="font-black text-blue-950 flex items-center justify-between">
                         <span>🚀 התקדמות ושינויים בגרסאות</span>
-                        <span class="bg-amber-400 text-slate-950 px-2 py-0.5 rounded-full text-[10px]">v5.4.244 עדכני</span>
+                        <span class="bg-amber-400 text-slate-950 px-2 py-0.5 rounded-full text-[10px]">v5.4.255 עדכני</span>
                     </div>
                     <div class="space-y-1.5 text-[11px] text-slate-700">
                         <div class="p-2 rounded-xl bg-white border border-amber-200">
@@ -3434,7 +3559,7 @@
                             </ul>
                         </div>
                         <div class="p-2 rounded-xl bg-white border border-blue-100">
-                            <div class="font-black text-blue-900">v5.4.244 • עדכון מתקדם (היום)</div>
+                            <div class="font-black text-blue-900">v5.4.255 • עדכון מתקדם (היום)</div>
                             <ul class="list-disc pr-4 mt-1 space-y-0.5 font-medium">
                                 <li>עריכת שמות בתי הכנסת במנהלים + הוספת <strong>בית הכנסת נצח נוב</strong> ואיפוס ספרי תורה ל"ללא שיבוץ".</li>
                                 <li>טפ"ש סעיף 1: רשימת קטניות ניתנת לעריכה + צילום תמונה חיה לכל קטניה.</li>
@@ -3465,7 +3590,7 @@
     <div id="updates-ticker-bar" class="fixed bottom-20 left-0 right-0 max-w-[400px] mx-auto ticker-bar-aurora text-amber-300 text-[11px] font-bold py-1 px-4 text-center z-20 border-t border-blue-400/70 overflow-hidden rounded-t-xl">
         <div id="updates-ticker-wrap" class="flex items-center justify-center gap-1.5 whitespace-nowrap min-w-0 max-w-full overflow-hidden">
             <span class="ticker-sparkle-icon shrink-0">✨</span>
-            <span id="updates-ticker-text" dir="rtl" class="inline-block min-w-0 max-w-full overflow-hidden" style="unicode-bidi: isolate; text-overflow: clip;">📢 ברוכים הבאים למערכת רבנות בא"ח כפיר • גרסה <bdi dir="ltr">v5.4.244</bdi></span>
+            <span id="updates-ticker-text" dir="rtl" class="inline-block min-w-0 max-w-full overflow-hidden" style="unicode-bidi: isolate; text-overflow: clip;">📢 ברוכים הבאים למערכת רבנות בא"ח כפיר • גרסה <bdi dir="ltr">v5.4.255</bdi></span>
             <span class="ticker-sparkle-icon shrink-0">✨</span>
         </div>
     </div>
@@ -4059,7 +4184,7 @@
         var isUserAuthenticated = false;
         var AUTH_SESSION_TOKEN_KEY = 'rabanut_kfir_session_token_v1';
 
-        var AUTH_FORCE_LOGOUT_EPOCH = '2026-12-17-strict-v2';
+        var AUTH_FORCE_LOGOUT_EPOCH = '2026-12-21-clean-slate-v54253';
         var AUTH_FORCE_LOGOUT_EPOCH_KEY = 'rabanut_kfir_auth_epoch_v1';
 
         function enforceOneTimeForceLogoutEpoch() {
@@ -4068,6 +4193,12 @@
                     localStorage.removeItem(AUTH_SESSION_TOKEN_KEY);
                     localStorage.removeItem('kfir_remembered_login_v1');
                     localStorage.removeItem('kfir_rabbinate_biometric_v1');
+                    Object.keys(localStorage).forEach(function(k) {
+                        if (k === AUTH_FORCE_LOGOUT_EPOCH_KEY) return;
+                        if (k.indexOf('rabanut_') === 0 || k.indexOf('kfir_') === 0) {
+                            localStorage.removeItem(k);
+                        }
+                    });
                     localStorage.setItem(AUTH_FORCE_LOGOUT_EPOCH_KEY, AUTH_FORCE_LOGOUT_EPOCH);
                 }
             } catch (e) {}
@@ -4219,7 +4350,7 @@
             updatedAt: 0
         };
         var customTickerAnnouncements = [
-            '📢 ברוכים הבאים למערכת רבנות בא"ח כפיר • גרסה v5.4.244',
+            '📢 ברוכים הבאים למערכת רבנות בא"ח כפיר • גרסה v5.4.255',
             '🏪 כוורת: בפלס ביקורת בשרייה • בבקעות ביקורת חלבייה (נוהל רבצ"ר 05-03-04)'
         ];
 
@@ -4429,8 +4560,28 @@
                     if (Array.isArray(parsed.cacheResetAllowedUserIds)) {
                         cacheResetAllowedUserIds = parsed.cacheResetAllowedUserIds.map(function(x) { return String(x); });
                     }
+                    if (typeof parsed.lastWeeklyResetAt === 'number' && parsed.lastWeeklyResetAt > lastWeeklyResetAt) {
+                        lastWeeklyResetAt = parsed.lastWeeklyResetAt;
+                    }
+                    if (typeof parsed.cleanSlateResetAt === 'number' && parsed.cleanSlateResetAt > cleanSlateResetAt) {
+                        cleanSlateResetAt = parsed.cleanSlateResetAt;
+                    }
+                    if (typeof parsed.quarterlyCooksTarget === 'number' && parsed.quarterlyCooksTarget >= 1) {
+                        quarterlyCooksTarget = Math.round(parsed.quarterlyCooksTarget);
+                    }
+                    if (typeof parsed.monthlyMashgichimTarget === 'number' && parsed.monthlyMashgichimTarget >= 1) {
+                        monthlyMashgichimTarget = Math.round(parsed.monthlyMashgichimTarget);
+                    }
+                    if (parsed.customQuestionsByScreen && typeof parsed.customQuestionsByScreen === 'object') {
+                        customQuestionsByScreen = parsed.customQuestionsByScreen;
+                    }
+                    if (parsed.deletedArchiveIds && typeof parsed.deletedArchiveIds === 'object') {
+                        Object.keys(parsed.deletedArchiveIds).forEach(function(dk) {
+                            deletedArchiveIdsMap[String(dk)] = Math.max(Number(deletedArchiveIdsMap[String(dk)] || 0), Number(parsed.deletedArchiveIds[dk] || 0));
+                        });
+                    }
                     if (Array.isArray(parsed.systemArchiveLog)) {
-                        systemArchiveLog = parsed.systemArchiveLog;
+                        systemArchiveLog = parsed.systemArchiveLog.filter(function(a) { return a && (!a.id || !deletedArchiveIdsMap[String(a.id)]); });
                     }
                     if (Array.isArray(parsed.commanderTasks)) commanderTasks = parsed.commanderTasks;
                     ensureDefaultCommanderTasks();
@@ -4611,7 +4762,7 @@
 
         function buildSharedStatePayload() {
             return {
-                version: '5.4.244',
+                version: '5.4.255',
                 updatedAt: Date.now(),
                 users: authorizedUsers,
                 deletedUserIds: deletedUserIdsMap,
@@ -4657,6 +4808,12 @@
                 preInspectionPrepByCamp: preInspectionPrepByCamp,
                 warehouseInventoryByCamp: warehouseInventoryByCamp,
                 campScores: campScores,
+                lastWeeklyResetAt: lastWeeklyResetAt,
+                cleanSlateResetAt: cleanSlateResetAt,
+                quarterlyCooksTarget: quarterlyCooksTarget,
+                monthlyMashgichimTarget: monthlyMashgichimTarget,
+                customQuestionsByScreen: customQuestionsByScreen,
+                deletedArchiveIds: deletedArchiveIdsMap,
                 campMissingItems: campMissingItems,
                 eiruvByCamp: eiruvByCamp,
                 kitchenetteScoresByCamp: kitchenetteScoresByCamp,
@@ -4981,8 +5138,28 @@
                     if (Array.isArray(parsed.cacheResetAllowedUserIds)) {
                         cacheResetAllowedUserIds = parsed.cacheResetAllowedUserIds.map(function(x) { return String(x); });
                     }
+                    if (typeof parsed.lastWeeklyResetAt === 'number' && parsed.lastWeeklyResetAt > lastWeeklyResetAt) {
+                        lastWeeklyResetAt = parsed.lastWeeklyResetAt;
+                    }
+                    if (typeof parsed.cleanSlateResetAt === 'number' && parsed.cleanSlateResetAt > cleanSlateResetAt) {
+                        cleanSlateResetAt = parsed.cleanSlateResetAt;
+                    }
+                    if (typeof parsed.quarterlyCooksTarget === 'number' && parsed.quarterlyCooksTarget >= 1) {
+                        quarterlyCooksTarget = Math.round(parsed.quarterlyCooksTarget);
+                    }
+                    if (typeof parsed.monthlyMashgichimTarget === 'number' && parsed.monthlyMashgichimTarget >= 1) {
+                        monthlyMashgichimTarget = Math.round(parsed.monthlyMashgichimTarget);
+                    }
+                    if (parsed.customQuestionsByScreen && typeof parsed.customQuestionsByScreen === 'object') {
+                        customQuestionsByScreen = parsed.customQuestionsByScreen;
+                    }
+                    if (parsed.deletedArchiveIds && typeof parsed.deletedArchiveIds === 'object') {
+                        Object.keys(parsed.deletedArchiveIds).forEach(function(dk) {
+                            deletedArchiveIdsMap[String(dk)] = Math.max(Number(deletedArchiveIdsMap[String(dk)] || 0), Number(parsed.deletedArchiveIds[dk] || 0));
+                        });
+                    }
                     if (Array.isArray(parsed.systemArchiveLog)) {
-                        systemArchiveLog = parsed.systemArchiveLog;
+                        systemArchiveLog = parsed.systemArchiveLog.filter(function(a) { return a && (!a.id || !deletedArchiveIdsMap[String(a.id)]); });
                     }
                     if (Array.isArray(parsed.commanderTasks)) commanderTasks = parsed.commanderTasks;
                     ensureDefaultCommanderTasks();
@@ -5598,14 +5775,19 @@
 
         // ציונים ופערים כולל בדיקת ספר תורה בכל המחנות
         var campScores = { peles: 0, bekaot: 0, saara: 0 };
+        var lastWeeklyResetAt = 0;
+        var cleanSlateResetAt = 0;
+        var deletedArchiveIdsMap = {};
+        var quarterlyCooksTarget = 10;
+        var monthlyMashgichimTarget = 10;
+        var customQuestionsByScreen = {};
         function getDefaultCampMissingItems() {
             return {
                 peles: [
                     { area: 'מטבחונים משרדיים', weight: 6, action: 'kitchenettes', text: 'חסרה ביקורת שבועית במטבחון מרפאה (פקודת רבצ"ר 05-02-11)' },
                     { area: 'בדיקת ספר תורה', weight: 6, action: 'torah', text: 'טרם בוצעה בדיקת ספרי תורה ושיבוץ בבתי הכנסת בפלס (2 נק׳ לכל בית כנסת)' },
                     { area: 'ביקורת כוורת (בשרייה)', weight: 8, action: 'kaveret', text: 'טרם מולא שאלון ביקורת בשרייה - כוורת בפלס' },
-                    { area: 'ערכת הבדלה', weight: 10, action: 'havdalah', text: 'טרם אומתה ערכת הבדלה מלאה ב־3 בתי הכנסת בפלס (1. מרכזי, 2. נצח אוגוסט, 3. נצח נוב)' },
-                    { area: 'תיקי תא"ח (חללים)', weight: 8, action: 'taach', adminOnly: true, text: 'טרם בוצעה ביקורת חודשית ל־2 תיקי התא"ח במחנה פלס (48 פריטים וטפסים)' }
+                    { area: 'ערכת הבדלה', weight: 10, action: 'havdalah', text: 'טרם אומתה ערכת הבדלה מלאה ב־3 בתי הכנסת בפלס (1. מרכזי, 2. נצח אוגוסט, 3. נצח נוב)' }
                 ],
                 bekaot: [
                     { area: 'טפ"ש משגיחים', weight: 10, action: 'tapash', text: 'חסר וידוא 2 שקיות בכל פח קטניות וניקיון שולחן אור' },
@@ -5940,10 +6122,10 @@
         var haganamBriefingItemsUpdatedAt = 0;
         var haganamBriefingLogs = [];
         var deletedActivityIdsMap = {};
-        var CURRENT_APP_VERSION = '5.4.244';
+        var CURRENT_APP_VERSION = '5.4.255';
         var forceAppUpdateConfig = {
             enabled: false,
-            minVersion: '5.4.244',
+            minVersion: '5.4.255',
             message: 'קיימת גרסה חדשה של האפליקציה עם שיפורים ותיקונים חשובים. יש לעדכן כדי להמשיך.',
             updateUrl: 'https://play.google.com/store/apps/details?id=il.co.rabanut.kfir',
             updatedAt: 0
@@ -8009,6 +8191,13 @@
             if (waBanner && !isCmd) {
                 waBanner.classList.add('hidden');
             }
+            var qGraphTab = document.getElementById('home-graph-tab-quarterly');
+            if (qGraphTab) {
+                qGraphTab.classList.toggle('hidden', !isCmd);
+            }
+            if (!isCmd && typeof activeHomeGraphPeriod !== 'undefined' && activeHomeGraphPeriod === 'quarterly' && typeof switchHomeGraphPeriod === 'function') {
+                switchHomeGraphPeriod('weekly');
+            }
             var cmdTab = document.getElementById('tab-cmd-tasks');
             var remTabsBar = document.getElementById('reminders-tabs-bar');
             if (cmdTab && remTabsBar) {
@@ -8832,6 +9021,10 @@
         }
 
         function showScreen(screenId, opts) {
+            window._activeScreenIdForCustomQs = screenId;
+            setTimeout(function() {
+                if (typeof renderCustomQuestionsForScreen === 'function') renderCustomQuestionsForScreen(screenId);
+            }, 30);
             if (!isUserAuthenticated) {
                 setAppShellLocked(true);
                 return;
@@ -9854,11 +10047,8 @@
 
         function hasWeeklyCampEvidence(cKey) {
             if (!cKey) return false;
-            var weekStartD = new Date();
-            weekStartD.setHours(0, 0, 0, 0);
-            weekStartD.setDate(weekStartD.getDate() - weekStartD.getDay());
-            var weekStartTs = weekStartD.getTime();
-            // v5.4.244: STRICT week-scoped check. Ignore stale un-timestamped flags from last week
+            var weekStartTs = getSunday14WeekStartTs();
+            // v5.4.255: STRICT week-scoped check. Ignore stale un-timestamped flags from last week
             // (campKitchenettes, tapashSubmittedByCamp, havdalahStateByCamp, eiruvByCamp, empty campMissingItems)
             // and ALWAYS ignore daily end-of-day checklists ("צ'ק ליסט יומי" / "סוף יום").
             if (typeof systemArchiveLog !== 'undefined' && Array.isArray(systemArchiveLog)) {
@@ -9877,11 +10067,18 @@
             return false;
         }
 
-        function getCurrentSundayWeekKey() {
-            var d = new Date();
-            d.setHours(0, 0, 0, 0);
-            d.setDate(d.getDate() - d.getDay());
-            return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+        function getSunday14WeekStartTs(nowOverride) {
+            var d = (nowOverride instanceof Date) ? new Date(nowOverride.getTime()) : new Date();
+            var start = new Date(d.getFullYear(), d.getMonth(), d.getDate() - d.getDay(), 14, 0, 0, 0);
+            if (d.getTime() < start.getTime()) {
+                start.setDate(start.getDate() - 7);
+            }
+            return start.getTime();
+        }
+
+        function getCurrentSundayWeekKey(nowOverride) {
+            var start = new Date(getSunday14WeekStartTs(nowOverride));
+            return start.getFullYear() + '-' + String(start.getMonth() + 1).padStart(2, '0') + '-' + String(start.getDate()).padStart(2, '0') + '-1400';
         }
 
 
@@ -9992,26 +10189,99 @@
         function ensureAutomaticSundayWeeklyReset() {
             try {
                 var weekKey = getCurrentSundayWeekKey();
-                var lastKey = localStorage.getItem('rabanut_last_auto_weekly_reset_key_v1') || '';
-                if (lastKey !== weekKey) {
-                    localStorage.setItem('rabanut_last_auto_weekly_reset_key_v1', weekKey);
-                    ['peles', 'bekaot', 'saara'].forEach(function(ck) {
-                        if (!hasWeeklyCampEvidence(ck)) {
-                            campScores[ck] = 0;
-                        }
-                    });
+                var lastKey = localStorage.getItem('rabanut_last_auto_weekly_reset_key_v2_1400') || '';
+                if (lastKey && lastKey !== weekKey) {
+                    localStorage.setItem('rabanut_last_auto_weekly_reset_key_v2_1400', weekKey);
+                    if (typeof checkSundayReset === 'function') {
+                        lastSundayResetKey = '';
+                        checkSundayReset();
+                    } else {
+                        ['peles', 'bekaot', 'saara'].forEach(function(ck) { campScores[ck] = 0; });
+                        lastWeeklyResetAt = Date.now();
+                        if (typeof clearGraphScoredLocks === 'function') clearGraphScoredLocks(['peles', 'bekaot', 'saara']);
+                        if (typeof saveStateSafely === 'function') saveStateSafely();
+                    }
+                } else if (!lastKey) {
+                    localStorage.setItem('rabanut_last_auto_weekly_reset_key_v2_1400', weekKey);
+                }
+            } catch (e) {}
+        }
+
+        function ensureAutomaticMonthlyReset(nowOverride) {
+            try {
+                var d = (nowOverride instanceof Date) ? nowOverride : new Date();
+                var monthKey = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+                var lastMonth = localStorage.getItem('rabanut_last_auto_monthly_reset_v1') || '';
+                if (lastMonth && lastMonth !== monthKey) {
+                    localStorage.setItem('rabanut_last_auto_monthly_reset_v1', monthKey);
+                    if (typeof taachLastInspectedDate !== 'undefined') taachLastInspectedDate = '';
+                    if (typeof monthlyMashgichimList !== 'undefined' && Array.isArray(monthlyMashgichimList)) {
+                        monthlyMashgichimList.forEach(function(m) {
+                            if (m) m.overdue = true;
+                        });
+                    }
+                    if (typeof addArchiveEntry === 'function') {
+                        addArchiveEntry('איפוס חודשי', 'all', 'איפוס חודשי אוטומטי (' + monthKey + ')', 'אופסו מדדי מזגנים, תיק תא"ח והדרכות משגיחים לחודש החדש.');
+                    }
                     if (typeof saveStateSafely === 'function') saveStateSafely();
+                    if (typeof saveSharedStateToCloud === 'function') { try { saveSharedStateToCloud(); } catch (e2) {} }
+                    if (typeof updateMonthlyAndQuarterlyGraphs === 'function') updateMonthlyAndQuarterlyGraphs();
+                } else if (!lastMonth) {
+                    localStorage.setItem('rabanut_last_auto_monthly_reset_v1', monthKey);
+                }
+            } catch (e) {}
+        }
+
+        function ensureAutomaticQuarterlyReset(nowOverride) {
+            try {
+                var d = (nowOverride instanceof Date) ? nowOverride : new Date();
+                var qNum = Math.floor(d.getMonth() / 3) + 1;
+                var qKey = d.getFullYear() + '-Q' + qNum;
+                var lastQ = localStorage.getItem('rabanut_last_auto_quarterly_reset_v1') || '';
+                if (lastQ && lastQ !== qKey) {
+                    localStorage.setItem('rabanut_last_auto_quarterly_reset_v1', qKey);
+                    if (typeof cooksList !== 'undefined' && Array.isArray(cooksList)) {
+                        cooksList.forEach(function(c) {
+                            if (c) c.quarterDone = false;
+                        });
+                    }
+                    if (typeof eiruvByCamp !== 'undefined' && eiruvByCamp) {
+                        ['peles', 'bekaot', 'saara'].forEach(function(c) {
+                            if (Array.isArray(eiruvByCamp[c])) {
+                                eiruvByCamp[c].forEach(function(item) {
+                                    if (item && item.type === 'quarterly') { item.status = ''; item.reason = ''; item.mediaName = ''; }
+                                });
+                            }
+                        });
+                    }
+                    if (typeof addArchiveEntry === 'function') {
+                        addArchiveEntry('איפוס רבעוני', 'all', 'איפוס רבעוני אוטומטי (' + qKey + ')', 'אופסו תדריכי טבחים ובדיקת עירוב לרבעון החדש.');
+                    }
+                    if (typeof saveStateSafely === 'function') saveStateSafely();
+                    if (typeof saveSharedStateToCloud === 'function') { try { saveSharedStateToCloud(); } catch (e2) {} }
+                    if (typeof updateMonthlyAndQuarterlyGraphs === 'function') updateMonthlyAndQuarterlyGraphs();
+                } else if (!lastQ) {
+                    localStorage.setItem('rabanut_last_auto_quarterly_reset_v1', qKey);
                 }
             } catch (e) {}
         }
 
         function updateHomeScores() {
             ensureAutomaticSundayWeeklyReset();
+            ensureAutomaticMonthlyReset();
+            ensureAutomaticQuarterlyReset();
             ensureAutomaticSundayTadratz();
-            if (!window._autoSundayTadratzTimer) { window._autoSundayTadratzTimer = setInterval(function() { if (typeof ensureAutomaticSundayTadratz === 'function') ensureAutomaticSundayTadratz(); }, 60000); }
+            if (!window._autoSundayTadratzTimer) {
+                window._autoSundayTadratzTimer = setInterval(function() {
+                    if (typeof ensureAutomaticSundayWeeklyReset === 'function') ensureAutomaticSundayWeeklyReset();
+                    if (typeof ensureAutomaticMonthlyReset === 'function') ensureAutomaticMonthlyReset();
+                    if (typeof ensureAutomaticQuarterlyReset === 'function') ensureAutomaticQuarterlyReset();
+                    if (typeof ensureAutomaticSundayTadratz === 'function') ensureAutomaticSundayTadratz();
+                }, 60000);
+            }
             enforceCampScoreConsistency();
             saveStateSafely();
-            var adminAdjust = hasCommanderAccess() ? taachAdminPenalty : 0;
+            var adminAdjust = 0; // v5.4.255: תא"ח בגרף חודשי בלבד
             var p = Math.max(0, campScores.peles - adminAdjust);
             var b = campScores.bekaot;
             var s = campScores.saara;
@@ -10038,6 +10308,312 @@
                 ovRing.style.strokeDashoffset = dash;
             }
             if (typeof updateHomeDairyMeatDoneStatus === 'function') updateHomeDairyMeatDoneStatus();
+            if (typeof updateMonthlyAndQuarterlyGraphs === 'function') updateMonthlyAndQuarterlyGraphs();
+        }
+
+        var activeHomeGraphPeriod = 'weekly';
+        function switchHomeGraphPeriod(period) {
+            var isCmd = (typeof hasCommanderAccess === 'function' && hasCommanderAccess());
+            if (period === 'quarterly' && !isCmd) {
+                period = 'weekly';
+            }
+            activeHomeGraphPeriod = (period === 'monthly' || period === 'quarterly') ? period : 'weekly';
+            var cards = {
+                weekly: document.getElementById('home-status-card'),
+                monthly: document.getElementById('home-status-card-monthly'),
+                quarterly: document.getElementById('home-status-card-quarterly')
+            };
+            var tabs = {
+                weekly: document.getElementById('home-graph-tab-weekly'),
+                monthly: document.getElementById('home-graph-tab-monthly'),
+                quarterly: document.getElementById('home-graph-tab-quarterly')
+            };
+            var activeClasses = {
+                weekly: 'flex-1 py-1 px-2 rounded-lg text-[11px] font-black transition bg-blue-900 text-white shadow-xs',
+                monthly: 'flex-1 py-1 px-2 rounded-lg text-[11px] font-black transition bg-emerald-700 text-white shadow-xs',
+                quarterly: 'flex-1 py-1 px-2 rounded-lg text-[11px] font-black transition bg-amber-600 text-white shadow-xs'
+            };
+            var inactiveCls = 'flex-1 py-1 px-2 rounded-lg text-[11px] font-black transition text-slate-600 hover:bg-white/80';
+            ['weekly', 'monthly', 'quarterly'].forEach(function(k) {
+                if (cards[k]) cards[k].classList.toggle('hidden', k !== activeHomeGraphPeriod);
+                if (tabs[k]) {
+                    tabs[k].className = ((k === 'quarterly' && !isCmd) ? 'hidden ' : '') + ((k === activeHomeGraphPeriod) ? activeClasses[k] : inactiveCls);
+                }
+            });
+            if (typeof updateMonthlyAndQuarterlyGraphs === 'function') updateMonthlyAndQuarterlyGraphs();
+        }
+
+        function computeMonthlyGraphStats() {
+            var now = new Date();
+            var mk = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
+            var monthStartTs = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
+
+            // 1. AC filter cleaning across 3 camps for current month
+            var camps = ['peles', 'bekaot', 'saara'];
+            var acDone = 0;
+            var acDetails = [];
+            camps.forEach(function(c) {
+                var rec = (typeof tapashMonthlyAcCleaning !== 'undefined' && tapashMonthlyAcCleaning) ? tapashMonthlyAcCleaning[c + '::' + mk] : null;
+                var isDone = Boolean(rec && rec.done);
+                if (isDone) acDone++;
+                acDetails.push({ camp: c, done: isDone, at: (rec && rec.at) || '', by: (rec && rec.by) || '' });
+            });
+            var acPct = Math.round((acDone / camps.length) * 100);
+
+            // 2. Monthly Mashgichim trainings valid (not expired)
+            var mList = (typeof monthlyMashgichimList !== 'undefined' && Array.isArray(monthlyMashgichimList)) ? monthlyMashgichimList : [];
+            var mashValid = 0;
+            var mashDetails = mList.map(function(m) {
+                var mm = (typeof getMashgiachPersonalMonthMeta === 'function') ? getMashgiachPersonalMonthMeta(m) : null;
+                var isExp = mm ? mm.isExpired : Boolean(m && m.overdue);
+                if (!isExp) mashValid++;
+                return { name: (m && m.name) || 'משגיח', topic: (m && m.topic) || '', valid: !isExp, due: mm ? mm.dueLabel : ((m && m.nextDueDate) || '') };
+            });
+            var mashDenom = Math.max(1, Number(monthlyMashgichimTarget || 10), mList.length);
+            var mashPct = Math.min(100, Math.round((mashValid / mashDenom) * 100));
+
+            // 3. Monthly Ta'ach bag inspection (תיק תא"ח)
+            var taachDoneThisMonth = false;
+            var taachDateLabel = '';
+            if (typeof systemArchiveLog !== 'undefined' && Array.isArray(systemArchiveLog)) {
+                var taachArc = systemArchiveLog.find(function(a) {
+                    if (!a) return false;
+                    var ts = Number(a.ts || 0);
+                    if (!ts || ts < monthStartTs) return false;
+                    var t = String(a.title || '');
+                    return t.indexOf('תא"ח') !== -1 || t.indexOf('תאח') !== -1;
+                });
+                if (taachArc) {
+                    taachDoneThisMonth = true;
+                    taachDateLabel = taachArc.dateStr || taachArc.timeStr || '';
+                }
+            }
+            if (!taachDoneThisMonth && typeof taachLastInspectedDate !== 'undefined' && taachLastInspectedDate) {
+                var partsD = String(taachLastInspectedDate).split('.');
+                if (partsD.length >= 3 && Number(partsD[1]) === (now.getMonth() + 1) && Number(partsD[2]) === now.getFullYear()) {
+                    taachDoneThisMonth = true;
+                    taachDateLabel = taachLastInspectedDate;
+                }
+            }
+            var taachPct = 0;
+            if (taachDoneThisMonth) {
+                taachPct = (typeof calculateBothTaachBagsScore === 'function') ? Math.max(0, Math.min(100, Number(calculateBothTaachBagsScore() || 100))) : 100;
+            }
+
+            var parts = [acPct, mashPct, taachPct];
+            var overall = Math.round(parts.reduce(function(a, b) { return a + b; }, 0) / parts.length);
+
+            return {
+                monthKey: mk,
+                overall: overall,
+                acPct: acPct, acDone: acDone, acTotal: camps.length, acDetails: acDetails,
+                mashPct: mashPct, mashValid: mashValid, mashTotal: mashDenom, mashListCount: mList.length, mashDetails: mashDetails,
+                taachPct: taachPct, taachDoneThisMonth: taachDoneThisMonth, taachDateLabel: taachDateLabel
+            };
+        }
+
+        function computeQuarterlyGraphStats() {
+            var now = new Date();
+            var qNum = Math.floor(now.getMonth() / 3) + 1;
+            var qStartTs = new Date(now.getFullYear(), (qNum - 1) * 3, 1).getTime();
+            var qLabel = 'רבעון ' + ['א׳', 'ב׳', 'ג׳', 'ד׳'][qNum - 1] + ' • ' + now.getFullYear();
+
+            // 1. Cooks quarterly briefings (all cooks combined, no serviceType split)
+            var list = (typeof cooksList !== 'undefined' && Array.isArray(cooksList)) ? cooksList : [];
+            var totalValid = 0;
+            var cookDetails = list.map(function(c) {
+                var pm = (typeof getCookPersonalQuarterMeta === 'function') ? getCookPersonalQuarterMeta(c) : null;
+                var isValid = Boolean(c && c.quarterDone && (!pm || !pm.isExpired));
+                if (isValid) totalValid++;
+                return {
+                    name: (c && c.name) || 'טבח',
+                    valid: isValid,
+                    expired: Boolean(pm && pm.isExpired),
+                    due: pm ? pm.dueLabel : ''
+                };
+            });
+            var cooksDenom = Math.max(1, Number(quarterlyCooksTarget || 10), list.length);
+            var cooksPct = Math.min(100, Math.round((totalValid / cooksDenom) * 100));
+
+            // 2. Quarterly Eiruv check (perimeter / type === 'quarterly' only — separate from weekly ש.ג. wire)
+            var camps = ['peles', 'bekaot'];
+            var eiruvDone = 0;
+            var eiruvTotalItems = 0;
+            var eiruvDetails = camps.map(function(c) {
+                var arr = (typeof eiruvByCamp !== 'undefined' && eiruvByCamp && Array.isArray(eiruvByCamp[c])) ? eiruvByCamp[c] : [];
+                var qItems = arr.filter(function(it) { return it && it.type === 'quarterly'; });
+                var doneHere = qItems.filter(function(it) { return it.status === 'תקין' || it.status === 'pass' || it.status === 'בוצע'; }).length;
+                eiruvDone += doneHere;
+                eiruvTotalItems += qItems.length;
+                return { camp: c, done: (qItems.length > 0 && doneHere === qItems.length), at: doneHere + '/' + qItems.length + ' סעיפים רבעוניים' };
+            });
+            var eiruvPct = eiruvTotalItems > 0 ? Math.round((eiruvDone / eiruvTotalItems) * 100) : 0;
+
+            var parts = [cooksPct, eiruvPct];
+            var overall = Math.round(parts.reduce(function(a, b) { return a + b; }, 0) / parts.length);
+
+            return {
+                qLabel: qLabel,
+                overall: overall,
+                cooksPct: cooksPct, totalValid: totalValid, totalCooks: cooksDenom, cooksListCount: list.length, cookDetails: cookDetails,
+                eiruvPct: eiruvPct, eiruvDone: eiruvDone, eiruvTotal: eiruvTotalItems, eiruvDetails: eiruvDetails
+            };
+        }
+
+        function updateMonthlyAndQuarterlyGraphs() {
+            try {
+                var setBar = function(txtId, barId, pct) {
+                    var t = document.getElementById(txtId);
+                    var b = document.getElementById(barId);
+                    if (t) t.textContent = pct + '%';
+                    if (b) b.style.width = pct + '%';
+                };
+                var m = computeMonthlyGraphStats();
+                var mBadge = document.getElementById('monthly-graph-period-badge');
+                if (mBadge) mBadge.textContent = 'תמונת מצב חודשית (' + m.monthKey + ')';
+                var mOv = document.getElementById('monthly-overall-percent-text');
+                var mRing = document.getElementById('monthly-overall-ring');
+                if (mOv) mOv.textContent = m.overall + '%';
+                if (mRing) mRing.style.strokeDashoffset = 201 - (201 * m.overall) / 100;
+                setBar('monthly-ac-score', 'monthly-ac-bar', m.acPct);
+                setBar('monthly-mash-score', 'monthly-mash-bar', m.mashPct);
+                setBar('monthly-extra-score', 'monthly-extra-bar', m.taachPct);
+
+                var q = computeQuarterlyGraphStats();
+                var qBadge = document.getElementById('quarterly-graph-period-badge');
+                if (qBadge) qBadge.textContent = q.qLabel;
+                var qOv = document.getElementById('quarterly-overall-percent-text');
+                var qRing = document.getElementById('quarterly-overall-ring');
+                if (qOv) qOv.textContent = q.overall + '%';
+                if (qRing) qRing.style.strokeDashoffset = 201 - (201 * q.overall) / 100;
+                setBar('quarterly-cooks-score', 'quarterly-cooks-bar', q.cooksPct);
+                setBar('quarterly-eiruv-score', 'quarterly-eiruv-bar', q.eiruvPct);
+            } catch (e) {}
+        }
+
+        function openPeriodGraphDetailsModal(period) {
+            if (period === 'quarterly' && typeof hasCommanderAccess === 'function' && !hasCommanderAccess()) {
+                if (typeof showToast === 'function') showToast('הגרף הרבעוני זמין למפקדים בלבד');
+                return;
+            }
+            var modal = document.getElementById('missing-details-modal');
+            var titleEl = document.getElementById('missing-modal-title');
+            var listEl = document.getElementById('missing-modal-list');
+            if (!modal || !titleEl || !listEl) return;
+            var campNames = { peles: 'מחנה פלס', bekaot: 'מחנה בקעות', saara: 'מחנה סערה' };
+            var esc = function(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
+
+            if (period === 'monthly') {
+                var m = computeMonthlyGraphStats();
+                titleEl.textContent = '🗓️ ניתוח מדד חודשי (' + m.monthKey + ')';
+                listEl.innerHTML =
+                    '<div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-2">' +
+                        '<div class="flex items-center justify-between"><span class="font-black text-emerald-950">ציון חודשי משוקלל:</span><span class="text-base font-black text-emerald-800">' + m.overall + '%</span></div>' +
+                        '<div class="w-full h-2 bg-white rounded-full overflow-hidden border border-emerald-100"><div class="h-full bg-gradient-to-l from-emerald-700 to-teal-400" style="width:' + m.overall + '%"></div></div>' +
+                    '</div>' +
+                    '<div class="p-3 rounded-2xl bg-white border border-slate-200 space-y-1.5">' +
+                        '<div class="flex items-center justify-between font-black text-xs text-blue-950"><span>❄️ ניקוי פילטרי מזגנים חודשי</span><span class="text-emerald-700">' + m.acDone + '/' + m.acTotal + ' (' + m.acPct + '%)</span></div>' +
+                        m.acDetails.map(function(it) {
+                            return '<div class="flex items-center justify-between text-[11px] bg-slate-50 px-2.5 py-1.5 rounded-xl">' +
+                                '<span class="font-bold text-slate-700">' + (campNames[it.camp] || it.camp) + '</span>' +
+                                '<span class="font-black ' + (it.done ? 'text-emerald-700' : 'text-amber-700') + '">' + (it.done ? ('✔️ בוצע' + (it.at ? ' • ' + esc(it.at) : '')) : '⏳ טרם בוצע החודש') + '</span>' +
+                            '</div>';
+                        }).join('') +
+                    '</div>' +
+                    '<div class="p-3 rounded-2xl bg-white border border-slate-200 space-y-1.5">' +
+                        '<div class="flex items-center justify-between font-black text-xs text-blue-950"><span>🧰 ביקורת תיק תא"ח חודשית</span><span class="' + (m.taachDoneThisMonth ? 'text-emerald-700' : 'text-amber-700') + '">' + (m.taachDoneThisMonth ? ('✔️ בוצע (' + m.taachPct + '%)') : '⏳ טרם בוצע החודש') + '</span></div>' +
+                        (m.taachDateLabel ? ('<div class="text-[11px] text-slate-600">עודכן לאחרונה: ' + esc(m.taachDateLabel) + '</div>') : '') +
+                        ((typeof hasCommanderAccess === 'function' && hasCommanderAccess())
+                            ? '<button type="button" onclick="openTaachFromPeriodModal()" class="w-full py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-black text-[11px]">🧰 פתח בדיקת תיק תא"ח</button>'
+                            : '') +
+                    '</div>' +
+                    '<div class="p-3 rounded-2xl bg-white border border-slate-200 space-y-1.5">' +
+                        '<div class="flex items-center justify-between font-black text-xs text-blue-950"><span>🎓 הדרכות משגיחים חודשיות</span><span class="text-emerald-700">' + m.mashValid + '/' + m.mashTotal + ' (' + m.mashPct + '%)</span></div>' +
+                        ((typeof hasCommanderAccess === 'function' && hasCommanderAccess())
+                            ? ('<div class="flex items-center justify-between gap-2 bg-emerald-50/70 border border-emerald-200 rounded-xl px-2.5 py-1.5 text-[11px]">' +
+                                '<span class="font-bold text-emerald-950">🎯 יעד משגיחים לחודש:</span>' +
+                                '<div class="flex items-center gap-1.5">' +
+                                    '<input id="monthly-mash-target-input" type="number" min="1" max="200" value="' + Number(monthlyMashgichimTarget || 10) + '" class="w-14 text-center font-black text-xs rounded-lg border border-emerald-300 bg-white py-0.5 text-emerald-950" />' +
+                                    '<button type="button" onclick="savePeriodGraphTarget(\'monthly\')" class="px-2.5 py-0.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-black text-[10px]">שמור</button>' +
+                                '</div></div>')
+                            : '') +
+                        (m.mashDetails.length === 0
+                            ? '<div class="text-[11px] text-slate-500 text-center py-1">טרם הוזנו הדרכות משגיחים חודשיות</div>'
+                            : m.mashDetails.map(function(md) {
+                                return '<div class="flex items-center justify-between text-[11px] bg-slate-50 px-2.5 py-1.5 rounded-xl">' +
+                                    '<span class="font-bold text-slate-700">' + esc(md.name) + (md.topic ? ' • ' + esc(md.topic) : '') + '</span>' +
+                                    '<span class="font-black ' + (md.valid ? 'text-emerald-700' : 'text-rose-600') + '">' + (md.valid ? '✔️ בתוקף' : '🚨 נדרשת הדרכה') + '</span>' +
+                                '</div>';
+                            }).join('')) +
+                    '</div>';
+            } else {
+                var q = computeQuarterlyGraphStats();
+                titleEl.textContent = '📊 ניתוח מדד רבעוני (' + q.qLabel + ')';
+                listEl.innerHTML =
+                    '<div class="p-3 rounded-2xl bg-amber-50 border border-amber-200 space-y-2">' +
+                        '<div class="flex items-center justify-between"><span class="font-black text-amber-950">ציון רבעוני משוקלל:</span><span class="text-base font-black text-amber-800">' + q.overall + '%</span></div>' +
+                        '<div class="w-full h-2 bg-white rounded-full overflow-hidden border border-amber-100"><div class="h-full bg-gradient-to-l from-amber-700 to-yellow-400" style="width:' + q.overall + '%"></div></div>' +
+                    '</div>' +
+                    '<div class="p-3 rounded-2xl bg-white border border-slate-200 space-y-1.5">' +
+                        '<div class="flex items-center justify-between font-black text-xs text-blue-950"><span>🪢 בדיקת עירוב רבעונית</span><span class="text-amber-800">' + q.eiruvDone + '/' + q.eiruvTotal + ' (' + q.eiruvPct + '%)</span></div>' +
+                        q.eiruvDetails.map(function(ed) {
+                            return '<div class="flex items-center justify-between text-[11px] bg-slate-50 px-2.5 py-1.5 rounded-xl">' +
+                                '<span class="font-bold text-slate-700">' + (campNames[ed.camp] || ed.camp) + '</span>' +
+                                '<span class="font-black ' + (ed.done ? 'text-emerald-700' : 'text-amber-700') + '">' + (ed.done ? ('✔️ בוצע' + (ed.at ? ' • ' + esc(ed.at) : '')) : '⏳ טרם בוצע הרבעון') + '</span>' +
+                            '</div>';
+                        }).join('') +
+                    '</div>' +
+                    '<div class="p-3 rounded-2xl bg-white border border-slate-200 space-y-1.5">' +
+                        '<div class="flex items-center justify-between font-black text-xs text-blue-950"><span>👨‍🍳 תדריכי טבחים רבעוניים</span><span class="text-amber-800">' + q.totalValid + '/' + q.totalCooks + ' (' + q.cooksPct + '%)</span></div>' +
+                        '<div class="flex items-center justify-between gap-2 bg-amber-50/80 border border-amber-200 rounded-xl px-2.5 py-1.5 text-[11px]">' +
+                            '<span class="font-bold text-amber-950">🎯 יעד טבחים לרבעון:</span>' +
+                            '<div class="flex items-center gap-1.5">' +
+                                '<input id="quarterly-cooks-target-input" type="number" min="1" max="200" value="' + Number(quarterlyCooksTarget || 10) + '" class="w-14 text-center font-black text-xs rounded-lg border border-amber-300 bg-white py-0.5 text-amber-950" />' +
+                                '<button type="button" onclick="savePeriodGraphTarget(\'quarterly\')" class="px-2.5 py-0.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-black text-[10px]">שמור</button>' +
+                            '</div></div>' +
+                        (q.cookDetails.length === 0
+                            ? '<div class="text-[11px] text-slate-500 text-center py-2">טרם הוזנו טבחים ברשימת תדריכי הטבחים</div>'
+                            : q.cookDetails.map(function(cd) {
+                                return '<div class="flex items-center justify-between text-[11px] bg-slate-50 px-2.5 py-1.5 rounded-xl">' +
+                                    '<span class="font-bold text-slate-700">' + esc(cd.name) + '</span>' +
+                                    '<span class="font-black ' + (cd.valid ? 'text-emerald-700' : (cd.expired ? 'text-rose-600' : 'text-amber-700')) + '">' + (cd.valid ? '✔️ בוצע ובתוקף' : (cd.expired ? '🚨 פג תוקף' : '⏳ ממתין לתדרוך')) + '</span>' +
+                                '</div>';
+                            }).join('')) +
+                        '<button type="button" onclick="openCooksFromPeriodModal()" class="w-full mt-2 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-black text-[11px]">👨‍🍳 פתח ניהול תדריכי טבחים</button>' +
+                    '</div>';
+            }
+            modal.classList.remove('hidden');
+        }
+
+        function openTaachFromPeriodModal() {
+            if (typeof closeModal === 'function') closeModal('missing-details-modal');
+            if (typeof openTaachInspectionScreen === 'function') openTaachInspectionScreen();
+        }
+
+        function openCooksFromPeriodModal() {
+            if (typeof closeModal === 'function') closeModal('missing-details-modal');
+            if (typeof openCommandersHub === 'function') openCommandersHub();
+            setTimeout(function() {
+                if (typeof openCommanderSub === 'function') openCommanderSub('cmd-cooks');
+            }, 120);
+        }
+
+        function savePeriodGraphTarget(period) {
+            if (typeof hasCommanderAccess === 'function' && !hasCommanderAccess()) return;
+            var inp = document.getElementById(period === 'monthly' ? 'monthly-mash-target-input' : 'quarterly-cooks-target-input');
+            var val = inp ? Math.max(1, Math.min(200, parseInt(inp.value, 10) || 10)) : 10;
+            if (period === 'monthly') {
+                monthlyMashgichimTarget = val;
+            } else {
+                quarterlyCooksTarget = val;
+            }
+            if (typeof updateHomeScores === 'function') updateHomeScores();
+            if (typeof saveStateSafely === 'function') saveStateSafely();
+            if (typeof saveSharedStateToCloud === 'function') saveSharedStateToCloud();
+            if (typeof openPeriodGraphDetailsModal === 'function') openPeriodGraphDetailsModal(period);
+            if (typeof showToast === 'function') {
+                showToast((period === 'monthly' ? 'יעד משגיחים לחודש עודכן ל־' : 'יעד טבחים לרבעון עודכן ל־') + val);
+            }
         }
 
         function updateHomeDairyMeatDoneStatus() {
@@ -10099,9 +10675,9 @@
 
             var campLabels = { peles: 'מחנה פלס', bekaot: 'מחנה בקעות', saara: 'מחנה סערה' };
             if (typeof enforceCampScoreConsistency === 'function') enforceCampScoreConsistency();
-            var adminAdjust = hasCommanderAccess() ? taachAdminPenalty : 0;
+            var adminAdjust = 0; // v5.4.255: תא"ח בגרף חודשי בלבד
             var effectivePeles = Math.max(0, campScores.peles - adminAdjust);
-            var filterForUser = function(arr) { return (arr || []).filter(function(it) { return !it.adminOnly || hasCommanderAccess(); }); };
+            var filterForUser = function(arr) { return (arr || []).filter(function(it) { return it && it.action !== 'taach' && (!it.adminOnly || hasCommanderAccess()); }); };
             var items = [];
             var score = 0;
 
@@ -10281,7 +10857,7 @@
                 if (hStC && hStC.checked) {
                     pushCompleted(cLbl + ' • ניקיון בית כנסת וערכת הבדלה', (hStC.score || 0) + '%', "closeModal('missing-details-modal'); triggerMissingAction('" + cKey + "', 'havdalah')");
                 }
-                // v5.4.244: צ'ק ליסט יומי אינו נכלל ברשימת השלמות של מדד וגרף הבא"ח
+                // v5.4.255: צ'ק ליסט יומי אינו נכלל ברשימת השלמות של מדד וגרף הבא"ח
                 if (typeof tapashSubmittedByCamp !== 'undefined' && tapashSubmittedByCamp[cKey]) {
                     pushCompleted(cLbl + ' • טפ"ש משגיחים', 'הושלם ✓', "");
                 }
@@ -10290,7 +10866,7 @@
                 }
                 var curMissingActions = (campMissingItems[cKey] || []).map(function(m) { return m.action; });
                 var defaultAreaNames = {
-                    peles: { kaveret: 'ביקורת כוורת (בשרייה)', torah: 'בדיקת ספרי תורה', havdalah: 'ניקיון בית הכנסת וערכת הבדלה', taach: 'תיקי תא"ח (חללים)' },
+                    peles: { kaveret: 'ביקורת כוורת (בשרייה)', torah: 'בדיקת ספרי תורה', havdalah: 'ניקיון בית הכנסת וערכת הבדלה' },
                     bekaot: { kaveret: 'ביקורת כוורת (חלבייה)', torah: 'בדיקת ספרי תורה', eiruv: 'בדיקת עירוב מחנה', synagogue: 'ניקיון בית הכנסת' },
                     saara: { torah: 'בדיקת ספרי תורה', synagogue: 'ניקיון בית הכנסת וערכת הבדלה' }
                 };
@@ -10300,10 +10876,7 @@
                     }
                 });
             });
-            var weekStartD = new Date();
-            weekStartD.setHours(0, 0, 0, 0);
-            weekStartD.setDate(weekStartD.getDate() - weekStartD.getDay());
-            var weekStartTs = weekStartD.getTime();
+            var weekStartTs = getSunday14WeekStartTs();
             if (typeof systemArchiveLog !== 'undefined' && Array.isArray(systemArchiveLog)) {
                 systemArchiveLog.forEach(function(arc) {
                     if (!arc) return;
@@ -10733,6 +11306,7 @@
             if (!hasCommanderAccess()) return;
             var targets = scope === 'all' ? ['peles', 'bekaot', 'saara'] : [scope];
             targets.forEach(function(c) { campScores[c] = 0; });
+            lastWeeklyResetAt = Date.now();
             updateHomeScores();
             if (typeof saveStateSafely === 'function') saveStateSafely();
             openMissingDetailsModal(scope);
@@ -10795,6 +11369,7 @@
                 }
             });
 
+            lastWeeklyResetAt = Date.now();
             var removedArchive = 0;
             if (typeof systemArchiveLog !== 'undefined' && Array.isArray(systemArchiveLog)) {
                 systemArchiveLog = systemArchiveLog.filter(function(arc) {
@@ -10802,6 +11377,7 @@
                     var ts = Number(arc.ts || 0);
                     if (!ts || ts < cutoffTs) return true;
                     if (safeScope !== 'all' && arc.camp && targets.indexOf(arc.camp) === -1) return true;
+                    if (arc.id) deletedArchiveIdsMap[String(arc.id)] = Date.now();
                     removedArchive++;
                     return false;
                 });
@@ -10845,6 +11421,8 @@
                 return;
             }
             var removed = systemArchiveLog.splice(idx, 1)[0];
+            if (removed && removed.id) deletedArchiveIdsMap[String(removed.id)] = Date.now();
+            lastWeeklyResetAt = Date.now();
             var campKey = (removed && removed.camp) ? removed.camp : (scope && scope !== 'all' ? scope : 'peles');
 
             clearGraphScoredLocks([campKey]);
@@ -12884,7 +13462,7 @@
                     };
                 })
             });
-            // v5.4.244: Tapash contributes up to 10 pts ONCE per week — re-editing adds 0 pts to the graph
+            // v5.4.255: Tapash contributes up to 10 pts ONCE per week — re-editing adds 0 pts to the graph
             if (!window._campTapashScorePts) window._campTapashScorePts = {};
             if (!window.tapashSubmittedByCamp) window.tapashSubmittedByCamp = {};
             var _tapAlreadyScored = Boolean(
@@ -13541,7 +14119,7 @@
             }
             var score = calculateBothTaachBagsScore();
             taachLastInspectedDate = new Date().toLocaleDateString('he-IL');
-            taachAdminPenalty = score === 100 ? 0 : Math.max(1, Math.round(((100 - score) / 100) * 8));
+            taachAdminPenalty = 0; // v5.4.255: תיק תא"ח עבר לגרף החודשי ואינו מוריד נקודות מהגרף השבועי
 
             if (score === 100) {
                 campMissingItems.peles = (campMissingItems.peles || []).filter(function(m) { return m.action !== 'taach'; });
@@ -13658,7 +14236,7 @@
             return Math.round((passed / total) * 100);
         }
 
-        // v5.4.244: Strict proportional share over ALL companies (final 100% only when ALL companies are submitted)
+        // v5.4.255: Strict proportional share over ALL companies (final 100% only when ALL companies are submitted)
         function getCampTreklinimAverageScore(camp) {
             var list = campTreklinimCompanies[camp] || [];
             if (!list.length) return 0;
@@ -13681,12 +14259,9 @@
                     var obj = JSON.parse(raw);
                     if (obj && obj[guardKey]) return true;
                 }
-                // v5.4.244: Cross-device weekly lock using cloud-synced systemArchiveLog
+                // v5.4.255: Cross-device weekly lock using cloud-synced systemArchiveLog
                 if (typeof systemArchiveLog !== 'undefined' && Array.isArray(systemArchiveLog)) {
-                    var ws = new Date();
-                    ws.setHours(0, 0, 0, 0);
-                    ws.setDate(ws.getDate() - ws.getDay());
-                    var wsTs = ws.getTime();
+                    var wsTs = (typeof getSunday14WeekStartTs === 'function') ? getSunday14WeekStartTs() : 0;
                     var nm = String(name || '').trim();
                     var hit = systemArchiveLog.some(function(arc) {
                         if (!arc || arc.camp !== camp) return false;
@@ -14395,12 +14970,15 @@
             }
             var passed = items.filter(function(it) { return it.status === 'תקין'; }).length;
             var score = Math.round((passed / items.length) * 100);
-            var _eiruvPts = Math.round((score / 100) * 6);
+            var weeklyItems = items.filter(function(it) { return it && it.type === 'weekly'; });
+            var weeklyPassed = weeklyItems.filter(function(it) { return it.status === 'תקין'; }).length;
+            var weeklyScore = weeklyItems.length > 0 ? Math.round((weeklyPassed / weeklyItems.length) * 100) : score;
+            var _eiruvPts = Math.round((weeklyScore / 100) * 6);
             var _eiruvAlreadyScored = (typeof isItemAlreadyScoredForGraph === 'function' && isItemAlreadyScoredForGraph('eiruv', currentCamp, 'weekly'));
-            if (!_eiruvAlreadyScored) {
-                campScores[currentCamp] = Math.min(100, campScores[currentCamp] + _eiruvPts);
+            if ((!_eiruvAlreadyScored || Number(campScores[currentCamp] || 0) === 0) && _eiruvPts > 0) {
+                campScores[currentCamp] = Math.min(100, Number(campScores[currentCamp] || 0) + _eiruvPts);
                 if (typeof markItemScoredForGraph === 'function') markItemScoredForGraph('eiruv', currentCamp, 'weekly');
-            } else if (typeof showToast === 'function') {
+            } else if (_eiruvAlreadyScored && typeof showToast === 'function') {
                 showToast('בדיקת עירוב עודכנה (כבר שוקללה בגרף השבוע — לא נוספו נקודות)');
             }
             campMissingItems[currentCamp] = (campMissingItems[currentCamp] || []).filter(function(m) { return m.action !== 'eiruv'; });
@@ -14510,7 +15088,7 @@
             if (!modal) return;
             if (aiChatHistory.length === 0) {
                 var todayMeta = getCombinedDateSummary();
-                var adminAdjust = hasCommanderAccess() ? taachAdminPenalty : 0;
+                var adminAdjust = 0; // v5.4.255: תא"ח בגרף חודשי בלבד
                 var avgNow = Math.round((Math.max(0, campScores.peles - adminAdjust) + campScores.bekaot + campScores.saara) / 3);
                 aiChatHistory.push({
                     sender: 'ai',
@@ -14647,7 +15225,7 @@
 
             // 2. ציונים ופערים
             if (hasAny(['ציון', 'ציונים', 'פער', 'מדד', 'חסר', 'אחוז'])) {
-                var adminAdjust = hasCommanderAccess() ? taachAdminPenalty : 0;
+                var adminAdjust = 0; // v5.4.255: תא"ח בגרף חודשי בלבד
                 var p = Math.max(0, campScores.peles - adminAdjust);
                 var b = campScores.bekaot;
                 var s = campScores.saara;
@@ -16240,19 +16818,29 @@
                         '<div class="pt-2 border-t space-y-2">' +
                             '<div class="text-xs font-black text-indigo-950">עריכת שאלות צ\'ק ליסט יומי (' + dailyChecklistQuestions.length + '):</div>' +
                             dailyChecklistQuestions.map(function(q, qi) {
-                                return '<div class="flex items-center gap-1.5">' +
-                                    '<input id="cmd-daily-q-edit-' + qi + '" type="text" value="' + String(q).replace(/"/g, '&quot;') + '" class="flex-1 rounded-xl border border-indigo-200 p-2 text-xs font-bold bg-white">' +
-                                    '<button type="button" onclick="saveDailyChecklistQuestionEdit(' + qi + ')" class="px-2.5 py-2 rounded-xl bg-indigo-700 text-white font-black text-[11px]">שמור</button>' +
-                                    '<button type="button" onclick="deleteDailyChecklistQuestion(' + qi + ')" class="px-2 py-2 rounded-xl bg-rose-100 text-rose-700 font-black text-[11px]">🗑️</button>' +
+                                var pq = (typeof parseDailyChecklistQuestion === 'function') ? parseDailyChecklistQuestion(q) : { text: String(q || ''), followUpOptions: [] };
+                                var optsStr = (pq.followUpOptions || []).join(', ');
+                                return '<div class="p-2 rounded-xl bg-slate-50 border border-indigo-100 space-y-1.5">' +
+                                    '<div class="flex items-center gap-1.5">' +
+                                        '<input id="cmd-daily-q-edit-' + qi + '" type="text" value="' + String(pq.text).replace(/"/g, '&quot;') + '" class="flex-1 rounded-xl border border-indigo-200 p-2 text-xs font-bold bg-white">' +
+                                        '<button type="button" onclick="saveDailyChecklistQuestionEdit(' + qi + ')" class="px-2.5 py-2 rounded-xl bg-indigo-700 text-white font-black text-[11px]">שמור</button>' +
+                                        '<button type="button" onclick="deleteDailyChecklistQuestion(' + qi + ')" class="px-2 py-2 rounded-xl bg-rose-100 text-rose-700 font-black text-[11px]">🗑️</button>' +
+                                    '</div>' +
+                                    '<input id="cmd-daily-q-opts-' + qi + '" type="text" value="' + String(optsStr).replace(/"/g, '&quot;') + '" placeholder="אפשרויות המשך אם סומן כן (רשות, מופרד בפסיק — למשל: בלילה רכה, בלילה עבה)" class="w-full rounded-lg border border-slate-200 px-2 py-1 text-[11px] font-bold bg-white text-indigo-900">' +
                                 '</div>';
                             }).join('') +
-                            '<div class="flex items-center gap-1.5 pt-1">' +
-                                '<input id="cmd-daily-new-q" type="text" placeholder="הוסף שאלה חדשה לצ\'ק ליסט היומי..." class="flex-1 rounded-xl border border-indigo-200 p-2 text-xs font-bold bg-white">' +
-                                '<button type="button" onclick="addDailyChecklistQuestionFromCmd()" class="px-3 py-2 rounded-xl bg-emerald-600 text-white font-black text-xs">+ הוסף</button>' +
+                            '<div class="p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-1.5 pt-2">' +
+                                '<div class="flex items-center gap-1.5">' +
+                                    '<input id="cmd-daily-new-q" type="text" placeholder="הוסף שאלה חדשה (למשל: האם הפריש חלה?)" class="flex-1 rounded-xl border border-emerald-300 p-2 text-xs font-bold bg-white">' +
+                                    '<button type="button" onclick="addDailyChecklistQuestionFromCmd()" class="px-3 py-2 rounded-xl bg-emerald-600 text-white font-black text-xs">+ הוסף</button>' +
+                                '</div>' +
+                                '<input id="cmd-daily-new-q-opts" type="text" placeholder="אפשרויות המשך אם סומן כן (רשות, מופרד בפסיק — למשל: בלילה רכה, בלילה עבה)" class="w-full rounded-lg border border-emerald-200 px-2 py-1.5 text-[11px] font-bold bg-white text-indigo-900">' +
                             '</div>' +
                         '</div>' +
 
                     '</div>';
+            } else if (subKey === 'cmd-custom-questions') {
+                if (typeof renderUniversalQuestionsEditorPanel === 'function') renderUniversalQuestionsEditorPanel(panel);
             } else if (subKey === 'cmd-thursday-preshabbat') {
                 renderThursdayCmdManagerPanel(panel);
             } else if (subKey === 'cmd-module-info') {
@@ -21237,6 +21825,27 @@
             return { visible: true, photoMode: 'none', reasonMode: 'none', isJournal: false };
         }
 
+        var dailyChecklistDraftSubAnswers = [];
+
+        function parseDailyChecklistQuestion(raw) {
+            var s = String(raw || '').trim();
+            var idx = s.indexOf('||');
+            if (idx === -1) return { text: s, followUpOptions: [] };
+            var mainText = s.slice(0, idx).trim();
+            var optsRaw = s.slice(idx + 2).trim();
+            var opts = optsRaw ? optsRaw.split(/[,،/|]+/).map(function(x) { return x.trim(); }).filter(Boolean) : [];
+            return { text: mainText || s, followUpOptions: opts };
+        }
+
+        function setDailyChecklistSubAnswer(idx, optIdx) {
+            var rec = getTodayDailyChecklistRecord();
+            if (rec && rec.done) return;
+            var pq = parseDailyChecklistQuestion(dailyChecklistQuestions[idx]);
+            var val = (pq.followUpOptions && pq.followUpOptions[optIdx]) ? pq.followUpOptions[optIdx] : '';
+            dailyChecklistDraftSubAnswers[idx] = val;
+            renderDailyChecklistScreen();
+        }
+
         function getActiveDailyChecklistItems(camp) {
             var c = camp || (typeof currentCamp !== 'undefined' && currentCamp) || 'peles';
             var items = [];
@@ -21260,11 +21869,13 @@
                 dailyChecklistDraftAnswers = Array.isArray(rec.answers) ? rec.answers.slice() : [];
                 dailyChecklistDraftPhotos = Array.isArray(rec.photos) ? rec.photos.slice() : [];
                 dailyChecklistDraftReasons = Array.isArray(rec.reasons) ? rec.reasons.slice() : [];
+                dailyChecklistDraftSubAnswers = Array.isArray(rec.subAnswers) ? rec.subAnswers.slice() : [];
                 dailyChecklistMandatoryLock = false;
             } else {
                 dailyChecklistDraftAnswers = dailyChecklistQuestions.map(function() { return ''; });
                 dailyChecklistDraftPhotos = dailyChecklistQuestions.map(function() { return null; });
                 dailyChecklistDraftReasons = dailyChecklistQuestions.map(function() { return ''; });
+                dailyChecklistDraftSubAnswers = dailyChecklistQuestions.map(function() { return ''; });
                 dailyChecklistMandatoryLock = false;
             }
             renderDailyChecklistScreen();
@@ -21275,6 +21886,7 @@
             var rec = getTodayDailyChecklistRecord();
             if (rec && rec.done) return;
             dailyChecklistDraftAnswers[idx] = val;
+            if (val !== 'yes') dailyChecklistDraftSubAnswers[idx] = '';
             renderDailyChecklistScreen();
         }
 
@@ -21415,9 +22027,12 @@
             var hasJournalQuestion = false;
             listEl.innerHTML = activeItems.map(function(item, dispIdx) {
                 var idx = item.idx;
-                var q = item.text;
+                var parsedQ = parseDailyChecklistQuestion(item.text);
+                var q = parsedQ.text;
+                var followUpOpts = parsedQ.followUpOptions || [];
                 var rule = item.rule;
                 var ans = dailyChecklistDraftAnswers[idx] || '';
+                var subAns = dailyChecklistDraftSubAnswers[idx] || '';
                 var photo = dailyChecklistDraftPhotos[idx] || null;
                 var reasonVal = dailyChecklistDraftReasons[idx] || '';
                 var cardCls = ans === 'yes'
@@ -21460,6 +22075,17 @@
                         '<button type="button" onclick="setDailyChecklistAnswer(' + idx + ', \'yes\')" ' + (isDone ? 'disabled ' : '') + 'class="py-2 rounded-xl font-black text-xs border transition ' + (ans === 'yes' ? 'bg-emerald-600 text-white border-emerald-700 shadow' : 'bg-white text-slate-700 border-slate-300') + '">✔️ בוצע / כן</button>' +
                         '<button type="button" onclick="setDailyChecklistAnswer(' + idx + ', \'no\')" ' + (isDone ? 'disabled ' : '') + 'class="py-2 rounded-xl font-black text-xs border transition ' + (ans === 'no' ? 'bg-rose-600 text-white border-rose-700 shadow' : 'bg-white text-slate-700 border-slate-300') + '">❌ לא בוצע</button>' +
                     '</div>' +
+                    ((ans === 'yes' && followUpOpts.length > 0) ? (
+                        '<div class="pt-1.5 space-y-1.5 border-t border-emerald-200">' +
+                            '<div class="text-[11px] font-black text-indigo-900">👇 בחר פירוט (חובה):</div>' +
+                            '<div class="flex flex-wrap gap-1.5">' +
+                                followUpOpts.map(function(opt, oi) {
+                                    var active = (subAns === opt);
+                                    return '<button type="button" onclick="setDailyChecklistSubAnswer(' + idx + ', ' + oi + ')" ' + (isDone ? 'disabled ' : '') + 'class="px-3 py-1.5 rounded-xl font-black text-xs border transition ' + (active ? 'bg-indigo-700 text-white border-indigo-800 shadow' : 'bg-white text-indigo-900 border-indigo-200 hover:bg-indigo-50') + '">' + String(opt).replace(/</g, '&lt;') + '</button>';
+                                }).join('') +
+                            '</div>' +
+                        '</div>'
+                    ) : '') +
                     photoHtml +
                     reasonHtml +
                 '</div>';
@@ -21534,7 +22160,9 @@
                 document.body.appendChild(m);
             }
             var rowsHtml = (dailyChecklistQuestions || []).map(function(qText, idx) {
+                var pqHist = parseDailyChecklistQuestion(qText);
                 var ans = Array.isArray(rec.answers) ? rec.answers[idx] : null;
+                var subAns = Array.isArray(rec.subAnswers) ? rec.subAnswers[idx] : '';
                 var photo = Array.isArray(rec.photos) ? rec.photos[idx] : null;
                 var reason = Array.isArray(rec.reasons) ? rec.reasons[idx] : '';
                 if (!ans && !photo && !reason) return '';
@@ -21543,8 +22171,11 @@
                     : (ans === 'no' ? '<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 font-black text-[10px]">❌ לא בוצע</span>' : '<span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 font-bold text-[10px]">לא סומן</span>');
                 return '<div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">' +
                     '<div class="flex items-start justify-between gap-2">' +
-                        '<div class="text-xs font-black text-slate-900">' + (idx + 1) + '. ' + String(qText).replace(/</g, '&lt;') + '</div>' +
-                        ansBadge +
+                        '<div class="text-xs font-black text-slate-900">' + (idx + 1) + '. ' + String(pqHist.text).replace(/</g, '&lt;') + '</div>' +
+                        '<div class="flex items-center gap-1 shrink-0">' +
+                            (subAns ? '<span class="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-900 font-black text-[10px]">🏷️ ' + String(subAns).replace(/</g, '&lt;') + '</span>' : '') +
+                            ansBadge +
+                        '</div>' +
                     '</div>' +
                     (reason ? ('<div class="text-[11px] font-bold text-rose-700 bg-rose-50 px-2.5 py-1.5 rounded-xl border border-rose-200">סיבה: ' + String(reason).replace(/</g, '&lt;') + '</div>') : '') +
                     (photo && photo.dataUrl ? (
@@ -21587,6 +22218,11 @@
                     missing.push(i + 1);
                     continue;
                 }
+                var pqSub = parseDailyChecklistQuestion(item.text);
+                if (ans === 'yes' && pqSub.followUpOptions.length > 0 && !String(dailyChecklistDraftSubAnswers[idx] || '').trim()) {
+                    showToast('👇 חובה לבחור פירוט בסעיף ' + (i + 1) + ' (' + pqSub.followUpOptions.join(' / ') + ')');
+                    return;
+                }
                 // צילום תמונה בצ'ק ליסט הפך לרשות (לא חובה)
                 if (rule.reasonMode === 'if_no' && ans === 'no') {
                     var rText = String(dailyChecklistDraftReasons[idx] || '').trim();
@@ -21613,6 +22249,7 @@
                 answers: dailyChecklistDraftAnswers.slice(),
                 photos: dailyChecklistDraftPhotos.map(function(p) { return p ? { name: p.name || '', at: p.at || '', dataUrl: p.dataUrl || '' } : null; }),
                 reasons: dailyChecklistDraftReasons.slice(),
+                subAnswers: dailyChecklistDraftSubAnswers.slice(),
                 by: byName,
                 shift: activeShift,
                 at: new Date().toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' })
@@ -21750,7 +22387,7 @@
             if (m) m.classList.add('hidden');
             if (markDoneForVersion) {
                 try {
-                    localStorage.setItem('kfir_battery_prompt_ver_v1', '5.4.244');
+                    localStorage.setItem('kfir_battery_prompt_ver_v1', '5.4.255');
                 } catch (e) {}
                 if (typeof showToast === 'function') showToast('הגדרות ההתראות נשמרו ✓');
             }
@@ -21763,7 +22400,7 @@
                 try { savedVer = localStorage.getItem('kfir_battery_prompt_ver_v1') || ''; } catch (e) {}
                 if (!forceShow) {
                     if (!isNativeAndroid) return;
-                    if (savedVer === '5.4.244') return;
+                    if (savedVer === '5.4.255') return;
                 }
                 var h = document.getElementById('perm-hub-battery-hint');
                 if (h) h.classList.add('hidden');
@@ -21902,9 +22539,11 @@
 
         function addDailyChecklistQuestionFromCmd() {
             var inp = document.getElementById('cmd-daily-new-q');
+            var optsInp = document.getElementById('cmd-daily-new-q-opts');
             var val = inp ? inp.value.trim() : '';
+            var opts = optsInp ? optsInp.value.split(/[,،/|]+/).map(function(x) { return x.trim(); }).filter(Boolean).join(', ') : '';
             if (!val) return showToast('כתוב נוסח לשאלה החדשה');
-            dailyChecklistQuestions.push(val);
+            dailyChecklistQuestions.push(opts ? (val + ' || ' + opts) : val);
             if (typeof saveStateSafely === 'function') saveStateSafely();
             if (typeof saveSharedStateToCloud === 'function') saveSharedStateToCloud();
             if (typeof openCommanderSub === 'function') openCommanderSub('cmd-daily-checklist', { forceRender: true });
@@ -21913,9 +22552,11 @@
 
         function saveDailyChecklistQuestionEdit(idx) {
             var inp = document.getElementById('cmd-daily-q-edit-' + idx);
+            var optsInp = document.getElementById('cmd-daily-q-opts-' + idx);
             var val = inp ? inp.value.trim() : '';
+            var opts = optsInp ? optsInp.value.split(/[,،/|]+/).map(function(x) { return x.trim(); }).filter(Boolean).join(', ') : '';
             if (!val) return showToast('הטקסט לא יכול להיות ריק');
-            dailyChecklistQuestions[idx] = val;
+            dailyChecklistQuestions[idx] = opts ? (val + ' || ' + opts) : val;
             if (typeof saveStateSafely === 'function') saveStateSafely();
             if (typeof saveSharedStateToCloud === 'function') saveSharedStateToCloud();
             if (typeof openCommanderSub === 'function') openCommanderSub('cmd-daily-checklist', { forceRender: true });
@@ -22227,7 +22868,7 @@
         }
 
         
-        // === Exact-Time Personal & Shift Reminder Scheduler + Due-Time Checker (v5.4.244) ===
+        // === Exact-Time Personal & Shift Reminder Scheduler + Due-Time Checker (v5.4.255) ===
         var KFIR_DUE_REM_KEY = 'kfir_due_rem_fired_v1';
 
         function getPersonalReminderNotifId(rem) {
@@ -23222,7 +23863,7 @@
         }
 
         
-        // === Relative Hebrew Time Labels & Live Countdown for Bell Alerts (v5.4.244) ===
+        // === Relative Hebrew Time Labels & Live Countdown for Bell Alerts (v5.4.255) ===
         function getStartOfDayMs(dt) {
             return new Date(dt.getFullYear(), dt.getMonth(), dt.getDate()).getTime();
         }
@@ -23469,10 +24110,8 @@
             document.getElementById('alerts-modal').classList.remove('hidden');
         }
 
-        function getCurrentSundayKey() {
-            var d = new Date();
-            var sunday = new Date(d.getFullYear(), d.getMonth(), d.getDate() - d.getDay());
-            return getLocalIsoDate(sunday);
+        function getCurrentSundayKey(nowOverride) {
+            return (typeof getCurrentSundayWeekKey === 'function') ? getCurrentSundayWeekKey(nowOverride) : getLocalIsoDate(new Date());
         }
 
         function checkSundayReset() {
@@ -23480,10 +24119,13 @@
             if (lastSundayResetKey !== currentKey) {
                 lastSundayResetKey = currentKey;
                 ['peles', 'bekaot'].forEach(function(c) {
-                    eiruvByCamp[c].forEach(function(item) {
-                        if (item.type === 'weekly') { item.status = ''; item.reason = ''; item.mediaName = ''; }
-                    });
+                    if (typeof eiruvByCamp !== 'undefined' && eiruvByCamp && Array.isArray(eiruvByCamp[c])) {
+                        eiruvByCamp[c].forEach(function(item) {
+                            if (item && item.type === 'weekly') { item.status = ''; item.reason = ''; item.mediaName = ''; }
+                        });
+                    }
                 });
+                if (typeof clearGraphScoredLocks === 'function') clearGraphScoredLocks(['peles', 'bekaot', 'saara']);
                 kitchenetteState = kitchenetteCheckItems.map(function() { return { status: '', mediaName: '' }; });
                 kitchenetteScoresByCamp = { peles: {}, bekaot: {}, saara: {} };
                 kitchenettePointsAwardedByCamp = { peles: 0, bekaot: 0, saara: 0 };
@@ -23502,6 +24144,7 @@
                 campScores.peles = 0;
                 campScores.bekaot = 0;
                 campScores.saara = 0;
+                lastWeeklyResetAt = Date.now();
                 if (typeof getDefaultCampMissingItems === 'function') {
                     campMissingItems = getDefaultCampMissingItems();
                 }
@@ -23678,7 +24321,7 @@
             var wrap = document.getElementById('updates-ticker-wrap');
             if (!el || customTickerAnnouncements.length === 0) return;
             tickerIndex = tickerIndex % customTickerAnnouncements.length;
-            var nextText = String(customTickerAnnouncements[tickerIndex] || '');
+            var nextText = String(customTickerAnnouncements[tickerIndex] || '').replace(/גרסה v\d+\.\d+\.\d+/g, 'גרסה v5.4.255');
             var prevText = tickerLastRenderedText || el.textContent || nextText;
             var activeAnim = tickerAnimClasses[tickerAnimStep % tickerAnimClasses.length];
             tickerLastRenderedText = nextText;
@@ -23793,10 +24436,10 @@
 
         function buildWeeklyWhatsAppSummaryText() {
             var meta = getCombinedDateSummary();
-            var p = Math.max(0, campScores.peles - (hasCommanderAccess() ? taachAdminPenalty : 0));
+            var p = Math.max(0, campScores.peles);
             var dashScoreEl = document.getElementById('camp-dash-score');
             if (dashScoreEl && currentCamp) {
-                var curAdj = (currentCamp === 'peles' && hasCommanderAccess()) ? taachAdminPenalty : 0;
+                var curAdj = 0;
                 dashScoreEl.textContent = Math.max(0, Number(campScores[currentCamp] || 0) - curAdj) + '%';
             }
             var b = campScores.bekaot;
@@ -25393,6 +26036,11 @@
 
         function recordAndNotifyCommanderAction(category, campKey, title, details, extraMeta) {
             try {
+                if (typeof collectActiveCustomQuestionsIntoMeta === 'function') {
+                    extraMeta = collectActiveCustomQuestionsIntoMeta(extraMeta);
+                }
+            } catch (_eCq) {}
+            try {
                 var campNames = { peles: 'מחנה פלס', bekaot: 'מחנה בקעות', saara: 'מחנה סערה', all: 'כל הבא"ח' };
                 var cName = campNames[campKey] || campKey || '';
                 var actorName = (typeof currentUser !== 'undefined' && currentUser && currentUser.name) ? currentUser.name : '';
@@ -25413,7 +26061,8 @@
                     var updateSummary = actorName + ' עדכן את הדיווח של ' + prevActor +
                         (prev.lastDetails ? (' (דיווח קודם: ' + prev.lastDetails + ')') : '') +
                         (details ? (' → כעת: ' + details) : '');
-                    var alertMsg = '✏️ עדכון דיווח (' + (cName || 'בא"ח כפיר') + '): ' + actorName + ' עדכן את הדיווח של ' + prevActor + ' ב־' + baseTitle + (details ? (' (' + details + ')') : '');
+                    var alertMsg = '✏️ עדכון דיווח (' + (cName || 'בא"ח כפיר') + '): ' + actorName + ' עדכן את הדיווח של ' + prevActor + ' ב־' + baseTitle + (details ? (' (' + details + ')') : '') + (nowStr ? (' • ' + nowStr) : '');
+                    window._lastLocalAlertMutationTs = Date.now();
                     if (Array.isArray(pushAlertsLog)) {
                         pushAlertsLog.unshift(alertMsg);
                         if (pushAlertsLog.length > 200) pushAlertsLog.length = 200;
@@ -25435,11 +26084,23 @@
                     prev.lastDetails = String(details || '');
                     prev.lastTime = nowStr;
                 } else {
-                    var alertMsgNormal = '🔔 ' + title + (cName ? (' (' + cName + ')') : '') + (details ? (' — ' + details) : '') + actorSuffix;
+                    var alertMsgNormal = '🔔 ' + title + (cName ? (' (' + cName + ')') : '') + (details ? (' — ' + details) : '') + actorSuffix + (nowStr ? (' • ' + nowStr) : '');
+                    window._lastLocalAlertMutationTs = Date.now();
                     if (Array.isArray(pushAlertsLog)) {
                         pushAlertsLog.unshift(alertMsgNormal);
                         if (pushAlertsLog.length > 200) pushAlertsLog.length = 200;
                     }
+                    try {
+                        var _nk = (typeof normalizeAlertDismissKey === 'function') ? normalizeAlertDismissKey(alertMsgNormal) : alertMsgNormal.trim();
+                        if (userDismissedAlertsByUserId && typeof userDismissedAlertsByUserId === 'object') {
+                            Object.keys(userDismissedAlertsByUserId).forEach(function(_u) {
+                                if (userDismissedAlertsByUserId[_u]) {
+                                    delete userDismissedAlertsByUserId[_u][alertMsgNormal];
+                                    if (_nk) delete userDismissedAlertsByUserId[_u][_nk];
+                                }
+                            });
+                        }
+                    } catch (_eUnd) {}
                     if (typeof addArchiveEntry === 'function') {
                         addArchiveEntry(category || 'ביקורות', campKey || 'all', title, details || '', {
                             isReportUpdate: false,
@@ -26335,7 +26996,7 @@
 
     <script>
     (function() {
-      var KFIR_APP_VERSION = '5.4.244';
+      var KFIR_APP_VERSION = '5.4.255';
       var OFFLINE_QUEUE_KEY = 'rabanut_kfir_offline_queue_v1';
       var ERROR_REPORT_COUNT = 0;
 
@@ -29204,7 +29865,7 @@
     </div>
 
     <script id="v209-features-script">
-        // === v5.4.244: Deputy Commander (יהונתן סעיד), Selective Archive Cleanup, Thursday Pre-Shabbat Commanders Checklist ===
+        // === v5.4.255: Deputy Commander (יהונתן סעיד), Selective Archive Cleanup, Thursday Pre-Shabbat Commanders Checklist ===
         function isDeputyCommanderUser() {
             if (typeof currentUser === 'undefined' || !currentUser) return false;
             if (currentUser.isDeputyCommander === true || currentUser.role === 'deputy_commander') return true;
@@ -29876,6 +30537,315 @@
           wire();
         }
       })();
+    
+        // === v5.4.255: Universal Commander Questionnaire Builder (All Screens) ===
+        var UNIVERSAL_QUESTION_SCREENS = [
+            { key: 'kitchenettes', screenId: 'screen-kitchenettes', label: '🍽️ מטבחונים' },
+            { key: 'treklinim', screenId: 'screen-treklinim', label: '🏕️ טרקלינים' },
+            { key: 'torah', screenId: 'screen-torah', label: '📜 ספרי תורה' },
+            { key: 'tapash', screenId: 'screen-tapash', label: '🧹 טפ"ש' },
+            { key: 'eiruv', screenId: 'screen-checklist', label: '🪢 עירוב' },
+            { key: 'kaveret', screenId: 'screen-kaveret-inspection', label: '🏪 כוורת' },
+            { key: 'synagogue', screenId: 'screen-synagogue-cleaning', label: '🕍 בית כנסת' },
+            { key: 'friday', screenId: 'screen-friday-checklist', label: '🕯️ יום שישי' }
+        ];
+        var activeUniversalEditorScreenKey = 'kitchenettes';
+        var customQuestionDrafts = {};
+
+        function getCustomQuestionsList(screenKey) {
+            if (!customQuestionsByScreen || typeof customQuestionsByScreen !== 'object') customQuestionsByScreen = {};
+            if (!Array.isArray(customQuestionsByScreen[screenKey])) customQuestionsByScreen[screenKey] = [];
+            return customQuestionsByScreen[screenKey];
+        }
+
+        function getScreenKeyByScreenId(screenId) {
+            var hit = UNIVERSAL_QUESTION_SCREENS.find(function(s) { return s.screenId === screenId; });
+            return hit ? hit.key : '';
+        }
+
+        function renderUniversalQuestionsEditorPanel(panel) {
+            if (!panel) return;
+            var esc = function(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
+            var curKey = activeUniversalEditorScreenKey || 'kitchenettes';
+            var list = getCustomQuestionsList(curKey);
+            var curMeta = UNIVERSAL_QUESTION_SCREENS.find(function(s) { return s.key === curKey; }) || UNIVERSAL_QUESTION_SCREENS[0];
+
+            var tabsHtml = UNIVERSAL_QUESTION_SCREENS.map(function(sc) {
+                var cnt = getCustomQuestionsList(sc.key).length;
+                var active = sc.key === curKey;
+                return '<button type="button" onclick="switchUniversalEditorScreen(\'' + sc.key + '\')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-black border transition ' +
+                    (active ? 'bg-emerald-700 text-white border-emerald-800 shadow-xs' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-emerald-50') + '">' +
+                    sc.label + (cnt > 0 ? (' (' + cnt + ')') : '') + '</button>';
+            }).join('');
+
+            var rowsHtml = list.length === 0
+                ? '<div class="text-xs text-slate-500 text-center py-3 bg-slate-50 rounded-xl border border-dashed border-slate-300">עדיין לא נוספו שאלות מותאמות ל' + esc(curMeta.label) + '. הוסף שורה חדשה למטה 👇</div>'
+                : list.map(function(q, qi) {
+                    var optsStr = Array.isArray(q.followUpOptions) ? q.followUpOptions.join(', ') : '';
+                    var expMode = q.explainMode || 'if_no';
+                    var medMode = q.mediaMode || 'optional';
+                    return '<div class="p-2.5 rounded-2xl bg-slate-50 border border-emerald-200 space-y-2">' +
+                        '<div class="flex items-center gap-1.5">' +
+                            '<span class="text-[11px] font-black text-emerald-800 shrink-0">' + (qi + 1) + '.</span>' +
+                            '<input id="uq-edit-text-' + qi + '" type="text" value="' + esc(q.text) + '" class="flex-1 rounded-xl border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-bold">' +
+                            '<button type="button" onclick="saveUniversalQuestionEdit(\'' + curKey + '\', ' + qi + ')" class="px-2.5 py-1.5 rounded-xl bg-emerald-700 text-white font-black text-[11px]">שמור</button>' +
+                            '<button type="button" onclick="deleteUniversalQuestion(\'' + curKey + '\', ' + qi + ')" class="px-2 py-1.5 rounded-xl bg-rose-100 text-rose-700 font-black text-[11px]">🗑️</button>' +
+                        '</div>' +
+                        '<input id="uq-edit-opts-' + qi + '" type="text" value="' + esc(optsStr) + '" placeholder="אפשרויות המשך אם סומן תקין (רשות, מופרד בפסיק — למשל: בלילה רכה, בלילה עבה)" class="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-bold text-indigo-900">' +
+                        '<div class="grid grid-cols-2 gap-1.5 text-[11px]">' +
+                            '<select id="uq-edit-exp-' + qi + '" class="rounded-lg border border-slate-200 bg-white px-2 py-1 font-bold text-slate-700">' +
+                                '<option value="if_no"' + (expMode === 'if_no' ? ' selected' : '') + '>✍️ הסבר: ב"לא תקין"</option>' +
+                                '<option value="always"' + (expMode === 'always' ? ' selected' : '') + '>✍️ הסבר: תמיד</option>' +
+                                '<option value="none"' + (expMode === 'none' ? ' selected' : '') + '>✍️ הסבר: ללא</option>' +
+                            '</select>' +
+                            '<select id="uq-edit-med-' + qi + '" class="rounded-lg border border-slate-200 bg-white px-2 py-1 font-bold text-slate-700">' +
+                                '<option value="optional"' + (medMode === 'optional' ? ' selected' : '') + '>📷🎥 תמונה/סרטון: רשות</option>' +
+                                '<option value="if_no"' + (medMode === 'if_no' ? ' selected' : '') + '>📷🎥 תמונה/סרטון: ב"לא תקין"</option>' +
+                                '<option value="always"' + (medMode === 'always' ? ' selected' : '') + '>📷🎥 תמונה/סרטון: תמיד</option>' +
+                                '<option value="none"' + (medMode === 'none' ? ' selected' : '') + '>📷🎥 תמונה/סרטון: ללא</option>' +
+                            '</select>' +
+                        '</div>' +
+                    '</div>';
+                }).join('');
+
+            panel.innerHTML =
+                '<div class="space-y-3">' +
+                    '<div class="text-xs font-black text-emerald-950">בחר מסך להוספת / עריכת שאלות (מתעדכן מיד לכל המשתמשים):</div>' +
+                    '<div class="flex flex-wrap gap-1.5">' + tabsHtml + '</div>' +
+                    '<div class="space-y-2">' + rowsHtml + '</div>' +
+                    '<div class="p-3 rounded-2xl bg-emerald-50/80 border border-emerald-300 space-y-2">' +
+                        '<div class="text-xs font-black text-emerald-950">➕ הוסף שורה חדשה ל' + esc(curMeta.label) + ':</div>' +
+                        '<input id="uq-new-text" type="text" placeholder="כתוב את השאלה (למשל: האם הפריש חלה? / האם השיש נקי?)" class="w-full rounded-xl border border-emerald-300 bg-white px-3 py-2 text-xs font-bold">' +
+                        '<input id="uq-new-opts" type="text" placeholder="אפשרויות המשך אם סומן תקין (רשות, מופרד בפסיק — למשל: בלילה רכה, בלילה עבה)" class="w-full rounded-xl border border-emerald-200 bg-white px-3 py-1.5 text-[11px] font-bold text-indigo-900">' +
+                        '<div class="grid grid-cols-2 gap-1.5 text-[11px]">' +
+                            '<select id="uq-new-exp" class="rounded-xl border border-emerald-200 bg-white px-2 py-1.5 font-bold text-slate-700">' +
+                                '<option value="if_no" selected>✍️ הסבר: ב"לא תקין"</option>' +
+                                '<option value="always">✍️ הסבר: תמיד</option>' +
+                                '<option value="none">✍️ הסבר: ללא</option>' +
+                            '</select>' +
+                            '<select id="uq-new-med" class="rounded-xl border border-emerald-200 bg-white px-2 py-1.5 font-bold text-slate-700">' +
+                                '<option value="optional" selected>📷🎥 תמונה/סרטון: רשות</option>' +
+                                '<option value="if_no">📷🎥 תמונה/סרטון: ב"לא תקין"</option>' +
+                                '<option value="always">📷🎥 תמונה/סרטון: תמיד</option>' +
+                                '<option value="none">📷🎥 תמונה/סרטון: ללא</option>' +
+                            '</select>' +
+                        '</div>' +
+                        '<button type="button" onclick="addUniversalQuestion(\'' + curKey + '\')" class="w-full py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-black text-xs shadow">+ הוסף שאלה לשאלון</button>' +
+                    '</div>' +
+                '</div>';
+        }
+
+        function switchUniversalEditorScreen(screenKey) {
+            activeUniversalEditorScreenKey = screenKey || 'kitchenettes';
+            var panel = document.getElementById('cmd-panel-cmd-custom-questions');
+            if (panel) renderUniversalQuestionsEditorPanel(panel);
+        }
+
+        function addUniversalQuestion(screenKey) {
+            var tEl = document.getElementById('uq-new-text');
+            var oEl = document.getElementById('uq-new-opts');
+            var eEl = document.getElementById('uq-new-exp');
+            var mEl = document.getElementById('uq-new-med');
+            var txt = tEl ? tEl.value.trim() : '';
+            if (!txt) return showToast('נא לכתוב נוסח לשאלה החדשה');
+            var opts = oEl ? oEl.value.split(/[,،/|]+/).map(function(x) { return x.trim(); }).filter(Boolean) : [];
+            var list = getCustomQuestionsList(screenKey);
+            list.push({
+                id: 'uq_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+                text: txt,
+                followUpOptions: opts,
+                explainMode: eEl ? eEl.value : 'if_no',
+                mediaMode: mEl ? mEl.value : 'optional'
+            });
+            if (typeof saveStateSafely === 'function') saveStateSafely();
+            if (typeof saveSharedStateToCloud === 'function') saveSharedStateToCloud();
+            switchUniversalEditorScreen(screenKey);
+            if (typeof showToast === 'function') showToast('השאלה נוספה וסונכרנה לכל המשתמשים ✓');
+        }
+
+        function saveUniversalQuestionEdit(screenKey, idx) {
+            var list = getCustomQuestionsList(screenKey);
+            if (!list[idx]) return;
+            var tEl = document.getElementById('uq-edit-text-' + idx);
+            var oEl = document.getElementById('uq-edit-opts-' + idx);
+            var eEl = document.getElementById('uq-edit-exp-' + idx);
+            var mEl = document.getElementById('uq-edit-med-' + idx);
+            var txt = tEl ? tEl.value.trim() : '';
+            if (!txt) return showToast('נוסח השאלה לא יכול להיות ריק');
+            var opts = oEl ? oEl.value.split(/[,،/|]+/).map(function(x) { return x.trim(); }).filter(Boolean) : [];
+            list[idx].text = txt;
+            list[idx].followUpOptions = opts;
+            list[idx].explainMode = eEl ? eEl.value : 'if_no';
+            list[idx].mediaMode = mEl ? mEl.value : 'optional';
+            if (typeof saveStateSafely === 'function') saveStateSafely();
+            if (typeof saveSharedStateToCloud === 'function') saveSharedStateToCloud();
+            switchUniversalEditorScreen(screenKey);
+            if (typeof showToast === 'function') showToast('השאלה עודכנה ✓');
+        }
+
+        function deleteUniversalQuestion(screenKey, idx) {
+            var list = getCustomQuestionsList(screenKey);
+            if (!list[idx]) return;
+            list.splice(idx, 1);
+            if (typeof saveStateSafely === 'function') saveStateSafely();
+            if (typeof saveSharedStateToCloud === 'function') saveSharedStateToCloud();
+            switchUniversalEditorScreen(screenKey);
+            if (typeof showToast === 'function') showToast('השאלה נמחקה');
+        }
+
+        function getCustomQuestionDraft(screenKey, qId) {
+            if (!customQuestionDrafts[screenKey]) customQuestionDrafts[screenKey] = {};
+            if (!customQuestionDrafts[screenKey][qId]) {
+                customQuestionDrafts[screenKey][qId] = { status: '', subAnswer: '', explanation: '', mediaName: '', mediaData: '', mediaType: '' };
+            }
+            return customQuestionDrafts[screenKey][qId];
+        }
+
+        function setCustomQuestionStatus(screenKey, qId, status) {
+            var d = getCustomQuestionDraft(screenKey, qId);
+            d.status = status;
+            if (status !== 'תקין') d.subAnswer = '';
+            renderCustomQuestionsSlot(screenKey);
+        }
+
+        function setCustomQuestionSubAnswer(screenKey, qId, optIdx) {
+            var list = getCustomQuestionsList(screenKey);
+            var q = list.find(function(x) { return x && x.id === qId; });
+            var val = (q && Array.isArray(q.followUpOptions) && q.followUpOptions[optIdx]) ? q.followUpOptions[optIdx] : '';
+            var d = getCustomQuestionDraft(screenKey, qId);
+            d.subAnswer = val;
+            renderCustomQuestionsSlot(screenKey);
+        }
+
+        function setCustomQuestionExplanation(screenKey, qId, val) {
+            var d = getCustomQuestionDraft(screenKey, qId);
+            d.explanation = String(val || '');
+        }
+
+        function handleCustomQuestionMediaInput(input, screenKey, qId) {
+            if (!input || !input.files || !input.files[0]) return;
+            var file = input.files[0];
+            var d = getCustomQuestionDraft(screenKey, qId);
+            d.mediaName = file.name || ('media_' + Date.now());
+            d.mediaType = String(file.type || '');
+            if (d.mediaType.indexOf('image/') === 0) {
+                var reader = new FileReader();
+                reader.onload = function(ev) {
+                    var rawUrl = (ev && ev.target && ev.target.result) ? ev.target.result : '';
+                    if (typeof compressChecklistImageDataUrl === 'function') {
+                        compressChecklistImageDataUrl(rawUrl, function(finalUrl) {
+                            d.mediaData = finalUrl;
+                            renderCustomQuestionsSlot(screenKey);
+                            if (typeof showToast === 'function') showToast('📷 התמונה צורפה בהצלחה ✓');
+                        });
+                    } else {
+                        d.mediaData = rawUrl;
+                        renderCustomQuestionsSlot(screenKey);
+                    }
+                };
+                reader.readAsDataURL(file);
+            } else {
+                d.mediaData = '';
+                renderCustomQuestionsSlot(screenKey);
+                if (typeof showToast === 'function') showToast('🎥 הסרטון צורף בהצלחה (' + d.mediaName + ') ✓');
+            }
+        }
+
+        function renderCustomQuestionsSlot(screenKey) {
+            var slot = document.getElementById('custom-qs-slot-' + screenKey);
+            if (!slot) return;
+            var list = getCustomQuestionsList(screenKey);
+            if (!list.length) {
+                slot.innerHTML = '';
+                return;
+            }
+            var esc = function(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
+            slot.innerHTML =
+                '<div class="p-3.5 rounded-2xl bg-indigo-50/70 border border-indigo-200 space-y-2.5">' +
+                    '<div class="text-xs font-black text-indigo-950 flex items-center justify-between">' +
+                        '<span>📝 שאלות נוספות מהמפקד (' + list.length + ')</span>' +
+                    '</div>' +
+                    list.map(function(q, qi) {
+                        var d = getCustomQuestionDraft(screenKey, q.id);
+                        var isOk = d.status === 'תקין';
+                        var isBad = d.status === 'לא תקין';
+                        var opts = Array.isArray(q.followUpOptions) ? q.followUpOptions : [];
+                        var showExplain = (q.explainMode === 'always') || (q.explainMode === 'if_no' && isBad);
+                        var showMedia = (q.mediaMode === 'always') || (q.mediaMode === 'optional') || (q.mediaMode === 'if_no' && isBad);
+                        var qIdSafe = esc(q.id);
+                        return '<div class="p-3 rounded-2xl border space-y-2 ' + (isOk ? 'bg-emerald-50 border-emerald-300' : (isBad ? 'bg-rose-50 border-rose-300' : 'bg-white border-slate-200')) + '">' +
+                            '<div class="font-black text-xs text-slate-900">' + (qi + 1) + '. ' + esc(q.text) + '</div>' +
+                            '<div class="grid grid-cols-2 gap-2">' +
+                                '<button type="button" onclick="setCustomQuestionStatus(\'' + screenKey + '\', \'' + qIdSafe + '\', \'תקין\')" class="py-2 rounded-xl font-black text-xs border transition ' + (isOk ? 'bg-emerald-600 text-white border-emerald-700 shadow' : 'bg-white text-slate-700 border-slate-300') + '">✔️ תקין</button>' +
+                                '<button type="button" onclick="setCustomQuestionStatus(\'' + screenKey + '\', \'' + qIdSafe + '\', \'לא תקין\')" class="py-2 rounded-xl font-black text-xs border transition ' + (isBad ? 'bg-rose-600 text-white border-rose-700 shadow' : 'bg-white text-slate-700 border-slate-300') + '">❌ לא תקין</button>' +
+                            '</div>' +
+                            ((isOk && opts.length > 0) ? (
+                                '<div class="pt-1.5 border-t border-emerald-200 space-y-1.5">' +
+                                    '<div class="text-[11px] font-black text-indigo-900">👇 בחר פירוט:</div>' +
+                                    '<div class="flex flex-wrap gap-1.5">' +
+                                        opts.map(function(opt, oi) {
+                                            var active = d.subAnswer === opt;
+                                            return '<button type="button" onclick="setCustomQuestionSubAnswer(\'' + screenKey + '\', \'' + qIdSafe + '\', ' + oi + ')" class="px-3 py-1.5 rounded-xl font-black text-xs border transition ' + (active ? 'bg-indigo-700 text-white border-indigo-800 shadow' : 'bg-white text-indigo-900 border-indigo-200') + '">' + esc(opt) + '</button>';
+                                        }).join('') +
+                                    '</div>' +
+                                '</div>'
+                            ) : '') +
+                            (showExplain ? (
+                                '<div class="pt-1">' +
+                                    '<input type="text" value="' + esc(d.explanation) + '" oninput="setCustomQuestionExplanation(\'' + screenKey + '\', \'' + qIdSafe + '\', this.value)" placeholder="✍️ הוסף הסבר..." class="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-bold text-slate-900">' +
+                                '</div>'
+                            ) : '') +
+                            (showMedia ? (
+                                '<div class="pt-1 space-y-1.5">' +
+                                    '<label class="w-full py-2 px-3 rounded-xl bg-white border-2 border-dashed border-indigo-300 text-indigo-900 font-black text-xs flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 transition">' +
+                                        '<span>📷🎥</span><span>' + (d.mediaName ? ('החלף קובץ (' + esc(d.mediaName) + ')') : 'הוסף תמונה או סרטון') + '</span>' +
+                                        '<input type="file" accept="image/*,video/*" capture="environment" onclick="this.value=null; if (typeof suppressBackgroundAutoExitTemporarily === \'function\') suppressBackgroundAutoExitTemporarily();" onchange="handleCustomQuestionMediaInput(this, \'' + screenKey + '\', \'' + qIdSafe + '\')" class="sr-only">' +
+                                    '</label>' +
+                                    (d.mediaData ? ('<img src="' + d.mediaData + '" class="w-16 h-16 rounded-xl object-cover border border-emerald-300">') : (d.mediaName ? ('<div class="text-[11px] font-black text-emerald-700">🎥 קובץ מצורף: ' + esc(d.mediaName) + '</div>') : '')) +
+                                '</div>'
+                            ) : '') +
+                        '</div>';
+                    }).join('') +
+                '</div>';
+        }
+
+        function renderCustomQuestionsForScreen(screenId) {
+            var key = getScreenKeyByScreenId(screenId);
+            if (key) renderCustomQuestionsSlot(key);
+        }
+
+        function collectActiveCustomQuestionsIntoMeta(extraMeta) {
+            var key = getScreenKeyByScreenId(window._activeScreenIdForCustomQs || '');
+            if (!key) return extraMeta;
+            var list = getCustomQuestionsList(key);
+            if (!list.length) return extraMeta;
+            var out = extraMeta ? Object.assign({}, extraMeta) : {};
+            var snap = Array.isArray(out.itemsSnapshot) ? out.itemsSnapshot.slice() : [];
+            var photos = Array.isArray(out.photos) ? out.photos.slice() : [];
+            var anyAnswered = false;
+            list.forEach(function(q) {
+                var d = getCustomQuestionDraft(key, q.id);
+                if (!d.status && !d.explanation && !d.mediaName) return;
+                anyAnswered = true;
+                var statusLbl = d.status || 'לא סומן';
+                if (d.subAnswer) statusLbl += ' (' + d.subAnswer + ')';
+                snap.push({
+                    q: '📝 ' + q.text,
+                    status: statusLbl,
+                    reason: d.explanation || (d.mediaName ? ('קובץ מצורף: ' + d.mediaName) : '')
+                });
+                if (d.mediaData) {
+                    photos.push({ label: q.text, dataUrl: d.mediaData });
+                }
+            });
+            if (anyAnswered) {
+                out.itemsSnapshot = snap;
+                out.photos = photos;
+                customQuestionDrafts[key] = {};
+            }
+            return out;
+        }
+
     </script>
 
 </body>
