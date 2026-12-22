@@ -424,7 +424,7 @@
         body {
             padding-bottom: calc(7.5rem + env(safe-area-inset-bottom, 0px));
         }
-        /* v5.4.334: Universal safe-area clearance for ALL modals on Android 3-button / gesture nav & notch */
+        /* v5.4.337: Universal safe-area clearance for ALL modals on Android 3-button / gesture nav & notch */
         [id$="-modal"].fixed.inset-0:not(#fullscreen-media-modal),
         #force-update-overlay.fixed.inset-0,
         #exit-confirm-modal.fixed.inset-0,
@@ -750,7 +750,7 @@
             will-change: transform;
         }
     
-    /* ==================== KFIR APPEARANCE STUDIO: 1, 2, 3, 6 (v5.4.334) ==================== */
+    /* ==================== KFIR APPEARANCE STUDIO: 1, 2, 3, 6 (v5.4.337) ==================== */
     html[data-kfir-theme="emerald"] .kfir-gradient,
     html[data-kfir-theme="emerald"] #app-header {
       background: linear-gradient(135deg, #064e3b 0%, #0f172a 55%, #065f46 100%) !important;
@@ -828,7 +828,7 @@
     <div id="login-gate-overlay" dir="rtl" lang="he" data-i18n-ignore="true" class="fixed inset-0 z-[9999] kfir-gradient flex flex-col items-center justify-center p-5 text-white">
         <div class="w-full max-w-sm bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-6 shadow-2xl">
             <div class="flex flex-col items-center text-center mb-6">
-                <span class="text-[11px] font-black bg-amber-400 text-slate-950 px-3 py-0.5 rounded-full mb-2">בא"ח 900 • v5.4.334</span>
+                <span class="text-[11px] font-black bg-amber-400 text-slate-950 px-3 py-0.5 rounded-full mb-2">בא"ח 900 • v5.4.337</span>
                 <h1 class="text-2xl font-black tracking-tight">רבנות בא"ח כפיר</h1>
                 <p class="text-xs text-blue-200 mt-1">כניסה מאובטחת • מערכת ניהול, בקרה וכשרות</p>
             </div>
@@ -1091,7 +1091,7 @@
                             <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
                             <span id="monthly-graph-period-badge">תמונת מצב חודשית</span>
                         </span>
-                        <h2 class="text-sm font-extrabold text-slate-800 mt-1">מדד חודשי • מזגנים, הדרכות ותא"ח</h2>
+                        <h2 id="monthly-graph-title" class="text-sm font-extrabold text-slate-800 mt-1">מדד חודשי • מזגנים והדרכות</h2>
                     </div>
                     <div class="relative w-12 h-12 flex items-center justify-center shrink-0">
                         <svg class="w-12 h-12 drop-shadow-sm" viewBox="0 0 80 80">
@@ -1108,7 +1108,7 @@
                         <span id="monthly-overall-percent-text" class="absolute text-sm font-black text-emerald-900">0%</span>
                     </div>
                 </div>
-                <div class="grid grid-cols-3 gap-1.5 pt-2 border-t border-emerald-100/80 text-center">
+                <div id="monthly-graph-cards-grid" class="grid grid-cols-2 gap-1.5 pt-2 border-t border-emerald-100/80 text-center">
                     <div class="bg-white/90 rounded-xl p-2 border border-emerald-100 shadow-sm">
                         <div class="text-[10px] font-bold text-slate-500 truncate">❄️ מזגנים</div>
                         <div id="monthly-ac-score" class="text-sm font-black text-emerald-800">0%</div>
@@ -1123,7 +1123,7 @@
                             <div id="monthly-mash-bar" class="h-full bg-gradient-to-l from-teal-600 to-emerald-400 rounded-full transition-all duration-700" style="width: 0%"></div>
                         </div>
                     </div>
-                    <div class="bg-white/90 rounded-xl p-2 border border-emerald-100 shadow-sm">
+                    <div id="monthly-taach-card" class="hidden bg-white/90 rounded-xl p-2 border border-emerald-100 shadow-sm">
                         <div class="text-[10px] font-bold text-slate-500 truncate">🧰 תיק תא"ח</div>
                         <div id="monthly-extra-score" class="text-sm font-black text-emerald-800">0%</div>
                         <div class="w-full h-1.5 bg-slate-100 rounded-full mt-1 overflow-hidden">
@@ -3389,7 +3389,7 @@
                     <div class="w-12 h-12 rounded-2xl kfir-gradient text-amber-300 flex items-center justify-center text-xl">⚙️</div>
                     <div>
                         <h2 class="text-base font-black text-slate-800">הגדרות ופרטי מערכת</h2>
-                        <p class="text-xs text-blue-600 font-bold">גרסת אפליקציה: v5.4.334 • בא"ח כפיר 900</p>
+                        <p class="text-xs text-blue-600 font-bold">גרסת אפליקציה: v5.4.337 • בא"ח כפיר 900</p>
                     </div>
                 </div>
                 <div class="bg-slate-50 rounded-2xl p-3 text-xs space-y-1.5 border border-slate-200">
@@ -3411,7 +3411,7 @@
                     </div>
                 </div>
 
-                <!-- 1, 2, 3, 6: עיצוב ותצוגה אישית (v5.4.334) -->
+                <!-- 1, 2, 3, 6: עיצוב ותצוגה אישית (v5.4.337) -->
                 <div id="settings-kfir-appearance-box" data-i18n-ignore="true" class="bg-indigo-50/70 rounded-2xl p-3.5 border border-indigo-200 space-y-2.5 text-xs">
                     <div class="flex items-center justify-between gap-2">
                         <span class="font-black text-indigo-950">🎨 עיצוב ותצוגה אישית</span>
@@ -3670,7 +3670,7 @@
                 <div id="settings-version-history-box" class="bg-blue-50/70 rounded-2xl p-3.5 border border-blue-200 space-y-2 text-xs">
                     <div class="font-black text-blue-950 flex items-center justify-between">
                         <span>🚀 התקדמות ושינויים בגרסאות</span>
-                        <span class="bg-amber-400 text-slate-950 px-2 py-0.5 rounded-full text-[10px]">v5.4.334 עדכני</span>
+                        <span class="bg-amber-400 text-slate-950 px-2 py-0.5 rounded-full text-[10px]">v5.4.337 עדכני</span>
                     </div>
                     <div class="space-y-1.5 text-[11px] text-slate-700">
                         <div class="p-2 rounded-xl bg-white border border-amber-200">
@@ -3688,7 +3688,7 @@
                             </ul>
                         </div>
                         <div class="p-2 rounded-xl bg-white border border-blue-100">
-                            <div class="font-black text-blue-900">v5.4.334 • עדכון מתקדם (היום)</div>
+                            <div class="font-black text-blue-900">v5.4.337 • עדכון מתקדם (היום)</div>
                             <ul class="list-disc pr-4 mt-1 space-y-0.5 font-medium">
                                 <li>עריכת שמות בתי הכנסת במנהלים + הוספת <strong>בית הכנסת נצח נוב</strong> ואיפוס ספרי תורה ל"ללא שיבוץ".</li>
                                 <li>טפ"ש סעיף 1: רשימת קטניות ניתנת לעריכה + צילום תמונה חיה לכל קטניה.</li>
@@ -3719,7 +3719,7 @@
     <div id="updates-ticker-bar" class="fixed bottom-20 left-0 right-0 max-w-[400px] mx-auto ticker-bar-aurora text-amber-300 text-[11px] font-bold py-1 px-4 text-center z-20 border-t border-blue-400/70 overflow-hidden rounded-t-xl">
         <div id="updates-ticker-wrap" class="flex items-center justify-center gap-1.5 whitespace-nowrap min-w-0 max-w-full overflow-hidden">
             <span class="ticker-sparkle-icon shrink-0">✨</span>
-            <span id="updates-ticker-text" dir="rtl" class="inline-block min-w-0 max-w-full overflow-hidden" style="unicode-bidi: isolate; text-overflow: clip;">📢 ברוכים הבאים למערכת רבנות בא"ח כפיר • גרסה <bdi dir="ltr">v5.4.334</bdi></span>
+            <span id="updates-ticker-text" dir="rtl" class="inline-block min-w-0 max-w-full overflow-hidden" style="unicode-bidi: isolate; text-overflow: clip;">📢 ברוכים הבאים למערכת רבנות בא"ח כפיר • גרסה <bdi dir="ltr">v5.4.337</bdi></span>
             <span class="ticker-sparkle-icon shrink-0">✨</span>
         </div>
     </div>
@@ -4479,7 +4479,7 @@
             updatedAt: 0
         };
         var customTickerAnnouncements = [
-            '📢 ברוכים הבאים למערכת רבנות בא"ח כפיר • גרסה v5.4.334',
+            '📢 ברוכים הבאים למערכת רבנות בא"ח כפיר • גרסה v5.4.337',
             '🏪 כוורת: בפלס ביקורת בשרייה • בבקעות ביקורת חלבייה (נוהל רבצ"ר 05-03-04)'
         ];
 
@@ -4660,8 +4660,8 @@
                     if (Array.isArray(parsed.thursdayCmdChecklistItems) && parsed.thursdayCmdChecklistItems.length > 0) thursdayCmdChecklistItems = parsed.thursdayCmdChecklistItems.slice();
                     if (Array.isArray(parsed.thursdayCmdCustomWindows)) thursdayCmdCustomWindows = parsed.thursdayCmdCustomWindows.slice();
                     if (parsed.dailyChecklistLogs && typeof parsed.dailyChecklistLogs === 'object') dailyChecklistLogs = parsed.dailyChecklistLogs;
-                    // v5.4.334: Moved weekly evidence check below so systemArchiveLog is loaded first
-                    if (parsed.fridayChecklistOverride && typeof parsed.fridayChecklistOverride === 'object') fridayChecklistOverride = parsed.fridayChecklistOverride;
+                    // v5.4.337: Moved weekly evidence check below so systemArchiveLog is loaded first
+                    if (parsed.fridayChecklistOverride && typeof parsed.fridayChecklistOverride === 'object') { fridayChecklistOverride = parsed.fridayChecklistOverride; if (typeof updateFridayChecklistVisibility === 'function') updateFridayChecklistVisibility(); }
                     if (Array.isArray(parsed.weeklyQuizHistory)) weeklyQuizHistory = parsed.weeklyQuizHistory;
                     if (typeof refreshModuleInfoButtons === 'function') refreshModuleInfoButtons();
             if (typeof updateDailyChecklistDashboardCard === 'function') updateDailyChecklistDashboardCard(); if (typeof updateFridayChecklistVisibility === 'function') updateFridayChecklistVisibility();
@@ -5060,7 +5060,7 @@
             saveOfflineQueueState();
             updateOfflineSyncPill();
             if (wasPending && typeof showToast === 'function') {
-                /* v5.4.334: silent sync on reconnect/refresh without noisy toast */
+                /* v5.4.337: silent sync on reconnect/refresh without noisy toast */
             }
         }
         function flushOfflineQueue() {
@@ -5094,7 +5094,7 @@
                     }
                 }
                 var payload = buildSharedStatePayload();
-                // v5.4.334: Only advance lastSyncedTimestamp from verified server responses so &since never hides newer remote inspections
+                // v5.4.337: Only advance lastSyncedTimestamp from verified server responses so &since never hides newer remote inspections
                 var jsonStr = JSON.stringify(payload);
                 try {
                     localStorage.setItem(APP_STORAGE_KEY, jsonStr);
@@ -5209,7 +5209,7 @@
                     if (typeof parsed.campScores[c] === 'number') campScores[c] = parsed.campScores[c];
                 });
             }
-            // v5.4.334: Moved enforceCampScoreConsistency() below so systemArchiveLog is loaded first
+            // v5.4.337: Moved enforceCampScoreConsistency() below so systemArchiveLog is loaded first
             if (parsed.campMissingItems && typeof parsed.campMissingItems === 'object') {
                 ['peles', 'bekaot', 'saara'].forEach(function(c) {
                     if (Array.isArray(parsed.campMissingItems[c])) campMissingItems[c] = parsed.campMissingItems[c];
@@ -5323,12 +5323,14 @@
                         if (!u || typeof u.name !== 'string' || typeof u.id !== 'string') return false;
                         var uid = normalizeAuthId(u.id);
                         if (BUILTIN_DEMO_USER_IDS[uid] || normalizeAuthName(u.name) === 'בדיקה') return false;
-                        if (deletedUserIdsMap[uid]) return false;
-                        if (delMap[uid] && (nowDelMs - delMap[uid]) < 180000) return false;
+                        var uAddedAt = Number(u.addedAt || 0);
+                        if (deletedUserIdsMap[uid] && !(uAddedAt > Number(deletedUserIdsMap[uid] || 0))) return false;
+                        if (deletedUserIdsMap[uid] && uAddedAt > Number(deletedUserIdsMap[uid] || 0)) delete deletedUserIdsMap[uid];
+                        if (delMap[uid] && (nowDelMs - delMap[uid]) < 180000 && !(uAddedAt > delMap[uid])) return false;
                         return true;
                     })
                     .map(function(u) {
-                        return { name: normalizeAuthName(u.name), id: normalizeAuthId(u.id), role: u.role || 'mashgiach', shift: (u.role === 'mashgiach' && u.shift) ? String(u.shift) : '', releaseDate: normalizeReleaseDate(u.releaseDate) };
+                        return { name: normalizeAuthName(u.name), id: normalizeAuthId(u.id), role: u.role || 'mashgiach', shift: (u.role === 'mashgiach' && u.shift) ? String(u.shift) : '', releaseDate: normalizeReleaseDate(u.releaseDate), addedAt: Number(u.addedAt || 0) };
                     });
                 if (valid.length > 0) {
                     authorizedUsers = valid;
@@ -5976,7 +5978,7 @@
         // ציונים ופערים כולל בדיקת ספר תורה בכל המחנות
         var campScores = { peles: 0, bekaot: 0, saara: 0 };
         var lastWeeklyResetAt = 0;
-        var cleanSlateResetAt = 1797864000000; // v5.4.334: post-clean-slate floor so new reports always save to cloud
+        var cleanSlateResetAt = 1797864000000; // v5.4.337: post-clean-slate floor so new reports always save to cloud
         var deletedArchiveIdsMap = {};
         var quarterlyCooksTarget = 10;
         var monthlyMashgichimTarget = 10;
@@ -7867,32 +7869,88 @@
                         errEl.textContent = 'בודק הרשאות עדכניות מול הענן...';
                         errEl.classList.remove('hidden');
                     }
-                    var sep = sharedSyncUrl.indexOf('?') !== -1 ? '&' : '?';
-                    fetch(sharedSyncUrl + sep + 'action=load&_t=' + Date.now())
-                        .then(function(r) { return r.text(); })
-                        .then(function(rawText) {
-                            try {
-                                var parsed = rawText ? JSON.parse(rawText) : null;
-                                if (parsed && typeof applyParsedStateObject === 'function') {
-                                    applyParsedStateObject(parsed);
+                    var loginEndpoint = sharedSyncUrl.trim();
+                    var fallbackLoadLogin = function() {
+                        var sep = loginEndpoint.indexOf('?') !== -1 ? '&' : '?';
+                        return fetch(loginEndpoint + sep + 'action=load&_t=' + Date.now())
+                            .then(function(r) { return r.text(); })
+                            .then(function(rawText) {
+                                try {
+                                    var parsed = rawText ? JSON.parse(rawText) : null;
+                                    if (parsed && parsed.ok !== false && typeof applyParsedStateObject === 'function') {
+                                        applyParsedStateObject(parsed);
+                                    }
+                                } catch (e) {}
+                                var retryFound = findMatchingUser(authorizedUsers);
+                                if (retryFound) {
+                                    completeLoginForUser(retryFound, rememberEl, retryFound.name, retryFound.id);
+                                } else {
+                                    try { localStorage.removeItem(LOGIN_REMEMBER_KEY); } catch (e) {}
+                                    if (errEl) {
+                                        errEl.textContent = 'אין הרשאת כניסה! המשתמש אינו מופיע ברשימת המשתמשים המאושרים (יש לוודא שם ומ.א. תקינים).';
+                                        errEl.classList.remove('hidden');
+                                    }
                                 }
-                            } catch (e) {}
-                            var retryFound = findMatchingUser(authorizedUsers);
-                            if (retryFound) {
-                                completeLoginForUser(retryFound, rememberEl, retryFound.name, retryFound.id);
-                            } else {
+                            });
+                    };
+
+                    // v5.4.337: Authenticate directly via server auth_login endpoint (works even when STRICT_AUTH_ENABLED=true blocks unauthenticated GET)
+                    fetch(loginEndpoint, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify({
+                            type: 'auth_login',
+                            id: idVal,
+                            name: nameVal
+                        })
+                    })
+                        .then(function(r) { return r.json(); })
+                        .then(function(res) {
+                            if (res && res.ok && res.authToken && res.user) {
+                                if (typeof setAuthSessionToken === 'function') setAuthSessionToken(res.authToken);
+                                var srvUser = {
+                                    name: normalizeAuthName(res.user.name || nameVal),
+                                    id: normalizeAuthId(res.user.id || idVal),
+                                    role: res.user.role || 'mashgiach',
+                                    shift: res.user.shift ? String(res.user.shift) : '',
+                                    releaseDate: normalizeReleaseDate(res.user.releaseDate)
+                                };
+                                if (typeof deletedUserIdsMap === 'object' && deletedUserIdsMap) delete deletedUserIdsMap[srvUser.id];
+                                if (typeof recentlyDeletedUserIds === 'object' && recentlyDeletedUserIds) delete recentlyDeletedUserIds[srvUser.id];
+                                var exI = authorizedUsers.findIndex(function(u) { return normalizeAuthId(u.id) === srvUser.id; });
+                                if (exI !== -1) {
+                                    authorizedUsers[exI] = Object.assign({}, authorizedUsers[exI], srvUser);
+                                    srvUser = authorizedUsers[exI];
+                                } else {
+                                    authorizedUsers.push(srvUser);
+                                }
+                                completeLoginForUser(srvUser, rememberEl, srvUser.name, srvUser.id, true);
+                                return;
+                            }
+                            if (res && res.revoked && res.error === 'released') {
                                 try { localStorage.removeItem(LOGIN_REMEMBER_KEY); } catch (e) {}
                                 if (errEl) {
-                                    errEl.textContent = 'אין הרשאת כניסה! המשתמש אינו מופיע ברשימת המשתמשים המאושרים (יש לוודא שם ומ.א. תקינים).';
+                                    errEl.textContent = 'תאריך השחרור שלך חלף (' + formatReleaseDateHeb(res.releaseDate) + ') — הגישה למערכת בוטלה אוטומטית.';
                                     errEl.classList.remove('hidden');
                                 }
+                                return;
                             }
+                            if (res && res.error === 'rate_limited') {
+                                if (errEl) {
+                                    errEl.textContent = 'בוצעו יותר מדי ניסיונות התחברות. אנא המתן מעט ונסה שוב.';
+                                    errEl.classList.remove('hidden');
+                                }
+                                return;
+                            }
+                            return fallbackLoadLogin();
                         })
                         .catch(function() {
-                            if (errEl) {
-                                errEl.textContent = 'שגיאת רשת בבדיקת המשתמש מול הענן. נסה שוב.';
-                                errEl.classList.remove('hidden');
-                            }
+                            return fallbackLoadLogin().catch(function() {
+                                if (errEl) {
+                                    errEl.textContent = 'שגיאת רשת בבדיקת המשתמש מול הענן. נסה שוב.';
+                                    errEl.classList.remove('hidden');
+                                }
+                            });
                         });
                     return;
                 }
@@ -7916,7 +7974,7 @@
             }
         }
 
-        function completeLoginForUser(found, rememberEl, nameVal, idVal) {
+        function completeLoginForUser(found, rememberEl, nameVal, idVal, skipTokenRequest) {
             try {
                 var gate = document.getElementById('login-gate-overlay');
                 var errEl = document.getElementById('login-error-msg');
@@ -7976,7 +8034,7 @@
                 if (typeof maybeAutoPromptCapacitorNotifications === 'function') maybeAutoPromptCapacitorNotifications();
                 if (typeof checkDailyChecklistShiftReminder === 'function') checkDailyChecklistShiftReminder();
                 if (typeof refreshPushPermissionBarUI === 'function') refreshPushPermissionBarUI();
-                if (typeof requestServerAuthToken === 'function') requestServerAuthToken(found);
+                if (!skipTokenRequest && typeof requestServerAuthToken === 'function') requestServerAuthToken(found);
                 if (typeof waitForCloudAndChartsReady === 'function') {
                     waitForCloudAndChartsReady();
                 } else if (typeof syncStateFromServer === 'function') {
@@ -9088,7 +9146,7 @@
                 return;
             }
 
-            // v5.4.334: Always close manual crop modal or enlarged photo lightbox FIRST (never the modal behind it!)
+            // v5.4.337: Always close manual crop modal or enlarged photo lightbox FIRST (never the modal behind it!)
             var fsMediaTop = document.getElementById('fullscreen-media-modal');
             if (fsMediaTop && !fsMediaTop.classList.contains('hidden')) {
                 if (typeof closeFullscreenMedia === 'function') closeFullscreenMedia();
@@ -10609,7 +10667,7 @@
             }
             enforceCampScoreConsistency();
             if (!skipSave) saveStateSafely(true);
-            var adminAdjust = 0; // v5.4.334: תא"ח בגרף חודשי בלבד
+            var adminAdjust = 0; // v5.4.337: תא"ח בגרף חודשי בלבד
             var p = Math.max(0, campScores.peles - adminAdjust);
             var b = campScores.bekaot;
             var s = campScores.saara;
@@ -10809,7 +10867,8 @@
                 taachPct = (typeof calculateBothTaachBagsScore === 'function') ? Math.max(0, Math.min(100, Number(calculateBothTaachBagsScore() || 100))) : 100;
             }
 
-            var parts = [acPct, mashPct, taachPct];
+            var isCmdForMonthly = (typeof hasCommanderAccess === 'function' && hasCommanderAccess());
+            var parts = isCmdForMonthly ? [acPct, mashPct, taachPct] : [acPct, mashPct];
             var overall = Math.round(parts.reduce(function(a, b) { return a + b; }, 0) / parts.length);
 
             return {
@@ -10886,7 +10945,17 @@
                 if (mRing) mRing.style.strokeDashoffset = 201 - (201 * m.overall) / 100;
                 setBar('monthly-ac-score', 'monthly-ac-bar', m.acPct);
                 setBar('monthly-mash-score', 'monthly-mash-bar', m.mashPct);
-                setBar('monthly-extra-score', 'monthly-extra-bar', m.taachPct);
+                var isCmdMonthlyUI = (typeof hasCommanderAccess === 'function' && hasCommanderAccess());
+                var mTitleEl = document.getElementById('monthly-graph-title');
+                var mGridEl = document.getElementById('monthly-graph-cards-grid');
+                var mTaachCard = document.getElementById('monthly-taach-card');
+                if (mTitleEl) mTitleEl.textContent = isCmdMonthlyUI ? 'מדד חודשי • מזגנים, הדרכות ותא"ח' : 'מדד חודשי • מזגנים והדרכות';
+                if (mGridEl) {
+                    mGridEl.classList.toggle('grid-cols-3', isCmdMonthlyUI);
+                    mGridEl.classList.toggle('grid-cols-2', !isCmdMonthlyUI);
+                }
+                if (mTaachCard) mTaachCard.classList.toggle('hidden', !isCmdMonthlyUI);
+                if (isCmdMonthlyUI) setBar('monthly-extra-score', 'monthly-extra-bar', m.taachPct);
 
                 var q = computeQuarterlyGraphStats();
                 var qBadge = document.getElementById('quarterly-graph-period-badge');
@@ -11139,7 +11208,7 @@
 
             var campLabels = { peles: 'מחנה פלס', bekaot: 'מחנה בקעות', saara: 'מחנה סערה' };
             if (typeof enforceCampScoreConsistency === 'function') enforceCampScoreConsistency();
-            var adminAdjust = 0; // v5.4.334: תא"ח בגרף חודשי בלבד
+            var adminAdjust = 0; // v5.4.337: תא"ח בגרף חודשי בלבד
             var effectivePeles = Math.max(0, campScores.peles - adminAdjust);
             var filterForUser = function(arr) { return (arr || []).filter(function(it) { return it && it.action !== 'taach' && (!it.adminOnly || hasCommanderAccess()); }); };
             var items = [];
@@ -11339,7 +11408,7 @@
                     var _havSub = (_havActor ? ('בוצע ע״י ' + _havActor) : '') + (_havTime ? ((_havActor ? ' • ' : '') + _havTime) : '');
                     pushCompleted(_havLbl, (hStC.score || 0) + '%', "closeModal('missing-details-modal'); triggerMissingAction('" + cKey + "', 'havdalah')", _havSub, '__hav__' + cKey);
                 }
-                // v5.4.334: צ'ק ליסט יומי אינו נכלל ברשימת השלמות של מדד וגרף הבא"ח
+                // v5.4.337: צ'ק ליסט יומי אינו נכלל ברשימת השלמות של מדד וגרף הבא"ח
                 if (typeof tapashSubmittedByCamp !== 'undefined' && tapashSubmittedByCamp[cKey]) {
                     pushCompleted(cLbl + ' • טפ"ש משגיחים', 'הושלם ✓', "");
                 }
@@ -14210,7 +14279,7 @@
                     };
                 })
             });
-            // v5.4.334: Tapash contributes up to 10 pts ONCE per week — re-editing adds 0 pts to the graph
+            // v5.4.337: Tapash contributes up to 10 pts ONCE per week — re-editing adds 0 pts to the graph
             if (!window._campTapashScorePts) window._campTapashScorePts = {};
             if (!window.tapashSubmittedByCamp) window.tapashSubmittedByCamp = {};
             var _tapAlreadyScored = Boolean(
@@ -14275,15 +14344,18 @@
                     (typeof isHebrewYomTovDate === 'function' && isHebrewYomTovDate(tomorrow));
                 if (erevChag) return true; // ערב חג
 
-                if (fridayChecklistOverride && fridayChecklistOverride.enabled && fridayChecklistOverride.date) {
-                    var todayIso = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
-                    if (todayIso === String(fridayChecklistOverride.date)) {
-                        var curMins = now.getHours() * 60 + now.getMinutes();
-                        var sp = String(fridayChecklistOverride.startTime || '00:00').split(':');
-                        var ep = String(fridayChecklistOverride.endTime || '23:59').split(':');
-                        var sMins = (parseInt(sp[0], 10) || 0) * 60 + (parseInt(sp[1], 10) || 0);
-                        var eMins = (parseInt(ep[0], 10) || 23) * 60 + (parseInt(ep[1], 10) || 59);
-                        if (curMins >= sMins && curMins <= eMins) return true;
+                if (fridayChecklistOverride && fridayChecklistOverride.enabled) {
+                    if (fridayChecklistOverride.alwaysOpen) return true;
+                    if (fridayChecklistOverride.date) {
+                        var todayIso = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+                        if (todayIso === String(fridayChecklistOverride.date)) {
+                            var curMins = now.getHours() * 60 + now.getMinutes();
+                            var sp = String(fridayChecklistOverride.startTime || '00:00').split(':');
+                            var ep = String(fridayChecklistOverride.endTime || '23:59').split(':');
+                            var sMins = (parseInt(sp[0], 10) || 0) * 60 + (parseInt(sp[1], 10) || 0);
+                            var eMins = (parseInt(ep[0], 10) || 23) * 60 + (parseInt(ep[1], 10) || 59);
+                            if (curMins >= sMins && curMins <= eMins) return true;
+                        }
                     }
                 }
                 return false;
@@ -14310,7 +14382,7 @@
             var st = sEl ? sEl.value : '08:00';
             var et = eEl ? eEl.value : '14:00';
             if (!d || !st || !et) return showToast('בחר תאריך ושעות פתיחה לצ\'ק ליסט יום שישי');
-            fridayChecklistOverride = { enabled: true, date: d, startTime: st, endTime: et };
+            fridayChecklistOverride = { enabled: true, alwaysOpen: false, date: d, startTime: st, endTime: et };
             updateFridayChecklistVisibility();
             if (typeof saveStateSafely === 'function') saveStateSafely();
             if (typeof saveSharedStateToCloud === 'function') saveSharedStateToCloud();
@@ -14318,13 +14390,40 @@
             showToast('צ\'ק ליסט יום שישי נפתח נקודתית לתאריך ' + d + ' (' + st + '–' + et + ') ✓');
         }
 
-        function clearFridayChecklistOverride() {
-            fridayChecklistOverride = { enabled: false, date: '', startTime: '08:00', endTime: '14:00' };
+        function quickFridayChecklistOverride(mode) {
+            var now = new Date();
+            var pad2 = function(n) { return String(n).padStart(2, '0'); };
+            var todayIso = now.getFullYear() + '-' + pad2(now.getMonth() + 1) + '-' + pad2(now.getDate());
+            var msg = '';
+            if (mode === '2h') {
+                var end = new Date(now.getTime() + 2 * 3600000);
+                var st = pad2(now.getHours()) + ':' + pad2(now.getMinutes());
+                var et = (end.getDate() === now.getDate()) ? (pad2(end.getHours()) + ':' + pad2(end.getMinutes())) : '23:59';
+                fridayChecklistOverride = { enabled: true, alwaysOpen: false, date: todayIso, startTime: st, endTime: et };
+                msg = 'צ\'ק ליסט יום שישי נפתח לכולם עכשיו (' + st + '–' + et + ') ✓';
+            } else if (mode === 'today') {
+                fridayChecklistOverride = { enabled: true, alwaysOpen: false, date: todayIso, startTime: '00:00', endTime: '23:59' };
+                msg = 'צ\'ק ליסט יום שישי נפתח להיום עד 23:59 ✓';
+            } else if (mode === 'always') {
+                fridayChecklistOverride = { enabled: true, alwaysOpen: true, date: '', startTime: '00:00', endTime: '23:59' };
+                msg = 'צ\'ק ליסט יום שישי נפתח קבוע ללא הגבלת זמן ✓';
+            } else {
+                return;
+            }
             updateFridayChecklistVisibility();
             if (typeof saveStateSafely === 'function') saveStateSafely();
             if (typeof saveSharedStateToCloud === 'function') saveSharedStateToCloud();
             if (typeof openCommanderSub === 'function') openCommanderSub('cmd-friday-checklist', true);
-            showToast('הפתיחה הנקודתית בוטלה — פעיל רק בשישי וערב חג');
+            showToast(msg);
+        }
+
+        function clearFridayChecklistOverride() {
+            fridayChecklistOverride = { enabled: false, alwaysOpen: false, date: '', startTime: '08:00', endTime: '14:00' };
+            updateFridayChecklistVisibility();
+            if (typeof saveStateSafely === 'function') saveStateSafely();
+            if (typeof saveSharedStateToCloud === 'function') saveSharedStateToCloud();
+            if (typeof openCommanderSub === 'function') openCommanderSub('cmd-friday-checklist', true);
+            showToast('הפתיחה המורחבת בוטלה — פעיל רק בשישי וערב חג');
         }
 
         function openFridayChecklistMashgiachScreen() {
@@ -14869,7 +14968,7 @@
             }
             var score = calculateBothTaachBagsScore();
             taachLastInspectedDate = new Date().toLocaleDateString('he-IL');
-            taachAdminPenalty = 0; // v5.4.334: תיק תא"ח עבר לגרף החודשי ואינו מוריד נקודות מהגרף השבועי
+            taachAdminPenalty = 0; // v5.4.337: תיק תא"ח עבר לגרף החודשי ואינו מוריד נקודות מהגרף השבועי
 
             if (score === 100) {
                 campMissingItems.peles = (campMissingItems.peles || []).filter(function(m) { return m.action !== 'taach'; });
@@ -14986,7 +15085,7 @@
             return Math.round((passed / total) * 100);
         }
 
-        // v5.4.334: Strict proportional share over ALL companies (final 100% only when ALL companies are submitted)
+        // v5.4.337: Strict proportional share over ALL companies (final 100% only when ALL companies are submitted)
         function getCampTreklinimAverageScore(camp) {
             var list = campTreklinimCompanies[camp] || [];
             if (!list.length) return 0;
@@ -15009,7 +15108,7 @@
                     var obj = JSON.parse(raw);
                     if (obj && obj[guardKey]) return true;
                 }
-                // v5.4.334: Cross-device weekly lock using cloud-synced systemArchiveLog
+                // v5.4.337: Cross-device weekly lock using cloud-synced systemArchiveLog
                 if (typeof systemArchiveLog !== 'undefined' && Array.isArray(systemArchiveLog)) {
                     var wsTs = (typeof getSunday14WeekStartTs === 'function') ? getSunday14WeekStartTs() : 0;
                     var nm = String(name || '').trim();
@@ -15874,7 +15973,7 @@
             if (!modal) return;
             if (aiChatHistory.length === 0) {
                 var todayMeta = getCombinedDateSummary();
-                var adminAdjust = 0; // v5.4.334: תא"ח בגרף חודשי בלבד
+                var adminAdjust = 0; // v5.4.337: תא"ח בגרף חודשי בלבד
                 var avgNow = Math.round((Math.max(0, campScores.peles - adminAdjust) + campScores.bekaot + campScores.saara) / 3);
                 aiChatHistory.push({
                     sender: 'ai',
@@ -16011,7 +16110,7 @@
 
             // 2. ציונים ופערים
             if (hasAny(['ציון', 'ציונים', 'פער', 'מדד', 'חסר', 'אחוז'])) {
-                var adminAdjust = 0; // v5.4.334: תא"ח בגרף חודשי בלבד
+                var adminAdjust = 0; // v5.4.337: תא"ח בגרף חודשי בלבד
                 var p = Math.max(0, campScores.peles - adminAdjust);
                 var b = campScores.bekaot;
                 var s = campScores.saara;
@@ -16983,19 +17082,24 @@
                 var todayDef = (typeof getDailyChecklistDateKey === 'function') ? getDailyChecklistDateKey() : '';
                 panel.innerHTML =
                     (allowEdit ?
-                    '<div class="p-3 rounded-2xl bg-amber-50/80 border border-amber-200 space-y-2 mb-3">' +
-                        '<div class="flex items-center justify-between gap-2">' +
-                            '<h4 class="font-black text-xs text-amber-950">🔓 פתיחה נקודתית ליום ושעות מסוימות</h4>' +
-                            '<span class="text-[10px] font-black px-2 py-0.5 rounded-full ' + (ov.enabled ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600') + '">' + (ov.enabled ? ('פעיל: ' + ov.date + ' (' + ov.startTime + '–' + ov.endTime + ')') : 'כבוי') + '</span>' +
+                    '<div class="p-3 rounded-2xl bg-amber-50/80 border border-amber-200 space-y-2.5 mb-3">' +
+                        '<div class="flex items-center justify-between gap-2 flex-wrap">' +
+                            '<h4 class="font-black text-xs text-amber-950">🔓 פתיחת צ\'ק ליסט יום שישי בזמנים אחרים</h4>' +
+                            '<span class="text-[10px] font-black px-2 py-0.5 rounded-full ' + (ov.enabled ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600') + '">' + (ov.enabled ? (ov.alwaysOpen ? 'פעיל קבוע (תמיד פתוח)' : ('פעיל: ' + ov.date + ' (' + ov.startTime + '–' + ov.endTime + ')')) : 'כבוי — שישי וערב חג בלבד') + '</span>' +
                         '</div>' +
                         '<div class="grid grid-cols-3 gap-1.5">' +
-                            '<div><label class="block text-[10px] font-bold text-amber-900 mb-0.5">תאריך:</label><input id="cmd-fri-ov-date" type="date" value="' + (ov.date || todayDef) + '" class="w-full rounded-lg border border-amber-200 p-1.5 text-[11px] font-bold bg-white"></div>' +
+                            '<button type="button" onclick="quickFridayChecklistOverride(\'2h\')" class="py-1.5 px-1 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-[10px] active:scale-95 transition">⚡ פתח לשעתיים</button>' +
+                            '<button type="button" onclick="quickFridayChecklistOverride(\'today\')" class="py-1.5 px-1 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-black text-[10px] active:scale-95 transition">📅 פתח לכל היום</button>' +
+                            '<button type="button" onclick="quickFridayChecklistOverride(\'always\')" class="py-1.5 px-1 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-black text-[10px] active:scale-95 transition">∞ פתח קבוע</button>' +
+                        '</div>' +
+                        '<div class="grid grid-cols-3 gap-1.5 pt-1 border-t border-amber-200/70">' +
+                            '<div><label class="block text-[10px] font-bold text-amber-900 mb-0.5">תאריך מותאם:</label><input id="cmd-fri-ov-date" type="date" value="' + (ov.date || todayDef) + '" class="w-full rounded-lg border border-amber-200 p-1.5 text-[11px] font-bold bg-white"></div>' +
                             '<div><label class="block text-[10px] font-bold text-amber-900 mb-0.5">משעה:</label><input id="cmd-fri-ov-start" type="time" value="' + (ov.startTime || '08:00') + '" class="w-full rounded-lg border border-amber-200 p-1.5 text-[11px] font-bold bg-white"></div>' +
                             '<div><label class="block text-[10px] font-bold text-amber-900 mb-0.5">עד שעה:</label><input id="cmd-fri-ov-end" type="time" value="' + (ov.endTime || '14:00') + '" class="w-full rounded-lg border border-amber-200 p-1.5 text-[11px] font-bold bg-white"></div>' +
                         '</div>' +
                         '<div class="grid grid-cols-2 gap-2">' +
-                            '<button type="button" onclick="saveFridayChecklistOverride()" class="py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-black text-[11px]">פתח נקודתית</button>' +
-                            '<button type="button" onclick="clearFridayChecklistOverride()" class="py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-black text-[11px]">בטל פתיחה נקודתית</button>' +
+                            '<button type="button" onclick="saveFridayChecklistOverride()" class="py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-black text-[11px]">פתח לתאריך ושעות</button>' +
+                            '<button type="button" onclick="clearFridayChecklistOverride()" class="py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-black text-[11px]">חזור לשישי/ערב חג בלבד</button>' +
                         '</div>' +
                     '</div>' : '') +
                     (allowEdit ?
@@ -19112,7 +19216,7 @@
             var input = document.getElementById('new-ticker-msg-input');
             var text = input ? input.value.trim() : '';
             if (!text) return showToast('יש להזין טקסט לעדכון');
-            // v5.4.334: No character limit on ticker announcements
+            // v5.4.337: No character limit on ticker announcements
             var chosen = window._selectedTickerEmoji || '✨';
             var finalMsg = (chosen === 'ללא') ? text : (chosen + ' ' + text);
             customTickerAnnouncements.push(finalMsg);
@@ -20097,7 +20201,7 @@
         }
 
 
-        // v5.4.334: Exact synagogue AC counts + per-unit metadata (noFilters, broken/note/commander-release, acNumber+edit, brand, photo, isClean)
+        // v5.4.337: Exact synagogue AC counts + per-unit metadata (noFilters, broken/note/commander-release, acNumber+edit, brand, photo, isClean)
         var SYNAGOGUE_AC_PRESETS = {
             'peles::בית הכנסת נצח אוגוסט': { right: 2, center: 0, left: 2, back: 0, customPositions: [] },
             'peles::בית הכנסת נצח נוב': { right: 2, center: 0, left: 2, back: 0, customPositions: [] },
@@ -20760,7 +20864,7 @@
 
         function openFullscreenMedia(src, isVideo) {
             if (!src) return;
-            // v5.4.334: Route ALL images through the single unified lightbox (#full-photo-lightbox-modal)
+            // v5.4.337: Route ALL images through the single unified lightbox (#full-photo-lightbox-modal)
             if (src === 'image' && isVideo) { src = isVideo; isVideo = false; }
             if (!isVideo && typeof openFullPhotoModal === 'function') {
                 return openFullPhotoModal(src, 'צפייה בתמונה');
@@ -22233,11 +22337,12 @@
                     id: id,
                     role: role,
                     shift: shift,
-                    releaseDate: releaseDate || normalizeReleaseDate(authorizedUsers[existingIdx].releaseDate)
+                    releaseDate: releaseDate || normalizeReleaseDate(authorizedUsers[existingIdx].releaseDate),
+                    addedAt: Date.now()
                 });
                 showToast('פרטי ומשמרת המשתמש ' + name + ' עודכנו!');
             } else {
-                authorizedUsers.push({ name: name, id: id, role: role, shift: shift, releaseDate: releaseDate });
+                authorizedUsers.push({ name: name, id: id, role: role, shift: shift, releaseDate: releaseDate, addedAt: Date.now() });
                 showToast('המשתמש ' + name + ' נוסף למערכת!');
             }
             saveStateSafely();
@@ -23853,7 +23958,7 @@
         }
 
         
-        // === Exact-Time Personal & Shift Reminder Scheduler + Due-Time Checker (v5.4.334) ===
+        // === Exact-Time Personal & Shift Reminder Scheduler + Due-Time Checker (v5.4.337) ===
         var KFIR_DUE_REM_KEY = 'kfir_due_rem_fired_v1';
 
         function getPersonalReminderNotifId(rem) {
@@ -24976,7 +25081,7 @@
         }
 
         
-        // === Relative Hebrew Time Labels & Live Countdown for Bell Alerts (v5.4.334) ===
+        // === Relative Hebrew Time Labels & Live Countdown for Bell Alerts (v5.4.337) ===
         function getStartOfDayMs(dt) {
             return new Date(dt.getFullYear(), dt.getMonth(), dt.getDate()).getTime();
         }
@@ -25264,7 +25369,7 @@
             var storedKey = '';
             try { storedKey = localStorage.getItem('rabanut_last_auto_weekly_reset_key_v2_1400') || ''; } catch (e) {}
             if (!lastSundayResetKey && storedKey) lastSundayResetKey = storedKey;
-            // v5.4.334: NEVER wipe scores on a fresh browser/Canvas/F5 load when no prior week key exists!
+            // v5.4.337: NEVER wipe scores on a fresh browser/Canvas/F5 load when no prior week key exists!
             if (!forceRealWeekRollover && !lastSundayResetKey) {
                 lastSundayResetKey = currentKey;
                 try { localStorage.setItem('rabanut_last_auto_weekly_reset_key_v2_1400', currentKey); } catch (e) {}
@@ -25476,7 +25581,7 @@
             var wrap = document.getElementById('updates-ticker-wrap');
             if (!el || customTickerAnnouncements.length === 0) return;
             tickerIndex = tickerIndex % customTickerAnnouncements.length;
-            var nextText = String(customTickerAnnouncements[tickerIndex] || '').replace(/גרסה v\d+\.\d+\.\d+/g, 'גרסה v5.4.334');
+            var nextText = String(customTickerAnnouncements[tickerIndex] || '').replace(/גרסה v\d+\.\d+\.\d+/g, 'גרסה v5.4.337');
             var prevText = tickerLastRenderedText || el.textContent || nextText;
             var activeAnim = tickerAnimClasses[tickerAnimStep % tickerAnimClasses.length];
             tickerLastRenderedText = nextText;
@@ -25831,7 +25936,7 @@
                 setTimeout(function() { syncStateFromServer('silent_force'); }, 50);
             }
 
-            var maxWaitMs = 4500; // v5.4.334: wait up to 4.5s for real cloud sync (closes immediately once cloudSynced=true)
+            var maxWaitMs = 4500; // v5.4.337: wait up to 4.5s for real cloud sync (closes immediately once cloudSynced=true)
             var minWaitMs = 250;
             _startupSyncPillTimer = setInterval(function() {
                 var elapsed = Date.now() - startTs;
@@ -27110,7 +27215,7 @@
                             return normA === normMsg || normMsg.indexOf(normA) === 0;
                         });
                         if (alreadyArchived) continue;
-                        // v5.4.334: Never re-create archive entries from dismissed alerts or cleared Havdalah/Synagogue camps
+                        // v5.4.337: Never re-create archive entries from dismissed alerts or cleared Havdalah/Synagogue camps
                         var _isDismissedAlert = false;
                         if (typeof userDismissedAlertsByUserId === 'object' && userDismissedAlertsByUserId) {
                             var _dKey = (typeof getAlertKey === 'function') ? getAlertKey(msg) : '';
@@ -27155,7 +27260,7 @@
                     try { _lastNotifiedArch = localStorage.getItem('rabanut_last_notified_archive_alert_v1') || ''; } catch (e) {}
                     if (window._kfirAlertsSyncedOnce && diff > 0 && _topMsg && _topMsg !== _lastNotifiedArch && _topMsg.indexOf('⏰ תזכורת') !== 0 && _topMsg.indexOf('🌙 תזכורת') !== 0) {
                         try { localStorage.setItem('rabanut_last_notified_archive_alert_v1', _topMsg); } catch (e) {}
-                        /* v5.4.334: disabled duplicate local push — OneSignal cloud push delivers this cleanly */
+                        /* v5.4.337: disabled duplicate local push — OneSignal cloud push delivers this cleanly */
                     } else if (_topMsg) {
                         try { localStorage.setItem('rabanut_last_notified_archive_alert_v1', _topMsg); } catch (e) {}
                     }
@@ -31120,7 +31225,7 @@
     </div>
 
     <script id="v209-features-script">
-        // === v5.4.334: Deputy Commander (יהונתן סעיד), Selective Archive Cleanup, Thursday Pre-Shabbat Commanders Checklist ===
+        // === v5.4.337: Deputy Commander (יהונתן סעיד), Selective Archive Cleanup, Thursday Pre-Shabbat Commanders Checklist ===
         function isDeputyCommanderUser() {
             if (typeof currentUser === 'undefined' || !currentUser) return false;
             if (currentUser.isDeputyCommander === true || currentUser.role === 'deputy_commander') return true;
@@ -31839,7 +31944,7 @@
         }
       })();
     
-        // === v5.4.334: Universal Commander Questionnaire Builder (All Screens) ===
+        // === v5.4.337: Universal Commander Questionnaire Builder (All Screens) ===
         var UNIVERSAL_QUESTION_SCREENS = [
             { key: 'kitchenettes', screenId: 'screen-kitchenettes', label: '🍽️ מטבחונים' },
             { key: 'treklinim', screenId: 'screen-treklinim', label: '🏕️ טרקלינים' },
@@ -32165,7 +32270,7 @@
     </div>
 
     <script>
-        // v5.4.334: משרד של הרב (רכזי מו"ר ורב הבא"ח) + ניהול שורות חודשיות למנהלים
+        // v5.4.337: משרד של הרב (רכזי מו"ר ורב הבא"ח) + ניהול שורות חודשיות למנהלים
         var rabbiOfficeCustomItems = [];
         try {
             var _rawRo = localStorage.getItem('rabanut_kfir_rabbi_office_items_v1');
@@ -33750,7 +33855,7 @@
                 if (capEl) capEl.textContent = caption || 'צפייה בתמונה';
                 try { if (typeof closeFullscreenMedia === 'function') closeFullscreenMedia(); } catch (_ecfs) {}
                 m.classList.remove('hidden');
-                // v5.4.334: Back button handled cleanly by handleAppBackPress()
+                // v5.4.337: Back button handled cleanly by handleAppBackPress()
             };
             closeFullPhotoModal = function(ev) {
                 if (ev && typeof ev.stopPropagation === 'function') ev.stopPropagation();
@@ -33772,7 +33877,7 @@
                     closeFullPhotoModal();
                 }
             });
-            // v5.4.334: Removed duplicate popstate listener; handled by handleAppBackPress()
+            // v5.4.337: Removed duplicate popstate listener; handled by handleAppBackPress()
         })();
 
         // Interactive manual crop tool (pointer events: works smoothly on touch & mouse)
