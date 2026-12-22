@@ -428,7 +428,7 @@
         body {
             padding-bottom: calc(7.5rem + env(safe-area-inset-bottom, 0px));
         }
-        /* v5.4.343: Universal safe-area clearance for ALL modals on Android 3-button / gesture nav & notch */
+        /* v5.4.359: Universal safe-area clearance for ALL modals on Android 3-button / gesture nav & notch */
         [id$="-modal"].fixed.inset-0:not(#fullscreen-media-modal),
         #force-update-overlay.fixed.inset-0,
         #exit-confirm-modal.fixed.inset-0,
@@ -754,7 +754,7 @@
             will-change: transform;
         }
     
-    /* ==================== KFIR APPEARANCE STUDIO: 1, 2, 3, 6 (v5.4.343) ==================== */
+    /* ==================== KFIR APPEARANCE STUDIO: 1, 2, 3, 6 (v5.4.359) ==================== */
     html[data-kfir-theme="emerald"] .kfir-gradient,
     html[data-kfir-theme="emerald"] #app-header {
       background: linear-gradient(135deg, #064e3b 0%, #0f172a 55%, #065f46 100%) !important;
@@ -832,7 +832,7 @@
     <div id="login-gate-overlay" dir="rtl" lang="he" data-i18n-ignore="true" class="fixed inset-0 z-[9999] kfir-gradient flex flex-col items-center justify-center p-5 text-white">
         <div class="w-full max-w-sm bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-6 shadow-2xl">
             <div class="flex flex-col items-center text-center mb-6">
-                <span class="text-[11px] font-black bg-amber-400 text-slate-950 px-3 py-0.5 rounded-full mb-2">בא"ח 900 • v5.4.343</span>
+                <span class="text-[11px] font-black bg-amber-400 text-slate-950 px-3 py-0.5 rounded-full mb-2">בא"ח 900 • v5.4.359</span>
                 <h1 class="text-2xl font-black tracking-tight">רבנות בא"ח כפיר</h1>
                 <p class="text-xs text-blue-200 mt-1">כניסה מאובטחת • מערכת ניהול, בקרה וכשרות</p>
             </div>
@@ -942,9 +942,11 @@
                     </div>
 
                     <button type="button" onclick="openAlertsModal()" title="מרכז התראות ועדכונים"
-                        class="relative shrink-0 bg-gradient-to-l from-blue-900 via-indigo-900 to-blue-800 hover:from-blue-800 hover:to-indigo-800 text-white px-3 py-2 rounded-2xl shadow-md border border-amber-400/50 flex items-center gap-1.5 active:scale-95 transition">
-                        <span class="text-lg leading-none bell-ring-icon">🔔</span>
-                        <span id="home-alerts-badge" class="bg-amber-400 text-slate-950 font-black text-[11px] min-w-[20px] h-[20px] px-1 rounded-full flex items-center justify-center shadow">0</span>
+                        class="kfir-pill-33 relative shrink-0 px-3.5 py-2 rounded-full shadow-lg flex items-center gap-2 active:scale-95 transition"
+                        style="background:linear-gradient(135deg,#0f172a,#1e3a8a);border:1.5px solid #fbbf24;color:#fde047;">
+                        <span class="kfir-live-ping"></span>
+                        <span id="home-alerts-badge" class="font-black text-[12px] leading-none text-amber-300">0</span>
+                        <span class="font-black text-[11.5px] leading-none text-amber-300 whitespace-nowrap">עדכונים</span>
                     </button>
                 </div>
 
@@ -1941,6 +1943,35 @@
                 </div>
                 <div id="checklist-items-list" class="space-y-2.5"></div>
                 <div id="custom-qs-slot-eiruv" class="space-y-2.5"></div>
+                <!-- חלונית קטנה לדיווח תיקון עירוב + מלל + צילום (פלס ובקעות — v5.4.359) -->
+                <div id="kfir-eruv-repair-box" class="rounded-2xl bg-amber-50/80 border border-amber-200 p-3 space-y-2.5 text-xs">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="font-black text-amber-950 flex items-center gap-1.5">
+                            <span>🔧</span>
+                            <span>תיקון עירוב (אם בוצע)</span>
+                        </div>
+                        <span id="kfir-eruv-repair-camp-badge" class="px-2 py-0.5 rounded-full bg-white border border-amber-300 text-amber-900 font-black text-[10px]">פלס</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-1.5">
+                        <button type="button" id="kfir-eruv-rep-no" onclick="kfirSetEruvRepaired(false)" class="py-2 rounded-xl border font-black text-xs transition bg-white border-amber-300 text-slate-700">לא בוצע תיקון</button>
+                        <button type="button" id="kfir-eruv-rep-yes" onclick="kfirSetEruvRepaired(true)" class="py-2 rounded-xl border font-black text-xs transition bg-white border-amber-300 text-slate-700">✅ כן, העירוב תוקן</button>
+                    </div>
+                    <div id="kfir-eruv-repair-details" class="hidden space-y-2">
+                        <textarea id="kfir-eruv-repair-note" rows="2" placeholder="פרט מה תוקן בעירוב (למשל: הוחלף חוט / חוזק עמוד...)" class="w-full rounded-xl border border-amber-200 bg-white p-2 text-xs font-bold text-slate-900"></textarea>
+                        <div class="flex items-center gap-2">
+                            <label class="flex-1 py-2 px-3 rounded-xl bg-blue-900 hover:bg-blue-950 text-white font-black text-xs text-center cursor-pointer flex items-center justify-center gap-1.5 shadow-sm">
+                                <span>📷</span><span>צלם תיקון</span>
+                                <input id="kfir-eruv-repair-file" type="file" accept="image/*" capture="environment" onchange="kfirHandleEruvRepairPhoto(this)" class="hidden">
+                            </label>
+                            <button type="button" onclick="kfirSaveEruvRepairNow()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs shadow-sm shrink-0">שמור תיקון</button>
+                        </div>
+                        <div id="kfir-eruv-repair-photo-wrap" class="hidden relative rounded-xl overflow-hidden border border-amber-200 bg-white">
+                            <img id="kfir-eruv-repair-photo-img" src="" alt="תמונת תיקון עירוב" class="w-full max-h-44 object-cover">
+                            <button type="button" onclick="kfirClearEruvRepairPhoto()" class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-rose-600 text-white font-black text-[10px] shadow">הסר ✕</button>
+                        </div>
+                    </div>
+                    <div id="kfir-eruv-repair-saved-meta" class="hidden text-[10.5px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl px-2.5 py-1.5"></div>
+                </div>
                 <button type="button" onclick="submitScoredChecklist()" class="w-full py-3.5 rounded-xl kfir-gradient text-white font-black text-sm shadow-lg">
                     סיים ושמור בדיקת עירוב (שקלול ציון)
                 </button>
@@ -3393,7 +3424,7 @@
                     <div class="w-12 h-12 rounded-2xl kfir-gradient text-amber-300 flex items-center justify-center text-xl">⚙️</div>
                     <div>
                         <h2 class="text-base font-black text-slate-800">הגדרות ופרטי מערכת</h2>
-                        <p class="text-xs text-blue-600 font-bold">גרסת אפליקציה: v5.4.343 • בא"ח כפיר 900</p>
+                        <p class="text-xs text-blue-600 font-bold">גרסת אפליקציה: v5.4.359 • בא"ח כפיר 900</p>
                     </div>
                 </div>
                 <div class="bg-slate-50 rounded-2xl p-3 text-xs space-y-1.5 border border-slate-200">
@@ -3415,7 +3446,7 @@
                     </div>
                 </div>
 
-                <!-- 1, 2, 3, 6: עיצוב ותצוגה אישית (v5.4.343) -->
+                <!-- 1, 2, 3, 6: עיצוב ותצוגה אישית (v5.4.359) -->
                 <div id="settings-kfir-appearance-box" data-i18n-ignore="true" class="bg-indigo-50/70 rounded-2xl p-3.5 border border-indigo-200 space-y-2.5 text-xs">
                     <div class="flex items-center justify-between gap-2">
                         <span class="font-black text-indigo-950">🎨 עיצוב ותצוגה אישית</span>
@@ -3524,6 +3555,23 @@
                         <span class="font-black text-slate-800 text-xs">אפשר כניסה באמצעות טביעת אצבע</span>
                         <input id="settings-biometric-toggle" type="checkbox" onchange="toggleBiometricLogin(this.checked)" class="w-4 h-4 accent-indigo-700">
                     </label>
+                </div>
+
+                <!-- קוד PIN אישי לכניסה (אופציונלי לכל משתמש, נשמר מוצפן) -->
+                <div id="settings-pin-box" class="bg-amber-50/70 rounded-2xl p-3.5 border border-amber-200 space-y-2 text-xs">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="font-black text-amber-950 flex items-center gap-1.5">
+                            <span>🔐</span>
+                            <span>קוד PIN אישי לכניסה (אופציונלי)</span>
+                        </div>
+                        <span id="settings-pin-status" class="whitespace-nowrap shrink-0 px-2 py-0.5 rounded-full text-[10px] font-black bg-slate-200 text-slate-700">לא מוגדר</span>
+                    </div>
+                    <p class="text-[11px] text-amber-900 font-bold">הוסף קוד סודי (4–6 ספרות) כדי שאף אחד לא יוכל להיכנס במקומך ממכשיר אחר. נשמר מוצפן, ובשכחה המנהל מאפס בלחיצה.</p>
+                    <div class="flex gap-1.5">
+                        <input id="settings-pin-input" type="password" inputmode="numeric" maxlength="6" placeholder="הזן 4–6 ספרות" class="flex-1 rounded-xl border border-amber-200 bg-white px-2.5 py-2 text-xs font-bold tracking-widest text-center">
+                        <button type="button" onclick="kfirSaveMyPin()" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-black text-xs shrink-0">שמור PIN</button>
+                    </div>
+                    <button id="settings-pin-remove-btn" type="button" onclick="kfirRemoveMyPin()" class="hidden w-full py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-black text-[11px] border border-rose-200">🔓 הסר את ה-PIN שלי</button>
                 </div>
 
                 <!-- סנכרון משותף לגיליון הנתונים (למפקדים בלבד) -->
@@ -3674,7 +3722,7 @@
                 <div id="settings-version-history-box" class="bg-blue-50/70 rounded-2xl p-3.5 border border-blue-200 space-y-2 text-xs">
                     <div class="font-black text-blue-950 flex items-center justify-between">
                         <span>🚀 התקדמות ושינויים בגרסאות</span>
-                        <span class="bg-amber-400 text-slate-950 px-2 py-0.5 rounded-full text-[10px]">v5.4.343 עדכני</span>
+                        <span class="bg-amber-400 text-slate-950 px-2 py-0.5 rounded-full text-[10px]">v5.4.359 עדכני</span>
                     </div>
                     <div class="space-y-1.5 text-[11px] text-slate-700">
                         <div class="p-2 rounded-xl bg-white border border-amber-200">
@@ -3692,7 +3740,7 @@
                             </ul>
                         </div>
                         <div class="p-2 rounded-xl bg-white border border-blue-100">
-                            <div class="font-black text-blue-900">v5.4.343 • עדכון מתקדם (היום)</div>
+                            <div class="font-black text-blue-900">v5.4.359 • עדכון מתקדם (היום)</div>
                             <ul class="list-disc pr-4 mt-1 space-y-0.5 font-medium">
                                 <li>עריכת שמות בתי הכנסת במנהלים + הוספת <strong>בית הכנסת נצח נוב</strong> ואיפוס ספרי תורה ל"ללא שיבוץ".</li>
                                 <li>טפ"ש סעיף 1: רשימת קטניות ניתנת לעריכה + צילום תמונה חיה לכל קטניה.</li>
@@ -3723,7 +3771,7 @@
     <div id="updates-ticker-bar" class="fixed bottom-20 left-0 right-0 max-w-[400px] mx-auto ticker-bar-aurora text-amber-300 text-[11px] font-bold py-1 px-4 text-center z-20 border-t border-blue-400/70 overflow-hidden rounded-t-xl">
         <div id="updates-ticker-wrap" class="flex items-center justify-center gap-1.5 whitespace-nowrap min-w-0 max-w-full overflow-hidden">
             <span class="ticker-sparkle-icon shrink-0">✨</span>
-            <span id="updates-ticker-text" dir="rtl" class="inline-block min-w-0 max-w-full overflow-hidden" style="unicode-bidi: isolate; text-overflow: clip;">📢 ברוכים הבאים למערכת רבנות בא"ח כפיר • גרסה <bdi dir="ltr">v5.4.343</bdi></span>
+            <span id="updates-ticker-text" dir="rtl" class="inline-block min-w-0 max-w-full overflow-hidden" style="unicode-bidi: isolate; text-overflow: clip;">📢 ברוכים הבאים למערכת רבנות בא"ח כפיר • גרסה <bdi dir="ltr">v5.4.359</bdi></span>
             <span class="ticker-sparkle-icon shrink-0">✨</span>
         </div>
     </div>
@@ -3883,16 +3931,34 @@
         </div>
     </div>
 
-    <!-- מודאל התראות -->
-    <div id="alerts-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl space-y-3 flex flex-col overflow-hidden">
-            <div class="flex items-center justify-between border-b pb-2 gap-2">
-                <h3 class="font-black text-sm text-blue-950">התראות מערכת ותזכורות</h3>
-                <div class="flex items-center gap-1.5">
-                    <button type="button" onclick="closeModal('alerts-modal')" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center font-black">✕</button>
+    <!-- מודאל התראות (מעוצב ומסודר לפי קטגוריות — v5.4.359) -->
+    <div id="alerts-modal" class="hidden fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-md flex items-center justify-center p-3">
+        <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl overflow-hidden flex flex-col border border-slate-200/80" style="max-height:84vh;">
+            <div class="bg-gradient-to-l from-blue-950 via-blue-900 to-indigo-800 px-4 py-3.5 flex items-center justify-between gap-2 text-white">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="w-9 h-9 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center text-lg shrink-0">🔔</div>
+                    <div class="min-w-0">
+                        <h3 class="font-black text-sm leading-tight truncate">מרכז התראות ותזכורות</h3>
+                        <div class="text-[11px] font-bold text-blue-100/90" id="kfir-alerts-subtitle">כל העדכונים במקום אחד מסודר</div>
+                    </div>
+                </div>
+                <button type="button" onclick="closeModal('alerts-modal')" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center font-black transition shrink-0">✕</button>
+            </div>
+            <div class="px-3 pt-3 pb-2 bg-slate-50/90 border-b border-slate-200/80">
+                <div id="kfir-alerts-filter-tabs" class="grid grid-cols-3 gap-1.5 bg-slate-200/70 p-1 rounded-2xl">
+                    <button type="button" data-atab="all" onclick="kfirSetAlertsFilter('all')" class="py-1.5 px-2 rounded-xl text-[11px] font-black transition bg-white text-blue-950 shadow-sm">הכל <span id="kfir-acount-all" class="text-[10px] opacity-75"></span></button>
+                    <button type="button" data-atab="reports" onclick="kfirSetAlertsFilter('reports')" class="py-1.5 px-2 rounded-xl text-[11px] font-black transition text-slate-600">📋 דיווחי ביקורת <span id="kfir-acount-reports" class="text-[10px] opacity-75"></span></button>
+                    <button type="button" data-atab="reminders" onclick="kfirSetAlertsFilter('reminders')" class="py-1.5 px-2 rounded-xl text-[11px] font-black transition text-slate-600">⏰ תזכורות <span id="kfir-acount-reminders" class="text-[10px] opacity-75"></span></button>
                 </div>
             </div>
-            <div id="alerts-modal-list" class="space-y-2 max-h-80 overflow-y-auto overflow-x-hidden text-xs"></div>
+            <div class="p-3 bg-slate-50/50 flex-1 overflow-y-auto overflow-x-hidden">
+                <div id="alerts-modal-list" class="space-y-2.5 text-xs"></div>
+                <div id="kfir-alerts-empty-cat" class="hidden text-center py-8 px-4 space-y-1.5">
+                    <div class="text-3xl">✨</div>
+                    <div class="font-black text-sm text-slate-700">הכל נקי כאן</div>
+                    <div class="text-[11px] font-bold text-slate-400" id="kfir-alerts-empty-msg">אין התראות בקטגוריה זו כרגע</div>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -4309,7 +4375,7 @@
         var PRIMARY_ADMIN_ID = '8010415';
         var APP_STORAGE_KEY = 'kfir_rabbinate_v5_1_state';
 
-        var BUILTIN_DEMO_USER_IDS = { '8123456': true, '8234567': true, '9627241': true, '8010414': true, '8010416': true };
+        var BUILTIN_DEMO_USER_IDS = { '8123456': true, '8234567': true, '9627241': true, '8010414': true, '8010416': true, '8010410': true };
         var authorizedUsers = [
             { name: 'אליהו אלקסלסי', id: '8010415', role: 'commanders' }
         ];
@@ -4483,7 +4549,7 @@
             updatedAt: 0
         };
         var customTickerAnnouncements = [
-            '📢 ברוכים הבאים למערכת רבנות בא"ח כפיר • גרסה v5.4.343',
+            '📢 ברוכים הבאים למערכת רבנות בא"ח כפיר • גרסה v5.4.359',
             '🏪 כוורת: בפלס ביקורת בשרייה • בבקעות ביקורת חלבייה (נוהל רבצ"ר 05-03-04)'
         ];
 
@@ -4664,7 +4730,7 @@
                     if (Array.isArray(parsed.thursdayCmdChecklistItems) && parsed.thursdayCmdChecklistItems.length > 0) thursdayCmdChecklistItems = parsed.thursdayCmdChecklistItems.slice();
                     if (Array.isArray(parsed.thursdayCmdCustomWindows)) thursdayCmdCustomWindows = parsed.thursdayCmdCustomWindows.slice();
                     if (parsed.dailyChecklistLogs && typeof parsed.dailyChecklistLogs === 'object') dailyChecklistLogs = parsed.dailyChecklistLogs;
-                    // v5.4.343: Moved weekly evidence check below so systemArchiveLog is loaded first
+                    // v5.4.359: Moved weekly evidence check below so systemArchiveLog is loaded first
                     if (parsed.fridayChecklistOverride && typeof parsed.fridayChecklistOverride === 'object') { fridayChecklistOverride = parsed.fridayChecklistOverride; if (typeof updateFridayChecklistVisibility === 'function') updateFridayChecklistVisibility(); }
                     if (parsed.dailyChecklistOverride && typeof parsed.dailyChecklistOverride === 'object') { dailyChecklistOverride = parsed.dailyChecklistOverride; if (typeof updateDailyChecklistDashboardCard === 'function') updateDailyChecklistDashboardCard(); }
                     if (Array.isArray(parsed.weeklyQuizHistory)) weeklyQuizHistory = parsed.weeklyQuizHistory;
@@ -5066,7 +5132,7 @@
             saveOfflineQueueState();
             updateOfflineSyncPill();
             if (wasPending && typeof showToast === 'function') {
-                /* v5.4.343: silent sync on reconnect/refresh without noisy toast */
+                /* v5.4.359: silent sync on reconnect/refresh without noisy toast */
             }
         }
         function flushOfflineQueue() {
@@ -5100,7 +5166,7 @@
                     }
                 }
                 var payload = buildSharedStatePayload();
-                // v5.4.343: Only advance lastSyncedTimestamp from verified server responses so &since never hides newer remote inspections
+                // v5.4.359: Only advance lastSyncedTimestamp from verified server responses so &since never hides newer remote inspections
                 var jsonStr = JSON.stringify(payload);
                 try {
                     localStorage.setItem(APP_STORAGE_KEY, jsonStr);
@@ -5215,7 +5281,7 @@
                     if (typeof parsed.campScores[c] === 'number') campScores[c] = parsed.campScores[c];
                 });
             }
-            // v5.4.343: Moved enforceCampScoreConsistency() below so systemArchiveLog is loaded first
+            // v5.4.359: Moved enforceCampScoreConsistency() below so systemArchiveLog is loaded first
             if (parsed.campMissingItems && typeof parsed.campMissingItems === 'object') {
                 ['peles', 'bekaot', 'saara'].forEach(function(c) {
                     if (Array.isArray(parsed.campMissingItems[c])) campMissingItems[c] = parsed.campMissingItems[c];
@@ -5985,7 +6051,7 @@
         // ציונים ופערים כולל בדיקת ספר תורה בכל המחנות
         var campScores = { peles: 0, bekaot: 0, saara: 0 };
         var lastWeeklyResetAt = 0;
-        var cleanSlateResetAt = 1797864000000; // v5.4.343: post-clean-slate floor so new reports always save to cloud
+        var cleanSlateResetAt = 1797864000000; // v5.4.359: post-clean-slate floor so new reports always save to cloud
         var deletedArchiveIdsMap = {};
         var quarterlyCooksTarget = 10;
         var monthlyMashgichimTarget = 10;
@@ -7286,8 +7352,20 @@
                                     serviceWorkerPath: 'sw.js',
                                     serviceWorkerParam: { scope: '/' }
                                 });
-                                if (OneSignal.Notifications && typeof OneSignal.Notifications.requestPermission === 'function' && typeof Notification !== 'undefined' && Notification.permission === 'default') {
-                                    OneSignal.Notifications.requestPermission().catch(function() {});
+                                if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+                                    try {
+                                        if (OneSignal.User && OneSignal.User.PushSubscription && typeof OneSignal.User.PushSubscription.optIn === 'function') {
+                                            await OneSignal.User.PushSubscription.optIn();
+                                        }
+                                    } catch (eOpt) {}
+                                } else if (OneSignal.Notifications && typeof OneSignal.Notifications.requestPermission === 'function' && typeof Notification !== 'undefined' && Notification.permission === 'default') {
+                                    OneSignal.Notifications.requestPermission().then(function() {
+                                        try {
+                                            if (OneSignal.User && OneSignal.User.PushSubscription && typeof OneSignal.User.PushSubscription.optIn === 'function') {
+                                                OneSignal.User.PushSubscription.optIn();
+                                            }
+                                        } catch (eOpt2) {}
+                                    }).catch(function() {});
                                 }
                                 if (OneSignal.Notifications && typeof OneSignal.Notifications.addEventListener === 'function') {
                                     OneSignal.Notifications.addEventListener('click', function(event) {
@@ -7904,7 +7982,7 @@
                             });
                     };
 
-                    // v5.4.343: Authenticate directly via server auth_login endpoint (works even when STRICT_AUTH_ENABLED=true blocks unauthenticated GET)
+                    // v5.4.359: Authenticate directly via server auth_login endpoint (works even when STRICT_AUTH_ENABLED=true blocks unauthenticated GET)
                     fetch(loginEndpoint, {
                         method: 'POST',
                         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -7916,7 +7994,7 @@
                     })
                         .then(function(r) { return r.json(); })
                         .then(function(res) {
-                            if (res && res.ok && res.authToken && res.user) {
+                            if (res && res.ok && res.authToken && res.user && normalizeAuthId(res.user.id || '') === idVal) {
                                 if (typeof setAuthSessionToken === 'function') setAuthSessionToken(res.authToken);
                                 var srvUser = {
                                     name: normalizeAuthName(res.user.name || nameVal),
@@ -8045,6 +8123,7 @@
                 if (typeof maybeAutoPromptCapacitorNotifications === 'function') maybeAutoPromptCapacitorNotifications();
                 if (typeof checkDailyChecklistShiftReminder === 'function') checkDailyChecklistShiftReminder();
                 if (typeof refreshPushPermissionBarUI === 'function') refreshPushPermissionBarUI();
+                if (typeof initOneSignalPush === 'function') initOneSignalPush();
                 if (!skipTokenRequest && typeof requestServerAuthToken === 'function') requestServerAuthToken(found);
                 if (typeof waitForCloudAndChartsReady === 'function') {
                     waitForCloudAndChartsReady();
@@ -9157,7 +9236,7 @@
                 return;
             }
 
-            // v5.4.343: Always close manual crop modal or enlarged photo lightbox FIRST (never the modal behind it!)
+            // v5.4.359: Always close manual crop modal or enlarged photo lightbox FIRST (never the modal behind it!)
             var fsMediaTop = document.getElementById('fullscreen-media-modal');
             if (fsMediaTop && !fsMediaTop.classList.contains('hidden')) {
                 if (typeof closeFullscreenMedia === 'function') closeFullscreenMedia();
@@ -10678,7 +10757,7 @@
             }
             enforceCampScoreConsistency();
             if (!skipSave) saveStateSafely(true);
-            var adminAdjust = 0; // v5.4.343: תא"ח בגרף חודשי בלבד
+            var adminAdjust = 0; // v5.4.359: תא"ח בגרף חודשי בלבד
             var p = Math.max(0, campScores.peles - adminAdjust);
             var b = campScores.bekaot;
             var s = campScores.saara;
@@ -11222,7 +11301,7 @@
 
             var campLabels = { peles: 'מחנה פלס', bekaot: 'מחנה בקעות', saara: 'מחנה סערה' };
             if (typeof enforceCampScoreConsistency === 'function') enforceCampScoreConsistency();
-            var adminAdjust = 0; // v5.4.343: תא"ח בגרף חודשי בלבד
+            var adminAdjust = 0; // v5.4.359: תא"ח בגרף חודשי בלבד
             var effectivePeles = Math.max(0, campScores.peles - adminAdjust);
             var filterForUser = function(arr) { return (arr || []).filter(function(it) { return it && it.action !== 'taach' && (!it.adminOnly || hasCommanderAccess()); }); };
             var items = [];
@@ -11422,7 +11501,7 @@
                     var _havSub = (_havActor ? ('בוצע ע״י ' + _havActor) : '') + (_havTime ? ((_havActor ? ' • ' : '') + _havTime) : '');
                     pushCompleted(_havLbl, (hStC.score || 0) + '%', "closeModal('missing-details-modal'); triggerMissingAction('" + cKey + "', 'havdalah')", _havSub, '__hav__' + cKey);
                 }
-                // v5.4.343: צ'ק ליסט יומי אינו נכלל ברשימת השלמות של מדד וגרף הבא"ח
+                // v5.4.359: צ'ק ליסט יומי אינו נכלל ברשימת השלמות של מדד וגרף הבא"ח
                 if (typeof tapashSubmittedByCamp !== 'undefined' && tapashSubmittedByCamp[cKey]) {
                     pushCompleted(cLbl + ' • טפ"ש משגיחים', 'הושלם ✓', "");
                 }
@@ -14293,7 +14372,7 @@
                     };
                 })
             });
-            // v5.4.343: Tapash contributes up to 10 pts ONCE per week — re-editing adds 0 pts to the graph
+            // v5.4.359: Tapash contributes up to 10 pts ONCE per week — re-editing adds 0 pts to the graph
             if (!window._campTapashScorePts) window._campTapashScorePts = {};
             if (!window.tapashSubmittedByCamp) window.tapashSubmittedByCamp = {};
             var _tapAlreadyScored = Boolean(
@@ -14982,7 +15061,7 @@
             }
             var score = calculateBothTaachBagsScore();
             taachLastInspectedDate = new Date().toLocaleDateString('he-IL');
-            taachAdminPenalty = 0; // v5.4.343: תיק תא"ח עבר לגרף החודשי ואינו מוריד נקודות מהגרף השבועי
+            taachAdminPenalty = 0; // v5.4.359: תיק תא"ח עבר לגרף החודשי ואינו מוריד נקודות מהגרף השבועי
 
             if (score === 100) {
                 campMissingItems.peles = (campMissingItems.peles || []).filter(function(m) { return m.action !== 'taach'; });
@@ -15099,7 +15178,7 @@
             return Math.round((passed / total) * 100);
         }
 
-        // v5.4.343: Strict proportional share over ALL companies (final 100% only when ALL companies are submitted)
+        // v5.4.359: Strict proportional share over ALL companies (final 100% only when ALL companies are submitted)
         function getCampTreklinimAverageScore(camp) {
             var list = campTreklinimCompanies[camp] || [];
             if (!list.length) return 0;
@@ -15122,7 +15201,7 @@
                     var obj = JSON.parse(raw);
                     if (obj && obj[guardKey]) return true;
                 }
-                // v5.4.343: Cross-device weekly lock using cloud-synced systemArchiveLog
+                // v5.4.359: Cross-device weekly lock using cloud-synced systemArchiveLog
                 if (typeof systemArchiveLog !== 'undefined' && Array.isArray(systemArchiveLog)) {
                     var wsTs = (typeof getSunday14WeekStartTs === 'function') ? getSunday14WeekStartTs() : 0;
                     var nm = String(name || '').trim();
@@ -15987,7 +16066,7 @@
             if (!modal) return;
             if (aiChatHistory.length === 0) {
                 var todayMeta = getCombinedDateSummary();
-                var adminAdjust = 0; // v5.4.343: תא"ח בגרף חודשי בלבד
+                var adminAdjust = 0; // v5.4.359: תא"ח בגרף חודשי בלבד
                 var avgNow = Math.round((Math.max(0, campScores.peles - adminAdjust) + campScores.bekaot + campScores.saara) / 3);
                 aiChatHistory.push({
                     sender: 'ai',
@@ -16124,7 +16203,7 @@
 
             // 2. ציונים ופערים
             if (hasAny(['ציון', 'ציונים', 'פער', 'מדד', 'חסר', 'אחוז'])) {
-                var adminAdjust = 0; // v5.4.343: תא"ח בגרף חודשי בלבד
+                var adminAdjust = 0; // v5.4.359: תא"ח בגרף חודשי בלבד
                 var p = Math.max(0, campScores.peles - adminAdjust);
                 var b = campScores.bekaot;
                 var s = campScores.saara;
@@ -19252,7 +19331,7 @@
             var input = document.getElementById('new-ticker-msg-input');
             var text = input ? input.value.trim() : '';
             if (!text) return showToast('יש להזין טקסט לעדכון');
-            // v5.4.343: No character limit on ticker announcements
+            // v5.4.359: No character limit on ticker announcements
             var chosen = window._selectedTickerEmoji || '✨';
             var finalMsg = (chosen === 'ללא') ? text : (chosen + ' ' + text);
             customTickerAnnouncements.push(finalMsg);
@@ -20237,7 +20316,7 @@
         }
 
 
-        // v5.4.343: Exact synagogue AC counts + per-unit metadata (noFilters, broken/note/commander-release, acNumber+edit, brand, photo, isClean)
+        // v5.4.359: Exact synagogue AC counts + per-unit metadata (noFilters, broken/note/commander-release, acNumber+edit, brand, photo, isClean)
         var SYNAGOGUE_AC_PRESETS = {
             'peles::בית הכנסת נצח אוגוסט': { right: 2, center: 0, left: 2, back: 0, customPositions: [] },
             'peles::בית הכנסת נצח נוב': { right: 2, center: 0, left: 2, back: 0, customPositions: [] },
@@ -20900,7 +20979,7 @@
 
         function openFullscreenMedia(src, isVideo) {
             if (!src) return;
-            // v5.4.343: Route ALL images through the single unified lightbox (#full-photo-lightbox-modal)
+            // v5.4.359: Route ALL images through the single unified lightbox (#full-photo-lightbox-modal)
             if (src === 'image' && isVideo) { src = isVideo; isVideo = false; }
             if (!isVideo && typeof openFullPhotoModal === 'function') {
                 return openFullPhotoModal(src, 'צפייה בתמונה');
@@ -22381,7 +22460,19 @@
                 authorizedUsers.push({ name: name, id: id, role: role, shift: shift, releaseDate: releaseDate, addedAt: Date.now() });
                 showToast('המשתמש ' + name + ' נוסף למערכת!');
             }
+            var _liveUserObj = (existingIdx !== -1) ? authorizedUsers[existingIdx] : authorizedUsers[authorizedUsers.length - 1];
             saveStateSafely();
+            if (typeof sharedSyncUrl === 'string' && sharedSyncUrl.trim() && typeof fetch === 'function' && _liveUserObj) {
+                fetch(sharedSyncUrl.trim(), {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ type: 'upsert_user', user: _liveUserObj })
+                }).then(function(r) { return r.json(); }).then(function(res) {
+                    if (res && res.ok && res.live) {
+                        showToast('🟢 ' + _liveUserObj.name + ' עודכן לייב בשרת — יכול להיכנס מיד!');
+                    }
+                }).catch(function() {});
+            }
             refreshUsersViewsAfterChange();
         }
 
@@ -22446,7 +22537,20 @@
             }
             authorizedUsers.splice(idx, 1);
             saveStateSafely();
-            // v5.4.343: Force immediate cloud push so permanent deletion leaves the device right away
+            // v5.4.359: Instant live delete_user endpoint (<0.5s) + full state sync fallback
+            if (typeof window.kfirFbDeleteUser === 'function' && window.KFIR_FIREBASE_ACTIVE) { window.kfirFbDeleteUser(delUid); }
+            if (typeof window.kfirFbUpsertUser === 'function' && window.KFIR_FIREBASE_ACTIVE) { window.kfirFbUpsertUser(newObj); }
+        if (typeof sharedSyncUrl === 'string' && sharedSyncUrl.trim() && typeof fetch === 'function') {
+                fetch(sharedSyncUrl.trim(), {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ type: 'delete_user', id: delUid })
+                }).then(function(r) { return r.json(); }).then(function(res) {
+                    if (res && res.ok && res.deleted) {
+                        showToast('🟢 ' + target.name + ' הוסר לייב מהשרת לצמיתות!');
+                    }
+                }).catch(function() {});
+            }
             if (typeof pushStateToServer === 'function' && typeof buildSharedStatePayload === 'function') {
                 try { pushStateToServer(JSON.stringify(buildSharedStatePayload())); } catch (e) {}
             }
@@ -23517,6 +23621,7 @@
                 } else if (typeof Notification !== 'undefined' && typeof Notification.requestPermission === 'function') {
                     Notification.requestPermission().then(function(p) {
                         setPermHubBtnState('perm-btn-notif', p === 'granted');
+                        if (p === 'granted' && typeof initOneSignalPush === 'function') initOneSignalPush();
                         if (typeof showToast === 'function') showToast(p === 'granted' ? 'אישור התראות הופעל ✓' : 'אישור התראות נחסם');
                     }).catch(function() {});
                 }
@@ -24068,7 +24173,7 @@
         }
 
         
-        // === Exact-Time Personal & Shift Reminder Scheduler + Due-Time Checker (v5.4.343) ===
+        // === Exact-Time Personal & Shift Reminder Scheduler + Due-Time Checker (v5.4.359) ===
         var KFIR_DUE_REM_KEY = 'kfir_due_rem_fired_v1';
 
         function getPersonalReminderNotifId(rem) {
@@ -25191,7 +25296,7 @@
         }
 
         
-        // === Relative Hebrew Time Labels & Live Countdown for Bell Alerts (v5.4.343) ===
+        // === Relative Hebrew Time Labels & Live Countdown for Bell Alerts (v5.4.359) ===
         function getStartOfDayMs(dt) {
             return new Date(dt.getFullYear(), dt.getMonth(), dt.getDate()).getTime();
         }
@@ -25479,7 +25584,7 @@
             var storedKey = '';
             try { storedKey = localStorage.getItem('rabanut_last_auto_weekly_reset_key_v2_1400') || ''; } catch (e) {}
             if (!lastSundayResetKey && storedKey) lastSundayResetKey = storedKey;
-            // v5.4.343: NEVER wipe scores on a fresh browser/Canvas/F5 load when no prior week key exists!
+            // v5.4.359: NEVER wipe scores on a fresh browser/Canvas/F5 load when no prior week key exists!
             if (!forceRealWeekRollover && !lastSundayResetKey) {
                 lastSundayResetKey = currentKey;
                 try { localStorage.setItem('rabanut_last_auto_weekly_reset_key_v2_1400', currentKey); } catch (e) {}
@@ -25691,7 +25796,7 @@
             var wrap = document.getElementById('updates-ticker-wrap');
             if (!el || customTickerAnnouncements.length === 0) return;
             tickerIndex = tickerIndex % customTickerAnnouncements.length;
-            var nextText = String(customTickerAnnouncements[tickerIndex] || '').replace(/גרסה v\d+\.\d+\.\d+/g, 'גרסה v5.4.343');
+            var nextText = String(customTickerAnnouncements[tickerIndex] || '').replace(/גרסה v\d+\.\d+\.\d+/g, 'גרסה v5.4.359');
             var prevText = tickerLastRenderedText || el.textContent || nextText;
             var activeAnim = tickerAnimClasses[tickerAnimStep % tickerAnimClasses.length];
             tickerLastRenderedText = nextText;
@@ -26046,7 +26151,7 @@
                 setTimeout(function() { syncStateFromServer('silent_force'); }, 50);
             }
 
-            var maxWaitMs = 4500; // v5.4.343: wait up to 4.5s for real cloud sync (closes immediately once cloudSynced=true)
+            var maxWaitMs = 4500; // v5.4.359: wait up to 4.5s for real cloud sync (closes immediately once cloudSynced=true)
             var minWaitMs = 250;
             _startupSyncPillTimer = setInterval(function() {
                 var elapsed = Date.now() - startTs;
@@ -27325,7 +27430,7 @@
                             return normA === normMsg || normMsg.indexOf(normA) === 0;
                         });
                         if (alreadyArchived) continue;
-                        // v5.4.343: Never re-create archive entries from dismissed alerts or cleared Havdalah/Synagogue camps
+                        // v5.4.359: Never re-create archive entries from dismissed alerts or cleared Havdalah/Synagogue camps
                         var _isDismissedAlert = false;
                         if (typeof userDismissedAlertsByUserId === 'object' && userDismissedAlertsByUserId) {
                             var _dKey = (typeof getAlertKey === 'function') ? getAlertKey(msg) : '';
@@ -27370,7 +27475,7 @@
                     try { _lastNotifiedArch = localStorage.getItem('rabanut_last_notified_archive_alert_v1') || ''; } catch (e) {}
                     if (window._kfirAlertsSyncedOnce && diff > 0 && _topMsg && _topMsg !== _lastNotifiedArch && _topMsg.indexOf('⏰ תזכורת') !== 0 && _topMsg.indexOf('🌙 תזכורת') !== 0) {
                         try { localStorage.setItem('rabanut_last_notified_archive_alert_v1', _topMsg); } catch (e) {}
-                        /* v5.4.343: disabled duplicate local push — OneSignal cloud push delivers this cleanly */
+                        /* v5.4.359: disabled duplicate local push — OneSignal cloud push delivers this cleanly */
                     } else if (_topMsg) {
                         try { localStorage.setItem('rabanut_last_notified_archive_alert_v1', _topMsg); } catch (e) {}
                     }
@@ -31335,7 +31440,7 @@
     </div>
 
     <script id="v209-features-script">
-        // === v5.4.343: Deputy Commander (יהונתן סעיד), Selective Archive Cleanup, Thursday Pre-Shabbat Commanders Checklist ===
+        // === v5.4.359: Deputy Commander (יהונתן סעיד), Selective Archive Cleanup, Thursday Pre-Shabbat Commanders Checklist ===
         function isDeputyCommanderUser() {
             if (typeof currentUser === 'undefined' || !currentUser) return false;
             if (currentUser.isDeputyCommander === true || currentUser.role === 'deputy_commander') return true;
@@ -32054,7 +32159,7 @@
         }
       })();
     
-        // === v5.4.343: Universal Commander Questionnaire Builder (All Screens) ===
+        // === v5.4.359: Universal Commander Questionnaire Builder (All Screens) ===
         var UNIVERSAL_QUESTION_SCREENS = [
             { key: 'kitchenettes', screenId: 'screen-kitchenettes', label: '🍽️ מטבחונים' },
             { key: 'treklinim', screenId: 'screen-treklinim', label: '🏕️ טרקלינים' },
@@ -32380,7 +32485,7 @@
     </div>
 
     <script>
-        // v5.4.343: משרד של הרב (רכזי מו"ר ורב הבא"ח) + ניהול שורות חודשיות למנהלים
+        // v5.4.359: משרד של הרב (רכזי מו"ר ורב הבא"ח) + ניהול שורות חודשיות למנהלים
         var rabbiOfficeCustomItems = [];
         try {
             var _rawRo = localStorage.getItem('rabanut_kfir_rabbi_office_items_v1');
@@ -33965,7 +34070,7 @@
                 if (capEl) capEl.textContent = caption || 'צפייה בתמונה';
                 try { if (typeof closeFullscreenMedia === 'function') closeFullscreenMedia(); } catch (_ecfs) {}
                 m.classList.remove('hidden');
-                // v5.4.343: Back button handled cleanly by handleAppBackPress()
+                // v5.4.359: Back button handled cleanly by handleAppBackPress()
             };
             closeFullPhotoModal = function(ev) {
                 if (ev && typeof ev.stopPropagation === 'function') ev.stopPropagation();
@@ -33987,7 +34092,7 @@
                     closeFullPhotoModal();
                 }
             });
-            // v5.4.343: Removed duplicate popstate listener; handled by handleAppBackPress()
+            // v5.4.359: Removed duplicate popstate listener; handled by handleAppBackPress()
         })();
 
         // Interactive manual crop tool (pointer events: works smoothly on touch & mouse)
@@ -34279,4 +34384,2044 @@
 })();
 </script>
 
+
+<script>
+(function() {
+    setTimeout(function() {
+        try {
+            if (typeof isUserAuthenticated !== 'undefined' && isUserAuthenticated && typeof initOneSignalPush === 'function') {
+                initOneSignalPush();
+            }
+        } catch (e) {}
+    }, 2000);
+})();
+</script>
+
+
+<script>
+// === v5.4.359: Unified 4-in-1 Live Users Manager (Inline Bar + Bulk WhatsApp Paste + QR Join Queue + Floating Quick-Add Sheet) ===
+(function() {
+    if (window._kfirCleanUsersUiInstalled) return;
+    window._kfirCleanUsersUiInstalled = true;
+    window._kfirUsersRoleFilter = 'all';
+    window._kfirUsersAddTab = 'inline'; // 'inline' | 'bulk' | 'qr'
+    window._kfirInlineRole = 'mashgiach';
+    window._kfirInlineCamp = 'peles';
+    window._kfirBulkRole = 'mashgiach';
+    window._kfirBulkCamp = 'peles';
+    window._kfirSheetRole = 'mashgiach';
+    window._kfirSheetCamp = 'peles';
+    window._kfirFreshUserIds = {};
+    window._kfirJoinCodeKey = 'kfir_live_join_code_v1';
+    window._kfirPendingJoinsKey = 'kfir_pending_joins_v1';
+
+    var CAMP_HEB = { peles: 'פלס', bekaot: 'בקעות', saara: 'סערה', '': 'ללא שיבוץ' };
+    var CAMP_ORDER = ['peles', 'bekaot', 'saara'];
+    var ROLE_HEB = { mashgiach: 'משגיח', rakaz: 'רכז מו"ר', commanders: 'מפקדים', commanders_view: 'מפקד' };
+    var ROLE_BADGE_CLS = {
+        mashgiach: 'bg-blue-100 text-blue-800',
+        rakaz: 'bg-purple-100 text-purple-800',
+        commanders: 'bg-amber-100 text-amber-900',
+        commanders_view: 'bg-amber-100 text-amber-900'
+    };
+
+    function escH(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+    function normId(v) {
+        return (typeof normalizeAuthId === 'function') ? normalizeAuthId(v) : String(v || '').replace(/\D/g, '').trim();
+    }
+    function normName(v) {
+        return (typeof normalizeAuthName === 'function') ? normalizeAuthName(v) : String(v || '').trim();
+    }
+    function getJoinCode() {
+        try {
+            var c = localStorage.getItem(window._kfirJoinCodeKey);
+            if (c && /^\d{4}$/.test(c)) return c;
+            c = String(Math.floor(1000 + Math.random() * 9000));
+            localStorage.setItem(window._kfirJoinCodeKey, c);
+            return c;
+        } catch (e) { return '4829'; }
+    }
+    function getPendingJoins() {
+        try {
+            var arr = JSON.parse(localStorage.getItem(window._kfirPendingJoinsKey) || '[]');
+            return Array.isArray(arr) ? arr : [];
+        } catch (e) { return []; }
+    }
+    function savePendingJoins(arr) {
+        try { localStorage.setItem(window._kfirPendingJoinsKey, JSON.stringify(arr || [])); } catch (e) {}
+    }
+
+    // Core optimistic + instant dual-live sync (Firebase Realtime DB + Apps Script upsert_user)
+    window.kfirLiveUpsertUser = function(obj, opts) {
+        opts = opts || {};
+        var name = normName(obj && obj.name);
+        var id = normId(obj && obj.id);
+        var role = (obj && obj.role) || 'mashgiach';
+        var shift = (role === 'mashgiach') ? String((obj && obj.shift) || '') : '';
+        var camp = String((obj && obj.camp) || '');
+        var releaseDate = (typeof normalizeReleaseDate === 'function') ? normalizeReleaseDate((obj && obj.releaseDate) || '') : String((obj && obj.releaseDate) || '').trim();
+        if (!name || !id || id.length < 6) return false;
+        if (typeof BUILTIN_DEMO_USER_IDS === 'object' && BUILTIN_DEMO_USER_IDS && BUILTIN_DEMO_USER_IDS.indexOf && BUILTIN_DEMO_USER_IDS.indexOf(id) !== -1) {
+            if (typeof showToast === 'function') showToast('מספר אישי זה חסום במערכת (' + id + ')');
+            return false;
+        }
+        if (id === '8010410') {
+            if (typeof showToast === 'function') showToast('מספר אישי ישן 8010410 חסום למניעת התנגשות');
+            return false;
+        }
+        if (typeof recentlyDeletedUserIds === 'object' && recentlyDeletedUserIds) delete recentlyDeletedUserIds[id];
+        if (typeof deletedUserIdsMap === 'object' && deletedUserIdsMap) delete deletedUserIdsMap[id];
+
+        var newObj = { name: name, id: id, role: role, shift: shift, camp: camp, releaseDate: releaseDate, addedAt: Date.now() };
+        var exI = authorizedUsers.findIndex(function(u) { return normId(u && u.id) === id; });
+        if (exI !== -1) {
+            authorizedUsers[exI] = Object.assign({}, authorizedUsers[exI], newObj);
+            newObj = authorizedUsers[exI];
+        } else {
+            authorizedUsers.push(newObj);
+        }
+        window._kfirFreshUserIds[id] = Date.now();
+        if (typeof window.kfirLogUserAudit === 'function') window.kfirLogUserAudit(opts.isRestore ? 'restore' : 'add', newObj);
+        if (typeof saveStateSafely === 'function') saveStateSafely();
+
+        // 1) Instant Firebase Realtime Database push (0.1–0.3s when configured)
+        if (typeof window.kfirFbUpsertUser === 'function' && window.KFIR_FIREBASE_ACTIVE) {
+            try { window.kfirFbUpsertUser(newObj); } catch (e) {}
+        }
+        // 2) Instant Apps Script live upsert_user endpoint
+        if (typeof sharedSyncUrl === 'string' && sharedSyncUrl.trim() && typeof fetch === 'function') {
+            fetch(sharedSyncUrl.trim(), {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({ type: 'upsert_user', user: newObj })
+            }).then(function(r) { return r.json(); }).then(function(res) {
+                if (!opts.silent && res && res.ok && typeof showToast === 'function') {
+                    showToast('🟢 ' + newObj.name + ' פעיל לייב בענן — יכול להיכנס מיד!');
+                }
+            }).catch(function() {});
+        }
+        return true;
+    };
+
+    window.setKfirUsersAddTab = function(t) {
+        window._kfirUsersAddTab = t || 'inline';
+        renderUsersManagerModalBody();
+        if (t === 'bulk') setTimeout(window.parseKfirBulkPreview, 30);
+    };
+    window.setKfirUsersRoleFilter = function(r) {
+        window._kfirUsersRoleFilter = r || 'all';
+        renderUsersManagerModalBody();
+    };
+    window.toggleCleanUserCardEdit = function(uid) {
+        var el = document.getElementById('kfir-ue-' + uid);
+        if (el) el.classList.toggle('hidden');
+    };
+
+    // Concept 1: Inline Quick-Bar
+    window.setKfirInlineRole = function(r) {
+        window._kfirInlineRole = r;
+        renderUsersManagerModalBody();
+    };
+    window.cycleKfirInlineCamp = function() {
+        var cur = CAMP_ORDER.indexOf(window._kfirInlineCamp);
+        window._kfirInlineCamp = CAMP_ORDER[(cur + 1) % CAMP_ORDER.length];
+        renderUsersManagerModalBody();
+    };
+    window.submitKfirInlineAdd = function() {
+        var nEl = document.getElementById('kfir-in-name');
+        var iEl = document.getElementById('kfir-in-id');
+        var name = nEl ? nEl.value.trim() : '';
+        var id = iEl ? iEl.value.replace(/\D/g, '') : '';
+        if (!name || id.length < 6) {
+            if (typeof showToast === 'function') showToast('הזן שם מלא ומ.א. (6–8 ספרות)');
+            return;
+        }
+        if (window.kfirLiveUpsertUser({ name: name, id: id, role: window._kfirInlineRole, camp: window._kfirInlineCamp })) {
+            if (typeof showToast === 'function') showToast('✅ ' + name + ' נוסף לייב');
+            renderUsersManagerModalBody();
+            setTimeout(function() {
+                var nx = document.getElementById('kfir-in-name');
+                if (nx) nx.focus();
+            }, 40);
+        }
+    };
+
+    // Concept 2: Bulk Paste from WhatsApp
+    function extractBulkUsers(text) {
+        return String(text || '').split(/\n+/).map(function(line) {
+            var m = line.match(/\b(\d{6,8})\b/);
+            if (!m) return null;
+            var nm = line.replace(m[0], '').replace(/[-–:|,•*]/g, ' ').replace(/\s+/g, ' ').trim();
+            if (!nm) return null;
+            return { name: nm, id: m[1], role: window._kfirBulkRole || 'mashgiach', camp: window._kfirBulkCamp || 'peles' };
+        }).filter(Boolean);
+    }
+    window.setKfirBulkRole = function(r) {
+        window._kfirBulkRole = r;
+        renderUsersManagerModalBody();
+        setTimeout(window.parseKfirBulkPreview, 20);
+    };
+    window.cycleKfirBulkCamp = function() {
+        var cur = CAMP_ORDER.indexOf(window._kfirBulkCamp);
+        window._kfirBulkCamp = CAMP_ORDER[(cur + 1) % CAMP_ORDER.length];
+        renderUsersManagerModalBody();
+        setTimeout(window.parseKfirBulkPreview, 20);
+    };
+    window.parseKfirBulkPreview = function() {
+        var ta = document.getElementById('kfir-bulk-text');
+        var box = document.getElementById('kfir-bulk-preview');
+        if (!ta || !box) return;
+        window._kfirBulkDraft = ta.value;
+        var list = extractBulkUsers(ta.value);
+        if (!list.length) {
+            box.innerHTML = '<span class="text-[11px] font-bold text-slate-400">הדבק שורות עם שם + מספר אישי (לדוגמה: ישראל ישראלי 8123456)</span>';
+            return;
+        }
+        box.innerHTML = list.map(function(u) {
+            return '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10.5px] font-black bg-emerald-50 text-emerald-800 border border-emerald-200">✓ ' + escH(u.name) + ' (' + escH(u.id) + ')</span>';
+        }).join('');
+    };
+    window.submitKfirBulkAdd = function() {
+        var ta = document.getElementById('kfir-bulk-text');
+        var list = extractBulkUsers(ta ? ta.value : (window._kfirBulkDraft || ''));
+        if (!list.length) {
+            if (typeof showToast === 'function') showToast('לא זוהו משתמשים תקינים בהדבקה');
+            return;
+        }
+        var added = 0;
+        list.forEach(function(u) {
+            if (window.kfirLiveUpsertUser(u, { silent: true })) added++;
+        });
+        window._kfirBulkDraft = '';
+        if (typeof showToast === 'function') showToast('🟢 נוספו ' + added + ' משתמשים לייב בבת אחת!');
+        renderUsersManagerModalBody();
+    };
+
+    // Concept 3: QR / Live Join Code + Approval Queue
+    window.regenKfirJoinCode = function() {
+        var c = String(Math.floor(1000 + Math.random() * 9000));
+        try { localStorage.setItem(window._kfirJoinCodeKey, c); } catch (e) {}
+        if (typeof showToast === 'function') showToast('קוד הצטרפות חדש: ' + c);
+        renderUsersManagerModalBody();
+    };
+    window.copyKfirJoinInvite = function() {
+        var c = getJoinCode();
+        var msg = 'היכנס לאפליקציית רבנות בא"ח כפיר והזן קוד הצטרפות: ' + c + '\nhttps://rabnot900.github.io/';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(msg).then(function() {
+                if (typeof showToast === 'function') showToast('ההזמנה הועתקה לוואטסאפ ✓');
+            }).catch(function() { if (typeof showToast === 'function') showToast('קוד: ' + c); });
+        } else {
+            if (typeof showToast === 'function') showToast('קוד: ' + c);
+        }
+    };
+    window.addKfirManualPending = function() {
+        var nEl = document.getElementById('kfir-pend-name');
+        var iEl = document.getElementById('kfir-pend-id');
+        var nm = nEl ? nEl.value.trim() : '';
+        var id = iEl ? iEl.value.replace(/\D/g, '') : '';
+        if (!nm || id.length < 6) {
+            if (typeof showToast === 'function') showToast('הזן שם ומ.א. לבקשה');
+            return;
+        }
+        var arr = getPendingJoins().filter(function(p) { return normId(p.id) !== id; });
+        arr.unshift({ name: nm, id: id, role: 'mashgiach', camp: 'peles', at: Date.now() });
+        savePendingJoins(arr);
+        if (typeof showToast === 'function') showToast('🔔 ' + nm + ' נוסף לתור האישורים');
+        renderUsersManagerModalBody();
+    };
+    window.approveKfirPending = function(idx) {
+        var arr = getPendingJoins();
+        var p = arr[idx];
+        if (!p) return;
+        arr.splice(idx, 1);
+        savePendingJoins(arr);
+        window.kfirLiveUpsertUser(p);
+        renderUsersManagerModalBody();
+    };
+    window.rejectKfirPending = function(idx) {
+        var arr = getPendingJoins();
+        arr.splice(idx, 1);
+        savePendingJoins(arr);
+        if (typeof showToast === 'function') showToast('הבקשה נדחתה');
+        renderUsersManagerModalBody();
+    };
+
+    // Concept 4: Floating '+' Button + Bottom Sheet (kept backward-compatible with toggleQuickAddUserModal/submitQuickAddUser)
+    window.toggleQuickAddUserModal = function(show) {
+        var ov = document.getElementById('kfir-qa-sheet-backdrop');
+        if (!ov) return;
+        var shouldShow = (typeof show === 'boolean') ? show : ov.classList.contains('hidden');
+        ov.classList.toggle('hidden', !shouldShow);
+        if (shouldShow) {
+            var nEl = document.getElementById('kfir-qa-name');
+            if (nEl) setTimeout(function() { nEl.focus(); }, 70);
+        }
+    };
+    window.toggleQuickAddShiftField = function(roleVal) {
+        var sh = document.getElementById('kfir-qa-shift');
+        if (!sh) return;
+        sh.classList.toggle('hidden', roleVal !== 'mashgiach');
+        if (roleVal !== 'mashgiach') sh.value = '';
+    };
+    window.setKfirSheetRole = function(r) {
+        window._kfirSheetRole = r;
+        var sel = document.getElementById('kfir-qa-role');
+        if (sel) sel.value = r;
+        window.toggleQuickAddShiftField(r);
+        document.querySelectorAll('[data-kfir-srole]').forEach(function(b) {
+            var on = b.getAttribute('data-kfir-srole') === r;
+            b.className = 'px-3 py-1.5 rounded-full text-xs font-black border transition ' + (on ? 'bg-blue-900 text-white border-blue-900' : 'bg-white text-slate-700 border-slate-200');
+        });
+    };
+    window.setKfirSheetCamp = function(c) {
+        window._kfirSheetCamp = c;
+        document.querySelectorAll('[data-kfir-scamp]').forEach(function(b) {
+            var on = b.getAttribute('data-kfir-scamp') === c;
+            b.className = 'px-3 py-1.5 rounded-full text-xs font-black border transition ' + (on ? 'bg-indigo-700 text-white border-indigo-700' : 'bg-white text-slate-700 border-slate-200');
+        });
+    };
+    window.submitQuickAddUser = function() {
+        var nameEl = document.getElementById('kfir-qa-name');
+        var idEl = document.getElementById('kfir-qa-id');
+        var roleEl = document.getElementById('kfir-qa-role');
+        var shiftEl = document.getElementById('kfir-qa-shift');
+        var relEl = document.getElementById('kfir-qa-rel');
+        var name = nameEl ? nameEl.value.trim() : '';
+        var id = idEl ? idEl.value.replace(/\D/g, '') : '';
+        var role = roleEl ? (roleEl.value || window._kfirSheetRole || 'mashgiach') : (window._kfirSheetRole || 'mashgiach');
+        var shift = (role === 'mashgiach' && shiftEl) ? (shiftEl.value || '') : '';
+        var releaseDate = relEl ? relEl.value.trim() : '';
+        if (!name || id.length < 6) {
+            if (typeof showToast === 'function') showToast('יש להזין שם מלא ומספר אישי (מ.א.) תקין');
+            return;
+        }
+        if (window.kfirLiveUpsertUser({ name: name, id: id, role: role, shift: shift, camp: window._kfirSheetCamp || 'peles', releaseDate: releaseDate })) {
+            if (nameEl) nameEl.value = '';
+            if (idEl) idEl.value = '';
+            if (relEl) relEl.value = '';
+            if (typeof showToast === 'function') showToast('✅ ' + name + ' נשמר ופעיל מיד');
+            window.toggleQuickAddUserModal(false);
+            renderUsersManagerModalBody();
+        }
+    };
+
+    window.renderUsersManagerModalBody = function() {
+        var body = document.getElementById('users-manager-modal-body');
+        if (!body) return;
+        var users = Array.isArray(authorizedUsers) ? authorizedUsers : [];
+        var q = String(window._cmdUsersSearch || '').trim();
+        var rf = window._kfirUsersRoleFilter || 'all';
+        var tab = window._kfirUsersAddTab || 'inline';
+        var pending = getPendingJoins();
+        var joinCode = getJoinCode();
+
+        var counts = { all: users.length, mashgiach: 0, rakaz: 0, commanders: 0 };
+        users.forEach(function(u) {
+            var r = (u && u.role) || 'mashgiach';
+            if (r === 'commanders_view') r = 'commanders';
+            if (counts[r] !== undefined) counts[r]++;
+        });
+        var healthMap = (typeof userDeviceHealthByUserId === 'object' && userDeviceHealthByUserId) ? userDeviceHealthByUserId : {};
+
+        var filtered = users.map(function(u, idx) { return { u: u, idx: idx }; }).filter(function(item) {
+            var u = item.u;
+            if (!u) return false;
+            var r = u.role || 'mashgiach';
+            if (r === 'commanders_view') r = 'commanders';
+            if (rf !== 'all' && r !== rf) return false;
+            if (q && (String(u.name || '').indexOf(q) === -1 && String(u.id || '').indexOf(q) === -1)) return false;
+            return true;
+        });
+
+        // Sort freshly added users to the very top for instant visual feedback
+        filtered.sort(function(a, b) {
+            var fa = window._kfirFreshUserIds[normId(a.u.id)] || 0;
+            var fb = window._kfirFreshUserIds[normId(b.u.id)] || 0;
+            return fb - fa;
+        });
+
+        var addTabBtn = function(key, emoji, label) {
+            var active = (tab === key);
+            return '<button type="button" onclick="setKfirUsersAddTab(\'' + key + '\')" class="flex-1 py-2 px-1.5 rounded-xl text-[11px] font-black transition flex items-center justify-center gap-1 ' +
+                (active ? 'bg-blue-900 text-white shadow-sm' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50') + '">' +
+                '<span>' + emoji + '</span><span>' + label + '</span>' +
+                (key === 'qr' && pending.length ? '<span class="px-1.5 rounded-full bg-amber-400 text-slate-950 text-[10px]">' + pending.length + '</span>' : '') +
+            '</button>';
+        };
+
+        var roleChip = function(currentVal, key, label, fnName) {
+            var on = (currentVal === key);
+            return '<button type="button" onclick="' + fnName + '(\'' + key + '\')" class="px-2.5 py-1 rounded-full text-[11px] font-black border transition ' +
+                (on ? 'bg-blue-900 text-white border-blue-900' : 'bg-white text-slate-600 border-slate-200') + '">' + label + '</button>';
+        };
+
+        var addPanelHtml = '';
+        if (tab === 'inline') {
+            addPanelHtml =
+                '<div class="rounded-2xl bg-gradient-to-br from-blue-50 to-indigo-50/70 border border-blue-200 p-2.5 space-y-2">' +
+                    '<div class="grid grid-cols-[1.2fr_1fr_auto] gap-1.5">' +
+                        '<input id="kfir-in-name" type="text" placeholder="שם מלא" class="rounded-xl border border-blue-200 bg-white p-2 text-xs font-bold min-w-0">' +
+                        '<input id="kfir-in-id" type="tel" inputmode="numeric" maxlength="8" onkeydown="if(event.key===\'Enter\')submitKfirInlineAdd()" placeholder="מ.א. (7 ספרות)" class="rounded-xl border border-blue-200 bg-white p-2 text-xs font-bold min-w-0">' +
+                        '<button type="button" onclick="submitKfirInlineAdd()" class="px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs shadow-sm active:scale-95 transition whitespace-nowrap">הוסף ↵</button>' +
+                    '</div>' +
+                    '<div class="flex items-center gap-1.5 flex-wrap">' +
+                        roleChip(window._kfirInlineRole, 'mashgiach', 'משגיח', 'setKfirInlineRole') +
+                        roleChip(window._kfirInlineRole, 'rakaz', 'רכז מו"ר', 'setKfirInlineRole') +
+                        roleChip(window._kfirInlineRole, 'commanders', 'מפקד', 'setKfirInlineRole') +
+                        '<button type="button" onclick="cycleKfirInlineCamp()" class="mr-auto px-2.5 py-1 rounded-full text-[11px] font-black border border-dashed border-indigo-400 bg-white text-indigo-900">📍 ' + escH(CAMP_HEB[window._kfirInlineCamp] || 'פלס') + '</button>' +
+                    '</div>' +
+                '</div>';
+        } else if (tab === 'bulk') {
+            addPanelHtml =
+                '<div class="rounded-2xl bg-gradient-to-br from-emerald-50 to-teal-50/70 border border-emerald-200 p-2.5 space-y-2">' +
+                    '<div class="text-[11px] font-black text-emerald-950">📋 הדבק רשימה מוואטסאפ (שם + מ.א. בכל שורה)</div>' +
+                    '<textarea id="kfir-bulk-text" rows="3" oninput="parseKfirBulkPreview()" placeholder="לדוגמה:&#10;אבי כהן 9551122&#10;דניאל לוי 9614433" class="w-full rounded-xl border border-emerald-200 bg-white p-2 text-xs font-bold">' + escH(window._kfirBulkDraft || '') + '</textarea>' +
+                    '<div id="kfir-bulk-preview" class="flex flex-wrap gap-1 min-h-[20px]"></div>' +
+                    '<div class="flex items-center gap-1.5 flex-wrap">' +
+                        roleChip(window._kfirBulkRole, 'mashgiach', 'משגיחים', 'setKfirBulkRole') +
+                        roleChip(window._kfirBulkRole, 'rakaz', 'רכזים', 'setKfirBulkRole') +
+                        roleChip(window._kfirBulkRole, 'commanders', 'מפקדים', 'setKfirBulkRole') +
+                        '<button type="button" onclick="cycleKfirBulkCamp()" class="mr-auto px-2.5 py-1 rounded-full text-[11px] font-black border border-dashed border-emerald-500 bg-white text-emerald-900">📍 ' + escH(CAMP_HEB[window._kfirBulkCamp] || 'פלס') + '</button>' +
+                    '</div>' +
+                    '<button type="button" onclick="submitKfirBulkAdd()" class="w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs shadow active:scale-[0.98] transition">✅ הוסף את כל הרשימה לייב</button>' +
+                '</div>';
+        } else {
+            var pendHtml = pending.length
+                ? pending.map(function(p, idx) {
+                    return '<div class="flex items-center justify-between gap-2 p-2 rounded-xl bg-amber-50 border border-amber-200">' +
+                        '<div class="min-w-0 flex-1">' +
+                            '<div class="font-black text-xs text-slate-900 truncate">' + escH(p.name) + '</div>' +
+                            '<div class="text-[10.5px] font-bold text-slate-600">מ.א. ' + escH(p.id) + '</div>' +
+                        '</div>' +
+                        '<button type="button" onclick="approveKfirPending(' + idx + ')" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-black text-[11px]">✅ אשר</button>' +
+                        '<button type="button" onclick="rejectKfirPending(' + idx + ')" class="px-2 py-1 rounded-lg bg-white border border-slate-200 text-slate-600 font-black text-[11px]">✖</button>' +
+                    '</div>';
+                }).join('')
+                : '<div class="text-center text-[11px] font-bold text-slate-400 py-1.5">אין כרגע בקשות ממתינות לאישור</div>';
+
+            addPanelHtml =
+                '<div class="rounded-2xl bg-gradient-to-br from-indigo-50 to-sky-50 border border-indigo-200 p-3 space-y-2.5">' +
+                    '<div class="flex items-center gap-3">' +
+                        '<div class="w-16 h-16 shrink-0 rounded-xl bg-white border-2 border-blue-900 p-1.5 grid grid-cols-5 gap-0.5">' +
+                            '<span class="bg-blue-900 rounded-[1px]"></span><span class="bg-blue-900 rounded-[1px]"></span><span class="bg-blue-900 rounded-[1px]"></span><span></span><span class="bg-blue-900 rounded-[1px]"></span>' +
+                            '<span class="bg-blue-900 rounded-[1px]"></span><span></span><span class="bg-blue-900 rounded-[1px]"></span><span class="bg-blue-900 rounded-[1px]"></span><span></span>' +
+                            '<span class="bg-blue-900 rounded-[1px]"></span><span class="bg-blue-900 rounded-[1px]"></span><span class="bg-blue-900 rounded-[1px]"></span><span></span><span class="bg-blue-900 rounded-[1px]"></span>' +
+                            '<span></span><span class="bg-blue-900 rounded-[1px]"></span><span></span><span class="bg-blue-900 rounded-[1px]"></span><span class="bg-blue-900 rounded-[1px]"></span>' +
+                            '<span class="bg-blue-900 rounded-[1px]"></span><span></span><span class="bg-blue-900 rounded-[1px]"></span><span></span><span class="bg-blue-900 rounded-[1px]"></span>' +
+                        '</div>' +
+                        '<div class="flex-1 min-w-0">' +
+                            '<div class="text-[10.5px] font-bold text-indigo-900">קוד הצטרפות חי לרבנות כפיר</div>' +
+                            '<div class="text-2xl font-black tracking-[0.2em] text-blue-950 leading-tight">' + escH(joinCode) + '</div>' +
+                            '<div class="flex items-center gap-1.5 mt-1">' +
+                                '<button type="button" onclick="copyKfirJoinInvite()" class="px-2.5 py-1 rounded-lg bg-blue-900 text-white font-black text-[10.5px]">📤 העתק לוואטסאפ</button>' +
+                                '<button type="button" onclick="regenKfirJoinCode()" class="px-2 py-1 rounded-lg bg-white border border-indigo-200 text-indigo-900 font-black text-[10.5px]">🔄 קוד חדש</button>' +
+                            '</div>' +
+                        '</div>' +
+                    '</div>' +
+                    '<div class="space-y-1.5">' + pendHtml + '</div>' +
+                    '<div class="grid grid-cols-[1.2fr_1fr_auto] gap-1 pt-1 border-t border-indigo-200/70">' +
+                        '<input id="kfir-pend-name" type="text" placeholder="הוסף לתור אישור..." class="rounded-lg border border-indigo-200 bg-white p-1.5 text-[11px] font-bold">' +
+                        '<input id="kfir-pend-id" type="tel" inputmode="numeric" maxlength="8" placeholder="מ.א." class="rounded-lg border border-indigo-200 bg-white p-1.5 text-[11px] font-bold">' +
+                        '<button type="button" onclick="addKfirManualPending()" class="px-2 rounded-lg bg-amber-400 text-slate-950 font-black text-[11px]">＋</button>' +
+                    '</div>' +
+                '</div>';
+        }
+
+        var pillBtn = function(key, label) {
+            var active = (rf === key);
+            return '<button type="button" onclick="setKfirUsersRoleFilter(\'' + key + '\')" class="px-2.5 py-1 rounded-full text-[11px] font-black whitespace-nowrap transition ' +
+                (active ? 'bg-blue-900 text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200') + '">' +
+                label + ' (' + counts[key] + ')</button>';
+        };
+
+        var cardsHtml = filtered.map(function(item) {
+            var u = item.u;
+            var idx = item.idx;
+            var uid = normId(u.id);
+            var isPrimary = (uid === PRIMARY_ADMIN_ID);
+            var r = u.role || 'mashgiach';
+            var h = healthMap[uid];
+            var isFresh = Boolean(window._kfirFreshUserIds[uid] && (Date.now() - window._kfirFreshUserIds[uid] < 120000));
+            var isOnline = Boolean(h && h.at);
+            var statusTxt = isFresh ? '🟢 נוסף לייב עכשיו' : (isOnline ? ('🟢 ' + (h.lastSeenStr || 'התחבר')) : '⏳ טרם התחבר');
+            var relDate = normalizeReleaseDate(u.releaseDate);
+            var relBadge = relDate ? ('<span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-rose-50 text-rose-700">שחרור ' + formatReleaseDateHeb(relDate) + '</span>') : '';
+            var campVal = (u.camp || '');
+            return '<div class="rounded-2xl border shadow-xs overflow-hidden ' + (isFresh ? 'bg-emerald-50/60 border-emerald-300' : 'bg-white border-slate-200/90') + '">' +
+                '<div class="p-3 flex items-center justify-between gap-2">' +
+                    '<div class="min-w-0 flex-1">' +
+                        '<div class="flex items-center gap-1.5 flex-wrap">' +
+                            '<span class="font-black text-sm text-slate-900 truncate">' + escH(u.name) + '</span>' +
+                            '<span class="text-[10px] font-black px-2 py-0.5 rounded-full ' + (ROLE_BADGE_CLS[r] || 'bg-slate-100 text-slate-700') + '">' + (ROLE_HEB[r] || r) + '</span>' +
+                            (campVal ? '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-700">📍 ' + escH(CAMP_HEB[campVal] || campVal) + '</span>' : '') +
+                            (u.shift ? '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-indigo-50 text-indigo-800">' + escH(u.shift) + '</span>' : '') +
+                            relBadge +
+                        '</div>' +
+                        '<div class="flex items-center gap-2 text-[11px] font-bold text-slate-500 mt-0.5">' +
+                            '<span>מ.א. ' + escH(uid) + '</span>' +
+                            '<span>•</span>' +
+                            '<span class="' + ((isOnline || isFresh) ? 'text-emerald-700 font-black' : 'text-slate-400') + '">' + escH(statusTxt) + '</span>' +
+                        '</div>' +
+                    '</div>' +
+                    '<div class="flex items-center gap-1.5 shrink-0">' +
+                        '<button type="button" onclick="toggleCleanUserCardEdit(\'' + escH(uid) + '\')" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-black text-[11px]">עריכה ▾</button>' +
+                        (!isPrimary ? '<button type="button" onclick="removeAuthorizedUser(' + idx + ')" class="px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-black text-[11px]">הסר</button>' : '') +
+                    '</div>' +
+                '</div>' +
+                '<div id="kfir-ue-' + escH(uid) + '" class="hidden border-t border-slate-100 bg-slate-50/70 p-3 space-y-2 text-xs">' +
+                    '<div class="grid grid-cols-2 gap-2">' +
+                        '<div><label class="block text-[10px] font-bold text-slate-500 mb-0.5">תפקיד:</label>' +
+                        '<select ' + (isPrimary ? 'disabled' : '') + ' onchange="updateUserRole(' + idx + ', this.value)" class="w-full rounded-xl border border-slate-200 bg-white p-1.5 text-xs font-bold">' +
+                            '<option value="mashgiach"' + (r === 'mashgiach' ? ' selected' : '') + '>משגיח כשרות</option>' +
+                            '<option value="rakaz"' + (r === 'rakaz' ? ' selected' : '') + '>רכז מו"ר</option>' +
+                            '<option value="commanders"' + ((r === 'commanders' || r === 'commanders_view') ? ' selected' : '') + '>מפקדים</option>' +
+                        '</select></div>' +
+                        (r === 'mashgiach' ? '<div><label class="block text-[10px] font-bold text-slate-500 mb-0.5">משמרת:</label>' +
+                        '<select onchange="updateUserShift(' + idx + ', this.value)" class="w-full rounded-xl border border-slate-200 bg-white p-1.5 text-xs font-bold">' +
+                            '<option value=""' + (!u.shift ? ' selected' : '') + '>ללא משמרת</option>' +
+                            '<option value="משמרת א\'"' + (u.shift === "משמרת א'" ? ' selected' : '') + '>משמרת א\'</option>' +
+                            '<option value="משמרת ב\'"' + (u.shift === "משמרת ב'" ? ' selected' : '') + '>משמרת ב\'</option>' +
+                        '</select></div>' : '<div></div>') +
+                    '</div>' +
+                    (!isPrimary ? '<div><label class="block text-[10px] font-bold text-slate-500 mb-0.5">תאריך שחרור (ביטול גישה אוטומטי):</label>' +
+                    '<input type="date" value="' + escH(relDate) + '" onchange="updateUserReleaseDate(' + idx + ', this.value)" class="w-full rounded-xl border border-slate-200 bg-white p-1.5 text-xs font-bold"></div>' : '') +
+                    (typeof setUserCampAssignment === 'function' ? '<div><label class="block text-[10px] font-bold text-slate-500 mb-0.5">מחנה קבוע:</label>' +
+                    '<select onchange="setUserCampAssignment(' + idx + ', this.value)" class="w-full rounded-xl border border-slate-200 bg-white p-1.5 text-xs font-bold">' +
+                        '<option value=""' + (!campVal ? ' selected' : '') + '>ללא שיבוץ מחנה</option>' +
+                        '<option value="peles"' + (campVal === 'peles' ? ' selected' : '') + '>מחנה פלס</option>' +
+                        '<option value="bekaot"' + (campVal === 'bekaot' ? ' selected' : '') + '>מחנה בקעות</option>' +
+                        '<option value="saara"' + (campVal === 'saara' ? ' selected' : '') + '>מחנה סערה</option>' +
+                    '</select></div>' : '') +
+                '</div>' +
+            '</div>';
+        }).join('');
+
+        var fbBadge = window.KFIR_FIREBASE_ACTIVE
+            ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-100 text-emerald-800">🟢 לייב Firebase</span>'
+            : '<span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-blue-100 text-blue-800">⚡ סנכרון מהיר</span>';
+
+        body.innerHTML =
+            '<div class="space-y-2.5 pb-16 relative">' +
+                '<div class="flex items-center justify-between gap-2">' +
+                    '<div class="text-[11px] font-black text-slate-600">בחר שיטת הוספה מהירה:</div>' +
+                    fbBadge +
+                '</div>' +
+                '<div class="grid grid-cols-3 gap-1.5">' +
+                    addTabBtn('inline', '⚡', 'שורה חיה') +
+                    addTabBtn('bulk', '📋', 'וואטסאפ') +
+                    addTabBtn('qr', '📲', 'קוד / אישור') +
+                '</div>' +
+                addPanelHtml +
+                '<div class="flex items-center gap-2 pt-1">' +
+                    '<input id="users-modal-search" type="text" value="' + escH(q) + '" oninput="window._cmdUsersSearch=this.value; renderUsersManagerModalBody()" placeholder="🔍 חיפוש שם או מ.א...." class="flex-1 rounded-xl border border-slate-200 bg-slate-50 p-2.5 text-xs font-bold">' +
+                '</div>' +
+                '<div class="flex items-center gap-1.5 overflow-x-auto pb-0.5">' +
+                    pillBtn('all', 'הכל') +
+                    pillBtn('mashgiach', 'משגיחים') +
+                    pillBtn('rakaz', 'רכזים') +
+                    pillBtn('commanders', 'מפקדים') +
+                    '<button type="button" onclick="setKfirUsersRoleFilter(\'history\')" class="px-2.5 py-1 rounded-full text-[11px] font-black whitespace-nowrap transition ' +
+                    (rf === 'history' ? 'bg-slate-900 text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200') + '">🕒 היסטוריה</button>' +
+                '</div>' +
+                '<div class="space-y-2">' + (rf === 'history' ? window.kfirBuildUserHistoryHtml(q) : (cardsHtml || '<div class="text-center text-xs font-bold text-slate-400 py-6">לא נמצאו משתמשים התואמים לחיפוש</div>')) + '</div>' +
+                '<div class="sticky bottom-2 flex justify-end pointer-events-none pt-2">' +
+                    '<button type="button" onclick="toggleQuickAddUserModal(true)" class="pointer-events-auto px-4 py-2.5 rounded-full bg-gradient-to-l from-blue-900 to-indigo-700 text-white font-black text-xs shadow-lg active:scale-95 transition flex items-center gap-1.5"><span>＋</span><span>הוספה מהירה</span></button>' +
+                '</div>' +
+                '<div id="kfir-qa-sheet-backdrop" onclick="if(event.target===this)toggleQuickAddUserModal(false)" class="hidden fixed inset-0 z-[9999] bg-slate-900/50 backdrop-blur-[1px] flex items-end justify-center p-0 sm:p-4">' +
+                    '<div class="w-full max-w-md bg-white rounded-t-3xl sm:rounded-3xl p-4 pb-6 shadow-2xl space-y-3">' +
+                        '<div class="w-10 h-1 bg-slate-300 rounded-full mx-auto"></div>' +
+                        '<div class="flex items-center justify-between">' +
+                            '<div class="font-black text-base text-slate-900">➕ הוספת משתמש מהירה</div>' +
+                            '<button type="button" onclick="toggleQuickAddUserModal(false)" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 font-black text-xs">סגור ✕</button>' +
+                        '</div>' +
+                        '<div class="grid grid-cols-2 gap-2">' +
+                            '<input id="kfir-qa-name" type="text" placeholder="שם מלא" class="rounded-xl border border-slate-200 bg-slate-50 p-2.5 text-sm font-bold">' +
+                            '<input id="kfir-qa-id" type="tel" inputmode="numeric" maxlength="8" placeholder="מספר אישי (מ.א.)" class="rounded-xl border border-slate-200 bg-slate-50 p-2.5 text-sm font-bold">' +
+                        '</div>' +
+                        '<input id="kfir-qa-role" type="hidden" value="' + escH(window._kfirSheetRole) + '">' +
+                        '<div><div class="text-[11px] font-bold text-slate-500 mb-1">תפקיד:</div><div class="flex flex-wrap gap-1.5">' +
+                            '<button type="button" data-kfir-srole="mashgiach" onclick="setKfirSheetRole(\'mashgiach\')" class="px-3 py-1.5 rounded-full text-xs font-black border ' + (window._kfirSheetRole === 'mashgiach' ? 'bg-blue-900 text-white border-blue-900' : 'bg-white text-slate-700 border-slate-200') + '">משגיח</button>' +
+                            '<button type="button" data-kfir-srole="rakaz" onclick="setKfirSheetRole(\'rakaz\')" class="px-3 py-1.5 rounded-full text-xs font-black border ' + (window._kfirSheetRole === 'rakaz' ? 'bg-blue-900 text-white border-blue-900' : 'bg-white text-slate-700 border-slate-200') + '">רכז מו"ר</button>' +
+                            '<button type="button" data-kfir-srole="commanders" onclick="setKfirSheetRole(\'commanders\')" class="px-3 py-1.5 rounded-full text-xs font-black border ' + (window._kfirSheetRole === 'commanders' ? 'bg-blue-900 text-white border-blue-900' : 'bg-white text-slate-700 border-slate-200') + '">מפקד</button>' +
+                        '</div></div>' +
+                        '<div><div class="text-[11px] font-bold text-slate-500 mb-1">מחנה:</div><div class="flex flex-wrap gap-1.5">' +
+                            '<button type="button" data-kfir-scamp="peles" onclick="setKfirSheetCamp(\'peles\')" class="px-3 py-1.5 rounded-full text-xs font-black border ' + (window._kfirSheetCamp === 'peles' ? 'bg-indigo-700 text-white border-indigo-700' : 'bg-white text-slate-700 border-slate-200') + '">פלס</button>' +
+                            '<button type="button" data-kfir-scamp="bekaot" onclick="setKfirSheetCamp(\'bekaot\')" class="px-3 py-1.5 rounded-full text-xs font-black border ' + (window._kfirSheetCamp === 'bekaot' ? 'bg-indigo-700 text-white border-indigo-700' : 'bg-white text-slate-700 border-slate-200') + '">בקעות</button>' +
+                            '<button type="button" data-kfir-scamp="saara" onclick="setKfirSheetCamp(\'saara\')" class="px-3 py-1.5 rounded-full text-xs font-black border ' + (window._kfirSheetCamp === 'saara' ? 'bg-indigo-700 text-white border-indigo-700' : 'bg-white text-slate-700 border-slate-200') + '">סערה</button>' +
+                        '</div></div>' +
+                        '<div class="grid grid-cols-2 gap-2">' +
+                            '<select id="kfir-qa-shift" class="rounded-xl border border-slate-200 bg-slate-50 p-2 text-xs font-bold' + (window._kfirSheetRole !== 'mashgiach' ? ' hidden' : '') + '">' +
+                                '<option value="">ללא משמרת</option>' +
+                                '<option value="משמרת א\'">משמרת א\'</option>' +
+                                '<option value="משמרת ב\'">משמרת ב\'</option>' +
+                            '</select>' +
+                            '<input id="kfir-qa-rel" type="date" placeholder="תאריך שחרור" class="rounded-xl border border-slate-200 bg-slate-50 p-2 text-xs font-bold">' +
+                        '</div>' +
+                        '<button type="button" onclick="submitQuickAddUser()" class="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm shadow active:scale-[0.98] transition">⚡ שמור והפעל מיידית</button>' +
+                    '</div>' +
+                '</div>' +
+            '</div>';
+    };
+
+    // === v5.4.359: Live User Audit Log & History Status Checker ===
+    window._kfirAuditKey = 'kfir_user_audit_log_v1';
+    window._kfirUserAuditLog = (function() {
+        try {
+            var a = JSON.parse(localStorage.getItem('kfir_user_audit_log_v1') || '[]');
+            return Array.isArray(a) ? a : [];
+        } catch (e) { return []; }
+    })();
+
+    function fmtHebTime(ts) {
+        if (!ts) return '';
+        try {
+            var d = new Date(Number(ts));
+            var dd = String(d.getDate()).padStart(2, '0');
+            var mm = String(d.getMonth() + 1).padStart(2, '0');
+            var hh = String(d.getHours()).padStart(2, '0');
+            var mi = String(d.getMinutes()).padStart(2, '0');
+            return dd + '/' + mm + ' ' + hh + ':' + mi;
+        } catch (e) { return ''; }
+    }
+
+    window.kfirLogUserAudit = function(action, userObj) {
+        try {
+            if (!userObj || !userObj.id) return;
+            var uid = normId(userObj.id);
+            if (!uid) return;
+            var actor = (typeof currentUser !== 'undefined' && currentUser && currentUser.name) ? String(currentUser.name) : 'מפקד';
+            var entry = {
+                action: action, // 'add' | 'delete' | 'restore'
+                id: uid,
+                name: String(userObj.name || 'ללא שם'),
+                role: String(userObj.role || ''),
+                camp: String(userObj.camp || ''),
+                by: actor,
+                at: Date.now()
+            };
+            if (!Array.isArray(window._kfirUserAuditLog)) window._kfirUserAuditLog = [];
+            window._kfirUserAuditLog.unshift(entry);
+            window._kfirUserAuditLog = window._kfirUserAuditLog.slice(0, 150);
+            try { localStorage.setItem(window._kfirAuditKey, JSON.stringify(window._kfirUserAuditLog)); } catch (e) {}
+            if (typeof window.kfirFbAppendAudit === 'function' && window.KFIR_FIREBASE_ACTIVE) {
+                window.kfirFbAppendAudit(entry);
+            }
+        } catch (e) {}
+    };
+
+    // Wrap removeAuthorizedUser once so every delete logs automatically in history + Firebase
+    if (typeof window.removeAuthorizedUser === 'function' && !window._kfirRemoveAuditWrapped) {
+        window._kfirRemoveAuditWrapped = true;
+        var _origRemAuth = window.removeAuthorizedUser;
+        window.removeAuthorizedUser = function(idx) {
+            var target = (Array.isArray(authorizedUsers) && authorizedUsers[idx]) ? Object.assign({}, authorizedUsers[idx]) : null;
+            var res = _origRemAuth.apply(this, arguments);
+            if (target && target.id) {
+                window.kfirLogUserAudit('delete', target);
+            }
+            return res;
+        };
+    }
+
+    window.kfirRestoreRemovedUser = function(uidRaw, nameRaw) {
+        var uid = normId(uidRaw);
+        var nm = String(nameRaw || '').trim();
+        if (!uid) return;
+        if (!nm) {
+            nm = prompt('הזן שם מלא לשחזור משתמש ' + uid + ':') || '';
+            nm = nm.trim();
+        }
+        if (!nm) return;
+        if (window.kfirLiveUpsertUser({ name: nm, id: uid, role: 'mashgiach', camp: 'peles' }, { isRestore: true })) {
+            if (typeof showToast === 'function') showToast('↩ ' + nm + ' שוחזר ופעיל לייב!');
+            renderUsersManagerModalBody();
+        }
+    };
+
+    window.kfirBuildUserHistoryHtml = function(q) {
+        var query = String(q || '').trim();
+        var users = Array.isArray(authorizedUsers) ? authorizedUsers : [];
+        var activeIds = {};
+        users.forEach(function(u) { if (u && u.id) activeIds[normId(u.id)] = u; });
+
+        var delMap = (typeof deletedUserIdsMap === 'object' && deletedUserIdsMap) ? deletedUserIdsMap : {};
+        var blockedList = ['8123456', '8234567', '9627241', '8010414', '8010416', '8010410'];
+        var blockedSet = {};
+        blockedList.forEach(function(b) { blockedSet[b] = true; });
+
+        var logs = Array.isArray(window._kfirUserAuditLog) ? window._kfirUserAuditLog : [];
+        var lastKnownName = {};
+        logs.forEach(function(ev) {
+            if (ev && ev.id && ev.name && !lastKnownName[ev.id]) lastKnownName[ev.id] = ev.name;
+        });
+
+        var removedIds = Object.keys(delMap).filter(function(k) {
+            var id = normId(k);
+            return id && !activeIds[id] && !blockedSet[id];
+        });
+
+        // Summary counters
+        var summaryHtml =
+            '<div class="grid grid-cols-3 gap-1.5 text-center">' +
+                '<div class="rounded-xl bg-emerald-50 border border-emerald-200 p-2"><div class="text-base font-black text-emerald-800">' + users.length + '</div><div class="text-[10px] font-bold text-emerald-700">🟢 פעילים</div></div>' +
+                '<div class="rounded-xl bg-rose-50 border border-rose-200 p-2"><div class="text-base font-black text-rose-800">' + removedIds.length + '</div><div class="text-[10px] font-bold text-rose-700">🔴 הוסרו</div></div>' +
+                '<div class="rounded-xl bg-slate-100 border border-slate-300 p-2"><div class="text-base font-black text-slate-800">' + blockedList.length + '</div><div class="text-[10px] font-bold text-slate-600">⛔ חסומים</div></div>' +
+            '</div>';
+
+        // Removed users list (with one-tap restore)
+        var removedFiltered = removedIds.filter(function(id) {
+            var nm = lastKnownName[id] || '';
+            return !query || id.indexOf(query) !== -1 || nm.indexOf(query) !== -1;
+        });
+        var removedHtml = removedFiltered.length ? removedFiltered.map(function(id) {
+            var nm = lastKnownName[id] || 'משתמש שהוסר';
+            var safeNm = escH(nm).replace(/'/g, '&#39;');
+            return '<div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-rose-50/70 border border-rose-200">' +
+                '<div class="min-w-0 flex-1">' +
+                    '<div class="font-black text-xs text-rose-950 truncate">🔴 ' + escH(nm) + '</div>' +
+                    '<div class="text-[10.5px] font-bold text-rose-700">מ.א. ' + escH(id) + ' • הוסר ב-' + escH(fmtHebTime(delMap[id])) + '</div>' +
+                '</div>' +
+                '<button type="button" onclick="kfirRestoreRemovedUser(\'' + escH(id) + '\', \'' + safeNm + '\')" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-black text-[10.5px] shrink-0">↩ שחזר</button>' +
+            '</div>';
+        }).join('') : '<div class="text-[11px] font-bold text-slate-400 text-center py-2">אין משתמשים שהוסרו</div>';
+
+        // Blocked legacy/typo IDs
+        var blockedFiltered = blockedList.filter(function(id) { return !query || id.indexOf(query) !== -1; });
+        var blockedHtml = blockedFiltered.map(function(id) {
+            var note = (id === '8010410') ? 'מספר ישן שגרם להתנגשות — חסום קבוע' : 'מספר בדיקה ישן — חסום קבוע';
+            return '<div class="flex items-center justify-between gap-2 p-2 rounded-xl bg-slate-100 border border-slate-200">' +
+                '<div class="min-w-0 flex-1">' +
+                    '<div class="font-black text-xs text-slate-800">⛔ מ.א. ' + escH(id) + '</div>' +
+                    '<div class="text-[10.5px] font-bold text-slate-500">' + escH(note) + '</div>' +
+                '</div>' +
+                '<span class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 text-[10px] font-black">חסום</span>' +
+            '</div>';
+        }).join('');
+
+        // Recent audit events
+        var logsFiltered = logs.filter(function(ev) {
+            return !query || String(ev.id || '').indexOf(query) !== -1 || String(ev.name || '').indexOf(query) !== -1;
+        }).slice(0, 40);
+        var actLabel = { add: '🟢 נוסף/עודכן', delete: '🔴 הוסר', restore: '↩ שוחזר' };
+        var actCls = { add: 'text-emerald-800 bg-emerald-50 border-emerald-200', delete: 'text-rose-800 bg-rose-50 border-rose-200', restore: 'text-indigo-800 bg-indigo-50 border-indigo-200' };
+        var logsHtml = logsFiltered.length ? logsFiltered.map(function(ev) {
+            return '<div class="flex items-center justify-between gap-2 p-2 rounded-xl border text-[11px] font-bold ' + (actCls[ev.action] || 'bg-white border-slate-200') + '">' +
+                '<div class="min-w-0 flex-1 truncate">' + (actLabel[ev.action] || ev.action) + ' • <strong>' + escH(ev.name) + '</strong> (מ.א. ' + escH(ev.id) + ')</div>' +
+                '<div class="text-[10px] opacity-80 shrink-0">' + escH(fmtHebTime(ev.at)) + '</div>' +
+            '</div>';
+        }).join('') : '<div class="text-[11px] font-bold text-slate-400 text-center py-2">עוד לא נרשמו פעולות חדשות ביומן — כל הוספה ומחיקה מהיום תופיע כאן אוטומטית.</div>';
+
+        return '<div class="space-y-2.5">' +
+            summaryHtml +
+            '<div class="space-y-1.5"><div class="text-[11px] font-black text-rose-900">משתמשים שהוסרו מהמערכת (' + removedFiltered.length + ')</div>' + removedHtml + '</div>' +
+            '<div class="space-y-1.5"><div class="text-[11px] font-black text-slate-700">מספרים חסומים לצמיתות (' + blockedFiltered.length + ')</div>' + blockedHtml + '</div>' +
+            '<div class="space-y-1.5"><div class="text-[11px] font-black text-indigo-950">יומן פעולות אחרונות (חי בענן)</div>' + logsHtml + '</div>' +
+        '</div>';
+    };
+})();
+</script>
+<script>
+// === v5.4.359: Optional Per-User PIN (hashed) + Forgot PIN Request + Commander 1-Tap Reset ===
+(function() {
+    if (window._kfirPinSystemInstalled) return;
+    window._kfirPinSystemInstalled = true;
+
+    window._kfirPinHashesKey = 'kfir_user_pin_hashes_v1';
+    window._kfirPinResetsKey = 'kfir_pin_resets_v1';
+    window._kfirUserPinHashes = (function() {
+        try { return JSON.parse(localStorage.getItem('kfir_user_pin_hashes_v1') || '{}') || {}; } catch (e) { return {}; }
+    })();
+    window._kfirPinResetRequests = (function() {
+        try { return JSON.parse(localStorage.getItem('kfir_pin_resets_v1') || '{}') || {}; } catch (e) { return {}; }
+    })();
+
+    function pCleanId(v) {
+        return String(v || '').replace(/[\s\-]/g, '').replace(/\D/g, '').trim();
+    }
+    function pEsc(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    // Salted SHA-256 hash (fallback to deterministic salted hash if crypto.subtle unavailable)
+    window.kfirHashPin = async function(uidRaw, pinRaw) {
+        var input = 'kfir_pin_v1:' + pCleanId(uidRaw) + ':' + String(pinRaw || '').trim();
+        try {
+            if (window.crypto && window.crypto.subtle && window.TextEncoder) {
+                var data = new TextEncoder().encode(input);
+                var buf = await window.crypto.subtle.digest('SHA-256', data);
+                return 's256_' + Array.from(new Uint8Array(buf)).map(function(b) { return b.toString(16).padStart(2, '0'); }).join('');
+            }
+        } catch (e) {}
+        var h1 = 0x811c9dc5;
+        for (var i = 0; i < input.length; i++) {
+            h1 ^= input.charCodeAt(i);
+            h1 = Math.imul(h1, 0x01000193);
+        }
+        return 'fnv_' + (h1 >>> 0).toString(16);
+    };
+
+    window.kfirRefreshPinSettingsUi = function() {
+        var badge = document.getElementById('settings-pin-status');
+        var rmBtn = document.getElementById('settings-pin-remove-btn');
+        if (!badge) return;
+        var uid = (typeof currentUser !== 'undefined' && currentUser && currentUser.id) ? pCleanId(currentUser.id) : '';
+        var hasPin = Boolean(uid && window._kfirUserPinHashes && window._kfirUserPinHashes[uid]);
+        if (hasPin) {
+            badge.textContent = 'מופעל 🔐';
+            badge.className = 'whitespace-nowrap shrink-0 px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-600 text-white';
+            if (rmBtn) rmBtn.classList.remove('hidden');
+        } else {
+            badge.textContent = 'לא מוגדר';
+            badge.className = 'whitespace-nowrap shrink-0 px-2 py-0.5 rounded-full text-[10px] font-black bg-slate-200 text-slate-700';
+            if (rmBtn) rmBtn.classList.add('hidden');
+        }
+    };
+
+    window.kfirSaveMyPin = async function() {
+        var uid = (typeof currentUser !== 'undefined' && currentUser && currentUser.id) ? pCleanId(currentUser.id) : '';
+        if (!uid) {
+            if (typeof showToast === 'function') showToast('יש להתחבר תחילה כדי להגדיר PIN');
+            return;
+        }
+        var inp = document.getElementById('settings-pin-input');
+        var raw = inp ? String(inp.value || '').replace(/\D/g, '').trim() : '';
+        if (raw.length < 4 || raw.length > 6) {
+            if (typeof showToast === 'function') showToast('יש להזין קוד PIN של 4 עד 6 ספרות');
+            return;
+        }
+        var h = await window.kfirHashPin(uid, raw);
+        window._kfirUserPinHashes[uid] = h;
+        try {
+            localStorage.setItem(window._kfirPinHashesKey, JSON.stringify(window._kfirUserPinHashes));
+            localStorage.setItem('kfir_pin_verified_' + uid, h);
+        } catch (e) {}
+        if (typeof window.kfirFbSetUserPin === 'function' && window.KFIR_FIREBASE_ACTIVE) {
+            await window.kfirFbSetUserPin(uid, h);
+        }
+        if (inp) inp.value = '';
+        window.kfirRefreshPinSettingsUi();
+        if (typeof showToast === 'function') showToast('🔐 קוד ה-PIN שלך נשמר ומופעל (מוצפן)!');
+    };
+
+    window.kfirRemoveMyPin = async function() {
+        var uid = (typeof currentUser !== 'undefined' && currentUser && currentUser.id) ? pCleanId(currentUser.id) : '';
+        if (!uid) return;
+        delete window._kfirUserPinHashes[uid];
+        if (window._kfirPinResetRequests) delete window._kfirPinResetRequests[uid];
+        try {
+            localStorage.setItem(window._kfirPinHashesKey, JSON.stringify(window._kfirUserPinHashes));
+            localStorage.removeItem('kfir_pin_verified_' + uid);
+        } catch (e) {}
+        if (typeof window.kfirFbClearUserPin === 'function' && window.KFIR_FIREBASE_ACTIVE) {
+            await window.kfirFbClearUserPin(uid);
+        }
+        window.kfirRefreshPinSettingsUi();
+        if (typeof showToast === 'function') showToast('🔓 קוד ה-PIN הוסר בהצלחה');
+    };
+
+    window.kfirAdminResetUserPin = async function(uidRaw, nameRaw) {
+        var uid = pCleanId(uidRaw);
+        if (!uid) return;
+        delete window._kfirUserPinHashes[uid];
+        if (window._kfirPinResetRequests) delete window._kfirPinResetRequests[uid];
+        try {
+            localStorage.setItem(window._kfirPinHashesKey, JSON.stringify(window._kfirUserPinHashes));
+            localStorage.setItem(window._kfirPinResetsKey, JSON.stringify(window._kfirPinResetRequests || {}));
+            localStorage.removeItem('kfir_pin_verified_' + uid);
+        } catch (e) {}
+        if (typeof window.kfirFbClearUserPin === 'function' && window.KFIR_FIREBASE_ACTIVE) {
+            await window.kfirFbClearUserPin(uid);
+        }
+        if (typeof showToast === 'function') showToast('🔓 ה-PIN של ' + (nameRaw || uid) + ' אופס לייב — יכול להיכנס מיד!');
+        if (typeof renderUsersManagerModalBody === 'function') renderUsersManagerModalBody();
+    };
+
+    window.kfirRequestPinResetFromLogin = async function(uidRaw, nameRaw) {
+        var uid = pCleanId(uidRaw);
+        var nm = String(nameRaw || '');
+        if (!uid) return;
+        if (!window._kfirPinResetRequests || typeof window._kfirPinResetRequests !== 'object') window._kfirPinResetRequests = {};
+        window._kfirPinResetRequests[uid] = { id: uid, name: nm, at: Date.now() };
+        try { localStorage.setItem(window._kfirPinResetsKey, JSON.stringify(window._kfirPinResetRequests)); } catch (e) {}
+        if (typeof window.kfirFbRequestPinReset === 'function' && window.KFIR_FIREBASE_ACTIVE) {
+            await window.kfirFbRequestPinReset(uid, nm);
+        }
+        var msg = document.getElementById('kfir-pin-prompt-msg');
+        if (msg) {
+            msg.textContent = '✓ בקשת איפוס נשלחה למנהל הראשי! ברגע שיאשר, תוכל להיכנס מיד עם שם ומ.א.';
+            msg.className = 'text-xs font-black text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl p-2';
+        }
+        if (typeof showToast === 'function') showToast('בקשת איפוס PIN נשלחה למנהל הראשי ✓');
+    };
+
+    function openPinPromptModal(uid, name, expectedHash, onSuccess) {
+        var old = document.getElementById('kfir-pin-login-modal');
+        if (old) old.remove();
+        var wrap = document.createElement('div');
+        wrap.id = 'kfir-pin-login-modal';
+        wrap.className = 'fixed inset-0 z-[10050] bg-slate-900/65 backdrop-blur-xs flex items-center justify-center p-4';
+        wrap.dir = 'rtl';
+        wrap.innerHTML =
+            '<div class="w-full max-w-xs bg-white rounded-3xl p-5 shadow-2xl space-y-3 text-center">' +
+                '<div class="text-3xl">🔐</div>' +
+                '<div class="font-black text-base text-slate-900">הזן קוד PIN אישי</div>' +
+                '<div class="text-xs font-bold text-slate-500">שלום ' + pEsc(name || '') + ' (מ.א. ' + pEsc(uid) + ')</div>' +
+                '<input id="kfir-pin-prompt-input" type="password" inputmode="numeric" maxlength="6" placeholder="••••" class="w-full rounded-2xl border-2 border-blue-200 bg-slate-50 p-3 text-xl font-black text-center tracking-[0.35em]">' +
+                '<div id="kfir-pin-prompt-msg" class="text-[11px] font-bold text-slate-400"></div>' +
+                '<button id="kfir-pin-prompt-submit" type="button" class="w-full py-2.5 rounded-2xl bg-blue-900 hover:bg-blue-950 text-white font-black text-sm shadow">כניסה</button>' +
+                '<button id="kfir-pin-prompt-forgot" type="button" class="w-full py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 font-black text-xs">שכחתי PIN — שלח בקשת איפוס למנהל</button>' +
+                '<button id="kfir-pin-prompt-cancel" type="button" class="w-full py-1.5 text-xs font-bold text-slate-500">ביטול</button>' +
+            '</div>';
+        document.body.appendChild(wrap);
+
+        var inp = document.getElementById('kfir-pin-prompt-input');
+        var msg = document.getElementById('kfir-pin-prompt-msg');
+        setTimeout(function() { if (inp) inp.focus(); }, 80);
+
+        var check = async function() {
+            var val = inp ? String(inp.value || '').replace(/\D/g, '').trim() : '';
+            if (val.length < 4) {
+                if (msg) { msg.textContent = 'הזן לפחות 4 ספרות'; msg.className = 'text-xs font-black text-rose-600'; }
+                return;
+            }
+            var h = await window.kfirHashPin(uid, val);
+            if (h === expectedHash) {
+                try { localStorage.setItem('kfir_pin_verified_' + uid, expectedHash); } catch (e) {}
+                wrap.remove();
+                onSuccess();
+            } else {
+                if (msg) { msg.textContent = 'קוד PIN שגוי — נסה שוב או לחץ שכחתי PIN'; msg.className = 'text-xs font-black text-rose-600'; }
+                if (inp) { inp.value = ''; inp.focus(); }
+            }
+        };
+
+        document.getElementById('kfir-pin-prompt-submit').onclick = check;
+        inp.addEventListener('keydown', function(e) { if (e.key === 'Enter') check(); });
+        document.getElementById('kfir-pin-prompt-forgot').onclick = function() {
+            window.kfirRequestPinResetFromLogin(uid, name);
+        };
+        document.getElementById('kfir-pin-prompt-cancel').onclick = function() {
+            wrap.remove();
+        };
+    }
+
+    // Wrap completeLoginForUser once to enforce optional PIN on new/unverified devices
+    if (typeof window.completeLoginForUser === 'function' && !window._kfirPinLoginWrapped) {
+        window._kfirPinLoginWrapped = true;
+        var _origCompleteLogin = window.completeLoginForUser;
+        window.completeLoginForUser = function(found, rememberEl, nameVal, idVal, skipTokenRequest) {
+            try {
+                var uid = pCleanId((found && found.id) || idVal);
+                var expected = (uid && window._kfirUserPinHashes) ? window._kfirUserPinHashes[uid] : '';
+                var verified = '';
+                try { verified = localStorage.getItem('kfir_pin_verified_' + uid) || ''; } catch (e) {}
+                if (expected && verified !== expected) {
+                    var args = arguments;
+                    var self = this;
+                    openPinPromptModal(uid, (found && found.name) || nameVal, expected, function() {
+                        _origCompleteLogin.apply(self, args);
+                        setTimeout(window.kfirRefreshPinSettingsUi, 200);
+                    });
+                    return;
+                }
+            } catch (e) {}
+            var out = _origCompleteLogin.apply(this, arguments);
+            setTimeout(window.kfirRefreshPinSettingsUi, 200);
+            return out;
+        };
+    }
+
+    // Enhance renderUsersManagerModalBody to show PIN reset request banner + per-user 🔐 PIN badge & 🔓 אפס PIN button
+    if (typeof window.renderUsersManagerModalBody === 'function' && !window._kfirPinUsersWrapped) {
+        window._kfirPinUsersWrapped = true;
+        var _origRenderUm = window.renderUsersManagerModalBody;
+        window.renderUsersManagerModalBody = function() {
+            _origRenderUm.apply(this, arguments);
+            try {
+                var body = document.getElementById('users-manager-modal-body');
+                if (!body) return;
+                var pins = window._kfirUserPinHashes || {};
+                var resets = window._kfirPinResetRequests || {};
+                var resetIds = Object.keys(resets).filter(function(k) { return resets[k] && resets[k].id; });
+
+                // 1. Prepend pending Forgot-PIN requests banner
+                if (resetIds.length > 0 && body.firstElementChild) {
+                    var banner = document.createElement('div');
+                    banner.className = 'rounded-2xl bg-amber-50 border-2 border-amber-300 p-2.5 space-y-1.5';
+                    banner.innerHTML =
+                        '<div class="text-[11px] font-black text-amber-950">🔔 בקשות איפוס PIN ממתינות (' + resetIds.length + ')</div>' +
+                        resetIds.map(function(k) {
+                            var r = resets[k];
+                            var safeN = pEsc(r.name || k).replace(/'/g, '&#39;');
+                            return '<div class="flex items-center justify-between gap-2 bg-white rounded-xl p-2 border border-amber-200">' +
+                                '<div class="text-xs font-black text-slate-900 truncate">' + pEsc(r.name || 'משתמש') + ' <span class="text-slate-500">(מ.א. ' + pEsc(r.id) + ')</span></div>' +
+                                '<button type="button" onclick="kfirAdminResetUserPin(\'' + pEsc(r.id) + '\', \'' + safeN + '\')" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-black text-[10.5px] shrink-0">🔓 אשר ואפס</button>' +
+                            '</div>';
+                        }).join('');
+                    body.firstElementChild.insertBefore(banner, body.firstElementChild.firstChild);
+                }
+
+                // 2. Add 🔓 אפס PIN button inside edit drawer of any user who has a PIN
+                Object.keys(pins).forEach(function(uid) {
+                    if (!pins[uid]) return;
+                    var drawer = document.getElementById('kfir-ue-' + uid);
+                    if (!drawer || drawer.querySelector('.kfir-admin-pin-reset-btn')) return;
+                    var btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'kfir-admin-pin-reset-btn w-full py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 font-black text-[11px]';
+                    btn.textContent = '🔓 אפס PIN למשתמש זה (מוגדר קוד סודי)';
+                    btn.onclick = function() { window.kfirAdminResetUserPin(uid, uid); };
+                    drawer.appendChild(btn);
+                });
+            } catch (e) {}
+        };
+    }
+
+    setTimeout(window.kfirRefreshPinSettingsUi, 700);
+})();
+</script>
+<style>
+  /* === v5.4.359: Modern Clean Settings Tabs & Polished Cards === */
+  #kfir-settings-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    background: #f1f5f9;
+    padding: 5px;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+    position: sticky;
+    top: 4px;
+    z-index: 20;
+    backdrop-filter: blur(8px);
+  }
+  #kfir-settings-tabs button {
+    border: none;
+    background: transparent;
+    border-radius: 12px;
+    padding: 8px 4px;
+    font-size: 11px;
+    font-weight: 800;
+    color: #475569;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    line-height: 1.2;
+  }
+  #kfir-settings-tabs button.active {
+    background: #ffffff;
+    color: #1e3a8a;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.09);
+  }
+  #kfir-settings-tabs button span.ico { font-size: 15px; }
+  #screen-settings .kfir-set-hidden { display: none !important; }
+  #screen-settings > div > div[id^="settings-"],
+  #screen-settings .kfir-perm-modern-card {
+    border-radius: 20px !important;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05) !important;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+</style>
+<script>
+// === v5.4.359: Modern Tabbed Settings + Firebase Force-Update Control + Platform-Aware iPhone/Web Notifications & Camera ===
+(function() {
+    if (window._kfirSettingsModernInstalled) return;
+    window._kfirSettingsModernInstalled = true;
+
+    function isNativeAndroidApp() {
+        try {
+            var isCap = Boolean(window.Capacitor && ((typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform()) || window.Capacitor.platform === 'android'));
+            var isAndroid = /Android/i.test(navigator.userAgent || '');
+            return isCap && isAndroid;
+        } catch (e) { return false; }
+    }
+
+    function isIosOrWebBrowser() {
+        return !isNativeAndroidApp();
+    }
+
+    function isCommanderUser() {
+        try {
+            if (typeof hasCommanderAccess === 'function') return Boolean(hasCommanderAccess());
+            var r = (typeof currentUser !== 'undefined' && currentUser) ? currentUser.role : '';
+            return r === 'commanders' || r === 'commanders_view';
+        } catch (e) { return false; }
+    }
+
+    function classifySettingsCard(el) {
+        if (!el || el.id === 'kfir-settings-tabs') return 'header';
+        var id = el.id || '';
+        var txt = (el.textContent || '').trim();
+        if (id === 'settings-language-box' || id === 'settings-kfir-appearance-box') return 'display';
+        if (id === 'settings-biometric-box' || id === 'settings-pin-box') return 'security';
+        if (id === 'settings-cloud-sync-box' || id === 'settings-force-update-box') return 'cloud';
+        if (txt.indexOf('התראות קופצות') !== -1 || txt.indexOf('הרשאות אפליקציה') !== -1) return 'permissions';
+        if (txt.indexOf('כפתור "חזור"') !== -1 || txt.indexOf('חזור') !== -1 && txt.indexOf('יציאה') !== -1) return 'security';
+        if (txt.indexOf('משתמש מחובר:') !== -1 || txt.indexOf('הגדרות ופרטי מערכת') !== -1) return 'header';
+        if (txt.indexOf('יומן שינויים') !== -1 || txt.indexOf('עדכונים') !== -1 || txt.indexOf('גיבוי') !== -1 || txt.indexOf('איפוס') !== -1 || txt.indexOf('עדכון גרסה') !== -1) return 'cloud';
+        return 'cloud';
+    }
+
+    window.kfirSetSettingsTab = function(tab) {
+        window._kfirActiveSettingsTab = tab || 'security';
+        var tabsEl = document.getElementById('kfir-settings-tabs');
+        if (tabsEl) {
+            tabsEl.querySelectorAll('button').forEach(function(b) {
+                b.classList.toggle('active', b.getAttribute('data-stab') === window._kfirActiveSettingsTab);
+            });
+        }
+        var root = document.querySelector('#screen-settings > div');
+        if (!root) return;
+        var showBrowserPerms = isIosOrWebBrowser();
+
+        Array.prototype.forEach.call(root.children, function(child) {
+            if (!child || child.id === 'kfir-settings-tabs') return;
+            var cat = child.getAttribute('data-kfir-scat') || classifySettingsCard(child);
+            child.setAttribute('data-kfir-scat', cat);
+
+            // Header & user profile box stay always visible at top
+            if (cat === 'header') {
+                child.classList.remove('kfir-set-hidden');
+                return;
+            }
+            // Platform-aware rule: hide browser-only Notifications & Camera cards on native Android Capacitor app
+            if (cat === 'permissions' && !showBrowserPerms) {
+                child.classList.add('kfir-set-hidden');
+                return;
+            }
+            if (window._kfirActiveSettingsTab === 'all') {
+                child.classList.remove('kfir-set-hidden');
+            } else if (window._kfirActiveSettingsTab === 'security') {
+                child.classList.toggle('kfir-set-hidden', !(cat === 'security' || cat === 'permissions'));
+            } else {
+                child.classList.toggle('kfir-set-hidden', cat !== window._kfirActiveSettingsTab);
+            }
+        });
+    };
+
+    window.kfirRefreshForceUpdateUi = function() {
+        var box = document.getElementById('settings-force-update-box');
+        if (!box) return;
+        var isCmd = isCommanderUser();
+        box.classList.toggle('hidden', !isCmd);
+        var cfg = window._kfirFbForceUpdateCfg || {};
+        var tog = document.getElementById('kfir-fu-enabled');
+        var inp = document.getElementById('kfir-fu-minver');
+        var badge = document.getElementById('kfir-fu-badge');
+        if (tog && typeof cfg.enabled === 'boolean') tog.checked = cfg.enabled;
+        if (inp && cfg.minVersion) inp.value = String(cfg.minVersion).replace(/^v/i, '');
+        if (badge) {
+            if (cfg.enabled && cfg.minVersion) {
+                badge.textContent = 'פעיל • v' + String(cfg.minVersion).replace(/^v/i, '');
+                badge.className = 'whitespace-nowrap shrink-0 px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-600 text-white';
+            } else {
+                badge.textContent = 'כבוי';
+                badge.className = 'whitespace-nowrap shrink-0 px-2 py-0.5 rounded-full text-[10px] font-black bg-slate-200 text-slate-700';
+            }
+        }
+    };
+
+    window.kfirSaveForceUpdateLive = async function() {
+        var tog = document.getElementById('kfir-fu-enabled');
+        var inp = document.getElementById('kfir-fu-minver');
+        var enabled = Boolean(tog && tog.checked);
+        var minVer = (inp && inp.value.trim()) ? inp.value.trim().replace(/^v/i, '') : '5.4.352';
+        var payload = {
+            enabled: enabled,
+            minVersion: minVer,
+            message: 'יצאה גרסה חדשה (v' + minVer + ') עם שיפורי מהירות ואבטחה. לחץ לעדכון מיידי.',
+            updatedAt: Date.now()
+        };
+        window._kfirFbForceUpdateCfg = payload;
+        if (typeof window.kfirFbSetForceUpdate === 'function' && window.KFIR_FIREBASE_ACTIVE) {
+            var ok = await window.kfirFbSetForceUpdate(payload);
+            if (typeof showToast === 'function') {
+                showToast(ok ? ('🟢 עדכון חובה ' + (enabled ? ('הופעל ל-v' + minVer) : 'כובה') + ' לייב לכל המכשירים!') : 'שגיאה בשמירה ל-Firebase');
+            }
+        } else {
+            if (typeof showToast === 'function') showToast('נשמר מקומית (בדוק חיבור Firebase)');
+        }
+        window.kfirRefreshForceUpdateUi();
+    };
+
+    function installModernSettingsLayout() {
+        var root = document.querySelector('#screen-settings > div');
+        if (!root) return;
+
+        // 1. Add sleek Firebase Force-Update control card if missing
+        if (!document.getElementById('settings-force-update-box')) {
+            var fu = document.createElement('div');
+            fu.id = 'settings-force-update-box';
+            fu.setAttribute('data-kfir-scat', 'cloud');
+            fu.className = 'bg-gradient-to-br from-slate-900 to-blue-950 text-white rounded-2xl p-4 border border-blue-800 space-y-2.5 text-xs';
+            fu.innerHTML =
+                '<div class="flex items-center justify-between gap-2">' +
+                    '<div class="font-black text-sm flex items-center gap-1.5"><span>⬆️</span><span>עדכון גרסה חובה (Firebase לייב)</span></div>' +
+                    '<span id="kfir-fu-badge" class="whitespace-nowrap shrink-0 px-2 py-0.5 rounded-full text-[10px] font-black bg-slate-200 text-slate-700">כבוי</span>' +
+                '</div>' +
+                '<p class="text-[11px] text-slate-300 font-bold leading-relaxed">נבדק עוד <strong>לפני מסך הכניסה</strong> תוך 0.1 שניות — נועל גרסאות ישנות ומציג כפתור ״עדכן עכשיו לייב״.</p>' +
+                '<div class="flex items-center gap-2">' +
+                    '<label class="flex items-center gap-2 bg-white/10 border border-white/20 rounded-xl px-2.5 py-2 cursor-pointer shrink-0">' +
+                        '<input id="kfir-fu-enabled" type="checkbox" class="w-4 h-4 accent-emerald-400">' +
+                        '<span class="font-black text-[11px]">פעיל</span>' +
+                    '</label>' +
+                    '<input id="kfir-fu-minver" type="text" dir="ltr" value="5.4.352" placeholder="5.4.352" class="flex-1 rounded-xl border border-white/20 bg-white/10 px-3 py-2 text-xs font-black text-white text-center placeholder-slate-400">' +
+                    '<button type="button" onclick="kfirSaveForceUpdateLive()" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs shrink-0">שמור לייב</button>' +
+                '</div>';
+            var cloudBox = document.getElementById('settings-cloud-sync-box');
+            if (cloudBox && cloudBox.parentNode === root) {
+                root.insertBefore(fu, cloudBox);
+            } else {
+                root.appendChild(fu);
+            }
+        }
+
+        // 2. Add modern sticky tab bar right below the user summary box
+        if (!document.getElementById('kfir-settings-tabs')) {
+            var tabs = document.createElement('div');
+            tabs.id = 'kfir-settings-tabs';
+            tabs.innerHTML =
+                '<button type="button" data-stab="security" class="active" onclick="kfirSetSettingsTab(\'security\')"><span class="ico">🔐</span><span>אבטחה והתראות</span></button>' +
+                '<button type="button" data-stab="display" onclick="kfirSetSettingsTab(\'display\')"><span class="ico">🎨</span><span>תצוגה ושפה</span></button>' +
+                '<button type="button" data-stab="cloud" onclick="kfirSetSettingsTab(\'cloud\')"><span class="ico">☁️</span><span>ענן ועדכונים</span></button>' +
+                '<button type="button" data-stab="all" onclick="kfirSetSettingsTab(\'all\')"><span class="ico">📋</span><span>הכל</span></button>';
+            var langBox = document.getElementById('settings-language-box');
+            if (langBox && langBox.parentNode === root) {
+                root.insertBefore(tabs, langBox);
+            } else {
+                root.insertBefore(tabs, root.firstChild);
+            }
+        }
+
+        // 3. Apply initial compact tab & refresh commander visibility
+        window.kfirSetSettingsTab(window._kfirActiveSettingsTab || 'security');
+        window.kfirRefreshForceUpdateUi();
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', installModernSettingsLayout);
+    } else {
+        setTimeout(installModernSettingsLayout, 120);
+    }
+    setTimeout(installModernSettingsLayout, 900);
+})();
+</script>
+<script>
+// === v5.4.359: Collapsed Device Support Row + Live 1-Tap Maintenance Mode ===
+(function() {
+    if (window._kfirMaintAndSupportInstalled) return;
+    window._kfirMaintAndSupportInstalled = true;
+
+    function isNativeAndroid() {
+        try {
+            var isCap = Boolean(window.Capacitor && ((typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform()) || window.Capacitor.platform === 'android'));
+            return isCap && /Android/i.test(navigator.userAgent || '');
+        } catch (e) { return false; }
+    }
+
+    function isCmd() {
+        try {
+            if (typeof hasCommanderAccess === 'function') return Boolean(hasCommanderAccess());
+            var r = (typeof currentUser !== 'undefined' && currentUser) ? currentUser.role : '';
+            return r === 'commanders' || r === 'commanders_view';
+        } catch (e) { return false; }
+    }
+
+    window.toggleKfirDeviceSupportDrawer = function() {
+        var dr = document.getElementById('kfir-device-support-body');
+        var ch = document.getElementById('kfir-device-support-chev');
+        if (!dr) return;
+        var opening = dr.classList.contains('hidden');
+        dr.classList.toggle('hidden', !opening);
+        if (ch) ch.textContent = opening ? '▴' : '▾';
+    };
+
+    window.kfirRefreshMaintenanceUi = function() {
+        var box = document.getElementById('settings-maintenance-box');
+        if (!box) return;
+        box.classList.toggle('hidden', !isCmd());
+        var cfg = window._kfirFbMaintenanceCfg || { enabled: false, message: '' };
+        var btn = document.getElementById('kfir-maint-toggle-btn');
+        var badge = document.getElementById('kfir-maint-badge');
+        var msgInp = document.getElementById('kfir-maint-msg');
+        if (msgInp && cfg.message && !msgInp.value) msgInp.value = cfg.message;
+        if (cfg.enabled) {
+            if (badge) {
+                badge.textContent = '🔒 פעיל כעת';
+                badge.className = 'whitespace-nowrap shrink-0 px-2 py-0.5 rounded-full text-[10px] font-black bg-amber-400 text-slate-950';
+            }
+            if (btn) {
+                btn.textContent = '🔓 שחרר תחזוקה ופתח את המערכת לכולם';
+                btn.className = 'w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs shadow active:scale-[0.98] transition';
+            }
+        } else {
+            if (badge) {
+                badge.textContent = 'פתוח לכולם';
+                badge.className = 'whitespace-nowrap shrink-0 px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-600 text-white';
+            }
+            if (btn) {
+                btn.textContent = '🛠️ הפעל מצב תחזוקה עכשיו (חוסם את כולם)';
+                btn.className = 'w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs shadow active:scale-[0.98] transition';
+            }
+        }
+    };
+
+    window.kfirToggleMaintenanceLive = async function() {
+        var cfg = window._kfirFbMaintenanceCfg || { enabled: false, message: '' };
+        var nextEnabled = !cfg.enabled;
+        var msgInp = document.getElementById('kfir-maint-msg');
+        var msg = (msgInp && msgInp.value.trim()) ? msgInp.value.trim() : 'אנו מבצעים עדכון ותחזוקה קצרה במערכת. הגישה תיפתח אוטומטית ברגע שנסיים.';
+        var payload = { enabled: nextEnabled, message: msg, updatedAt: Date.now() };
+        window._kfirFbMaintenanceCfg = payload;
+        if (typeof window.kfirFbSetMaintenance === 'function' && window.KFIR_FIREBASE_ACTIVE) {
+            var ok = await window.kfirFbSetMaintenance(payload);
+            if (typeof showToast === 'function') {
+                showToast(ok ? (nextEnabled ? '🛠️ מצב תחזוקה הופעל לייב — כל המשתמשים חסומים (אתה ממשיך כרגיל)' : '🔓 המערכת נפתחה לייב לכל המשתמשים!') : 'שגיאה בשמירה ל-Firebase');
+            }
+        } else {
+            if (typeof showToast === 'function') showToast('מצב תחזוקה נשמר מקומית');
+        }
+        window.kfirRefreshMaintenanceUi();
+        if (typeof window.kfirApplyMaintenanceState === 'function') window.kfirApplyMaintenanceState();
+    };
+
+    function installV353() {
+        var root = document.querySelector('#screen-settings > div');
+        if (!root) return;
+
+        // 1. Wrap browser Notifications & Camera cards into a single sleek row ("עדכונים — תיקוני מכשיר ותמיכה")
+        if (!document.getElementById('kfir-device-support-row') && !isNativeAndroid()) {
+            var permNodes = [];
+            Array.prototype.forEach.call(root.children, function(child) {
+                var txt = (child.textContent || '');
+                if (txt.indexOf('התראות קופצות') !== -1 || txt.indexOf('הרשאות אפליקציה') !== -1) {
+                    permNodes.push(child);
+                }
+            });
+            if (permNodes.length > 0) {
+                var wrapper = document.createElement('div');
+                wrapper.id = 'kfir-device-support-row';
+                wrapper.setAttribute('data-kfir-scat', 'permissions');
+                wrapper.className = 'rounded-2xl bg-gradient-to-l from-sky-50 to-indigo-50/70 border border-sky-200 overflow-hidden shadow-xs';
+                wrapper.innerHTML =
+                    '<button type="button" onclick="toggleKfirDeviceSupportDrawer()" class="w-full p-3.5 flex items-center justify-between gap-2 text-right">' +
+                        '<div class="flex items-center gap-2 min-w-0">' +
+                            '<span class="text-base shrink-0">🛠️</span>' +
+                            '<span class="font-black text-xs text-slate-900 truncate">עדכונים • תיקוני מכשיר ותמיכה במכשיר</span>' +
+                        '</div>' +
+                        '<span id="kfir-device-support-chev" class="text-xs font-black text-blue-900 px-2 py-0.5 rounded-full bg-white border border-sky-200 shrink-0">▾</span>' +
+                    '</button>' +
+                    '<div id="kfir-device-support-body" class="hidden p-2.5 pt-0 space-y-2.5 border-t border-sky-200/70"></div>';
+                root.insertBefore(wrapper, permNodes[0]);
+                var bodySlot = wrapper.querySelector('#kfir-device-support-body');
+                permNodes.forEach(function(n) {
+                    n.classList.remove('kfir-set-hidden');
+                    bodySlot.appendChild(n);
+                });
+            }
+        }
+
+        // 2. Add 1-Tap Maintenance Mode card inside Cloud & Updates tab (commanders only)
+        if (!document.getElementById('settings-maintenance-box')) {
+            var mBox = document.createElement('div');
+            mBox.id = 'settings-maintenance-box';
+            mBox.setAttribute('data-kfir-scat', 'cloud');
+            mBox.className = 'bg-gradient-to-br from-amber-950 to-slate-900 text-white rounded-2xl p-4 border border-amber-500/60 space-y-2.5 text-xs';
+            mBox.innerHTML =
+                '<div class="flex items-center justify-between gap-2">' +
+                    '<div class="font-black text-sm flex items-center gap-1.5"><span>🛠️</span><span>מצב תחזוקה (לכל המשתמשים)</span></div>' +
+                    '<span id="kfir-maint-badge" class="whitespace-nowrap shrink-0 px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-600 text-white">פתוח לכולם</span>' +
+                '</div>' +
+                '<p class="text-[11px] text-amber-100/90 font-bold leading-relaxed">לחיצה אחת מציגה לכל המשתמשים <strong>״האפליקציה/האתר בתחזוקה״</strong> וחוסמת כניסה עד שתשחרר. <strong>אתה (8010415) נשאר פתוח.</strong></p>' +
+                '<input id="kfir-maint-msg" type="text" placeholder="הודעה למשתמשים (רשות) — למשל: מעדכנים עכשיו, נחזור בעוד 5 דקות" class="w-full rounded-xl border border-white/20 bg-white/10 px-3 py-2 text-xs font-bold text-white placeholder-slate-400">' +
+                '<button id="kfir-maint-toggle-btn" type="button" onclick="kfirToggleMaintenanceLive()" class="w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs shadow active:scale-[0.98] transition">🛠️ הפעל מצב תחזוקה עכשיו (חוסם את כולם)</button>';
+            var fuBox = document.getElementById('settings-force-update-box');
+            if (fuBox && fuBox.parentNode === root) {
+                root.insertBefore(mBox, fuBox);
+            } else {
+                root.appendChild(mBox);
+            }
+        }
+
+        if (typeof window.kfirSetSettingsTab === 'function') {
+            window.kfirSetSettingsTab(window._kfirActiveSettingsTab || 'security');
+        }
+        window.kfirRefreshMaintenanceUi();
+    }
+
+    setTimeout(installV353, 220);
+    setTimeout(installV353, 1100);
+})();
+</script>
+<style>
+  /* === v5.4.359: Modern Alerts Center Cards === */
+  #alerts-modal-list > * {
+    border-radius: 18px !important;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.05) !important;
+    transition: opacity 0.16s ease, transform 0.16s ease;
+  }
+  #alerts-modal-list > .kfir-alert-filtered-out {
+    display: none !important;
+  }
+</style>
+<script>
+// === v5.4.359: Modern Alerts Center Filter (הכל / דיווחי ביקורת / תזכורות) ===
+(function() {
+    if (window._kfirAlertsFilterInstalled) return;
+    window._kfirAlertsFilterInstalled = true;
+    window._kfirAlertsFilterTab = 'all';
+    var _applying = false;
+
+    function classifyAlertNode(node) {
+        var txt = (node && node.textContent) ? String(node.textContent) : '';
+        // Reminders keywords take precedence for personal/shift/calendar alerts
+        var isReminder = /תזכורת|משמרת|שעה|יומן|לוח|תפילה|פגישה|מחר|הדלקת נרות|הבדלה|אישי|בעוד\s*\d+|לפני\s*\d+\s*דק/.test(txt);
+        var isReport = /ביקורת|דיווח|דוח|בדיקה|טופס|מזגן|מזגנים|הדרכ|כשרות|בית כנסת|מטבח|אבטחה|תא"ח|הוגש|צ'ק\s*ליסט|שישי|ציון|מדד|פלס|בקעות|סערה/.test(txt);
+        if (isReport && !/תזכורת/.test(txt)) return 'reports';
+        if (isReminder) return 'reminders';
+        if (isReport) return 'reports';
+        return 'other';
+    }
+
+    function applyAlertsFilter() {
+        if (_applying) return;
+        _applying = true;
+        try {
+            var listEl = document.getElementById('alerts-modal-list');
+            if (!listEl) return;
+            var tab = window._kfirAlertsFilterTab || 'all';
+            var nodes = Array.prototype.filter.call(listEl.children, function(el) {
+                if (!el || el.nodeType !== 1) return false;
+                var txt = (el.textContent || '').trim();
+                // Skip built-in empty placeholder messages from counting as real alerts
+                if (/אין התראות|אין תזכורות/.test(txt) && el.children.length <= 2) return false;
+                return true;
+            });
+
+            var counts = { all: 0, reports: 0, reminders: 0 };
+            var visibleCount = 0;
+
+            nodes.forEach(function(el) {
+                var cat = classifyAlertNode(el);
+                counts.all++;
+                if (cat === 'reports') counts.reports++;
+                else if (cat === 'reminders') counts.reminders++;
+
+                var show = (tab === 'all') || (cat === tab);
+                el.classList.toggle('kfir-alert-filtered-out', !show);
+                if (show) visibleCount++;
+            });
+
+            var setTxt = function(id, val) {
+                var sp = document.getElementById(id);
+                if (sp) sp.textContent = val > 0 ? '(' + val + ')' : '';
+            };
+            setTxt('kfir-acount-all', counts.all);
+            setTxt('kfir-acount-reports', counts.reports);
+            setTxt('kfir-acount-reminders', counts.reminders);
+
+            var sub = document.getElementById('kfir-alerts-subtitle');
+            if (sub) {
+                sub.textContent = counts.all > 0
+                    ? (counts.all + ' התראות פעילות • ' + counts.reports + ' דיווחים • ' + counts.reminders + ' תזכורות')
+                    : 'אין כרגע התראות חדשות';
+            }
+
+            var emptyEl = document.getElementById('kfir-alerts-empty-cat');
+            var emptyMsg = document.getElementById('kfir-alerts-empty-msg');
+            if (emptyEl) {
+                var showEmpty = (nodes.length > 0 && visibleCount === 0);
+                emptyEl.classList.toggle('hidden', !showEmpty);
+                if (emptyMsg) {
+                    emptyMsg.textContent = (tab === 'reports')
+                        ? 'אין דיווחי ביקורת כרגע'
+                        : (tab === 'reminders' ? 'אין תזכורות פעילות כרגע' : 'אין התראות כרגע');
+                }
+            }
+
+            var tabsWrap = document.getElementById('kfir-alerts-filter-tabs');
+            if (tabsWrap) {
+                tabsWrap.querySelectorAll('button').forEach(function(btn) {
+                    var on = btn.getAttribute('data-atab') === tab;
+                    btn.className = 'py-1.5 px-2 rounded-xl text-[11px] font-black transition ' +
+                        (on ? 'bg-white text-blue-950 shadow-sm' : 'text-slate-600 hover:text-slate-900');
+                });
+            }
+        } finally {
+            _applying = false;
+        }
+    }
+
+    window.kfirSetAlertsFilter = function(tab) {
+        window._kfirAlertsFilterTab = tab || 'all';
+        applyAlertsFilter();
+    };
+
+    function observeAlertsList() {
+        var listEl = document.getElementById('alerts-modal-list');
+        if (!listEl || listEl._kfirAlertObsAttached) return;
+        listEl._kfirAlertObsAttached = true;
+        var mo = new MutationObserver(function() { applyAlertsFilter(); });
+        mo.observe(listEl, { childList: true });
+        applyAlertsFilter();
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', observeAlertsList);
+    } else {
+        setTimeout(observeAlertsList, 100);
+    }
+    setTimeout(observeAlertsList, 900);
+})();
+</script>
+<style>
+  /* === v5.4.359: Pill #33 Kfir Blue-Gold Live Dot + Hybrid Timeline Alerts === */
+  @keyframes kfirPingWave {
+    0% { transform: scale(1); opacity: 0.9; }
+    100% { transform: scale(2.2); opacity: 0; }
+  }
+  .kfir-live-ping {
+    position: relative;
+    width: 9px;
+    height: 9px;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+  .kfir-live-ping::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: #4ade80;
+    animation: kfirPingWave 1.5s infinite;
+  }
+  .kfir-live-ping::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: #4ade80;
+  }
+  #alerts-modal-list {
+    position: relative;
+  }
+  .kfir-wa-alert-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: #dcfce7;
+    border: 1px solid #86efac;
+    color: #166534;
+    font-size: 10.5px;
+    font-weight: 900;
+    cursor: pointer;
+    margin-top: 5px;
+    transition: transform 0.12s, background 0.12s;
+  }
+  .kfir-wa-alert-btn:active { transform: scale(0.95); }
+  .kfir-wa-alert-btn:hover { background: #bbf7d0; }
+</style>
+<script>
+// === v5.4.359: Send Any Alert / Report Directly to WhatsApp (Pick Any Contact) ===
+(function() {
+    if (window._kfirWaAlertShareInstalled) return;
+    window._kfirWaAlertShareInstalled = true;
+
+    function wEsc(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function isCmdOrManager() {
+        try {
+            if (typeof hasCommanderAccess === 'function') return Boolean(hasCommanderAccess());
+            var u = (typeof currentUser !== 'undefined') ? currentUser : null;
+            if (!u) return false;
+            var r = String(u.role || '');
+            var id = String(u.id || '').replace(/\D/g, '');
+            return r === 'commanders' || r === 'commanders_view' || id === '8010415';
+        } catch (e) { return false; }
+    }
+
+    window.kfirOpenWhatsAppAlertShare = function(rawText) {
+        if (!isCmdOrManager()) {
+            if (typeof showToast === 'function') showToast('שליחה בוואטסאפ זמינה למנהלים ומפקדים בלבד');
+            return;
+        }
+        var cleanTxt = String(rawText || '')
+            .replace(/שלח בוואטסאפ/g, '')
+            .replace(/📲/g, '')
+            .replace(/\s+\n/g, '\n')
+            .replace(/\n{3,}/g, '\n\n')
+            .trim();
+        var msg = '🔔 *עדכון מרבנות בא"ח כפיר*\n' + cleanTxt + '\n\nנשלח דרך מערכת רבנות בא"ח כפיר';
+
+        var old = document.getElementById('kfir-wa-share-modal');
+        if (old) old.remove();
+
+        var wrap = document.createElement('div');
+        wrap.id = 'kfir-wa-share-modal';
+        wrap.dir = 'rtl';
+        wrap.className = 'fixed inset-0 z-[10060] bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-4';
+        wrap.onclick = function(e) { if (e.target === wrap) wrap.remove(); };
+
+        wrap.innerHTML =
+            '<div class="w-full max-w-sm bg-white rounded-3xl overflow-hidden shadow-2xl border border-slate-200">' +
+                '<div class="bg-gradient-to-l from-emerald-700 to-emerald-600 text-white px-4 py-3 flex items-center justify-between">' +
+                    '<div class="font-black text-sm flex items-center gap-2"><span>📲</span><span>שליחת דיווח בוואטסאפ</span></div>' +
+                    '<button type="button" onclick="document.getElementById(\'kfir-wa-share-modal\').remove()" class="w-7 h-7 rounded-full bg-white/20 font-black text-xs">✕</button>' +
+                '</div>' +
+                '<div class="p-4 space-y-3">' +
+                    '<div class="text-[11px] font-bold text-slate-500">אפשר לערוך את ההודעה לפני השליחה, ואז לבחור כל איש קשר או קבוצה בוואטסאפ:</div>' +
+                    '<textarea id="kfir-wa-share-text" rows="5" class="w-full rounded-2xl border border-slate-200 bg-slate-50 p-3 text-xs font-bold text-slate-900">' + wEsc(msg) + '</textarea>' +
+                    '<button id="kfir-wa-send-now" type="button" class="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm shadow active:scale-[0.98] transition flex items-center justify-center gap-2"><span>📤</span><span>פתח וואטסאפ ובחר איש קשר</span></button>' +
+                    '<button id="kfir-wa-copy-btn" type="button" class="w-full py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-black text-xs">העתק טקסט ללוח</button>' +
+                '</div>' +
+            '</div>';
+
+        document.body.appendChild(wrap);
+
+        document.getElementById('kfir-wa-send-now').onclick = function() {
+            var ta = document.getElementById('kfir-wa-share-text');
+            var text = ta ? ta.value.trim() : msg;
+            var url = 'https://wa.me/?text=' + encodeURIComponent(text);
+            try { window.open(url, '_blank', 'noopener'); } catch (e) { location.href = url; }
+            wrap.remove();
+        };
+
+        document.getElementById('kfir-wa-copy-btn').onclick = function() {
+            var ta = document.getElementById('kfir-wa-share-text');
+            var text = ta ? ta.value.trim() : msg;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(function() {
+                    if (typeof showToast === 'function') showToast('הטקסט הועתק ללוח ✓');
+                });
+            }
+        };
+    };
+
+    function attachWhatsAppButtons() {
+        var listEl = document.getElementById('alerts-modal-list');
+        if (!listEl) return;
+        if (!isCmdOrManager()) {
+            listEl.querySelectorAll('.kfir-wa-alert-btn').forEach(function(b) { b.remove(); });
+            return;
+        }
+        Array.prototype.forEach.call(listEl.children, function(card) {
+            if (!card || card.nodeType !== 1) return;
+            if (card.querySelector('.kfir-wa-alert-btn')) return;
+            var txt = (card.textContent || '').trim();
+            if (!txt || (/אין התראות|אין תזכורות/.test(txt) && card.children.length <= 2)) return;
+
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'kfir-wa-alert-btn';
+            btn.innerHTML = '<span>📲</span><span>שלח בוואטסאפ</span>';
+            btn.onclick = function(ev) {
+                ev.preventDefault();
+                ev.stopPropagation();
+                window.kfirOpenWhatsAppAlertShare(txt);
+            };
+            card.appendChild(btn);
+        });
+    }
+
+    function observeForWa() {
+        var listEl = document.getElementById('alerts-modal-list');
+        if (!listEl || listEl._kfirWaObs) return;
+        listEl._kfirWaObs = true;
+        var mo = new MutationObserver(attachWhatsAppButtons);
+        mo.observe(listEl, { childList: true });
+        attachWhatsAppButtons();
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', observeForWa);
+    } else {
+        setTimeout(observeForWa, 150);
+    }
+    setTimeout(observeForWa, 1000);
+})();
+</script>
+<script>
+// === v5.4.359: Ultra-Fast Non-Blocking Confetti Celebration on Inspection Completion ===
+(function() {
+    if (window._kfirConfettiInstalled) return;
+    window._kfirConfettiInstalled = true;
+    var _lastConfettiAt = 0;
+
+    window.kfirFireFastConfetti = function(force) {
+        var now = Date.now();
+        if (!force && (now - _lastConfettiAt < 2500)) return;
+        _lastConfettiAt = now;
+
+        var old = document.getElementById('kfir-confetti-canvas');
+        if (old) old.remove();
+
+        var canvas = document.createElement('canvas');
+        canvas.id = 'kfir-confetti-canvas';
+        canvas.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:999990;';
+        document.body.appendChild(canvas);
+
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        var w = window.innerWidth || 390;
+        var h = window.innerHeight || 844;
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+        var ctx = canvas.getContext('2d');
+        if (!ctx) { canvas.remove(); return; }
+        ctx.scale(dpr, dpr);
+
+        var colors = ['#fbbf24', '#22c55e', '#3b82f6', '#ec4899', '#f97316', '#a855f7', '#38bdf8', '#ef4444'];
+        var pieces = [];
+        var count = 90;
+        for (var i = 0; i < count; i++) {
+            var fromTop = (i % 3 !== 0);
+            pieces.push({
+                x: Math.random() * w,
+                y: fromTop ? (-20 - Math.random() * (h * 0.28)) : (h * 0.15 + Math.random() * h * 0.2),
+                w: 6 + Math.random() * 8,
+                h: 4 + Math.random() * 6,
+                vx: (Math.random() - 0.5) * 4.5,
+                vy: fromTop ? (5.5 + Math.random() * 5.2) : (-(2.5 + Math.random() * 4.5)),
+                g: 0.28 + Math.random() * 0.14,
+                rot: Math.random() * Math.PI * 2,
+                vr: (Math.random() - 0.5) * 0.28,
+                color: colors[i % colors.length],
+                shape: (i % 4 === 0) ? 'circle' : 'rect'
+            });
+        }
+
+        var start = performance.now();
+        var duration = 1850; // Crisp & fast (~1.85s)
+
+        function frame(t) {
+            var elapsed = t - start;
+            if (elapsed > duration) {
+                canvas.remove();
+                return;
+            }
+            ctx.clearRect(0, 0, w, h);
+            var alpha = (elapsed > duration - 400) ? Math.max(0, (duration - elapsed) / 400) : 1;
+            ctx.globalAlpha = alpha;
+
+            for (var i = 0; i < pieces.length; i++) {
+                var p = pieces[i];
+                p.vy += p.g;
+                p.x += p.vx;
+                p.y += p.vy;
+                p.rot += p.vr;
+
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.rot);
+                ctx.fillStyle = p.color;
+                if (p.shape === 'circle') {
+                    ctx.beginPath();
+                    ctx.arc(0, 0, p.w * 0.4, 0, Math.PI * 2);
+                    ctx.fill();
+                } else {
+                    ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                }
+                ctx.restore();
+            }
+            requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+    };
+
+    // Auto-trigger cleanly whenever an inspection / checklist submission toast fires
+    function hookToast() {
+        if (typeof window.showToast !== 'function' || window._kfirConfettiToastWrapped) return;
+        window._kfirConfettiToastWrapped = true;
+        var _origToast = window.showToast;
+        window.showToast = function(msg) {
+            try {
+                var s = String(msg || '');
+                var isComplete = /(ביקורת|דוח|צ'ק\s*ליסט|טפ"ש|מזגנים|הדרכ|כשרות|שבת)/.test(s)
+                    && /(הושלמ|הוגש|נשלח|נשמר|סיום|נסגר|בוצע|100%|בהצלחה)/.test(s)
+                    && !/(שגיא|נכשל|חסר|נמחק|הוסר|בוטל|לא ניתן)/.test(s);
+                if (isComplete) {
+                    window.kfirFireFastConfetti(false);
+                }
+            } catch (e) {}
+            return _origToast.apply(this, arguments);
+        };
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', hookToast);
+    } else {
+        setTimeout(hookToast, 120);
+    }
+    setTimeout(hookToast, 900);
+})();
+</script>
+<script>
+// === v5.4.359: Eruv Repair Mini-Card (Peles & Beka'ot) + Text + Camera + Live Firebase Sync ===
+(function() {
+    if (window._kfirEruvRepairInstalled) return;
+    window._kfirEruvRepairInstalled = true;
+
+    var STORE_KEY = 'kfir_eruv_repairs_v1';
+    window._kfirEruvRepairs = (function() {
+        try { return JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; } catch (e) { return {}; }
+    })();
+    var _draftPhoto = '';
+    var _repairedFlag = false;
+
+    function getActiveEruvCamp() {
+        try {
+            var c = '';
+            if (typeof selectedCampId !== 'undefined' && selectedCampId) c = String(selectedCampId);
+            else if (typeof activeCampId !== 'undefined' && activeCampId) c = String(activeCampId);
+            else if (typeof currentCamp !== 'undefined' && currentCamp) c = String(currentCamp);
+            c = c.toLowerCase();
+            if (c.indexOf('beka') !== -1 || c.indexOf('בקע') !== -1) return 'bekaot';
+            if (c.indexOf('peles') !== -1 || c.indexOf('פלס') !== -1) return 'peles';
+            // Fallback: inspect title text
+            var t = (document.getElementById('checklist-screen-title') || {}).textContent || '';
+            var d = (document.getElementById('camp-dashboard-title') || {}).textContent || '';
+            if ((t + d).indexOf('בקעות') !== -1) return 'bekaot';
+            return 'peles';
+        } catch (e) { return 'peles'; }
+    }
+
+    function campLabel(k) {
+        return k === 'bekaot' ? 'מחנה בקעות' : 'מחנה פלס';
+    }
+
+    function fmtTs(ts) {
+        if (!ts) return '';
+        try {
+            var d = new Date(Number(ts));
+            return String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0') + ' ' +
+                   String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+        } catch (e) { return ''; }
+    }
+
+    window.kfirSetEruvRepaired = function(flag) {
+        _repairedFlag = Boolean(flag);
+        var bYes = document.getElementById('kfir-eruv-rep-yes');
+        var bNo = document.getElementById('kfir-eruv-rep-no');
+        var det = document.getElementById('kfir-eruv-repair-details');
+        if (bYes) {
+            bYes.className = 'py-2 rounded-xl border font-black text-xs transition ' +
+                (_repairedFlag ? 'bg-emerald-600 text-white border-emerald-700 shadow-sm' : 'bg-white border-amber-300 text-slate-700');
+        }
+        if (bNo) {
+            bNo.className = 'py-2 rounded-xl border font-black text-xs transition ' +
+                (!_repairedFlag ? 'bg-slate-800 text-white border-slate-900 shadow-sm' : 'bg-white border-amber-300 text-slate-700');
+        }
+        if (det) det.classList.toggle('hidden', !_repairedFlag);
+        if (!_repairedFlag) {
+            // Save "no repair needed" cleanly for active camp
+            var camp = getActiveEruvCamp();
+            var payload = { repaired: false, note: '', photo: '', updatedAt: Date.now() };
+            window._kfirEruvRepairs[camp] = payload;
+            try { localStorage.setItem(STORE_KEY, JSON.stringify(window._kfirEruvRepairs)); } catch (e) {}
+            if (typeof window.kfirFbSaveEruvRepair === 'function' && window.KFIR_FIREBASE_ACTIVE) {
+                window.kfirFbSaveEruvRepair(camp, payload);
+            }
+            var meta = document.getElementById('kfir-eruv-repair-saved-meta');
+            if (meta) meta.classList.add('hidden');
+        }
+    };
+
+    window.kfirHandleEruvRepairPhoto = function(input) {
+        var file = input && input.files && input.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function(ev) {
+            var img = new Image();
+            img.onload = function() {
+                var maxW = 900;
+                var scale = img.width > maxW ? (maxW / img.width) : 1;
+                var cv = document.createElement('canvas');
+                cv.width = Math.round(img.width * scale);
+                cv.height = Math.round(img.height * scale);
+                var ctx = cv.getContext('2d');
+                ctx.drawImage(img, 0, 0, cv.width, cv.height);
+                _draftPhoto = cv.toDataURL('image/jpeg', 0.72);
+                var pImg = document.getElementById('kfir-eruv-repair-photo-img');
+                var pWrap = document.getElementById('kfir-eruv-repair-photo-wrap');
+                if (pImg) pImg.src = _draftPhoto;
+                if (pWrap) pWrap.classList.remove('hidden');
+                if (typeof showToast === 'function') showToast('התמונה צורפה ✓ לחץ ״שמור תיקון״');
+            };
+            img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+    };
+
+    window.kfirClearEruvRepairPhoto = function() {
+        _draftPhoto = '';
+        var pImg = document.getElementById('kfir-eruv-repair-photo-img');
+        var pWrap = document.getElementById('kfir-eruv-repair-photo-wrap');
+        var fi = document.getElementById('kfir-eruv-repair-file');
+        if (pImg) pImg.src = '';
+        if (pWrap) pWrap.classList.add('hidden');
+        if (fi) fi.value = '';
+    };
+
+    window.kfirSaveEruvRepairNow = async function() {
+        var camp = getActiveEruvCamp();
+        var noteEl = document.getElementById('kfir-eruv-repair-note');
+        var note = noteEl ? noteEl.value.trim() : '';
+        if (!note && !_draftPhoto) {
+            if (typeof showToast === 'function') showToast('נא לכתוב מה תוקן או לצרף תמונה');
+            return;
+        }
+        var photoUrl = _draftPhoto;
+        if (photoUrl && photoUrl.indexOf('data:image') === 0 && typeof window.kfirFbUploadImage === 'function' && window.KFIR_FIREBASE_ACTIVE) {
+            try { photoUrl = await window.kfirFbUploadImage('eruv_repair/' + camp + '_' + Date.now() + '.jpg', photoUrl); } catch (e) {}
+        }
+        var byName = (typeof currentUser !== 'undefined' && currentUser && currentUser.name) ? String(currentUser.name) : '';
+        var payload = {
+            repaired: true,
+            note: note,
+            photo: photoUrl || '',
+            by: byName,
+            updatedAt: Date.now()
+        };
+        window._kfirEruvRepairs[camp] = payload;
+        try { localStorage.setItem(STORE_KEY, JSON.stringify(window._kfirEruvRepairs)); } catch (e) {}
+        if (typeof window.kfirFbSaveEruvRepair === 'function' && window.KFIR_FIREBASE_ACTIVE) {
+            await window.kfirFbSaveEruvRepair(camp, payload);
+        }
+        window.kfirRenderEruvRepairBox();
+        if (typeof showToast === 'function') showToast('🔧 תיקון העירוב נשמר בהצלחה (' + campLabel(camp) + ') ✓');
+    };
+
+    window.kfirRenderEruvRepairBox = function() {
+        var box = document.getElementById('kfir-eruv-repair-box');
+        if (!box) return;
+        var camp = getActiveEruvCamp();
+        var badge = document.getElementById('kfir-eruv-repair-camp-badge');
+        if (badge) badge.textContent = campLabel(camp);
+        var rec = (window._kfirEruvRepairs && window._kfirEruvRepairs[camp]) ? window._kfirEruvRepairs[camp] : null;
+        var noteEl = document.getElementById('kfir-eruv-repair-note');
+        var pImg = document.getElementById('kfir-eruv-repair-photo-img');
+        var pWrap = document.getElementById('kfir-eruv-repair-photo-wrap');
+        var meta = document.getElementById('kfir-eruv-repair-saved-meta');
+        if (rec && rec.repaired) {
+            _repairedFlag = true;
+            if (noteEl && !document.activeElement || document.activeElement !== noteEl) {
+                if (noteEl) noteEl.value = rec.note || '';
+            }
+            if (rec.photo) {
+                _draftPhoto = rec.photo;
+                if (pImg) pImg.src = rec.photo;
+                if (pWrap) pWrap.classList.remove('hidden');
+            }
+            var det = document.getElementById('kfir-eruv-repair-details');
+            if (det) det.classList.remove('hidden');
+            var bYes = document.getElementById('kfir-eruv-rep-yes');
+            var bNo = document.getElementById('kfir-eruv-rep-no');
+            if (bYes) bYes.className = 'py-2 rounded-xl border font-black text-xs transition bg-emerald-600 text-white border-emerald-700 shadow-sm';
+            if (bNo) bNo.className = 'py-2 rounded-xl border font-black text-xs transition bg-white border-amber-300 text-slate-700';
+            if (meta) {
+                meta.textContent = '✓ נשמר תיקון אחרון' + (rec.by ? (' ע"י ' + rec.by) : '') + (rec.updatedAt ? (' • ' + fmtTs(rec.updatedAt)) : '');
+                meta.classList.remove('hidden');
+            }
+        } else {
+            if (meta) meta.classList.add('hidden');
+        }
+    };
+
+    // Re-sync box whenever camp or screen changes
+    var _lastCampSeen = '';
+    setInterval(function() {
+        var box = document.getElementById('kfir-eruv-repair-box');
+        if (!box) return;
+        var cur = getActiveEruvCamp();
+        if (cur !== _lastCampSeen) {
+            _lastCampSeen = cur;
+            _draftPhoto = '';
+            window.kfirRenderEruvRepairBox();
+        }
+    }, 600);
+
+    setTimeout(window.kfirRenderEruvRepairBox, 300);
+})();
+</script>
+<script>
+// === v5.4.359: 1-Tap Commander Weekly Summary to WhatsApp (Native wa.me — ZERO external bots!) ===
+(function() {
+    if (window._kfirWeeklyWaInstalled) return;
+    window._kfirWeeklyWaInstalled = true;
+
+    window.kfirOpenWeeklySummaryWhatsApp = function() {
+        var users = Array.isArray(authorizedUsers) ? authorizedUsers : [];
+        var mashCount = 0, rkzCount = 0, cmdCount = 0;
+        users.forEach(function(u) {
+            var r = (u && u.role) || 'mashgiach';
+            if (r === 'mashgiach') mashCount++;
+            else if (r === 'rakaz') rkzCount++;
+            else cmdCount++;
+        });
+        var eruv = window._kfirEruvRepairs || {};
+        var eruvLine = function(key, label) {
+            var rec = eruv[key];
+            if (!rec) return '• ' + label + ': טרם דווח תיקון';
+            if (!rec.repaired) return '• ' + label + ': תקין — לא נדרש תיקון';
+            return '• ' + label + ': תוקן ✅' + (rec.note ? (' (' + rec.note + ')') : '') + (rec.photo ? ' [כולל תמונה]' : '');
+        };
+
+        var d = new Date();
+        var dateStr = String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0') + '/' + d.getFullYear();
+        var msg =
+            '📊 *דוח סיכום רבנות בא"ח כפיר — ' + dateStr + '*\n' +
+            '━━━━━━━━━━━━━━\n' +
+            '👥 *משתמשים פעילים:* ' + users.length + '\n' +
+            '• משגיחים: ' + mashCount + ' | רכזים: ' + rkzCount + ' | מפקדים: ' + cmdCount + '\n\n' +
+            '🔧 *סטטוס תיקוני עירוב:*\n' +
+            eruvLine('peles', 'מחנה פלס') + '\n' +
+            eruvLine('bekaot', 'מחנה בקעות') + '\n\n' +
+            '🟢 סנכרון לייב: ' + (window.KFIR_FIREBASE_ACTIVE ? 'Firebase פעיל (europe-west1)' : 'Google Apps Script') + '\n' +
+            'גרסת מערכת: v5.4.359';
+
+        if (typeof window.kfirOpenWhatsAppAlertShare === 'function') {
+            window.kfirOpenWhatsAppAlertShare(msg);
+        } else {
+            var url = 'https://wa.me/?text=' + encodeURIComponent(msg);
+            try { window.open(url, '_blank', 'noopener'); } catch (e) { location.href = url; }
+        }
+    };
+
+    function installWeeklyCard() {
+        var root = document.querySelector('#screen-settings > div');
+        if (!root || document.getElementById('settings-weekly-wa-box')) return;
+        var isCmd = false;
+        try {
+            isCmd = (typeof hasCommanderAccess === 'function') ? Boolean(hasCommanderAccess()) : (currentUser && (currentUser.role === 'commanders' || currentUser.role === 'commanders_view'));
+        } catch (e) {}
+        var box = document.createElement('div');
+        box.id = 'settings-weekly-wa-box';
+        box.setAttribute('data-kfir-scat', 'cloud');
+        box.className = (isCmd ? '' : 'hidden ') + 'bg-gradient-to-br from-emerald-50 to-teal-50 rounded-2xl p-4 border border-emerald-200 space-y-2 text-xs';
+        box.innerHTML =
+            '<div class="font-black text-emerald-950 text-sm flex items-center gap-1.5"><span>📊</span><span>דוח סיכום שבועי לוואטסאפ</span></div>' +
+            '<p class="text-[11px] text-emerald-900 font-bold">מייצר הודעה מסודרת (משתמשים, תיקוני עירוב פלס ובקעות, סטטוס מערכת) ופותח ישר את וואטסאפ לבחירת קבוצה או איש קשר — <strong>בלי בוטים</strong>.</p>' +
+            '<button type="button" onclick="kfirOpenWeeklySummaryWhatsApp()" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs shadow active:scale-[0.98] transition">📲 הפק ושלח סיכום לוואטסאפ</button>';
+        var maint = document.getElementById('settings-maintenance-box');
+        if (maint && maint.parentNode === root) root.insertBefore(box, maint);
+        else root.appendChild(box);
+        if (typeof window.kfirSetSettingsTab === 'function') window.kfirSetSettingsTab(window._kfirActiveSettingsTab || 'security');
+    }
+
+    setTimeout(installWeeklyCard, 350);
+    setTimeout(installWeeklyCard, 1200);
+})();
+</script>
+<script src="firebase-config.js"></script>
+<script src="firebase-live.js"></script>
+</body>
 </html>

@@ -1,0 +1,531 @@
+// === רבנות בא"ח כפיר — מנוע זמן אמת Firebase (v5.4.353) ===
+(function() {
+  var cfg = (typeof window !== 'undefined' && window.KFIR_FIREBASE_CONFIG) ? window.KFIR_FIREBASE_CONFIG : null;
+  var isConfigured = Boolean(cfg && cfg.apiKey && cfg.databaseURL && cfg.projectId);
+  window.KFIR_FIREBASE_ACTIVE = false;
+
+  if (!isConfigured) {
+    return;
+  }
+
+  var HARD_BLOCKED = {
+    '8123456': true,
+    '8234567': true,
+    '9627241': true,
+    '8010414': true,
+    '8010416': true,
+    '8010410': true
+  };
+
+  function isBlockedId(uid) {
+    if (!uid) return true;
+    if (HARD_BLOCKED[uid]) return true;
+    var b = (typeof BUILTIN_DEMO_USER_IDS !== 'undefined') ? BUILTIN_DEMO_USER_IDS : null;
+    if (Array.isArray(b) && b.indexOf(uid) !== -1) return true;
+    if (b && typeof b === 'object' && !Array.isArray(b) && b[uid]) return true;
+    return false;
+  }
+
+  function cleanId(v) {
+    return String(v || '').replace(/[\s\-]/g, '').replace(/\D/g, '').trim();
+  }
+
+  function loadScript(src, cb) {
+    var s = document.createElement('script');
+    s.src = src;
+    s.async = true;
+    s.onload = cb;
+    s.onerror = function() { console.warn('[KFIR-FB] Failed to load', src); };
+    document.head.appendChild(s);
+  }
+
+  function seedInitialUsersIfEmpty(db) {
+    try {
+      if (typeof authorizedUsers === 'undefined' || !Array.isArray(authorizedUsers) || !authorizedUsers.length) return;
+      var payload = {};
+      var count = 0;
+      authorizedUsers.forEach(function(u) {
+        if (!u || !u.id || !u.name) return;
+        var uid = cleanId(u.id);
+        if (!uid || isBlockedId(uid)) return;
+        payload[uid] = Object.assign({}, u, { id: uid, addedAt: Number(u.addedAt || Date.now()) });
+        count++;
+      });
+      if (count > 0) {
+        db.ref('rabanut/users').set(payload).catch(function() {});
+        console.log('[KFIR-FB] Seeded initial users to Realtime Database:', count);
+      }
+    } catch (e) {}
+  }
+
+  function initFirebaseEngine() {
+    try {
+      if (typeof firebase === 'undefined' || !firebase.initializeApp) return;
+      if (!firebase.apps || !firebase.apps.length) {
+        firebase.initializeApp(cfg);
+      }
+      var db = firebase.database();
+      window.KFIR_FIREBASE_DB = db;
+      window.KFIR_FIREBASE_ACTIVE = true;
+      console.log('[KFIR-FB] Realtime Database LIVE connected (europe-west1) ✓');
+
+      // 1. Live Users Listener (0.1–0.3s WebSocket sync across all 20–30+ phones!)
+      db.ref('rabanut/users').on('value', function(snap) {
+        try {
+          var obj = snap.val();
+          if (!obj || typeof obj !== 'object') {
+            // Database is brand new/empty: seed it once with our existing authorizedUsers list
+            seedInitialUsersIfEmpty(db);
+            return;
+          }
+          var list = Object.keys(obj).map(function(k) { return obj[k]; }).filter(function(u) { return u && u.id && u.name; });
+          if (list.length === 0) return;
+          var delMap = (typeof deletedUserIdsMap === 'object' && deletedUserIdsMap) ? deletedUserIdsMap : {};
+          var clean = list.filter(function(u) {
+            var uid = cleanId(u.id);
+            if (!uid || isBlockedId(uid)) return false;
+            var uAdded = Number(u.addedAt || 0);
+            if (delMap[uid] && !(uAdded > Number(delMap[uid] || 0))) return false;
+            return true;
+          });
+          if (clean.length > 0 && typeof authorizedUsers !== 'undefined') {
+            authorizedUsers = clean;
+            if (typeof PRIMARY_ADMIN_ID !== 'undefined' && !authorizedUsers.some(function(u) { return cleanId(u.id) === PRIMARY_ADMIN_ID; })) {
+              authorizedUsers.unshift({ name: 'אליהו אלקסלסי', id: PRIMARY_ADMIN_ID, role: 'commanders' });
+            }
+            if (typeof saveStateSafely === 'function') saveStateSafely(true);
+            var um = document.getElementById('users-manager-modal');
+            if (um && !um.classList.contains('hidden') && typeof renderUsersManagerModalBody === 'function') {
+              renderUsersManagerModalBody();
+            }
+          }
+        } catch (e) {}
+      });
+
+      // 2. Live Deleted Users Tombstone Listener (instant permanent removal everywhere)
+      db.ref('rabanut/deletedUserIds').on('value', function(snap) {
+        try {
+          var obj = snap.val();
+          if (!obj || typeof obj !== 'object') return;
+          if (typeof deletedUserIdsMap !== 'object' || !deletedUserIdsMap) window.deletedUserIdsMap = {};
+          Object.keys(obj).forEach(function(k) {
+            var nid = cleanId(k);
+            if (!nid || (typeof PRIMARY_ADMIN_ID !== 'undefined' && nid === PRIMARY_ADMIN_ID)) return;
+            deletedUserIdsMap[nid] = Math.max(Number(deletedUserIdsMap[nid] || 0), Number(obj[k] || Date.now()));
+          });
+        } catch (e) {}
+      });
+
+      // 3. Live Join Approval Queue Listener (for QR / 4-digit join code requests)
+      db.ref('rabanut/joinQueue').on('value', function(snap) {
+        try {
+          var obj = snap.val();
+          var arr = (obj && typeof obj === 'object')
+            ? Object.keys(obj).map(function(k) { return obj[k]; }).filter(function(p) { return p && p.id && p.name; })
+            : [];
+          if (arr.length >= 0) {
+            localStorage.setItem('kfir_pending_joins_v1', JSON.stringify(arr));
+            var um = document.getElementById('users-manager-modal');
+            if (um && !um.classList.contains('hidden') && window._kfirUsersAddTab === 'qr' && typeof renderUsersManagerModalBody === 'function') {
+              renderUsersManagerModalBody();
+            }
+          }
+        } catch (e) {}
+      });
+
+      // 4. Live Checklist Override Listeners (Friday + Daily open/close in real time)
+      db.ref('rabanut/overrides/friday').on('value', function(snap) {
+        var v = snap.val();
+        if (v && typeof v === 'object') {
+          window.fridayChecklistOverride = v;
+          if (typeof updateFridayChecklistVisibility === 'function') updateFridayChecklistVisibility();
+        }
+      });
+      db.ref('rabanut/overrides/daily').on('value', function(snap) {
+        var v = snap.val();
+        if (v && typeof v === 'object') {
+          window.dailyChecklistOverride = v;
+          if (typeof updateDailyChecklistDashboardCard === 'function') updateDailyChecklistDashboardCard();
+        }
+      });
+
+      // Helper APIs for instant <0.2s live writes
+      window.kfirFbUpsertUser = function(userObj) {
+        if (!window.KFIR_FIREBASE_ACTIVE || !window.KFIR_FIREBASE_DB || !userObj || !userObj.id) return Promise.resolve(false);
+        var uid = cleanId(userObj.id);
+        if (!uid || isBlockedId(uid)) return Promise.resolve(false);
+        var updates = {};
+        updates['rabanut/users/' + uid] = Object.assign({}, userObj, { id: uid, addedAt: Number(userObj.addedAt || Date.now()) });
+        updates['rabanut/deletedUserIds/' + uid] = null;
+        updates['rabanut/joinQueue/' + uid] = null;
+        return window.KFIR_FIREBASE_DB.ref().update(updates).then(function() { return true; }).catch(function() { return false; });
+      };
+
+      window.kfirFbDeleteUser = function(uidRaw) {
+        if (!window.KFIR_FIREBASE_ACTIVE || !window.KFIR_FIREBASE_DB || !uidRaw) return Promise.resolve(false);
+        var uid = cleanId(uidRaw);
+        if (!uid || (typeof PRIMARY_ADMIN_ID !== 'undefined' && uid === PRIMARY_ADMIN_ID)) return Promise.resolve(false);
+        var updates = {};
+        updates['rabanut/users/' + uid] = null;
+        updates['rabanut/deletedUserIds/' + uid] = Date.now();
+        return window.KFIR_FIREBASE_DB.ref().update(updates).then(function() { return true; }).catch(function() { return false; });
+      };
+
+      window.kfirFbSetOverride = function(kind, ovObj) {
+        if (!window.KFIR_FIREBASE_ACTIVE || !window.KFIR_FIREBASE_DB) return Promise.resolve(false);
+        return window.KFIR_FIREBASE_DB.ref('rabanut/overrides/' + kind).set(ovObj).then(function() { return true; }).catch(function() { return false; });
+      };
+
+      window.kfirFbSubmitJoinRequest = function(reqObj) {
+        if (!window.KFIR_FIREBASE_ACTIVE || !window.KFIR_FIREBASE_DB || !reqObj || !reqObj.id) return Promise.resolve(false);
+        var uid = cleanId(reqObj.id);
+        if (!uid || isBlockedId(uid)) return Promise.resolve(false);
+        return window.KFIR_FIREBASE_DB.ref('rabanut/joinQueue/' + uid).set(Object.assign({}, reqObj, { id: uid, at: Date.now() }))
+          .then(function() { return true; }).catch(function() { return false; });
+      };
+
+      window.kfirFbCheckUser = function(uidRaw) {
+        if (!window.KFIR_FIREBASE_ACTIVE || !window.KFIR_FIREBASE_DB || !uidRaw) return Promise.resolve(null);
+        var uid = cleanId(uidRaw);
+        if (!uid || isBlockedId(uid)) return Promise.resolve(null);
+        return window.KFIR_FIREBASE_DB.ref('rabanut/users/' + uid).once('value')
+          .then(function(snap) { return snap.val() || null; })
+          .catch(function() { return null; });
+      };
+
+      // Optional fast image upload to Firebase Storage (replaces heavy Base64 strings)
+      window.kfirFbUploadImage = function(pathKey, dataUrl) {
+        if (!window.KFIR_FIREBASE_ACTIVE || !cfg.storageBucket || typeof firebase.storage !== 'function') {
+          return Promise.resolve(dataUrl);
+        }
+        try {
+          var ref = firebase.storage().ref().child('rabanut/' + pathKey);
+          return ref.putString(dataUrl, 'data_url').then(function(snap) {
+            return snap.ref.getDownloadURL();
+          }).catch(function() { return dataUrl; });
+        } catch (e) {
+          return Promise.resolve(dataUrl);
+        }
+      };
+
+
+      // 5. Live User Audit Log Listener (tracks adds/deletes/restores across all commander devices)
+      db.ref('rabanut/userAuditLog').limitToLast(150).on('value', function(snap) {
+        try {
+          var obj = snap.val();
+          if (!obj || typeof obj !== 'object') return;
+          var arr = Object.keys(obj).map(function(k) { return obj[k]; }).filter(function(e) { return e && e.at; });
+          arr.sort(function(a, b) { return Number(b.at || 0) - Number(a.at || 0); });
+          window._kfirUserAuditLog = arr;
+          try { localStorage.setItem('kfir_user_audit_log_v1', JSON.stringify(arr.slice(0, 150))); } catch (e) {}
+          var um = document.getElementById('users-manager-modal');
+          if (um && !um.classList.contains('hidden') && window._kfirUsersRoleFilter === 'history' && typeof renderUsersManagerModalBody === 'function') {
+            renderUsersManagerModalBody();
+          }
+        } catch (e) {}
+      });
+
+      window.kfirFbAppendAudit = function(entry) {
+        if (!window.KFIR_FIREBASE_ACTIVE || !window.KFIR_FIREBASE_DB || !entry) return Promise.resolve(false);
+        return window.KFIR_FIREBASE_DB.ref('rabanut/userAuditLog').push(entry)
+          .then(function() { return true; }).catch(function() { return false; });
+      };
+
+
+      // 6. Live Optional Per-User PIN Hashes & Reset Requests (never stores raw PIN digits!)
+      db.ref('rabanut/userPins').on('value', function(snap) {
+        try {
+          var obj = snap.val();
+          window._kfirUserPinHashes = (obj && typeof obj === 'object') ? obj : {};
+          try { localStorage.setItem('kfir_user_pin_hashes_v1', JSON.stringify(window._kfirUserPinHashes)); } catch (e) {}
+          if (typeof window.kfirRefreshPinSettingsUi === 'function') window.kfirRefreshPinSettingsUi();
+          var um = document.getElementById('users-manager-modal');
+          if (um && !um.classList.contains('hidden') && typeof renderUsersManagerModalBody === 'function') {
+            renderUsersManagerModalBody();
+          }
+        } catch (e) {}
+      });
+
+      db.ref('rabanut/pinResets').on('value', function(snap) {
+        try {
+          var obj = snap.val();
+          window._kfirPinResetRequests = (obj && typeof obj === 'object') ? obj : {};
+          try { localStorage.setItem('kfir_pin_resets_v1', JSON.stringify(window._kfirPinResetRequests)); } catch (e) {}
+          var um = document.getElementById('users-manager-modal');
+          if (um && !um.classList.contains('hidden') && typeof renderUsersManagerModalBody === 'function') {
+            renderUsersManagerModalBody();
+          }
+        } catch (e) {}
+      });
+
+      window.kfirFbSetUserPin = function(uidRaw, hashStr) {
+        if (!window.KFIR_FIREBASE_ACTIVE || !window.KFIR_FIREBASE_DB || !uidRaw || !hashStr) return Promise.resolve(false);
+        var uid = cleanId(uidRaw);
+        var updates = {};
+        updates['rabanut/userPins/' + uid] = String(hashStr);
+        updates['rabanut/pinResets/' + uid] = null;
+        return window.KFIR_FIREBASE_DB.ref().update(updates).then(function() { return true; }).catch(function() { return false; });
+      };
+
+      window.kfirFbClearUserPin = function(uidRaw) {
+        if (!window.KFIR_FIREBASE_ACTIVE || !window.KFIR_FIREBASE_DB || !uidRaw) return Promise.resolve(false);
+        var uid = cleanId(uidRaw);
+        var updates = {};
+        updates['rabanut/userPins/' + uid] = null;
+        updates['rabanut/pinResets/' + uid] = null;
+        return window.KFIR_FIREBASE_DB.ref().update(updates).then(function() { return true; }).catch(function() { return false; });
+      };
+
+      window.kfirFbRequestPinReset = function(uidRaw, nameStr) {
+        if (!window.KFIR_FIREBASE_ACTIVE || !window.KFIR_FIREBASE_DB || !uidRaw) return Promise.resolve(false);
+        var uid = cleanId(uidRaw);
+        return window.KFIR_FIREBASE_DB.ref('rabanut/pinResets/' + uid).set({
+          id: uid,
+          name: String(nameStr || ''),
+          at: Date.now()
+        }).then(function() { return true; }).catch(function() { return false; });
+      };
+
+
+      // 7. Live Pre-Login Force-Update Check (runs BEFORE login in ~0.1s!)
+      function kfirCmpVer(a, b) {
+        var pa = String(a || '0').replace(/^v/i, '').split('.').map(function(n) { return parseInt(n, 10) || 0; });
+        var pb = String(b || '0').replace(/^v/i, '').split('.').map(function(n) { return parseInt(n, 10) || 0; });
+        for (var i = 0; i < 3; i++) {
+          if ((pa[i] || 0) < (pb[i] || 0)) return -1;
+          if ((pa[i] || 0) > (pb[i] || 0)) return 1;
+        }
+        return 0;
+      }
+
+      function kfirShowForceUpdateOverlay(curVer, minVer, msgTxt) {
+        var id = 'kfir-fb-force-update-overlay';
+        var el = document.getElementById(id);
+        if (!el) {
+          el = document.createElement('div');
+          el.id = id;
+          el.dir = 'rtl';
+          el.style.cssText = 'position:fixed;inset:0;z-index:999999;background:rgba(15,23,42,0.96);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px;font-family:system-ui,-apple-system,sans-serif;';
+          document.body.appendChild(el);
+        }
+        el.innerHTML =
+          '<div style="width:100%;max-width:340px;background:#1e293b;border:1.5px solid #334155;border-radius:26px;padding:24px 20px;text-align:center;color:#fff;box-shadow:0 20px 50px rgba(0,0,0,0.5);">' +
+            '<div style="font-size:44px;margin-bottom:8px;">⬆️</div>' +
+            '<div style="font-size:19px;font-weight:900;margin-bottom:6px;">נדרש עדכון גרסה</div>' +
+            '<div style="font-size:12.5px;color:#cbd5e1;font-weight:700;margin-bottom:10px;">הגרסה שלך: v' + curVer + ' • נדרשת: v' + minVer + '</div>' +
+            '<div style="font-size:12px;color:#94a3b8;line-height:1.5;margin-bottom:18px;">' + (msgTxt || 'יצאה גרסה חדשה עם שיפורי מהירות והבטחה. לחץ לעדכון מיידי.') + '</div>' +
+            '<button id="kfir-fb-force-upd-btn" type="button" style="width:100%;padding:13px;border:none;border-radius:14px;background:linear-gradient(135deg,#22c55e,#16a34a);color:#052e16;font-size:14px;font-weight:900;cursor:pointer;">עדכן עכשיו לייב</button>' +
+          '</div>';
+        var b = document.getElementById('kfir-fb-force-upd-btn');
+        if (b) b.onclick = function() {
+          b.textContent = 'מעדכן...';
+          b.disabled = true;
+          var doReload = function() {
+            var sep = location.search ? '&' : '?';
+            location.replace(location.pathname + location.search + sep + 'upd=' + Date.now() + location.hash);
+          };
+          if (typeof caches !== 'undefined' && caches.keys) {
+            caches.keys().then(function(keys) {
+              return Promise.all(keys.map(function(k) { return caches.delete(k); }));
+            }).then(function() {
+              if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
+                return navigator.serviceWorker.getRegistrations().then(function(regs) {
+                  return Promise.all(regs.map(function(r) { return r.update().catch(function() {}); }));
+                });
+              }
+            }).finally(doReload);
+          } else {
+            doReload();
+          }
+        };
+      }
+
+      db.ref('rabanut/forceUpdate').on('value', function(snap) {
+        try {
+          var v = snap.val();
+          if (!v || typeof v !== 'object') return;
+          window._kfirFbForceUpdateCfg = v;
+          if (typeof window.kfirRefreshForceUpdateUi === 'function') window.kfirRefreshForceUpdateUi();
+          var curVer = (typeof CURRENT_APP_VERSION !== 'undefined' && CURRENT_APP_VERSION) ? String(CURRENT_APP_VERSION) : '5.4.352';
+          if (v.enabled && v.minVersion && kfirCmpVer(curVer, v.minVersion) < 0) {
+            kfirShowForceUpdateOverlay(curVer, String(v.minVersion), v.message || '');
+          } else {
+            var old = document.getElementById('kfir-fb-force-update-overlay');
+            if (old) old.remove();
+          }
+        } catch (e) {}
+      });
+
+      window.kfirFbSetForceUpdate = function(cfgObj) {
+        if (!window.KFIR_FIREBASE_ACTIVE || !window.KFIR_FIREBASE_DB || !cfgObj) return Promise.resolve(false);
+        return window.KFIR_FIREBASE_DB.ref('rabanut/forceUpdate').set(cfgObj)
+          .then(function() { return true; }).catch(function() { return false; });
+      };
+
+
+      // 8. Live 1-Tap Maintenance Mode (locks all non-admin users in ~0.1s until commander releases)
+      function kfirIsPrimaryAdminNow() {
+        try {
+          var adminId = (typeof PRIMARY_ADMIN_ID !== 'undefined' && PRIMARY_ADMIN_ID) ? String(PRIMARY_ADMIN_ID) : '8010415';
+          var uid = (typeof currentUser !== 'undefined' && currentUser && currentUser.id) ? cleanId(currentUser.id) : '';
+          return Boolean(uid && uid === adminId);
+        } catch (e) { return false; }
+      }
+
+      function kfirShowMaintenanceOverlay(msgTxt) {
+        if (kfirIsPrimaryAdminNow()) {
+          var oldA = document.getElementById('kfir-fb-maintenance-overlay');
+          if (oldA) oldA.remove();
+          return;
+        }
+        var id = 'kfir-fb-maintenance-overlay';
+        var el = document.getElementById(id);
+        if (!el) {
+          el = document.createElement('div');
+          el.id = id;
+          el.dir = 'rtl';
+          el.style.cssText = 'position:fixed;inset:0;z-index:1000000;background:linear-gradient(160deg,#0f172a,#1e293b);display:flex;align-items:center;justify-content:center;padding:22px;font-family:system-ui,-apple-system,sans-serif;';
+          document.body.appendChild(el);
+        }
+        el.innerHTML =
+          '<div style="width:100%;max-width:340px;background:#1e293b;border:1.5px solid #f59e0b;border-radius:26px;padding:26px 22px;text-align:center;color:#fff;box-shadow:0 24px 60px rgba(0,0,0,0.55);">' +
+            '<div style="font-size:48px;margin-bottom:10px;">🛠️</div>' +
+            '<div style="font-size:20px;font-weight:900;color:#fbbf24;margin-bottom:8px;">האפליקציה / האתר בתחזוקה</div>' +
+            '<div style="font-size:13px;color:#e2e8f0;line-height:1.6;font-weight:700;margin-bottom:14px;">' + (msgTxt || 'אנו מבצעים עדכון ותחזוקה קצרה במערכת. הגישה תיפתח אוטומטית ברגע שנסיים.') + '</div>' +
+            '<div style="display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;background:rgba(245,158,11,0.16);border:1px solid rgba(245,158,11,0.4);color:#fde68a;font-size:11.5px;font-weight:800;">⏳ ממתין לשחרור המנהל...</div>' +
+          '</div>';
+      }
+
+      window.kfirApplyMaintenanceState = function() {
+        var v = window._kfirFbMaintenanceCfg;
+        if (v && v.enabled && !kfirIsPrimaryAdminNow()) {
+          kfirShowMaintenanceOverlay(v.message || '');
+        } else {
+          var old = document.getElementById('kfir-fb-maintenance-overlay');
+          if (old) old.remove();
+        }
+      };
+
+      db.ref('rabanut/maintenance').on('value', function(snap) {
+        try {
+          var v = snap.val();
+          window._kfirFbMaintenanceCfg = (v && typeof v === 'object') ? v : { enabled: false, message: '' };
+          window.kfirApplyMaintenanceState();
+          if (typeof window.kfirRefreshMaintenanceUi === 'function') window.kfirRefreshMaintenanceUi();
+        } catch (e) {}
+      });
+
+      window.kfirFbSetMaintenance = function(cfgObj) {
+        if (!window.KFIR_FIREBASE_ACTIVE || !window.KFIR_FIREBASE_DB || !cfgObj) return Promise.resolve(false);
+        return window.KFIR_FIREBASE_DB.ref('rabanut/maintenance').set(cfgObj)
+          .then(function() { return true; }).catch(function() { return false; });
+      };
+
+
+      // 9. Live Eruv Repair Log per camp (peles & bekaot)
+      db.ref('rabanut/eruvRepair').on('value', function(snap) {
+        try {
+          var obj = snap.val();
+          window._kfirEruvRepairs = (obj && typeof obj === 'object') ? obj : {};
+          try { localStorage.setItem('kfir_eruv_repairs_v1', JSON.stringify(window._kfirEruvRepairs)); } catch (e) {}
+          if (typeof window.kfirRenderEruvRepairBox === 'function') window.kfirRenderEruvRepairBox();
+        } catch (e) {}
+      });
+
+      window.kfirFbSaveEruvRepair = function(campKey, dataObj) {
+        if (!window.KFIR_FIREBASE_ACTIVE || !window.KFIR_FIREBASE_DB || !campKey) return Promise.resolve(false);
+        return window.KFIR_FIREBASE_DB.ref('rabanut/eruvRepair/' + campKey).set(dataObj)
+          .then(function() { return true; }).catch(function() { return false; });
+      };
+
+
+      // 10. Global Offline Queue (auto-saves when signal drops & flushes live on reconnect!)
+      var OQ_KEY = 'kfir_offline_queue_v1';
+      function getOQ() {
+        try { var a = JSON.parse(localStorage.getItem(OQ_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; }
+      }
+      function setOQ(arr) {
+        try { localStorage.setItem(OQ_KEY, JSON.stringify(arr || [])); } catch (e) {}
+        renderOfflinePill((arr || []).length);
+      }
+      function renderOfflinePill(cnt) {
+        var id = 'kfir-offline-queue-pill';
+        var el = document.getElementById(id);
+        if (!cnt && navigator.onLine !== false) {
+          if (el) el.remove();
+          return;
+        }
+        if (!el) {
+          el = document.createElement('div');
+          el.id = id;
+          el.dir = 'rtl';
+          el.style.cssText = 'position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:99990;background:#0f172a;color:#fde047;border:1.5px solid #f59e0b;border-radius:999px;padding:7px 14px;font-size:11.5px;font-weight:900;box-shadow:0 8px 22px rgba(0,0,0,0.35);white-space:nowrap;font-family:system-ui,sans-serif;';
+          document.body.appendChild(el);
+        }
+        el.textContent = navigator.onLine === false
+          ? ('📶 אין קליטה — נשמרו ' + cnt + ' פעולות לשליחה אוטומטית')
+          : ('⏳ מסנכרן ' + cnt + ' פעולות שנשמרו אופליין...');
+      }
+      window.kfirQueueOfflineOp = function(op) {
+        var q = getOQ();
+        q.push(Object.assign({}, op, { queuedAt: Date.now() }));
+        setOQ(q.slice(-60));
+      };
+      window.kfirFlushOfflineQueue = async function() {
+        if (!window.KFIR_FIREBASE_ACTIVE || !window.KFIR_FIREBASE_DB || navigator.onLine === false) return;
+        var q = getOQ();
+        if (!q.length) return;
+        var remaining = [];
+        var sent = 0;
+        for (var i = 0; i < q.length; i++) {
+          var op = q[i];
+          try {
+            if (op.kind === 'eruvRepair' && op.camp) {
+              await window.KFIR_FIREBASE_DB.ref('rabanut/eruvRepair/' + op.camp).set(op.data);
+              sent++;
+            } else if (op.kind === 'upsertUser' && op.user && op.user.id) {
+              await window.KFIR_FIREBASE_DB.ref('rabanut/users/' + cleanId(op.user.id)).set(op.user);
+              sent++;
+            } else if (op.kind === 'audit' && op.entry) {
+              await window.KFIR_FIREBASE_DB.ref('rabanut/userAuditLog').push(op.entry);
+              sent++;
+            }
+          } catch (e) {
+            remaining.push(op);
+          }
+        }
+        setOQ(remaining);
+        if (sent > 0 && typeof showToast === 'function') {
+          showToast('🟢 הקליטה חזרה — ' + sent + ' עדכונים נשלחו לייב!');
+        }
+      };
+      window.addEventListener('online', function() { setTimeout(window.kfirFlushOfflineQueue, 400); });
+      window.addEventListener('offline', function() { renderOfflinePill(getOQ().length); });
+      setTimeout(function() { renderOfflinePill(getOQ().length); window.kfirFlushOfflineQueue(); }, 1800);
+      // Global smart Storage upload helper for any photo across the app
+      window.kfirSmartUploadPhoto = function(folder, dataUrl) {
+        if (!dataUrl || String(dataUrl).indexOf('data:image') !== 0) return Promise.resolve(dataUrl);
+        if (typeof window.kfirFbUploadImage === 'function' && window.KFIR_FIREBASE_ACTIVE) {
+          return window.kfirFbUploadImage(String(folder || 'photos') + '/' + Date.now() + '.jpg', dataUrl);
+        }
+        return Promise.resolve(dataUrl);
+      };
+
+      if (typeof showToast === 'function') {
+        setTimeout(function() { showToast('🟢 חיבור לייב Firebase פעיל (europe-west1)'); }, 900);
+      }
+      var umNow = document.getElementById('users-manager-modal');
+      if (umNow && !umNow.classList.contains('hidden') && typeof renderUsersManagerModalBody === 'function') {
+        renderUsersManagerModalBody();
+      }
+    } catch (e) {
+      console.warn('[KFIR-FB] Init error:', e);
+    }
+  }
+
+  loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js', function() {
+    loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js', function() {
+      loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js', initFirebaseEngine);
+    });
+  });
+})();
