@@ -1,4 +1,4 @@
-// === רבנות בא"ח כפיר — מנוע זמן אמת Firebase (v5.4.353) ===
+// === רבנות בא"ח כפיר — מנוע זמן אמת Firebase (v5.4.402) ===
 (function() {
   var cfg = (typeof window !== 'undefined' && window.KFIR_FIREBASE_CONFIG) ? window.KFIR_FIREBASE_CONFIG : null;
   var isConfigured = Boolean(cfg && cfg.apiKey && cfg.databaseURL && cfg.projectId);
@@ -42,6 +42,7 @@
   function seedInitialUsersIfEmpty(db) {
     try {
       if (typeof authorizedUsers === 'undefined' || !Array.isArray(authorizedUsers) || !authorizedUsers.length) return;
+      if (authorizedUsers.length <= 1 && !window._kfirSheetUsersLoaded) return;
       var payload = {};
       var count = 0;
       authorizedUsers.forEach(function(u) {
@@ -89,13 +90,34 @@
             return true;
           });
           if (clean.length > 0 && typeof authorizedUsers !== 'undefined') {
-            authorizedUsers = clean;
+            var mergedMap = {};
+            var mergedList = [];
+            var pushSafe = function(u) {
+              if (!u || !u.id || !u.name) return;
+              var uid = cleanId(u.id);
+              if (!uid || isBlockedId(uid)) return;
+              var uAdded = Number(u.addedAt || 0);
+              if (delMap[uid] && !(uAdded > Number(delMap[uid] || 0))) return;
+              if (!mergedMap[uid]) {
+                mergedMap[uid] = Object.assign({}, u, { id: uid });
+                mergedList.push(mergedMap[uid]);
+              } else {
+                // Prefer newer Firebase record when timestamps tie or are newer
+                mergedMap[uid] = Object.assign({}, mergedMap[uid], u, { id: uid });
+                for (var mi = 0; mi < mergedList.length; mi++) {
+                  if (cleanId(mergedList[mi].id) === uid) { mergedList[mi] = mergedMap[uid]; break; }
+                }
+              }
+            };
+            if (Array.isArray(authorizedUsers)) authorizedUsers.forEach(pushSafe);
+            clean.forEach(pushSafe);
+            authorizedUsers = mergedList;
             if (typeof PRIMARY_ADMIN_ID !== 'undefined' && !authorizedUsers.some(function(u) { return cleanId(u.id) === PRIMARY_ADMIN_ID; })) {
               authorizedUsers.unshift({ name: 'אליהו אלקסלסי', id: PRIMARY_ADMIN_ID, role: 'commanders' });
             }
             if (typeof saveStateSafely === 'function') saveStateSafely(true);
             var um = document.getElementById('users-manager-modal');
-            if (um && !um.classList.contains('hidden') && typeof renderUsersManagerModalBody === 'function') {
+            if (um && !um.classList.contains('hidden') && !(typeof window.kfirIsTypingInUsersModal === 'function' && window.kfirIsTypingInUsersModal()) && typeof renderUsersManagerModalBody === 'function') {
               renderUsersManagerModalBody();
             }
           }
@@ -240,7 +262,7 @@
           try { localStorage.setItem('kfir_user_pin_hashes_v1', JSON.stringify(window._kfirUserPinHashes)); } catch (e) {}
           if (typeof window.kfirRefreshPinSettingsUi === 'function') window.kfirRefreshPinSettingsUi();
           var um = document.getElementById('users-manager-modal');
-          if (um && !um.classList.contains('hidden') && typeof renderUsersManagerModalBody === 'function') {
+          if (um && !um.classList.contains('hidden') && !(typeof window.kfirIsTypingInUsersModal === 'function' && window.kfirIsTypingInUsersModal()) && typeof renderUsersManagerModalBody === 'function') {
             renderUsersManagerModalBody();
           }
         } catch (e) {}
@@ -252,7 +274,7 @@
           window._kfirPinResetRequests = (obj && typeof obj === 'object') ? obj : {};
           try { localStorage.setItem('kfir_pin_resets_v1', JSON.stringify(window._kfirPinResetRequests)); } catch (e) {}
           var um = document.getElementById('users-manager-modal');
-          if (um && !um.classList.contains('hidden') && typeof renderUsersManagerModalBody === 'function') {
+          if (um && !um.classList.contains('hidden') && !(typeof window.kfirIsTypingInUsersModal === 'function' && window.kfirIsTypingInUsersModal()) && typeof renderUsersManagerModalBody === 'function') {
             renderUsersManagerModalBody();
           }
         } catch (e) {}
@@ -511,9 +533,222 @@
         return Promise.resolve(dataUrl);
       };
 
-      if (typeof showToast === 'function') {
-        setTimeout(function() { showToast('🟢 חיבור לייב Firebase פעיל (europe-west1)'); }, 900);
+
+      // 9. Live User Presence (rabanut/userPresence)
+      window.KFIR_USER_PRESENCE = window.KFIR_USER_PRESENCE || {};
+      function formatNowHebTime() {
+        try {
+          var d = new Date();
+          var hh = String(d.getHours()).padStart(2, '0');
+          var mm = String(d.getMinutes()).padStart(2, '0');
+          var dd = String(d.getDate()).padStart(2, '0');
+          var mo = String(d.getMonth() + 1).padStart(2, '0');
+          return dd + '/' + mo + ' ' + hh + ':' + mm;
+        } catch (e) { return 'עכשיו'; }
       }
+      db.ref('rabanut/userPresence').on('value', function(snap) {
+        try {
+          window.KFIR_USER_PRESENCE = (snap.val() && typeof snap.val() === 'object') ? snap.val() : {};
+          var umP = document.getElementById('users-manager-modal');
+          if (umP && !umP.classList.contains('hidden') && !(typeof window.kfirIsTypingInUsersModal === 'function' && window.kfirIsTypingInUsersModal()) && typeof renderUsersManagerModalBody === 'function') {
+            renderUsersManagerModalBody();
+          }
+        } catch (e) {}
+      });
+      window.kfirFbBeatPresence = function(uidRaw) {
+        try {
+          var uid = cleanId(uidRaw || (typeof currentUser !== 'undefined' && currentUser && currentUser.id));
+          if (!uid || isBlockedId(uid)) return;
+          var rec = { lastSeenAt: Date.now(), lastSeenStr: formatNowHebTime() };
+          window.KFIR_USER_PRESENCE[uid] = rec;
+          if (window.KFIR_FIREBASE_DB) {
+            window.KFIR_FIREBASE_DB.ref('rabanut/userPresence/' + uid).set(rec).catch(function() {});
+          }
+        } catch (e) {}
+      };
+      if (typeof isUserAuthenticated !== 'undefined' && isUserAuthenticated && typeof currentUser !== 'undefined' && currentUser && currentUser.id) {
+        window.kfirFbBeatPresence(currentUser.id);
+      }
+      if (!window._kfirPresenceTimer) {
+        window._kfirPresenceTimer = setInterval(function() {
+          if (typeof isUserAuthenticated !== 'undefined' && isUserAuthenticated && typeof currentUser !== 'undefined' && currentUser && currentUser.id) {
+            window.kfirFbBeatPresence(currentUser.id);
+          }
+        }, 60000);
+      }
+
+      // 10. Smart Sheet -> Firebase User Backfill (never restores deleted/blocked users)
+      window.kfirFbSyncUsersFromSheet = function(sheetList) {
+        try {
+          if (!window.KFIR_FIREBASE_DB || !Array.isArray(sheetList) || !sheetList.length) return;
+          var delMap = (typeof deletedUserIdsMap === 'object' && deletedUserIdsMap) ? deletedUserIdsMap : {};
+          window.KFIR_FIREBASE_DB.ref('rabanut/users').once('value').then(function(snap) {
+            var existing = (snap.val() && typeof snap.val() === 'object') ? snap.val() : {};
+            var updates = {};
+            var added = 0;
+            sheetList.forEach(function(u) {
+              if (!u || !u.id || !u.name) return;
+              var uid = cleanId(u.id);
+              if (!uid || isBlockedId(uid)) return;
+              var uAdded = Number(u.addedAt || 0);
+              if (delMap[uid] && !(uAdded > Number(delMap[uid] || 0))) return;
+              if (!existing[uid]) {
+                updates['rabanut/users/' + uid] = Object.assign({}, u, { id: uid, addedAt: uAdded || Date.now() });
+                added++;
+              }
+            });
+            if (added > 0) {
+              window.KFIR_FIREBASE_DB.ref().update(updates).catch(function() {});
+              console.log('[KFIR-FB] Backfilled users from Sheet to Firebase:', added);
+            }
+          }).catch(function() {});
+        } catch (e) {}
+      };
+
+      // 11. Live Dashboard & Alerts Summary (rabanut/liveSummary — ~0.2s instant load!)
+      window._kfirLastLiveSummaryAt = Number(window._kfirLastLiveSummaryAt || 0);
+      var _kfirLiveSummaryTimer = null;
+
+      function kfirSlimAlertEntry(entry) {
+        if (typeof entry === 'string') return entry.length > 400 ? entry.slice(0, 400) : entry;
+        if (entry && typeof entry === 'object') {
+          var clean = {};
+          Object.keys(entry).forEach(function(k) {
+            var v = entry[k];
+            if (k === 'photo' || k === 'photos' || k === 'image' || k === 'images') return;
+            if (typeof v === 'string' && (v.indexOf('data:image') === 0 || v.length > 400)) return;
+            clean[k] = v;
+          });
+          return clean;
+        }
+        return entry;
+      }
+
+      function kfirBuildLiveSummaryPayload(reasonTs) {
+        var scores = { peles: 0, bekaot: 0, saara: 0 };
+        if (typeof campScores !== 'undefined' && campScores && typeof campScores === 'object') {
+          ['peles', 'bekaot', 'saara'].forEach(function(c) {
+            var n = Number(campScores[c]);
+            scores[c] = isFinite(n) ? n : 0;
+          });
+        }
+        var alerts = [];
+        if (typeof pushAlertsLog !== 'undefined' && Array.isArray(pushAlertsLog)) {
+          alerts = pushAlertsLog.slice(0, 40).map(kfirSlimAlertEntry).filter(Boolean);
+        }
+        var jDone = {};
+        if (typeof journalDoneByDate !== 'undefined' && journalDoneByDate && typeof journalDoneByDate === 'object') {
+          var jKeys = Object.keys(journalDoneByDate).sort().slice(-14);
+          jKeys.forEach(function(jk) {
+            if (journalDoneByDate[jk] && typeof journalDoneByDate[jk] === 'object') {
+              jDone[jk] = journalDoneByDate[jk];
+            }
+          });
+        }
+        return {
+          updatedAt: Number(reasonTs || Date.now()),
+          campScores: scores,
+          pushAlertsLog: alerts,
+          alertsCount: alerts.length,
+          lastWeeklyResetAt: (typeof lastWeeklyResetAt !== 'undefined') ? Number(lastWeeklyResetAt || 0) : 0,
+          cleanSlateResetAt: (typeof cleanSlateResetAt !== 'undefined') ? Number(cleanSlateResetAt || 0) : 0,
+          journalDoneByDate: jDone
+        };
+      }
+
+      window.kfirFbPublishLiveSummary = function(reasonTs, immediate) {
+        if (!window.KFIR_FIREBASE_ACTIVE || !window.KFIR_FIREBASE_DB) return;
+        var doWrite = function() {
+          try {
+            var payload = kfirBuildLiveSummaryPayload(reasonTs);
+            // Avoid overwriting a newer summary with empty all-zero startup state
+            var hasData = (payload.campScores.peles > 0 || payload.campScores.bekaot > 0 || payload.campScores.saara > 0 || payload.alertsCount > 0 || Object.keys(payload.journalDoneByDate).length > 0);
+            if (!hasData && !window._kfirSheetUsersLoaded && !window._kfirLastLiveSummaryAt) return;
+            window._kfirLastLiveSummaryAt = Math.max(window._kfirLastLiveSummaryAt || 0, payload.updatedAt);
+            window.KFIR_FIREBASE_DB.ref('rabanut/liveSummary').set(payload).catch(function() {});
+          } catch (e) {}
+        };
+        if (_kfirLiveSummaryTimer) clearTimeout(_kfirLiveSummaryTimer);
+        if (immediate) {
+          doWrite();
+        } else {
+          _kfirLiveSummaryTimer = setTimeout(doWrite, 180);
+        }
+      };
+
+      db.ref('rabanut/liveSummary').on('value', function(snap) {
+        try {
+          var v = snap.val();
+          if (!v || typeof v !== 'object') {
+            // Seed once if we already have real local/sheet data
+            if (window._kfirSheetUsersLoaded) window.kfirFbPublishLiveSummary(Date.now(), true);
+            return;
+          }
+          var remAt = Number(v.updatedAt || 0);
+          if (remAt && typeof lastLocalMutationAt !== 'undefined' && lastLocalMutationAt && remAt < lastLocalMutationAt && (Date.now() - lastLocalMutationAt) < 12000) {
+            return;
+          }
+          window._kfirLastLiveSummaryAt = Math.max(window._kfirLastLiveSummaryAt || 0, remAt);
+          var changed = false;
+
+          if (v.campScores && typeof v.campScores === 'object' && typeof campScores !== 'undefined' && campScores && typeof campScores === 'object') {
+            var localAllZero = (!Number(campScores.peles) && !Number(campScores.bekaot) && !Number(campScores.saara));
+            var remoteHasScore = (Number(v.campScores.peles) > 0 || Number(v.campScores.bekaot) > 0 || Number(v.campScores.saara) > 0);
+            if (remoteHasScore || localAllZero || (remAt && remAt >= (window._kfirLastAppliedSheetTs || 0))) {
+              ['peles', 'bekaot', 'saara'].forEach(function(c) {
+                if (typeof v.campScores[c] === 'number' && campScores[c] !== v.campScores[c]) {
+                  campScores[c] = v.campScores[c];
+                  changed = true;
+                }
+              });
+            }
+          }
+
+          if (Array.isArray(v.pushAlertsLog) && v.pushAlertsLog.length > 0 && typeof pushAlertsLog !== 'undefined') {
+            var localEmpty = !Array.isArray(pushAlertsLog) || pushAlertsLog.length === 0;
+            if (localEmpty || remAt >= (window._kfirLastAppliedSheetTs || 0)) {
+              pushAlertsLog = v.pushAlertsLog.slice();
+              changed = true;
+            }
+          }
+
+          if (v.journalDoneByDate && typeof v.journalDoneByDate === 'object' && typeof journalDoneByDate !== 'undefined' && journalDoneByDate && typeof journalDoneByDate === 'object') {
+            Object.keys(v.journalDoneByDate).forEach(function(jk) {
+              if (!journalDoneByDate[jk] && v.journalDoneByDate[jk]) {
+                journalDoneByDate[jk] = v.journalDoneByDate[jk];
+                changed = true;
+              } else if (journalDoneByDate[jk] && v.journalDoneByDate[jk] && typeof journalDoneByDate[jk] === 'object' && typeof v.journalDoneByDate[jk] === 'object') {
+                if (Number(v.journalDoneByDate[jk].updatedAt || 0) > Number(journalDoneByDate[jk].updatedAt || 0)) {
+                  journalDoneByDate[jk] = Object.assign({}, journalDoneByDate[jk], v.journalDoneByDate[jk]);
+                  changed = true;
+                }
+              }
+            });
+          }
+
+          if (typeof v.lastWeeklyResetAt === 'number' && typeof lastWeeklyResetAt !== 'undefined' && v.lastWeeklyResetAt > Number(lastWeeklyResetAt || 0)) {
+            lastWeeklyResetAt = v.lastWeeklyResetAt;
+            changed = true;
+          }
+          if (typeof v.cleanSlateResetAt === 'number' && typeof cleanSlateResetAt !== 'undefined' && v.cleanSlateResetAt > Number(cleanSlateResetAt || 0)) {
+            cleanSlateResetAt = v.cleanSlateResetAt;
+            changed = true;
+          }
+
+          if (changed) {
+            if (typeof saveStateSafely === 'function') saveStateSafely(true);
+            if (typeof updateHomeScores === 'function') { try { updateHomeScores(true); } catch (e) {} }
+            if (typeof updateHomeAlertsBadge === 'function') { try { updateHomeAlertsBadge(); } catch (e) {} }
+            if (typeof renderUpdatesTicker === 'function') { try { renderUpdatesTicker(); } catch (e) {} }
+            var alModal = document.getElementById('alerts-modal');
+            if (alModal && !alModal.classList.contains('hidden') && typeof openAlertsModal === 'function') {
+              try { openAlertsModal(); } catch (e) {}
+            }
+          }
+        } catch (e) {}
+      });
+
+      // Pre-login Firebase toast removed per user request (clean login screen)
       var umNow = document.getElementById('users-manager-modal');
       if (umNow && !umNow.classList.contains('hidden') && typeof renderUsersManagerModalBody === 'function') {
         renderUsersManagerModalBody();
