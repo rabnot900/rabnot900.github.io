@@ -1,4 +1,4 @@
-// === רבנות בא"ח כפיר — מנוע זמן אמת Firebase (v5.4.408) ===
+// === רבנות בא"ח כפיר — מנוע זמן אמת Firebase (v5.4.411) ===
 (function() {
   var cfg = (typeof window !== 'undefined' && window.KFIR_FIREBASE_CONFIG) ? window.KFIR_FIREBASE_CONFIG : null;
   var isConfigured = Boolean(cfg && cfg.apiKey && cfg.databaseURL && cfg.projectId);
