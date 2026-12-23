@@ -1,4 +1,4 @@
-// === רבנות בא"ח כפיר — מנוע זמן אמת Firebase (v5.4.402) ===
+// === רבנות בא"ח כפיר — מנוע זמן אמת Firebase (v5.4.408) ===
 (function() {
   var cfg = (typeof window !== 'undefined' && window.KFIR_FIREBASE_CONFIG) ? window.KFIR_FIREBASE_CONFIG : null;
   var isConfigured = Boolean(cfg && cfg.apiKey && cfg.databaseURL && cfg.projectId);
@@ -555,17 +555,40 @@
           }
         } catch (e) {}
       });
-      window.kfirFbBeatPresence = function(uidRaw) {
+      window.kfirFbBeatPresence = function(uidRaw, isOffline) {
         try {
           var uid = cleanId(uidRaw || (typeof currentUser !== 'undefined' && currentUser && currentUser.id));
           if (!uid || isBlockedId(uid)) return;
-          var rec = { lastSeenAt: Date.now(), lastSeenStr: formatNowHebTime() };
+          var onlineNow = !isOffline && (typeof document === 'undefined' || !document.hidden);
+          var rec = { online: onlineNow, lastSeenAt: Date.now(), lastSeenStr: formatNowHebTime() };
           window.KFIR_USER_PRESENCE[uid] = rec;
           if (window.KFIR_FIREBASE_DB) {
-            window.KFIR_FIREBASE_DB.ref('rabanut/userPresence/' + uid).set(rec).catch(function() {});
+            var pRef = window.KFIR_FIREBASE_DB.ref('rabanut/userPresence/' + uid);
+            pRef.set(rec).catch(function() {});
+            if (onlineNow && typeof pRef.onDisconnect === 'function') {
+              pRef.onDisconnect().update({ online: false, lastSeenAt: Date.now(), lastSeenStr: formatNowHebTime() }).catch(function() {});
+            }
           }
         } catch (e) {}
       };
+      if (!window._kfirInstantPresenceBound) {
+        window._kfirInstantPresenceBound = true;
+        document.addEventListener('visibilitychange', function() {
+          if (typeof isUserAuthenticated !== 'undefined' && isUserAuthenticated && typeof currentUser !== 'undefined' && currentUser && currentUser.id) {
+            window.kfirFbBeatPresence(currentUser.id, document.hidden);
+          }
+        });
+        window.addEventListener('pagehide', function() {
+          if (typeof isUserAuthenticated !== 'undefined' && isUserAuthenticated && typeof currentUser !== 'undefined' && currentUser && currentUser.id) {
+            window.kfirFbBeatPresence(currentUser.id, true);
+          }
+        });
+        window.addEventListener('beforeunload', function() {
+          if (typeof isUserAuthenticated !== 'undefined' && isUserAuthenticated && typeof currentUser !== 'undefined' && currentUser && currentUser.id) {
+            window.kfirFbBeatPresence(currentUser.id, true);
+          }
+        });
+      }
       if (typeof isUserAuthenticated !== 'undefined' && isUserAuthenticated && typeof currentUser !== 'undefined' && currentUser && currentUser.id) {
         window.kfirFbBeatPresence(currentUser.id);
       }
