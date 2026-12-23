@@ -1,5 +1,5 @@
 try { importScripts("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js"); } catch (e) {}
-var CACHE_NAME = 'rabanut-kfir-v5-cache-483';
+var CACHE_NAME = 'rabanut-kfir-v5-cache-484';
 var ASSETS_TO_CACHE = [
   './',
   './index.html',
