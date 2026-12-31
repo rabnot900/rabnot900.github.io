@@ -908,6 +908,127 @@
         } catch (e) {}
       });
 
+            // v5.4.709: Permanent Multi-Year Archive (Firebase RTDB Spark Free Plan — 1GB ≈ ~1,000,000 text entries)
+      function kfirSanitizeArchiveKey(rawId) {
+        return String(rawId || '').replace(/[.#$\[\]/]/g, '_').slice(0, 80);
+      }
+
+      function kfirGetArchiveMonthKey(entry) {
+        if (entry && typeof entry.isoDate === 'string' && /^\d{4}-\d{2}/.test(entry.isoDate)) {
+          return entry.isoDate.slice(0, 7);
+        }
+        var d = (entry && entry.ts) ? new Date(Number(entry.ts)) : new Date();
+        if (isNaN(d.getTime())) d = new Date();
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+      }
+
+      function kfirSlimArchiveForPermanentStore(entry) {
+        if (!entry || typeof entry !== 'object') return null;
+        var safePhotos = [];
+        if (Array.isArray(entry.photos)) {
+          entry.photos.forEach(function(p) {
+            if (!p) return;
+            var u = (typeof p === 'string') ? p : String(p.dataUrl || p.url || '');
+            // Only store lightweight remote URLs (Drive/Firebase/HTTPS), never giant base64 blobs
+            if (u && (u.indexOf('http://') === 0 || u.indexOf('https://') === 0)) {
+              safePhotos.push({ url: u, label: (typeof p === 'object' && p.label) ? String(p.label).slice(0, 120) : '' });
+            }
+          });
+        }
+        return {
+          id: String(entry.id || ('arc_' + Date.now())),
+          ts: Number(entry.ts || Date.now()),
+          isoDate: String(entry.isoDate || ''),
+          hebrewDate: String(entry.hebrewDate || ''),
+          dateStr: String(entry.dateStr || ''),
+          timeStr: String(entry.timeStr || ''),
+          category: String(entry.category || ''),
+          camp: String(entry.camp || 'all'),
+          title: String(entry.title || ''),
+          details: String(entry.details || ''),
+          actor: String(entry.actor || ''),
+          isReportUpdate: Boolean(entry.isReportUpdate),
+          originalActor: String(entry.originalActor || ''),
+          previousActor: String(entry.previousActor || ''),
+          itemsSnapshot: Array.isArray(entry.itemsSnapshot) ? entry.itemsSnapshot.slice(0, 80) : [],
+          photos: safePhotos
+        };
+      }
+
+      window.kfirFbArchiveEntry = function(entry) {
+        if (!window.KFIR_FIREBASE_ACTIVE || !window.KFIR_FIREBASE_DB || !entry || typeof entry !== 'object') return;
+        try {
+          var slim = kfirSlimArchiveForPermanentStore(entry);
+          if (!slim) return;
+          var ym = kfirGetArchiveMonthKey(slim);
+          var key = kfirSanitizeArchiveKey(slim.id);
+          if (!key) return;
+          var updates = {};
+          updates['rabanut/archive/' + ym + '/' + key] = slim;
+          updates['rabanut/archiveIndex/' + ym] = true;
+          window.KFIR_FIREBASE_DB.ref().update(updates).catch(function() {});
+        } catch (_eArcFb) {}
+      };
+
+      window.kfirFbBackfillRecentArchive = function() {
+        if (!window.KFIR_FIREBASE_ACTIVE || !window.KFIR_FIREBASE_DB) return;
+        if (window._kfirArchiveBackfillDone) return;
+        if (typeof systemArchiveLog === 'undefined' || !Array.isArray(systemArchiveLog) || systemArchiveLog.length === 0) return;
+        window._kfirArchiveBackfillDone = true;
+        try {
+          var updates = {};
+          var batch = systemArchiveLog.slice(0, 120);
+          var count = 0;
+          batch.forEach(function(entry) {
+            var slim = kfirSlimArchiveForPermanentStore(entry);
+            if (!slim) return;
+            var ym = kfirGetArchiveMonthKey(slim);
+            var key = kfirSanitizeArchiveKey(slim.id);
+            if (!key) return;
+            updates['rabanut/archive/' + ym + '/' + key] = slim;
+            updates['rabanut/archiveIndex/' + ym] = true;
+            count++;
+          });
+          if (count > 0) {
+            window.KFIR_FIREBASE_DB.ref().update(updates).catch(function() {});
+          }
+        } catch (_eBf) {}
+      };
+
+      window.kfirFbListArchiveMonths = function(cb) {
+        if (!window.KFIR_FIREBASE_ACTIVE || !window.KFIR_FIREBASE_DB) {
+          if (typeof cb === 'function') cb([]);
+          return;
+        }
+        window.KFIR_FIREBASE_DB.ref('rabanut/archiveIndex').once('value').then(function(snap) {
+          var val = (snap && snap.val()) || {};
+          var months = Object.keys(val).filter(function(k) { return /^\d{4}-\d{2}$/.test(k); }).sort().reverse();
+          if (typeof cb === 'function') cb(months);
+        }).catch(function() {
+          if (typeof cb === 'function') cb([]);
+        });
+      };
+
+      window.kfirFbLoadArchiveByMonth = function(ymKey, cb) {
+        if (!window.KFIR_FIREBASE_ACTIVE || !window.KFIR_FIREBASE_DB || !/^\d{4}-\d{2}$/.test(String(ymKey || ''))) {
+          if (typeof cb === 'function') cb([]);
+          return;
+        }
+        window.KFIR_FIREBASE_DB.ref('rabanut/archive/' + ymKey).once('value').then(function(snap) {
+          var val = (snap && snap.val()) || {};
+          var list = Object.keys(val).map(function(k) { return val[k]; }).filter(Boolean);
+          list.sort(function(a, b) { return Number(b.ts || 0) - Number(a.ts || 0); });
+          if (typeof cb === 'function') cb(list);
+        }).catch(function() {
+          if (typeof cb === 'function') cb([]);
+        });
+      };
+
+      // Quietly mirror recent local archive into permanent Firebase archive 4s after boot
+      setTimeout(function() {
+        try { if (typeof window.kfirFbBackfillRecentArchive === 'function') window.kfirFbBackfillRecentArchive(); } catch (e) {}
+      }, 4000);
+
             // Pre-login Firebase toast removed per user request (clean login screen)
       var umNow = document.getElementById('users-manager-modal');
       if (umNow && !umNow.classList.contains('hidden') && typeof renderUsersManagerModalBody === 'function') {
