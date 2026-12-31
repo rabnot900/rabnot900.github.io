@@ -668,6 +668,30 @@
             }
           });
         }
+        var scOut = null;
+        if (typeof shabbatClosingInfo !== 'undefined' && shabbatClosingInfo && typeof shabbatClosingInfo === 'object') {
+          scOut = {
+            pelesCount: String(shabbatClosingInfo.pelesCount || '').trim(),
+            pelesCompanies: String(shabbatClosingInfo.pelesCompanies || '').trim(),
+            bekaotCount: String(shabbatClosingInfo.bekaotCount || '').trim(),
+            bekaotCompanies: String(shabbatClosingInfo.bekaotCompanies || '').trim(),
+            saaraCount: String(shabbatClosingInfo.saaraCount || '').trim(),
+            saaraCompanies: String(shabbatClosingInfo.saaraCompanies || '').trim(),
+            hagnamCompany: String(shabbatClosingInfo.hagnamCompany || '').trim(),
+            updatedBy: String(shabbatClosingInfo.updatedBy || '').trim(),
+            updatedAt: Number(shabbatClosingInfo.updatedAt || 0),
+            _fieldTs: (shabbatClosingInfo._fieldTs && typeof shabbatClosingInfo._fieldTs === 'object') ? shabbatClosingInfo._fieldTs : {}
+          };
+        }
+        var siOut = null;
+        if (typeof shabbatInfo !== 'undefined' && shabbatInfo && typeof shabbatInfo === 'object') {
+          siOut = {
+            parasha: String(shabbatInfo.parasha || '').trim(),
+            inTime: String(shabbatInfo.inTime || '').trim(),
+            outTime: String(shabbatInfo.outTime || '').trim(),
+            updatedAt: Number(shabbatInfo.updatedAt || 0)
+          };
+        }
         return {
           updatedAt: Number(reasonTs || Date.now()),
           campScores: scores,
@@ -675,7 +699,9 @@
           alertsCount: alerts.length,
           lastWeeklyResetAt: (typeof lastWeeklyResetAt !== 'undefined') ? Number(lastWeeklyResetAt || 0) : 0,
           cleanSlateResetAt: (typeof cleanSlateResetAt !== 'undefined') ? Number(cleanSlateResetAt || 0) : 0,
-          journalDoneByDate: jDone
+          journalDoneByDate: jDone,
+          shabbatClosingInfo: scOut,
+          shabbatInfo: siOut
         };
       }
 
@@ -685,7 +711,9 @@
           try {
             var payload = kfirBuildLiveSummaryPayload(reasonTs);
             // Avoid overwriting a newer summary with empty all-zero startup state
-            var hasData = (payload.campScores.peles > 0 || payload.campScores.bekaot > 0 || payload.campScores.saara > 0 || payload.alertsCount > 0 || Object.keys(payload.journalDoneByDate).length > 0);
+            var _scH = payload.shabbatClosingInfo;
+            var hasShabClosing = Boolean(_scH && (_scH.pelesCount || _scH.pelesCompanies || _scH.bekaotCount || _scH.bekaotCompanies || _scH.saaraCount || _scH.saaraCompanies || _scH.hagnamCompany));
+            var hasData = (payload.campScores.peles > 0 || payload.campScores.bekaot > 0 || payload.campScores.saara > 0 || payload.alertsCount > 0 || Object.keys(payload.journalDoneByDate).length > 0 || hasShabClosing);
             if (!hasData && !window._kfirSheetUsersLoaded && !window._kfirLastLiveSummaryAt) return;
             window._kfirLastLiveSummaryAt = Math.max(window._kfirLastLiveSummaryAt || 0, payload.updatedAt);
             window.KFIR_FIREBASE_DB.ref('rabanut/liveSummary').set(payload).catch(function() {});
@@ -749,7 +777,11 @@
             });
           }
 
-          if (typeof v.lastWeeklyResetAt === 'number' && typeof lastWeeklyResetAt !== 'undefined' && v.lastWeeklyResetAt > Number(lastWeeklyResetAt || 0)) {
+          if ((v.shabbatClosingInfo && typeof v.shabbatClosingInfo === 'object') || (v.shabbatInfo && typeof v.shabbatInfo === 'object')) {
+            try { kfirApplyRemoteShabClosing(v.shabbatClosingInfo, v.shabbatInfo); } catch (eScLs) {}
+          }
+
+                    if (typeof v.lastWeeklyResetAt === 'number' && typeof lastWeeklyResetAt !== 'undefined' && v.lastWeeklyResetAt > Number(lastWeeklyResetAt || 0)) {
             lastWeeklyResetAt = v.lastWeeklyResetAt;
             changed = true;
           }
@@ -771,7 +803,112 @@
         } catch (e) {}
       });
 
-      // Pre-login Firebase toast removed per user request (clean login screen)
+      function kfirMergeShabClosingFb(loc, rem) {
+        var L = (loc && typeof loc === 'object') ? loc : {};
+        var R = (rem && typeof rem === 'object') ? rem : {};
+        var lFt = (L._fieldTs && typeof L._fieldTs === 'object') ? L._fieldTs : {};
+        var rFt = (R._fieldTs && typeof R._fieldTs === 'object') ? R._fieldTs : {};
+        var lBaseTs = Number(L.updatedAt || 0);
+        var rBaseTs = Number(R.updatedAt || 0);
+        var out = {
+          pelesCount: '', pelesCompanies: '',
+          bekaotCount: '', bekaotCompanies: '',
+          saaraCount: '', saaraCompanies: '',
+          hagnamCompany: '',
+          updatedBy: '', updatedAt: 0,
+          _fieldTs: {}
+        };
+        var pickSec = function(secKey, keys) {
+          var lHas = keys.some(function(k) { return String(L[k] || '').trim() !== ''; });
+          var rHas = keys.some(function(k) { return String(R[k] || '').trim() !== ''; });
+          var lTs = Number(lFt[secKey] || (lHas ? lBaseTs : 0));
+          var rTs = Number(rFt[secKey] || (rHas ? rBaseTs : 0));
+          var useRemote;
+          if (rHas && !lHas) useRemote = true;
+          else if (lHas && !rHas) useRemote = false;
+          else useRemote = (rTs >= lTs);
+          var src = useRemote ? R : L;
+          keys.forEach(function(k) { out[k] = String(src[k] || '').trim(); });
+          out._fieldTs[secKey] = useRemote ? rTs : lTs;
+        };
+        pickSec('peles', ['pelesCount', 'pelesCompanies']);
+        pickSec('bekaot', ['bekaotCount', 'bekaotCompanies']);
+        pickSec('saara', ['saaraCount', 'saaraCompanies']);
+        pickSec('hagnam', ['hagnamCompany']);
+        if (rBaseTs >= lBaseTs) {
+          out.updatedAt = rBaseTs;
+          out.updatedBy = String(R.updatedBy || L.updatedBy || '').trim();
+        } else {
+          out.updatedAt = lBaseTs;
+          out.updatedBy = String(L.updatedBy || R.updatedBy || '').trim();
+        }
+        return out;
+      }
+
+      window.kfirFbSaveShabbatClosing = function(scObj, siObj) {
+        if (!window.KFIR_FIREBASE_ACTIVE || !window.KFIR_FIREBASE_DB) return;
+        try {
+          var payload = {
+            updatedAt: Date.now(),
+            shabbatClosingInfo: (scObj && typeof scObj === 'object') ? scObj : null,
+            shabbatInfo: (siObj && typeof siObj === 'object') ? siObj : null
+          };
+          window.KFIR_FIREBASE_DB.ref('rabanut/shabbatClosing').set(payload).catch(function() {});
+        } catch (e) {}
+      };
+
+      function kfirApplyRemoteShabClosing(remSc, remSi) {
+        var didChange = false;
+        if (remSc && typeof remSc === 'object' && typeof shabbatClosingInfo !== 'undefined') {
+          var prevJson = JSON.stringify(shabbatClosingInfo || {});
+          var merged = kfirMergeShabClosingFb(shabbatClosingInfo, remSc);
+          if (JSON.stringify(merged) !== prevJson) {
+            shabbatClosingInfo = merged;
+            didChange = true;
+            try { localStorage.setItem('kfir_shabbat_closing_v1', JSON.stringify(shabbatClosingInfo)); } catch (eLs) {}
+          }
+        }
+        if (remSi && typeof remSi === 'object' && typeof shabbatInfo !== 'undefined' && shabbatInfo) {
+          var remSiTs = Number(remSi.updatedAt || 0);
+          var locSiTs = Number(shabbatInfo.updatedAt || 0);
+          if ((remSi.parasha || remSi.inTime || remSi.outTime) && remSiTs >= locSiTs) {
+            if (shabbatInfo.parasha !== remSi.parasha || shabbatInfo.inTime !== remSi.inTime || shabbatInfo.outTime !== remSi.outTime) {
+              shabbatInfo.parasha = String(remSi.parasha || '').trim();
+              shabbatInfo.inTime = String(remSi.inTime || '').trim();
+              shabbatInfo.outTime = String(remSi.outTime || '').trim();
+              shabbatInfo.updatedAt = remSiTs;
+              didChange = true;
+              try { localStorage.setItem('kfir_shabbat_info_v1', JSON.stringify(shabbatInfo)); } catch (eLi) {}
+            }
+          }
+        }
+        if (didChange) {
+          try { if (typeof renderShabbatClosingBannerRow === 'function') renderShabbatClosingBannerRow(); } catch (eB) {}
+          try { if (typeof updateShabbatUI === 'function') updateShabbatUI(); } catch (eU) {}
+          try {
+            var thModal = document.getElementById('thursday-cmd-preshabbat-modal');
+            if (thModal && !thModal.classList.contains('hidden')) {
+              var activeEl = document.activeElement;
+              var isTyping = activeEl && (activeEl.id && activeEl.id.indexOf('th-s') === 0);
+              if (!isTyping) {
+                if (typeof _resetThShabDraftFromLive === 'function') _resetThShabDraftFromLive();
+                if (typeof renderThursdayCmdPreShabbatBody === 'function') renderThursdayCmdPreShabbatBody();
+              }
+            }
+          } catch (eM) {}
+        }
+      }
+
+      window.KFIR_FIREBASE_DB.ref('rabanut/shabbatClosing').on('value', function(snap) {
+        try {
+          var val = snap && snap.val();
+          if (val && typeof val === 'object') {
+            kfirApplyRemoteShabClosing(val.shabbatClosingInfo, val.shabbatInfo);
+          }
+        } catch (e) {}
+      });
+
+            // Pre-login Firebase toast removed per user request (clean login screen)
       var umNow = document.getElementById('users-manager-modal');
       if (umNow && !umNow.classList.contains('hidden') && typeof renderUsersManagerModalBody === 'function') {
         renderUsersManagerModalBody();
