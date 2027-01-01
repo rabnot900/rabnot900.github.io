@@ -222,9 +222,13 @@
         }
         try {
           var ref = firebase.storage().ref().child('rabanut/' + pathKey);
-          return ref.putString(dataUrl, 'data_url').then(function(snap) {
+          var uploadPromise = ref.putString(dataUrl, 'data_url').then(function(snap) {
             return snap.ref.getDownloadURL();
           }).catch(function() { return dataUrl; });
+          var timeoutPromise = new Promise(function(resolve) {
+            setTimeout(function() { resolve(dataUrl); }, 5000);
+          });
+          return Promise.race([uploadPromise, timeoutPromise]);
         } catch (e) {
           return Promise.resolve(dataUrl);
         }
