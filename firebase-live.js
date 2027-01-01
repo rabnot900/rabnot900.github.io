@@ -935,7 +935,7 @@
             var u = (typeof p === 'string') ? p : String(p.dataUrl || p.url || '');
             // Only store lightweight remote URLs (Drive/Firebase/HTTPS), never giant base64 blobs
             if (u && (u.indexOf('http://') === 0 || u.indexOf('https://') === 0)) {
-              safePhotos.push({ url: u, label: (typeof p === 'object' && p.label) ? String(p.label).slice(0, 120) : '' });
+              safePhotos.push({ url: u, dataUrl: u, label: (typeof p === 'object' && p.label) ? String(p.label).slice(0, 120) : '' });
             }
           });
         }
