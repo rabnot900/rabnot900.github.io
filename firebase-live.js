@@ -1029,6 +1029,77 @@
         try { if (typeof window.kfirFbBackfillRecentArchive === 'function') window.kfirFbBackfillRecentArchive(); } catch (e) {}
       }, 4000);
 
+            // v5.4.710: Real-time Daily Checklist Sync (instant commander visibility when soldier submits)
+      window.kfirFbSaveDailyChecklistStatus = function(camp, dateKey, rec) {
+        if (!window.KFIR_FIREBASE_ACTIVE || !window.KFIR_FIREBASE_DB || !camp || !dateKey || !rec) return;
+        try {
+          var safePhotos = [];
+          if (Array.isArray(rec.photos)) {
+            rec.photos.forEach(function(p) {
+              if (!p) { safePhotos.push(null); return; }
+              var u = String(p.dataUrl || p.url || '');
+              if (u && (u.indexOf('http://') === 0 || u.indexOf('https://') === 0)) {
+                safePhotos.push({ name: p.name || '', at: p.at || '', url: u, dataUrl: u });
+              } else {
+                safePhotos.push({ name: p.name || '', at: p.at || '' });
+              }
+            });
+          }
+          var slim = {
+            done: Boolean(rec.done),
+            updatedAt: Number(rec.updatedAt || Date.now()),
+            score: Number(rec.score || 0),
+            by: String(rec.by || '').trim(),
+            shift: String(rec.shift || '').trim(),
+            at: String(rec.at || '').trim(),
+            answers: Array.isArray(rec.answers) ? rec.answers : [],
+            reasons: Array.isArray(rec.reasons) ? rec.reasons : [],
+            subAnswers: Array.isArray(rec.subAnswers) ? rec.subAnswers : [],
+            photos: safePhotos
+          };
+          window.KFIR_FIREBASE_DB.ref('rabanut/dailyChecklist/' + String(camp) + '/' + String(dateKey)).set(slim).catch(function() {});
+        } catch (_eDcFb) {}
+      };
+
+      window.KFIR_FIREBASE_DB.ref('rabanut/dailyChecklist').on('value', function(snap) {
+        try {
+          var val = snap && snap.val();
+          if (!val || typeof val !== 'object' || typeof dailyChecklistLogs === 'undefined') return;
+          if (!dailyChecklistLogs || typeof dailyChecklistLogs !== 'object') dailyChecklistLogs = { peles: {}, bekaot: {}, saara: {} };
+          var changed = false;
+          ['peles', 'bekaot', 'saara'].forEach(function(ck) {
+            var campMap = val[ck];
+            if (!campMap || typeof campMap !== 'object') return;
+            if (!dailyChecklistLogs[ck] || typeof dailyChecklistLogs[ck] !== 'object') dailyChecklistLogs[ck] = {};
+            Object.keys(campMap).forEach(function(dk) {
+              var rem = campMap[dk];
+              if (!rem || typeof rem !== 'object' || !rem.done) return;
+              var cur = dailyChecklistLogs[ck][dk];
+              if (!cur || typeof cur !== 'object' || Number(rem.updatedAt || 0) > Number(cur.updatedAt || 0)) {
+                // Keep any local base64 photos if remote has only metadata
+                if (cur && Array.isArray(cur.photos) && Array.isArray(rem.photos)) {
+                  rem.photos = rem.photos.map(function(rp, idx) {
+                    if (rp && !rp.dataUrl && !rp.url && cur.photos[idx] && cur.photos[idx].dataUrl) return cur.photos[idx];
+                    return rp;
+                  });
+                }
+                dailyChecklistLogs[ck][dk] = rem;
+                changed = true;
+              }
+            });
+          });
+          if (changed) {
+            try { if (typeof saveStateSafely === 'function') saveStateSafely(true); } catch (_eS) {}
+            try {
+              var bodyEl = document.getElementById('cmd-sub-body');
+              if (bodyEl && window._activeCommanderSub === 'cmd-daily-checklist' && typeof openCommanderSub === 'function') {
+                openCommanderSub('cmd-daily-checklist', { forceRender: true });
+              }
+            } catch (_eR) {}
+          }
+        } catch (_eDcL) {}
+      });
+
             // Pre-login Firebase toast removed per user request (clean login screen)
       var umNow = document.getElementById('users-manager-modal');
       if (umNow && !umNow.classList.contains('hidden') && typeof renderUsersManagerModalBody === 'function') {
