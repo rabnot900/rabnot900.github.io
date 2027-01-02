@@ -1133,6 +1133,54 @@
       // 6. Single-Source-of-Truth Live Audit State Engine (v5.4.733)
       //    Firebase Realtime Database is the primary live store for weekly audit modules;
       //    Apps Script / Google Sheets remains as a passive background backup.
+      // v5.4.747: Immediately load current + previous month archive (handles cross-month weeks like Dec 27 -> Jan 2!)
+      (function kfirAutoLoadRecentArchiveMonths() {
+        try {
+          if (!db) return;
+          var now = new Date();
+          var curYm = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
+          var prevD = new Date(now.getFullYear(), now.getMonth() - 1, 15);
+          var prevYm = prevD.getFullYear() + '-' + String(prevD.getMonth() + 1).padStart(2, '0');
+          var months = (prevYm !== curYm) ? [curYm, prevYm] : [curYm];
+          Promise.all(months.map(function(ym) {
+            return db.ref('rabanut/archive/' + ym).once('value').then(function(snap) {
+              var val = (snap && snap.val()) || {};
+              return Object.keys(val).map(function(k) { return val[k]; }).filter(Boolean);
+            }).catch(function() { return []; });
+          })).then(function(results) {
+            var merged = [];
+            results.forEach(function(arr) { merged = merged.concat(arr); });
+            if (!merged.length) return;
+            if (typeof systemArchiveLog === 'undefined' || !Array.isArray(systemArchiveLog)) {
+              window.systemArchiveLog = [];
+            }
+            var seen = {};
+            systemArchiveLog.forEach(function(e) { if (e && e.id) seen[String(e.id)] = true; });
+            var added = 0;
+            merged.forEach(function(entry) {
+              if (!entry || !entry.id) return;
+              var eid = String(entry.id);
+              if (seen[eid]) return;
+              seen[eid] = true;
+              systemArchiveLog.push(entry);
+              added++;
+            });
+            if (added > 0) {
+              systemArchiveLog.sort(function(a, b) { return Number((b && b.ts) || 0) - Number((a && a.ts) || 0); });
+            }
+            try { if (typeof ensureMissingDefaultsSynced === 'function') ensureMissingDefaultsSynced('all'); } catch (_e1) {}
+            try { if (typeof recomputeWeeklyCampScoresFromArchive === 'function') recomputeWeeklyCampScoresFromArchive(); } catch (_e2) {}
+            try { if (typeof updateHomeScores === 'function') updateHomeScores(true); } catch (_e3) {}
+            try {
+              var _mm = document.getElementById('missing-details-modal');
+              if (_mm && !_mm.classList.contains('hidden') && typeof openMissingDetailsModal === 'function') {
+                openMissingDetailsModal(window._lastMissingModalScope || 'all');
+              }
+            } catch (_e4) {}
+          });
+        } catch (_eAL) {}
+      })();
+
       (function setupKfirLiveStateEngine() {
         var _LS_REF = db.ref('rabanut/liveState');
         var _lsSeedDone = false;
