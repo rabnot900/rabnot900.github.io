@@ -770,7 +770,10 @@
             var remoteHasScore = (Number(v.campScores.peles) > 0 || Number(v.campScores.bekaot) > 0 || Number(v.campScores.saara) > 0);
             if (remoteHasScore || localAllZero || (remAt && remAt >= (window._kfirLastAppliedSheetTs || 0))) {
               ['peles', 'bekaot', 'saara'].forEach(function(c) {
-                if (typeof v.campScores[c] === 'number' && campScores[c] !== v.campScores[c]) {
+                var rVal = Number(v.campScores[c]);
+                var lVal = Number(campScores[c] || 0);
+                // Never allow a lower stale liveSummary score to downgrade a locally verified higher archive score
+                if (typeof v.campScores[c] === 'number' && (localAllZero || rVal > lVal || (remAt && remAt > (window._kfirLastArchiveScoreAt || 0) && rVal !== lVal))) {
                   campScores[c] = v.campScores[c];
                   changed = true;
                 }
@@ -815,6 +818,7 @@
 
           if (changed) {
             if (typeof saveStateSafely === 'function') saveStateSafely(true);
+            if (typeof recomputeWeeklyCampScoresFromArchive === 'function') { try { recomputeWeeklyCampScoresFromArchive(); } catch (e) {} }
             if (typeof updateHomeScores === 'function') { try { updateHomeScores(true); } catch (e) {} }
             if (typeof updateHomeAlertsBadge === 'function') { try { updateHomeAlertsBadge(); } catch (e) {} }
             if (typeof renderUpdatesTicker === 'function') { try { renderUpdatesTicker(); } catch (e) {} }
