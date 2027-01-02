@@ -1318,8 +1318,10 @@
             }
 
             if (remTs > (window._kfirFbLiveStateTs || 0)) window._kfirFbLiveStateTs = remTs;
-            if (changed) {
-              try { if (typeof saveStateSafely === 'function') saveStateSafely(true); } catch (_eSv) {}
+            var _isFirstLsSnap = !window._kfirLsFirstSnapDone;
+            window._kfirLsFirstSnapDone = true;
+            if (changed || _isFirstLsSnap) {
+              if (changed) { try { if (typeof saveStateSafely === 'function') saveStateSafely(true); } catch (_eSv) {} }
               try { if (typeof ensureMissingDefaultsSynced === 'function') ensureMissingDefaultsSynced('all'); } catch (_eEm) {}
               try { if (typeof recomputeWeeklyCampScoresFromArchive === 'function') recomputeWeeklyCampScoresFromArchive(); } catch (_eRc) {}
               try { if (typeof updateHomeScores === 'function') updateHomeScores(true); } catch (_eUh) {}
