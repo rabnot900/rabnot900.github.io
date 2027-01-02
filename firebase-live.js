@@ -1104,6 +1104,216 @@
         } catch (_eDcL) {}
       });
 
+      // 6. Single-Source-of-Truth Live Audit State Engine (v5.4.733)
+      //    Firebase Realtime Database is the primary live store for weekly audit modules;
+      //    Apps Script / Google Sheets remains as a passive background backup.
+      (function setupKfirLiveStateEngine() {
+        var _LS_REF = db.ref('rabanut/liveState');
+        var _lsSeedDone = false;
+        var _lsPushTimer = null;
+        var _stripDataUrl = function(obj) {
+          try {
+            return JSON.parse(JSON.stringify(obj, function(k, v) {
+              if ((k === 'mediaData' || k === 'dataUrl' || k === 'photo') && typeof v === 'string' && v.indexOf('data:') === 0) return '';
+              return v;
+            }));
+          } catch (_eSt) { return null; }
+        };
+        var _countEiruv = function(arr) {
+          return Array.isArray(arr) ? arr.filter(function(x) { return x && (x.status === 'תקין' || x.status === 'לא תקין'); }).length : 0;
+        };
+        var _countMez = function(arr) {
+          return Array.isArray(arr) ? arr.filter(function(x) { return x && String(x.status || '').trim(); }).length : 0;
+        };
+        var _countTrek = function(arr) {
+          return Array.isArray(arr) ? arr.filter(function(x) { return x && x.status; }).length : 0;
+        };
+
+        window.kfirFbPublishLiveState = function(immediate) {
+          if (!window.KFIR_FIREBASE_ACTIVE || !window.KFIR_FIREBASE_DB) return;
+          var _doPush = function() {
+            try {
+              var now = Date.now();
+              var wkReset = Number((typeof lastWeeklyResetAt !== 'undefined' && lastWeeklyResetAt) || 0);
+              var payload = {
+                updatedAt: now,
+                lastWeeklyResetAt: wkReset
+              };
+              if (typeof eiruvByCamp === 'object' && eiruvByCamp) payload.eiruvByCamp = _stripDataUrl(eiruvByCamp);
+              if (typeof mezuzotStateByCamp === 'object' && mezuzotStateByCamp) payload.mezuzotStateByCamp = _stripDataUrl(mezuzotStateByCamp);
+              if (typeof treklinimStateByCompany === 'object' && treklinimStateByCompany) payload.treklinimStateByCompany = _stripDataUrl(treklinimStateByCompany);
+              if (typeof treklinimLockedByCompany === 'object' && treklinimLockedByCompany) payload.treklinimLockedByCompany = _stripDataUrl(treklinimLockedByCompany);
+              if (typeof treklinimSubmittedByCompany === 'object' && treklinimSubmittedByCompany) payload.treklinimSubmittedByCompany = _stripDataUrl(treklinimSubmittedByCompany);
+              if (window.fridaySubmittedByCamp && typeof window.fridaySubmittedByCamp === 'object') payload.fridaySubmittedByCamp = _stripDataUrl(window.fridaySubmittedByCamp);
+              if (typeof havdalahStateByCamp === 'object' && havdalahStateByCamp) payload.havdalahStateByCamp = _stripDataUrl(havdalahStateByCamp);
+              if (typeof torahBooksData !== 'undefined' && Array.isArray(torahBooksData)) payload.torahBooksData = _stripDataUrl(torahBooksData);
+              window._kfirFbLiveStateTs = now;
+              _LS_REF.update(payload).catch(function() {});
+            } catch (_eLp) {}
+          };
+          if (_lsPushTimer) clearTimeout(_lsPushTimer);
+          if (immediate) _doPush();
+          else _lsPushTimer = setTimeout(_doPush, 1200);
+        };
+
+        _LS_REF.on('value', function(snap) {
+          try {
+            var rem = snap.val();
+            if (!rem || typeof rem !== 'object') {
+              // First run on empty liveState: safely seed from current local state
+              if (!_lsSeedDone) {
+                _lsSeedDone = true;
+                window.kfirFbPublishLiveState(true);
+              }
+              return;
+            }
+            var remTs = Number(rem.updatedAt || 0);
+            var remReset = Number(rem.lastWeeklyResetAt || 0);
+            var locReset = Number((typeof lastWeeklyResetAt !== 'undefined' && lastWeeklyResetAt) || 0);
+            var isNewerReset = remReset > locReset;
+            var changed = false;
+
+            // Eiruv (array-safe merge by answered count)
+            if (rem.eiruvByCamp && typeof rem.eiruvByCamp === 'object' && typeof eiruvByCamp === 'object' && eiruvByCamp) {
+              ['peles', 'bekaot'].forEach(function(ck) {
+                if (!Array.isArray(rem.eiruvByCamp[ck])) return;
+                if (isNewerReset || _countEiruv(rem.eiruvByCamp[ck]) > _countEiruv(eiruvByCamp[ck])) {
+                  eiruvByCamp[ck] = rem.eiruvByCamp[ck];
+                  changed = true;
+                }
+              });
+            }
+
+            // Mezuzot (array-safe merge by filled status count)
+            if (rem.mezuzotStateByCamp && typeof rem.mezuzotStateByCamp === 'object' && typeof mezuzotStateByCamp === 'object' && mezuzotStateByCamp) {
+              ['peles', 'bekaot'].forEach(function(ck) {
+                if (!Array.isArray(rem.mezuzotStateByCamp[ck])) return;
+                if (isNewerReset || _countMez(rem.mezuzotStateByCamp[ck]) > _countMez(mezuzotStateByCamp[ck])) {
+                  mezuzotStateByCamp[ck] = rem.mezuzotStateByCamp[ck];
+                  changed = true;
+                }
+              });
+            }
+
+            // Treklinim state (per camp / per company by answered count)
+            if (rem.treklinimStateByCompany && typeof rem.treklinimStateByCompany === 'object') {
+              if (typeof treklinimStateByCompany !== 'object' || !treklinimStateByCompany) treklinimStateByCompany = {};
+              Object.keys(rem.treklinimStateByCompany).forEach(function(ck) {
+                var rCamp = rem.treklinimStateByCompany[ck];
+                if (!rCamp || typeof rCamp !== 'object') return;
+                if (!treklinimStateByCompany[ck] || typeof treklinimStateByCompany[ck] !== 'object') treklinimStateByCompany[ck] = {};
+                Object.keys(rCamp).forEach(function(comp) {
+                  if (!Array.isArray(rCamp[comp])) return;
+                  if (isNewerReset || _countTrek(rCamp[comp]) > _countTrek(treklinimStateByCompany[ck][comp])) {
+                    treklinimStateByCompany[ck][comp] = rCamp[comp];
+                    changed = true;
+                  }
+                });
+              });
+            }
+
+            // Treklinim locked & submitted (union per camp / per company)
+            if (rem.treklinimLockedByCompany && typeof rem.treklinimLockedByCompany === 'object') {
+              if (typeof treklinimLockedByCompany !== 'object' || !treklinimLockedByCompany) treklinimLockedByCompany = {};
+              Object.keys(rem.treklinimLockedByCompany).forEach(function(ck) {
+                var rL = rem.treklinimLockedByCompany[ck];
+                if (!rL || typeof rL !== 'object') return;
+                if (!treklinimLockedByCompany[ck] || typeof treklinimLockedByCompany[ck] !== 'object') treklinimLockedByCompany[ck] = {};
+                Object.keys(rL).forEach(function(comp) {
+                  if (isNewerReset || (rL[comp] && !treklinimLockedByCompany[ck][comp])) {
+                    treklinimLockedByCompany[ck][comp] = rL[comp];
+                    changed = true;
+                  }
+                });
+              });
+            }
+            if (rem.treklinimSubmittedByCompany && typeof rem.treklinimSubmittedByCompany === 'object') {
+              if (typeof treklinimSubmittedByCompany !== 'object' || !treklinimSubmittedByCompany) treklinimSubmittedByCompany = {};
+              Object.keys(rem.treklinimSubmittedByCompany).forEach(function(ck) {
+                var rS = rem.treklinimSubmittedByCompany[ck];
+                if (!rS || typeof rS !== 'object') return;
+                if (!treklinimSubmittedByCompany[ck] || typeof treklinimSubmittedByCompany[ck] !== 'object') treklinimSubmittedByCompany[ck] = {};
+                Object.keys(rS).forEach(function(comp) {
+                  if (isNewerReset || (rS[comp] && !treklinimSubmittedByCompany[ck][comp])) {
+                    treklinimSubmittedByCompany[ck][comp] = rS[comp];
+                    changed = true;
+                  }
+                });
+              });
+            }
+
+            // Friday checklist submitted
+            if (rem.fridaySubmittedByCamp && typeof rem.fridaySubmittedByCamp === 'object') {
+              if (!window.fridaySubmittedByCamp || typeof window.fridaySubmittedByCamp !== 'object') window.fridaySubmittedByCamp = { peles: false, bekaot: false, saara: false };
+              ['peles', 'bekaot', 'saara'].forEach(function(ck) {
+                var rF = rem.fridaySubmittedByCamp[ck];
+                var lF = window.fridaySubmittedByCamp[ck];
+                var rOn = Boolean(rF && (rF === true || rF.saved));
+                var lOn = Boolean(lF && (lF === true || lF.saved));
+                if (isNewerReset || (rOn && !lOn)) {
+                  window.fridaySubmittedByCamp[ck] = rF || false;
+                  changed = true;
+                }
+              });
+            }
+
+            // Havdalah state (keep newer clearedAt / checked synagogues)
+            if (rem.havdalahStateByCamp && typeof rem.havdalahStateByCamp === 'object' && typeof havdalahStateByCamp === 'object' && havdalahStateByCamp) {
+              ['peles', 'bekaot', 'saara'].forEach(function(ck) {
+                var rH = rem.havdalahStateByCamp[ck];
+                var lH = havdalahStateByCamp[ck];
+                if (!rH || typeof rH !== 'object') return;
+                if (!lH || typeof lH !== 'object') { havdalahStateByCamp[ck] = rH; changed = true; return; }
+                var rClr = Number(rH.clearedAt || 0), lClr = Number(lH.clearedAt || 0);
+                if (rClr > lClr) { havdalahStateByCamp[ck] = rH; changed = true; return; }
+                if (rH.bySynagogue && typeof rH.bySynagogue === 'object') {
+                  if (!lH.bySynagogue || typeof lH.bySynagogue !== 'object') lH.bySynagogue = {};
+                  Object.keys(rH.bySynagogue).forEach(function(sn) {
+                    if (rH.bySynagogue[sn] && rH.bySynagogue[sn].checked && (!lH.bySynagogue[sn] || !lH.bySynagogue[sn].checked)) {
+                      lH.bySynagogue[sn] = rH.bySynagogue[sn];
+                      changed = true;
+                    }
+                  });
+                }
+              });
+            }
+
+            // Torah books (preserve assigned locations over warehouse default)
+            if (Array.isArray(rem.torahBooksData) && rem.torahBooksData.length > 0 && typeof torahBooksData !== 'undefined' && Array.isArray(torahBooksData)) {
+              var _locByKey = {};
+              torahBooksData.forEach(function(lb, idx) {
+                if (!lb) return;
+                var k = String(lb.id || lb.name || idx);
+                var rItem = rem.torahBooksData.find(function(rb) { return rb && String(rb.id || rb.name || '') === k; });
+                if (!rItem) return;
+                var lAssigned = String(lb.location || '').trim() && String(lb.location || '').indexOf('במחסן') === -1;
+                var rAssigned = String(rItem.location || '').trim() && String(rItem.location || '').indexOf('במחסן') === -1;
+                if (rAssigned && !lAssigned) {
+                  lb.location = rItem.location;
+                  changed = true;
+                }
+              });
+            }
+
+            if (remTs > (window._kfirFbLiveStateTs || 0)) window._kfirFbLiveStateTs = remTs;
+            if (changed) {
+              try { if (typeof saveStateSafely === 'function') saveStateSafely(true); } catch (_eSv) {}
+              try { if (typeof ensureMissingDefaultsSynced === 'function') ensureMissingDefaultsSynced('all'); } catch (_eEm) {}
+              try { if (typeof recomputeWeeklyCampScoresFromArchive === 'function') recomputeWeeklyCampScoresFromArchive(); } catch (_eRc) {}
+              try { if (typeof updateHomeScores === 'function') updateHomeScores(true); } catch (_eUh) {}
+              try {
+                var _mm = document.getElementById('missing-details-modal');
+                if (_mm && !_mm.classList.contains('hidden') && typeof openMissingDetailsModal === 'function') {
+                  openMissingDetailsModal(window._lastMissingModalScope || 'all');
+                }
+              } catch (_eOm) {}
+            } else if (!_lsSeedDone) {
+              _lsSeedDone = true;
+            }
+          } catch (_eLsOn) {}
+        });
+      })();
+
             // Pre-login Firebase toast removed per user request (clean login screen)
       var umNow = document.getElementById('users-manager-modal');
       if (umNow && !umNow.classList.contains('hidden') && typeof renderUsersManagerModalBody === 'function') {
