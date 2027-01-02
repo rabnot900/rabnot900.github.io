@@ -215,23 +215,42 @@
           .catch(function() { return null; });
       };
 
-      // Optional fast image upload to Firebase Storage (replaces heavy Base64 strings)
+      // Fast image upload to Firebase Storage with 25s timeout + 1 auto-retry on weak signal
       window.kfirFbUploadImage = function(pathKey, dataUrl) {
         if (!window.KFIR_FIREBASE_ACTIVE || !cfg.storageBucket || typeof firebase.storage !== 'function') {
           return Promise.resolve(dataUrl);
         }
-        try {
-          var ref = firebase.storage().ref().child('rabanut/' + pathKey);
-          var uploadPromise = ref.putString(dataUrl, 'data_url').then(function(snap) {
-            return snap.ref.getDownloadURL();
-          }).catch(function() { return dataUrl; });
-          var timeoutPromise = new Promise(function(resolve) {
-            setTimeout(function() { resolve(dataUrl); }, 5000);
+        function _attemptOnce(timeoutMs) {
+          return new Promise(function(resolve) {
+            var settled = false;
+            var timer = setTimeout(function() {
+              if (!settled) { settled = true; resolve({ ok: false, val: dataUrl }); }
+            }, timeoutMs);
+            try {
+              var ref = firebase.storage().ref().child('rabanut/' + pathKey);
+              ref.putString(dataUrl, 'data_url').then(function(snap) {
+                return snap.ref.getDownloadURL();
+              }).then(function(url) {
+                clearTimeout(timer);
+                if (!settled) { settled = true; resolve({ ok: Boolean(url && String(url).indexOf('http') === 0), val: url || dataUrl }); }
+              }).catch(function() {
+                clearTimeout(timer);
+                if (!settled) { settled = true; resolve({ ok: false, val: dataUrl }); }
+              });
+            } catch (e) {
+              clearTimeout(timer);
+              if (!settled) { settled = true; resolve({ ok: false, val: dataUrl }); }
+            }
           });
-          return Promise.race([uploadPromise, timeoutPromise]);
-        } catch (e) {
-          return Promise.resolve(dataUrl);
         }
+        return _attemptOnce(25000).then(function(res1) {
+          if (res1 && res1.ok) return res1.val;
+          return new Promise(function(resolve) {
+            setTimeout(function() {
+              _attemptOnce(20000).then(function(res2) { resolve((res2 && res2.val) || dataUrl); });
+            }, 1200);
+          });
+        });
       };
 
 
@@ -933,9 +952,12 @@
           entry.photos.forEach(function(p) {
             if (!p) return;
             var u = (typeof p === 'string') ? p : String(p.dataUrl || p.url || '');
-            // Only store lightweight remote URLs (Drive/Firebase/HTTPS), never giant base64 blobs
+            var lbl = (typeof p === 'object' && p.label) ? String(p.label).slice(0, 120) : '';
+            // Prefer remote HTTPS URLs; keep compact base64 fallback (<=140KB, max 6 photos) so weak signal never wipes photos silently
             if (u && (u.indexOf('http://') === 0 || u.indexOf('https://') === 0)) {
-              safePhotos.push({ url: u, dataUrl: u, label: (typeof p === 'object' && p.label) ? String(p.label).slice(0, 120) : '' });
+              safePhotos.push({ url: u, dataUrl: u, label: lbl });
+            } else if (u && u.indexOf('data:image/') === 0 && u.length <= 145000 && safePhotos.length < 6) {
+              safePhotos.push({ url: u, dataUrl: u, label: lbl });
             }
           });
         }
