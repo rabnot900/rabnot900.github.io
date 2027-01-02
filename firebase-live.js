@@ -957,10 +957,10 @@
             if (!p) return;
             var u = (typeof p === 'string') ? p : String(p.dataUrl || p.url || '');
             var lbl = (typeof p === 'object' && p.label) ? String(p.label).slice(0, 120) : '';
-            // Prefer remote HTTPS URLs; keep compact base64 fallback (<=140KB, max 6 photos) so weak signal never wipes photos silently
+            // Prefer remote HTTPS URLs (unlimited count: 20, 30, 50+ photos all kept!); keep compact base64 fallback (<=160KB, up to 30 photos) when Storage upload fails on weak signal
             if (u && (u.indexOf('http://') === 0 || u.indexOf('https://') === 0)) {
               safePhotos.push({ url: u, dataUrl: u, label: lbl });
-            } else if (u && u.indexOf('data:image/') === 0 && u.length <= 145000 && safePhotos.length < 6) {
+            } else if (u && u.indexOf('data:image/') === 0 && u.length <= 165000 && safePhotos.length < 30) {
               safePhotos.push({ url: u, dataUrl: u, label: lbl });
             }
           });
